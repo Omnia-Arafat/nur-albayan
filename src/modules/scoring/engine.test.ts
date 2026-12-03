@@ -75,13 +75,17 @@ describe("lesson record", () => {
 });
 
 describe("masteryStep", () => {
-  it("masters after two correct in a row and resets on a miss", () => {
+  it("masters after the configured run of correct reads (three by default) and resets on a miss", () => {
+    const need = rules.mastery.consecutiveCorrect;
+    expect(need).toBe(3);
     let e = { missCount: 1, correctStreak: 0, mastered: false };
     e = masteryStep(rules, e, "correct");
     expect(e.mastered).toBe(false);
     e = masteryStep(rules, e, "wrong");
     expect(e).toEqual({ missCount: 2, correctStreak: 0, mastered: false });
-    e = masteryStep(rules, masteryStep(rules, e, "correct"), "correct");
+    for (let k = 1; k < need; k++) e = masteryStep(rules, e, "correct");
+    expect(e.mastered).toBe(false);
+    e = masteryStep(rules, e, "correct");
     expect(e.mastered).toBe(true);
   });
 });

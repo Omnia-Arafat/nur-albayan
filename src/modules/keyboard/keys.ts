@@ -26,8 +26,9 @@ const FIXED: Record<Exclude<Action, "book.next" | "book.prev">, string[]> = {
   "book.prevUnit": ["PageUp"],
   "book.goto": ["g", "G"],
   "book.open": ["Enter"],
-  "cards.right": ["1"],
-  "cards.again": ["2"],
+  // Enter or space marks a right read and moves on, so a teacher can keep a hand on the keyboard.
+  "cards.right": ["Enter", " ", "1"],
+  "cards.again": ["Backspace", "2"],
   "cards.back": ["Escape"],
   help: ["?"],
 };
@@ -48,6 +49,8 @@ const CAP: Record<string, string> = {
   PageDown: "PgDn",
   PageUp: "PgUp",
   Escape: "Esc",
+  " ": "Space",
+  Backspace: "⌫",
   g: "G",
 };
 

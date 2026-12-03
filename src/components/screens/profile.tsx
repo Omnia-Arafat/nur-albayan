@@ -42,6 +42,7 @@ export function Profile() {
   const soundOn = useSetting<boolean>("sound.enabled", true) !== false;
   const volume = Number(useSetting("sound.volume", 80));
   const themeMode = useSetting<"light" | "dark" | "system">("display.themeMode", "light");
+  const fontScale = useSetting<"normal" | "large" | "xlarge">("display.fontScale", "normal");
   const remove = () => {
     if (!me) return;
     const profiles = device.profiles.filter((p) => p.id !== me.id);
@@ -193,6 +194,13 @@ export function Profile() {
                   { value: "dark", label: t("profile.themeDark") },
                   { value: "system", label: t("profile.themeSystem") },
                 ]}
+              />
+              <Seg
+                label={t("setting.display.fontScale")}
+                wide
+                value={fontScale}
+                onChange={(v) => set("display.fontScale", v)}
+                options={(["normal", "large", "xlarge"] as const).map((v) => ({ value: v, label: t(`option.${v}`) }))}
               />
               <Switch
                 label={t("profile.sound")}

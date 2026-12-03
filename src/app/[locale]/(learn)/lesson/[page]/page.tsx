@@ -14,13 +14,16 @@ export default async function Page(props: PageProps<"/[locale]/lesson/[page]">) 
   if (!lesson) notFound();
   const pages = (await listLessons(db, locale)).map((l) => l.bookPage);
   const at = pages.indexOf(lesson.bookPage);
+  const { view } = await props.searchParams;
   return (
     <LessonPlayer
+      key={lesson.bookPage}
       lesson={lesson}
       prev={pages[at - 1] ?? null}
       next={pages[at + 1] ?? null}
       first={pages[0] ?? null}
       last={pages.at(-1) ?? null}
+      startInCards={view === "cards"}
     />
   );
 }

@@ -254,6 +254,8 @@ export function BookReader({ initialPage }: { initialPage?: number }) {
         <article
           key={page}
           className={`nb-sheet${turn ? ` nb-anim-turn-${turn}` : ""}`}
+          dir="rtl"
+          lang="ar"
           aria-label={t("book.pageAria", { page, title: item.title })}
           aria-busy={!lesson}
           onPointerDown={onPointerDown}
@@ -264,20 +266,18 @@ export function BookReader({ initialPage }: { initialPage?: number }) {
             {item.unitTag && <Ribbon colour="color.purple.deep">{item.unitTag}</Ribbon>}
             {item.lessonTag && <Ribbon colour="color.tag.lesson">{item.lessonTag}</Ribbon>}
           </div>
-          <h3 className="nb-h1" lang="ar">
-            {item.title}
-          </h3>
+          <h3 className="nb-h1">{item.title}</h3>
           {item.subtitle && <p className="nb-sub">{item.subtitle}</p>}
           {lesson ? (
             <>
+              {lesson.sections.map((s) => (
+                <SectionView key={s.id} section={s} palette={catalog.palette} />
+              ))}
               {lesson.teacherNote && (
                 <div className="nb-note">
                   <NoteText text={lesson.teacherNote} />
                 </div>
               )}
-              {lesson.sections.map((s) => (
-                <SectionView key={s.id} section={s} palette={catalog.palette} />
-              ))}
             </>
           ) : (
             <p className="nb-muted" role="status">

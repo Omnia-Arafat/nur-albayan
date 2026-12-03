@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { useSound } from "@/components/app/sound";
 import { useApp, useT } from "@/components/app/app-data";
@@ -11,13 +11,14 @@ import { ariaKeys } from "@/modules/keyboard/keys";
 import { ensureProfile } from "@/components/app/profiles";
 import { Seg } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
-import { Meter, Ribbon, Tag } from "@/components/book/parts";
+import { NumberNav } from "@/components/book/number-nav";
+import { PageNumber, ShareButton } from "@/components/book/page-number";
+import { Ribbon, Tag } from "@/components/book/parts";
 import { pillVars, Word } from "@/components/book/word";
 import type { Lesson } from "@/modules/content/service";
 import { PLAYABLE } from "@/modules/games/screens";
 import { active, type CardRead, earnedBadges, finishLesson } from "@/modules/progress/local";
 import { updateProfile, useDevice } from "@/modules/progress/store";
-import { summarize } from "@/modules/scoring/engine";
 
 import { ConnectFour, MemoryMatch, TicTacToe } from "./break-games";
 import { NoteText, paletteOf, SectionView } from "./page-view";
@@ -43,14 +44,22 @@ function cheerOf(list: { text: string; weight: number }[], seed: number) {
 
 type Neighbours = { prev: number | null; next: number | null; first: number | null; last: number | null };
 
-export function LessonPlayer({ lesson, prev, next, first, last }: { lesson: Lesson } & Neighbours) {
-  const { catalog, feedback } = useApp();
+export function LessonPlayer({
+  lesson,
+  prev,
+  next,
+  first,
+  last,
+  startInCards = false,
+}: { lesson: Lesson; startInCards?: boolean } & Neighbours) {
+  const { catalog, feedback, lessons } = useApp();
   const t = useT();
   const router = useRouter();
   const dir = useDir();
   const device = useDevice();
-  const [mode, setMode] = useState<Mode>("page");
-  const [grader, setGrader] = useState<"teacher" | "self">("teacher");
+  const [mode, setMode] = useState<Mode>(startInCards ? "cards" : "page");
+  // The teacher or a parent always grades the cards (the user's call, 2026-12-03).
+  const grader = "teacher" as const;
   const [i, setI] = useState(0);
   const [reads, setReads] = useState<CardRead[]>([]);
   const [result, setResult] = useState<ResultData | null>(null);
@@ -71,6 +80,8 @@ export function LessonPlayer({ lesson, prev, next, first, last }: { lesson: Less
     );
     return shuffle ? shuffled(all, round) : all;
   }, [lesson, catalog.palette, shuffle, round]);
+  // A page with no words to read (an introduction, a rule) has no cards to open on.
+  if (mode === "cards" && cards.length === 0) setMode("page");
   // Breaks fall inside the deck (the one at the end is offered on the result screen).
   const breakGames = catalog.games.filter((g) => g.kind === "break" && PLAYABLE.has(g.key) && BREAKS[g.key]);
   const breakAt = setting("games.breaksEnabled", true)
@@ -85,20 +96,6 @@ export function LessonPlayer({ lesson, prev, next, first, last }: { lesson: Less
   const [breakGame, setBreakGame] = useState<string | null>(null);
   const BreakGame = breakGame ? BREAKS[breakGame] : undefined;
   const card = cards[i];
-  const live = rules
-    ? summarize(
-        rules,
-        reads.map((r) => ({
-          surface: "card" as const,
-          cardTypeKey: r.cardTypeKey,
-          result: r.result,
-          gradedBy: r.gradedBy,
-          timedOut: r.timedOut,
-          noPenalty: r.noPenalty,
-        })),
-      )
-    : null;
-  const cardType = catalog.cardTypes.find((c) => c.key === card?.it.cardType);
   const streak =
     reads.length && reads.at(-1)!.result === "correct"
       ? reads
@@ -123,11 +120,29 @@ export function LessonPlayer({ lesson, prev, next, first, last }: { lesson: Less
     return () => clearTimeout(id);
   }, [timed, mode, left]);
 
+  // The card keeps the keyboard focus, so Enter and space grade it instead of pressing the last button clicked.
+  const deck = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (mode === "cards") deck.current?.focus({ preventScroll: true });
+  }, [mode, i]);
+  // Card by card is a focus screen, like the old site: the site header steps aside and only the card stays.
+  const focus = mode === "cards" && !result;
+  useEffect(() => {
+    if (!focus) return;
+    const root = document.documentElement;
+    root.dataset.focus = "cards";
+    window.scrollTo(0, 0);
+    return () => {
+      delete root.dataset.focus;
+    };
+  }, [focus]);
+
   const grade = (result: "correct" | "wrong") => {
     if (!card || !rules) return;
     play(i + 1 < cards.length ? (result === "correct" ? "correct" : "again") : "finish");
+    // Going back to a card and grading it again replaces its earlier grade.
     const nextReads = [
-      ...reads,
+      ...reads.filter((r) => r.itemId !== card.it.id),
       {
         itemId: card.it.id,
         cardTypeKey: card.it.cardType,
@@ -172,8 +187,18 @@ export function LessonPlayer({ lesson, prev, next, first, last }: { lesson: Less
     setRound(round + 1);
   };
 
-  // Keys: on the page the arrows turn pages in reading direction; on the cards 1 and 2 grade, Escape goes back.
+  // Keys: on the page the arrows turn pages in reading direction; on the cards they move between cards,
+  // Enter, space or 1 grade right, Backspace or 2 grade again, Escape goes back to the page.
   const open = (n: number | null) => n !== null && n !== lesson.bookPage && router.push(t.href(`/lesson/${n}`));
+  const toCard = (n: number) => setI(Math.min(Math.max(n, 0), cards.length - 1));
+  // A typed page that is not in the book goes to the nearest one that is; the cards stay open there.
+  const openCardsAt = (n: number) => {
+    const pages = lessons.map((l) => l.bookPage);
+    if (!pages.length) return;
+    const near = pages.reduce((a, b) => (Math.abs(b - n) < Math.abs(a - n) ? b : a));
+    if (near !== lesson.bookPage) router.push(t.href(`/lesson/${near}?view=cards`));
+  };
+  const lastPage = lessons.at(-1)?.bookPage ?? lesson.bookPage;
   useShortcuts(
     result
       ? {}
@@ -189,6 +214,10 @@ export function LessonPlayer({ lesson, prev, next, first, last }: { lesson: Less
               "cards.right": () => grade("correct"),
               "cards.again": () => grade("wrong"),
               "cards.back": () => setMode("page"),
+              "book.next": () => toCard(i + 1),
+              "book.prev": () => toCard(i - 1),
+              "book.first": () => toCard(0),
+              "book.last": () => toCard(cards.length - 1),
             }
           : {},
   );
@@ -196,9 +225,9 @@ export function LessonPlayer({ lesson, prev, next, first, last }: { lesson: Less
   if (result) return <Result lesson={lesson} data={result} next={next} onAgain={restart} />;
 
   return (
-    <main className="nb-page nb-lesson">
-      <div className="nb-spread">
-        <div className="nb-row">
+    <main className={`nb-page nb-lesson${mode === "cards" ? " nb-focus" : ""}`}>
+      <div className="nb-spread" hidden={mode === "cards"}>
+        <div className="nb-row" dir="rtl" lang="ar">
           {lesson.unitTag && <Ribbon colour="color.purple.deep">{lesson.unitTag}</Ribbon>}
           {lesson.observeTag && <Ribbon colour="color.teal.deep">{lesson.observeTag}</Ribbon>}
           {lesson.lessonTag && <Ribbon colour="color.tag.lesson">{lesson.lessonTag}</Ribbon>}
@@ -238,20 +267,22 @@ export function LessonPlayer({ lesson, prev, next, first, last }: { lesson: Less
       ) : mode === "page" ? (
         <section className="nb-card nb-anim-rise" aria-label={t("lesson.pageTag", { page: lesson.bookPage })}>
           <div className="nb-spread">
-            <h1 className="nb-h1" lang="ar">
-              {lesson.title}
-            </h1>
-            <Tag palette="salmon">{t("lesson.pageTag", { page: lesson.bookPage })}</Tag>
+            <PageNumber page={lesson.bookPage} />
+            <ShareButton page={lesson.bookPage} />
           </div>
-          {lesson.subtitle && <p className="nb-sub">{lesson.subtitle}</p>}
-          {lesson.teacherNote && (
-            <div className="nb-note">
-              <NoteText text={lesson.teacherNote} />
-            </div>
-          )}
-          {lesson.sections.map((s) => (
-            <SectionView key={s.id} section={s} palette={catalog.palette} />
-          ))}
+          {/* The printed page reads right to left whatever the app's language. */}
+          <div className="nb-book" dir="rtl" lang="ar">
+            <h1 className="nb-h1">{lesson.title}</h1>
+            {lesson.subtitle && <p className="nb-sub">{lesson.subtitle}</p>}
+            {lesson.sections.map((s) => (
+              <SectionView key={s.id} section={s} palette={catalog.palette} />
+            ))}
+            {lesson.teacherNote && (
+              <div className="nb-note">
+                <NoteText text={lesson.teacherNote} />
+              </div>
+            )}
+          </div>
           <div className="nb-row nb-row-btns">
             {cards.length > 0 && (
               <button type="button" className="nb-btn nb-btn-ok nb-anim-shine nb-cta" onClick={() => setMode("cards")}>
@@ -290,25 +321,48 @@ export function LessonPlayer({ lesson, prev, next, first, last }: { lesson: Less
         </section>
       ) : (
         card && (
-          <section className="nb-card nb-anim-rise nb-cards" aria-label={t("lesson.cards")}>
-            <div className="nb-spread nb-full">
-              <span className="nb-muted">{t("lesson.cardOf", { n: i + 1, total: cards.length })}</span>
-              <span className="nb-row nb-gap-8">
-                {cardType && card.it.cardType !== "normal" && (
-                  <Tag palette="yellow">
-                    <Icon name={cardType.iconKey} size={18} /> {cardType.label}
-                  </Tag>
-                )}
-                {timed && (
-                  <Tag palette={left > 0 ? "sky" : "salmon"}>
-                    <Icon name="timer" size={18} />{" "}
-                    {left > 0 ? t("lesson.timeLeft", { n: t.num(left) }) : t("lesson.late")}
-                  </Tag>
-                )}
-                <Tag palette="lime">{t("lesson.points", { n: live?.score ?? 0 })}</Tag>
-              </span>
+          <section
+            ref={deck}
+            tabIndex={-1}
+            className="nb-cards nb-cards-focus nb-anim-rise"
+            aria-label={t("lesson.cards")}
+          >
+            <div className="nb-focus-bar">
+              <button
+                type="button"
+                className="nb-btn nb-btn-quiet nb-btn-share"
+                aria-keyshortcuts={ariaKeys("cards.back", dir)}
+                onClick={() => setMode("page")}
+              >
+                <Icon name="next" size={20} tone="lavender" className="nb-flip nb-dir-flip" /> {t("lesson.page")}
+              </button>
+              <div className="nb-focus-navs">
+                <NumberNav
+                  id="nb-go-page"
+                  label={t("lesson.navPage")}
+                  value={lesson.bookPage}
+                  total={t("lesson.navOf", { total: lastPage })}
+                  onGo={openCardsAt}
+                  onPrev={prev !== null ? () => router.push(t.href(`/lesson/${prev}?view=cards`)) : null}
+                  onNext={next !== null ? () => router.push(t.href(`/lesson/${next}?view=cards`)) : null}
+                  prevLabel={t("lesson.prev")}
+                  nextLabel={t("lesson.next")}
+                />
+                <NumberNav
+                  id="nb-go-card"
+                  label={t("lesson.navCard")}
+                  value={i + 1}
+                  total={t("lesson.navOf", { total: cards.length })}
+                  onGo={(n) => toCard(n - 1)}
+                  onPrev={i > 0 ? () => toCard(i - 1) : null}
+                  onNext={i + 1 < cards.length ? () => toCard(i + 1) : null}
+                  prevLabel={t("lesson.prevCard")}
+                  nextLabel={t("lesson.nextCard")}
+                  prevKeys={ariaKeys("book.prev", dir)}
+                  nextKeys={ariaKeys("book.next", dir)}
+                />
+              </div>
             </div>
-            <Meter value={i / cards.length} label={t("lesson.cardOf", { n: i + 1, total: cards.length })} />
             <div
               key={card.it.id}
               className="nb-bigcard nb-anim-pop"
@@ -317,6 +371,14 @@ export function LessonPlayer({ lesson, prev, next, first, last }: { lesson: Less
                 fontFamily: card.it.script === "uthmani" ? "var(--nb-font-quran)" : undefined,
               }}
             >
+              {timed && (
+                <span className="nb-bigcard-timer">
+                  <Tag palette={left > 0 ? "sky" : "salmon"}>
+                    <Icon name="timer" size={18} />{" "}
+                    {left > 0 ? t("lesson.timeLeft", { n: t.num(left) }) : t("lesson.late")}
+                  </Tag>
+                </span>
+              )}
               <Word segments={card.it.segments} />
             </div>
             {streak > 0 && cheers.length > 0 && (
@@ -324,12 +386,12 @@ export function LessonPlayer({ lesson, prev, next, first, last }: { lesson: Less
                 <Icon name="star" size={22} /> {cheerOf(cheers, reads.length)}
               </span>
             )}
-            <p className="nb-muted nb-center">{t("lesson.readAloud")}</p>
-            <div className="nb-row nb-row-btns nb-center">
+            <div className="nb-focus-btns">
               <button
                 type="button"
                 className="nb-btn nb-btn-ok nb-btn-big"
                 aria-keyshortcuts={ariaKeys("cards.right", dir)}
+                onMouseDown={(e) => e.preventDefault()}
                 onClick={() => grade("correct")}
               >
                 <Icon name="check" size={26} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
@@ -339,22 +401,11 @@ export function LessonPlayer({ lesson, prev, next, first, last }: { lesson: Less
                 type="button"
                 className="nb-btn nb-btn-again nb-btn-big"
                 aria-keyshortcuts={ariaKeys("cards.again", dir)}
+                onMouseDown={(e) => e.preventDefault()}
                 onClick={() => grade("wrong")}
               >
                 {t("lesson.again")}
               </button>
-            </div>
-            <div className="nb-row nb-center">
-              <span className="nb-label">{t("lesson.grader")}</span>
-              <Seg
-                label={t("lesson.grader")}
-                value={grader}
-                onChange={setGrader}
-                options={[
-                  { value: "teacher", label: t("lesson.graderTeacher") },
-                  { value: "self", label: t("lesson.graderSelf") },
-                ]}
-              />
             </div>
           </section>
         )
