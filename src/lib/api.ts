@@ -5,9 +5,20 @@ import { z } from "zod";
 import { getDb } from "@/db/client";
 import { getLocales } from "@/modules/i18n/service";
 
-/** JSON response with the API's cache header. Content changes only when an editor publishes. */
+/**
+ * JSON response with the API's cache headers. Content changes only when an editor publishes.
+ * Browsers keep it a minute; Vercel's CDN keeps it five, then serves that copy while it fetches a fresh
+ * one in the background, so a burst of page turns rarely reaches the database (the session pooler
+ * allows 15 connections in total, and a burst past that fails with EMAXCONNSESSION).
+ */
 export const json = (data: unknown, status = 200) =>
-  Response.json(data, { status, headers: { "cache-control": "public, max-age=60, stale-while-revalidate=600" } });
+  Response.json(data, {
+    status,
+    headers: {
+      "cache-control": "public, max-age=60, stale-while-revalidate=600",
+      "cdn-cache-control": "public, s-maxage=300, stale-while-revalidate=86400",
+    },
+  });
 
 export const problem = (status: number, title: string, detail?: unknown) =>
   Response.json({ title, detail }, { status, headers: { "content-type": "application/problem+json" } });

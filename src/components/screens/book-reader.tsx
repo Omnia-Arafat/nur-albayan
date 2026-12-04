@@ -20,17 +20,29 @@ import { Dua } from "@/components/book/dua";
 import { NoteText, SectionView } from "./page-view";
 
 /** Pages already asked for, shared by every reader on the device, so turning back and forth is instant. */
-const cache = new Map<string, Promise<Lesson | null>>();
+const cache = new Map<string, Promise<Lesson | null | "failed">>();
+/** Waits before each new try: a busy server (every database slot taken) is usually free again within seconds. */
+const RETRY_MS = [600, 1500, 3500];
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+async function fetchPage(page: number, locale: string): Promise<Lesson | null | "failed"> {
+  for (let n = 0; ; n++) {
+    const r = await fetch(`/api/v1/lessons/${page}?locale=${locale}`).catch(() => null);
+    if (r?.ok) return (await r.json()) as Lesson;
+    if (r?.status === 404) return null;
+    if (n >= RETRY_MS.length) return "failed";
+    await wait(RETRY_MS[n]);
+  }
+}
+/** A page, or null when the book has none there, or "failed" when the server could not be reached. */
 function loadPage(page: number, locale: string) {
   const key = `${locale}:${page}`;
   let p = cache.get(key);
   if (!p) {
-    p = fetch(`/api/v1/lessons/${page}?locale=${locale}`)
-      .then((r) => (r.ok ? (r.json() as Promise<Lesson>) : null))
-      .catch(() => {
-        cache.delete(key);
-        return null;
-      });
+    // A failure is not kept, so the next turn to this page (or the retry button) asks again.
+    p = fetchPage(page, locale).then((l) => {
+      if (l === "failed") cache.delete(key);
+      return l;
+    });
     cache.set(key, p);
   }
   return p;
@@ -62,6 +74,9 @@ export function BookReader({ initialPage }: { initialPage?: number }) {
   const item = lessons[at];
   const [shown, setShown] = useState<Lesson | null>(null);
   const lesson = shown?.bookPage === page ? shown : null;
+  // The page whose loading gave up, so it shows a retry button instead of "opening…" for ever.
+  const [failed, setFailed] = useState<number | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   const stages = bookMap(lessons);
   const stageIndex = (n: number) => stages.findIndex((s) => s.units.some((u) => u.pages.some((p) => p.bookPage === n)));
@@ -78,13 +93,17 @@ export function BookReader({ initialPage }: { initialPage?: number }) {
 
   useEffect(() => {
     let live = true;
-    loadPage(page, locale.code).then((l) => live && setShown(l));
+    loadPage(page, locale.code).then((l) => {
+      if (!live) return;
+      if (l && l !== "failed") setShown(l);
+      setFailed(l && l !== "failed" ? null : page);
+    });
     // The pages either side are fetched ahead, so the next turn shows at once.
     for (const n of [nextPage, prevPage]) if (n !== undefined) loadPage(n, locale.code);
     return () => {
       live = false;
     };
-  }, [page, nextPage, prevPage, locale.code]);
+  }, [page, nextPage, prevPage, locale.code, attempt]);
 
   // Keep the open page's chip in the middle of the strip, without moving the window.
   useEffect(() => {
@@ -282,6 +301,20 @@ export function BookReader({ initialPage }: { initialPage?: number }) {
                 </div>
               )}
             </>
+          ) : failed === page ? (
+            <p className="nb-muted" role="alert">
+              {t("report.failed")}{" "}
+              <button
+                type="button"
+                className="nb-btn nb-btn-soft"
+                onClick={() => {
+                  setFailed(null);
+                  setAttempt((n) => n + 1);
+                }}
+              >
+                {t("font.retry")}
+              </button>
+            </p>
           ) : (
             <p className="nb-muted" role="status">
               {t("book.loading")}
