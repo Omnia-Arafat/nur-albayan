@@ -8,8 +8,8 @@ import { useEffect } from "react";
  * small screen, its letters are made smaller just enough to fit.
  */
 const FIT = ".nb-pill,.nb-word,.nb-fit";
-/** Never smaller than this share of the design size, so a word stays readable. */
-const MIN_SCALE = 0.55;
+/** Never smaller than this share of the design size, so a word stays readable. A box can lower it with data-fit-min. */
+const MIN_SCALE = 0.45;
 
 function fit(el: HTMLElement) {
   el.style.removeProperty("font-size");
@@ -18,10 +18,13 @@ function fit(el: HTMLElement) {
   if (room <= 0) return;
   const range = document.createRange();
   range.selectNodeContents(el);
-  const need = range.getBoundingClientRect().width;
+  // A box mid-animation is drawn scaled; undo that so the word is measured at its laid-out size.
+  const drawn = el.getBoundingClientRect().width;
+  const need = range.getBoundingClientRect().width * (drawn > 0 ? el.offsetWidth / drawn : 1);
   if (need <= room + 0.5) return;
   const base = parseFloat(cs.fontSize);
-  el.style.fontSize = `${Math.max(base * MIN_SCALE, Math.floor(((base * room) / need) * 0.97 * 10) / 10)}px`;
+  const min = Number(el.dataset.fitMin) || MIN_SCALE;
+  el.style.fontSize = `${Math.max(base * min, Math.floor(((base * room) / need) * 0.97 * 10) / 10)}px`;
 }
 
 /** Watches the page for those boxes and keeps their text fitted as the screen, fonts or content change. */
@@ -49,7 +52,11 @@ export function FitText() {
       queued = requestAnimationFrame(() => scan(document.body));
     });
     scan(document.body);
-    changes.observe(document.body, { childList: true, subtree: true, characterData: true });
+    changes.observe(document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
     const refit = () => document.querySelectorAll<HTMLElement>(FIT).forEach(fit);
     void document.fonts?.ready.then(refit);
     return () => {

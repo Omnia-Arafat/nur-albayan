@@ -3,7 +3,11 @@ import type { Item, Section } from "@/modules/content/service";
 
 /** Pill colour of an item: the section's row colours by row band, else column colours, else the palette cycle. */
 export function paletteOf(section: Section, item: Item, index: number, fallback: string[]): string {
-  const cfg = section.config as { rowColors?: string[]; columnColors?: string[]; columns?: number };
+  const cfg = section.config as {
+    rowColors?: string[];
+    columnColors?: string[];
+    columns?: number;
+  };
   if (cfg.rowColors?.length) return cfg.rowColors[Math.min(item.rowBand, cfg.rowColors.length - 1)];
   if (cfg.columnColors?.length)
     return cfg.columnColors[index % (cfg.columns ?? cfg.columnColors.length)] ?? cfg.columnColors[0];
@@ -25,7 +29,11 @@ export function NoteText({ text }: { text: string }) {
 
 /** One section of the printed page, drawn with the book's components by kind. */
 export function SectionView({ section, palette }: { section: Section; palette: string[] }) {
-  const cfg = section.config as { columns?: number; markColor?: string };
+  const cfg = section.config as {
+    columns?: number;
+    markColor?: string;
+    stripColors?: string[];
+  };
   const cols = Math.max(1, cfg.columns ?? 4);
   const kind = section.kind;
   const label = section.label || section.title;
@@ -37,7 +45,9 @@ export function SectionView({ section, palette }: { section: Section; palette: s
           <p
             key={it.id}
             className="nb-rule-line"
-            style={{ fontFamily: it.script === "uthmani" ? "var(--nb-font-quran)" : "var(--nb-font-naskh)" }}
+            style={{
+              fontFamily: it.script === "uthmani" ? "var(--nb-font-quran)" : "var(--nb-font-naskh)",
+            }}
           >
             <Word segments={it.segments} marks={cfg.markColor} tint={it.tint ?? undefined} />
           </p>
@@ -54,6 +64,10 @@ export function SectionView({ section, palette }: { section: Section; palette: s
           <Pill
             key={it.id}
             segments={it.segments}
+            strip={it.strip.map((g, k) => ({
+              text: g.text,
+              colour: cfg.stripColors?.[k % cfg.stripColors.length] ?? "ink",
+            }))}
             palette={paletteOf(section, it, i, palette)}
             script={it.script}
             marks={cfg.markColor}

@@ -1,7 +1,9 @@
+import { Fragment } from "react";
+
 import { joinRuns } from "@/modules/book/joining";
 import { cssVar } from "@/modules/theme/css";
 
-export type Run = { text: string; role: string };
+export type Run = { text: string; role: string; cellBreakAfter?: boolean };
 
 /** Harakat, tanween, shadda, sukun and the Qur'anic small marks: everything drawn over or under a letter. */
 const MARKS = /([\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E4\u06E7\u06E8\u06EA-\u06ED\u08D3-\u08FF]+)/;
@@ -23,17 +25,24 @@ export function Word({
   marks?: string;
   tint?: string;
 }) {
-  const texts = joinRuns(segments.map((s) => s.text));
+  // Letters join only inside one of the book's cells: a cell break (the letter, then its name; the letters
+  // of a word spelled out) is a gap, never a joined letter.
+  const texts: string[] = [];
+  for (let a = 0; a < segments.length; ) {
+    let b = a;
+    while (b < segments.length - 1 && !segments[b].cellBreakAfter) b++;
+    texts.push(...joinRuns(segments.slice(a, b + 1).map((s) => s.text)));
+    a = b + 1;
+  }
   const colourOf = (role: string) =>
     !colours ? undefined : role === "base" && tint ? tokenVar(`color.${tint}`) : `var(--nb-role-${role})`;
   return (
     <span className="nb-runs" lang="ar">
       {segments.map((s, i) => (
-        <span key={i} style={colours ? { color: colourOf(s.role) } : undefined}>
-          {colours && marks
-            ? texts[i]
-                .split(MARKS)
-                .map((part, j) =>
+        <Fragment key={i}>
+          <span style={colours ? { color: colourOf(s.role) } : undefined}>
+            {colours && marks
+              ? texts[i].split(MARKS).map((part, j) =>
                   j % 2 ? (
                     <span key={j} style={{ color: tokenVar(`color.${marks}`) }}>
                       {part}
@@ -42,8 +51,10 @@ export function Word({
                     part
                   ),
                 )
-            : texts[i]}
-        </span>
+              : texts[i]}
+          </span>
+          {s.cellBreakAfter && i < segments.length - 1 && <span className="nb-cell-gap" aria-hidden="true" />}
+        </Fragment>
       ))}
     </span>
   );
@@ -68,9 +79,12 @@ export function Pill({
   className = "",
   marks,
   tint,
+  strip,
   ...rest
 }: {
   segments: Run[];
+  /** The letter's forms printed in coloured cells over a picture word, each with its cell colour. */
+  strip?: { text: string; colour: string }[];
   palette: string;
   marks?: string;
   tint?: string;
@@ -90,11 +104,33 @@ export function Pill({
     <Tag
       {...rest}
       {...(as === "button" ? { type: "button" as const } : {})}
-      className={`nb-pill${as === "button" ? " nb-tr-press" : ""} ${className}`}
+      className={`nb-pill${as === "button" ? " nb-tr-press" : ""}${strip?.length ? " nb-pill-strip" : ""} ${className}`}
       aria-label={rest["aria-label"] ?? segments.map((s) => s.text).join("")}
       style={style}
     >
+      {strip?.length ? (
+        <span className="nb-strip" lang="ar">
+          {strip.map((c, k) => (
+            <span key={k} className="nb-strip-cell" style={{ color: tokenVar(`color.${c.colour}`) }}>
+              {c.text}
+            </span>
+          ))}
+        </span>
+      ) : null}
       <Word segments={segments} marks={marks} tint={tint} />
     </Tag>
+  );
+}
+
+/**
+ * The word on a big card (card by card, the mistake bank, teacher grading). It shrinks to stay inside the card;
+ * a whole verse or sentence is drawn smaller and wraps between its words instead.
+ */
+export function BigWord({ segments }: { segments: Run[] }) {
+  const long = /\s/.test(segments.map((s) => s.text).join("").trim());
+  return (
+    <span className={`nb-bigcard-word nb-fit${long ? " nb-bigcard-long" : ""}`} data-fit-min="0.3">
+      <Word segments={segments} />
+    </span>
   );
 }

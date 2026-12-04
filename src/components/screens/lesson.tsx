@@ -15,7 +15,7 @@ import { Dua } from "@/components/book/dua";
 import { NumberNav } from "@/components/book/number-nav";
 import { PageNumber, ShareButton } from "@/components/book/page-number";
 import { Ribbon, Tag } from "@/components/book/parts";
-import { pillVars, Word } from "@/components/book/word";
+import { BigWord, pillVars } from "@/components/book/word";
 import type { Lesson } from "@/modules/content/service";
 import { PLAYABLE } from "@/modules/games/screens";
 import { active, type CardRead, earnedBadges, finishLesson } from "@/modules/progress/local";
@@ -43,7 +43,12 @@ function cheerOf(list: { text: string; weight: number }[], seed: number) {
   return list[0]?.text ?? "";
 }
 
-type Neighbours = { prev: number | null; next: number | null; first: number | null; last: number | null };
+type Neighbours = {
+  prev: number | null;
+  next: number | null;
+  first: number | null;
+  last: number | null;
+};
 
 export function LessonPlayer({
   lesson,
@@ -76,7 +81,10 @@ export function LessonPlayer({
   const cards = useMemo(() => {
     const all = lesson.sections.flatMap((s) =>
       s.items
-        .map((it, idx) => ({ it, palette: paletteOf(s, it, idx, catalog.palette) }))
+        .map((it, idx) => ({
+          it,
+          palette: paletteOf(s, it, idx, catalog.palette),
+        }))
         .filter(({ it }) => it.isDrillable && s.kind !== "rule_definition" && s.kind !== "story"),
     );
     return shuffle ? shuffled(all, round) : all;
@@ -124,7 +132,9 @@ export function LessonPlayer({
   // The card keeps the keyboard focus, so Enter and space grade it instead of pressing the last button clicked.
   const deck = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (mode === "cards") deck.current?.focus({ preventScroll: true });
+    // ...unless a page or card number box has it: stepping with its arrows keeps you in the box.
+    if (mode === "cards" && !document.activeElement?.closest(".nb-numnav"))
+      deck.current?.focus({ preventScroll: true });
   }, [mode, i]);
   // Card by card is a focus screen, like the old site: the site header steps aside and only the card stays.
   const focus = mode === "cards" && !result;
@@ -169,7 +179,10 @@ export function LessonPlayer({
     const done = finishLesson(me, rules, lesson.bookPage, nextReads);
     const before = new Set(me.badges);
     const badges = earnedBadges(done.profile, catalog.badges);
-    const profile = { ...done.profile, badges: [...new Set([...me.badges, ...badges])] };
+    const profile = {
+      ...done.profile,
+      badges: [...new Set([...me.badges, ...badges])],
+    };
     updateProfile(me.id, () => profile);
     setResult({
       summary: done.summary,
@@ -329,7 +342,6 @@ export function LessonPlayer({
             className="nb-cards nb-cards-focus nb-anim-rise"
             aria-label={t("lesson.cards")}
           >
-            <Dua />
             <div className="nb-focus-bar">
               <button
                 type="button"
@@ -382,7 +394,7 @@ export function LessonPlayer({
                   </Tag>
                 </span>
               )}
-              <Word segments={card.it.segments} />
+              <BigWord segments={card.it.segments} />
             </div>
             {streak > 0 && cheers.length > 0 && (
               <span key={reads.length} className="nb-toast nb-anim-pop" role="status">

@@ -8,7 +8,7 @@ import { useApp, useT } from "@/components/app/app-data";
 import { Select } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
 import { Meter, Ring } from "@/components/book/parts";
-import { pillVars, Word } from "@/components/book/word";
+import { BigWord, pillVars } from "@/components/book/word";
 import { paletteOf } from "@/components/screens/page-view";
 import { useLesson } from "@/components/screens/use-lesson";
 
@@ -42,7 +42,10 @@ export function TeacherGrade({
     () =>
       (lesson?.sections ?? []).flatMap((s) =>
         s.items
-          .map((it, idx) => ({ it, palette: paletteOf(s, it, idx, catalog.palette) }))
+          .map((it, idx) => ({
+            it,
+            palette: paletteOf(s, it, idx, catalog.palette),
+          }))
           .filter(({ it }) => it.isDrillable && s.kind !== "rule_definition" && s.kind !== "story"),
       ),
     [lesson, catalog.palette],
@@ -53,7 +56,12 @@ export function TeacherGrade({
     const r = await fetch(`/api/v1/classrooms/${current}/sessions`, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ studentId, bookPage: Number(page), clientSessionId: sessionId, reads: all }),
+      body: JSON.stringify({
+        studentId,
+        bookPage: Number(page),
+        clientSessionId: sessionId,
+        reads: all,
+      }),
     });
     setState(r.ok ? "saved" : "failed");
   };
@@ -103,7 +111,10 @@ export function TeacherGrade({
             value={page}
             options={lessons.map((l) => ({
               value: String(l.bookPage),
-              label: t("games.sourcePage", { page: l.bookPage, title: l.title }),
+              label: t("games.sourcePage", {
+                page: l.bookPage,
+                title: l.title,
+              }),
             }))}
             onChange={setPage}
           />
@@ -131,7 +142,13 @@ export function TeacherGrade({
                 student: student.name,
                 n: reads.length + 1,
                 total: cards.length,
-                card: card ? { segments: card.it.segments, script: card.it.script, palette: card.palette } : null,
+                card: card
+                  ? {
+                      segments: card.it.segments,
+                      script: card.it.script,
+                      palette: card.palette,
+                    }
+                  : null,
                 accuracy: done ? correct / cards.length : null,
               }
             : null
@@ -141,7 +158,12 @@ export function TeacherGrade({
         <div className="nb-spread nb-full">
           <b>{student?.name}</b>
           <span className="nb-muted">
-            {lesson ? t("lesson.cardOf", { n: Math.min(reads.length + 1, cards.length), total: cards.length }) : ""}
+            {lesson
+              ? t("lesson.cardOf", {
+                  n: Math.min(reads.length + 1, cards.length),
+                  total: cards.length,
+                })
+              : ""}
           </span>
         </div>
         <Meter value={cards.length ? reads.length / cards.length : 0} />
@@ -181,7 +203,7 @@ export function TeacherGrade({
                 fontFamily: card.it.script === "uthmani" ? "var(--nb-font-quran)" : undefined,
               }}
             >
-              <Word segments={card.it.segments} />
+              <BigWord segments={card.it.segments} />
             </div>
             <div className="nb-row nb-row-btns nb-center">
               <button type="button" className="nb-btn nb-btn-ok nb-btn-big" onClick={() => grade("correct")}>

@@ -6,7 +6,7 @@ import { useApp, useT } from "@/components/app/app-data";
 import { useDir, useShortcuts } from "@/components/app/keys";
 import { Icon } from "@/components/book/icon";
 import { Dots, Meter } from "@/components/book/parts";
-import { Pill, pillVars, Word } from "@/components/book/word";
+import { BigWord, Pill, pillVars } from "@/components/book/word";
 import {
   active,
   type Mistake,
@@ -68,7 +68,11 @@ export function Mistakes() {
   };
   useShortcuts(
     queue?.length
-      ? { "cards.right": () => grade("correct"), "cards.again": () => grade("wrong"), "cards.back": () => setQueue(null) }
+      ? {
+          "cards.right": () => grade("correct"),
+          "cards.again": () => grade("wrong"),
+          "cards.back": () => setQueue(null),
+        }
       : {},
   );
 
@@ -80,13 +84,15 @@ export function Mistakes() {
           {w ? (
             <>
               <span className="nb-muted">{t("mistakes.words", { n: queue.length })}</span>
-              <div key={w.itemId + (miss ?? "")} className="nb-bigcard nb-anim-pop"
+              <div
+                key={w.itemId + (miss ?? "")}
+                className="nb-bigcard nb-anim-pop"
                 style={{
                   ...pillVars("pink"),
                   fontFamily: scriptOfMistake(w) === "uthmani" ? "var(--nb-font-quran)" : undefined,
                 }}
               >
-                <Word segments={w.segments} />
+                <BigWord segments={w.segments} />
               </div>
               <p className="nb-muted nb-center">{t("lesson.readAloud")}</p>
               <div className="nb-row nb-row-btns nb-center">
@@ -193,12 +199,17 @@ export function Mistakes() {
                         <Dots
                           n={m.correctStreak}
                           total={need}
-                          label={t("mistakes.mastery", { n: m.correctStreak, total: need })}
+                          label={t("mistakes.mastery", {
+                            n: m.correctStreak,
+                            total: need,
+                          })}
                         />
                         <button
                           type="button"
                           className="nb-chip-btn nb-tr-press"
-                          aria-label={t("mistakes.removeAria", { word: m.segments.map((x) => x.text).join("") })}
+                          aria-label={t("mistakes.removeAria", {
+                            word: m.segments.map((x) => x.text).join(""),
+                          })}
                           onClick={() => remove(m)}
                         >
                           {t("mistakes.remove")}
@@ -252,7 +263,12 @@ export function Mistakes() {
               </div>
               <Meter value={target ? mastered / target : 0} palette="mint" />
               {mastered < target && (
-                <span className="nb-muted">{t("mistakes.toBadge", { n: target - mastered, name: badge.name })}</span>
+                <span className="nb-muted">
+                  {t("mistakes.toBadge", {
+                    n: target - mastered,
+                    name: badge.name,
+                  })}
+                </span>
               )}
             </section>
           )}
