@@ -9,6 +9,7 @@ import { useApp, useT } from "@/components/app/app-data";
 import { useDir, useShortcuts } from "@/components/app/keys";
 import { ariaKeys } from "@/modules/keyboard/keys";
 import { ensureProfile } from "@/components/app/profiles";
+import { Celebrate } from "@/components/book/celebrate";
 import { Seg } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
 import { Dua } from "@/components/book/dua";
@@ -105,14 +106,13 @@ export function LessonPlayer({
   const [breakGame, setBreakGame] = useState<string | null>(null);
   const BreakGame = breakGame ? BREAKS[breakGame] : undefined;
   const card = cards[i];
-  const streak =
-    reads.length && reads.at(-1)!.result === "correct"
-      ? reads
-          .slice()
-          .reverse()
-          .findIndex((r) => r.result !== "correct")
-      : 0;
+  // Right answers in a row at the end of the session (all of them when none was wrong).
+  const lastWrong = reads.findLastIndex((r) => r.result !== "correct");
+  const streak = reads.length - 1 - lastWrong;
   const cheers = feedback.filter((f) => f.kind === "correct");
+  // "Sounds and cheers" covers the confetti too; reduced motion hides it (book.css).
+  const celebrate = setting<boolean>("sound.enabled", true) !== false;
+  const [burst, setBurst] = useState(0);
 
   // Speed cards count down; a right read after the timer still scores, at the late rate.
   const timed = card?.it.cardType === "speed";
@@ -151,6 +151,7 @@ export function LessonPlayer({
   const grade = (result: "correct" | "wrong") => {
     if (!card || !rules) return;
     play(i + 1 < cards.length ? (result === "correct" ? "correct" : "again") : "finish");
+    if (result === "correct") setBurst((n) => n + 1);
     // Going back to a card and grading it again replaces its earlier grade.
     const nextReads = [
       ...reads.filter((r) => r.itemId !== card.it.id),
@@ -236,7 +237,13 @@ export function LessonPlayer({
           : {},
   );
 
-  if (result) return <Result lesson={lesson} data={result} next={next} onAgain={restart} />;
+  if (result)
+    return (
+      <>
+        {celebrate && <Celebrate burst={-1} big />}
+        <Result lesson={lesson} data={result} next={next} onAgain={restart} />
+      </>
+    );
 
   return (
     <main className={`nb-page nb-lesson${mode === "cards" ? " nb-focus" : ""}`}>
@@ -395,12 +402,14 @@ export function LessonPlayer({
                 </span>
               )}
               <BigWord segments={card.it.segments} />
+              {/* Inside the card, so it never covers the page and card numbers above it on a phone. */}
+              {streak > 0 && cheers.length > 0 && (
+                <span key={reads.length} className="nb-toast nb-anim-pop" role="status">
+                  <Icon name="star" size={22} /> {cheerOf(cheers, reads.length)}
+                </span>
+              )}
             </div>
-            {streak > 0 && cheers.length > 0 && (
-              <span key={reads.length} className="nb-toast nb-anim-pop" role="status">
-                <Icon name="star" size={22} /> {cheerOf(cheers, reads.length)}
-              </span>
-            )}
+            {celebrate && burst > 0 && <Celebrate burst={burst} />}
             <div className="nb-focus-btns">
               <button
                 type="button"
