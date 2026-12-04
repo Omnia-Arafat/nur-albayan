@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { useApp, useT } from "@/components/app/app-data";
+import { useDir, useShortcuts } from "@/components/app/keys";
 import { Icon } from "@/components/book/icon";
 import { Dots, Meter } from "@/components/book/parts";
 import { Pill, pillVars, Word } from "@/components/book/word";
@@ -11,9 +12,12 @@ import {
   type Mistake,
   masteredCount,
   openMistakes,
+  removeMistake,
+  restoreMistake,
   reviewMistake,
   scriptOfMistake,
 } from "@/modules/progress/local";
+import { ariaKeys } from "@/modules/keyboard/keys";
 import { updateProfile, useDevice } from "@/modules/progress/store";
 
 type Mode = "loop" | "single_pass" | "instant_repeat";
@@ -37,6 +41,19 @@ export function Mistakes() {
   const badge = catalog.badges.find((b) => (b.criteria as { type?: string }).type === "words_mastered");
   const target = (badge?.criteria as { count?: number } | undefined)?.count ?? 0;
   const mastered = me ? masteredCount(me) : 0;
+  const dir = useDir();
+  // The last word taken out by hand, so it can be put back.
+  const [removed, setRemoved] = useState<Mistake | null>(null);
+  const remove = (m: Mistake) => {
+    if (!me) return;
+    updateProfile(me.id, (p) => removeMistake(p, m.itemId));
+    setRemoved(m);
+  };
+  const undo = () => {
+    if (!me || !removed) return;
+    updateProfile(me.id, (p) => restoreMistake(p, removed));
+    setRemoved(null);
+  };
 
   const grade = (result: "correct" | "wrong") => {
     if (!queue?.length || !me || !rules) return;
@@ -49,6 +66,11 @@ export function Mistakes() {
     setMiss(null);
     setQueue(result === "wrong" && mode === "loop" ? [...rest, w] : rest);
   };
+  useShortcuts(
+    queue?.length
+      ? { "cards.right": () => grade("correct"), "cards.again": () => grade("wrong"), "cards.back": () => setQueue(null) }
+      : {},
+  );
 
   if (queue) {
     const w = queue[0];
@@ -68,11 +90,23 @@ export function Mistakes() {
               </div>
               <p className="nb-muted nb-center">{t("lesson.readAloud")}</p>
               <div className="nb-row nb-row-btns nb-center">
-                <button type="button" className="nb-btn nb-btn-ok nb-btn-big" onClick={() => grade("correct")}>
+                <button
+                  type="button"
+                  className="nb-btn nb-btn-ok nb-btn-big"
+                  aria-keyshortcuts={ariaKeys("cards.right", dir)}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => grade("correct")}
+                >
                   <Icon name="check" size={26} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
                   {t("lesson.right")}
                 </button>
-                <button type="button" className="nb-btn nb-btn-again nb-btn-big" onClick={() => grade("wrong")}>
+                <button
+                  type="button"
+                  className="nb-btn nb-btn-again nb-btn-big"
+                  aria-keyshortcuts={ariaKeys("cards.again", dir)}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => grade("wrong")}
+                >
                   {t("lesson.again")}
                 </button>
               </div>
@@ -125,6 +159,14 @@ export function Mistakes() {
               </button>
             )}
           </section>
+          {removed && (
+            <div className="nb-undo nb-anim-pop" role="status">
+              <span>{t("mistakes.removed")}</span>
+              <button type="button" className="nb-btn nb-btn-soft nb-btn-share" onClick={undo}>
+                {t("mistakes.undo")}
+              </button>
+            </div>
+          )}
           {open.length === 0 && (
             <section className="nb-card">
               <p className="nb-muted nb-m0">{t("mistakes.empty")}</p>
@@ -147,11 +189,21 @@ export function Mistakes() {
                   {words.map((m) => (
                     <div key={m.itemId} className="nb-mcell">
                       <Pill segments={m.segments} script={scriptOfMistake(m)} palette="pink" size={26} />
-                      <Dots
-                        n={m.correctStreak}
-                        total={need}
-                        label={t("mistakes.mastery", { n: m.correctStreak, total: need })}
-                      />
+                      <span className="nb-mcell-foot">
+                        <Dots
+                          n={m.correctStreak}
+                          total={need}
+                          label={t("mistakes.mastery", { n: m.correctStreak, total: need })}
+                        />
+                        <button
+                          type="button"
+                          className="nb-chip-btn nb-tr-press"
+                          aria-label={t("mistakes.removeAria", { word: m.segments.map((x) => x.text).join("") })}
+                          onClick={() => remove(m)}
+                        >
+                          {t("mistakes.remove")}
+                        </button>
+                      </span>
                     </div>
                   ))}
                 </div>

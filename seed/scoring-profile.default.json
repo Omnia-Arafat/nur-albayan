@@ -65,7 +65,7 @@
     ],
     "repeatPolicy": "best",
     "mastery": {
-      "consecutiveCorrect": 2
+      "consecutiveCorrect": 3
     },
     "instantRepeat": {
       "required": 3

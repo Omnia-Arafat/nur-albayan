@@ -814,6 +814,42 @@
           "width": 2
         }
       ]
+    },
+    {
+      "key": "share",
+      "label": {
+        "ar": "مشاركة",
+        "en": "Share"
+      },
+      "defaults": {
+        "fill": "color.pill.lavender.fill",
+        "line": "color.pill.lavender.line",
+        "accent": "color.red"
+      },
+      "parts": [
+        {
+          "d": "M6.2 3.8h7.6l4.7 4.7v11.2a1.6 1.6 0 0 1-1.6 1.6H6.2a1.6 1.6 0 0 1-1.6-1.6V5.4a1.6 1.6 0 0 1 1.6-1.6z",
+          "paint": "fill",
+          "stroke": "line"
+        },
+        {
+          "d": "M13.8 3.8v4.7h4.7",
+          "paint": "none",
+          "stroke": "line"
+        },
+        {
+          "d": "M8.4 17c.4-3 2.5-4.7 5.8-4.7",
+          "paint": "none",
+          "stroke": "accent",
+          "width": 1.9
+        },
+        {
+          "d": "M12.6 10.6l1.9 1.7-1.9 1.9",
+          "paint": "none",
+          "stroke": "accent",
+          "width": 1.9
+        }
+      ]
     }
   ]
 }

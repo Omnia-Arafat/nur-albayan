@@ -1,0 +1,19 @@
+"use client";
+
+import { useT } from "@/components/app/app-data";
+
+/**
+ * The dedication line at the top of every book page (ui_messages book.dua, editable in the admin texts).
+ * It is the same Arabic line in every language; an empty text hides it.
+ */
+export function Dua() {
+  const t = useT();
+  if (!t.has("book.dua")) return null;
+  const text = t("book.dua").trim();
+  if (!text) return null;
+  return (
+    <p className="nb-dua" dir="rtl" lang="ar">
+      {text}
+    </p>
+  );
+}

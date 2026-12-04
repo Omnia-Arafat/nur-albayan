@@ -69,11 +69,13 @@ export function Home({ initialPage }: { initialPage?: number }) {
             {unit && (
               <div className="nb-hero-progress">
                 <span className="nb-hero-page">
-                  {t("home.pageOf", {
-                    page: here.bookPage,
-                    first: unit.pages[0].bookPage,
-                    last: unit.pages.at(-1)!.bookPage,
-                  })}
+                  {unit.pages.length > 1
+                    ? t("home.pageOf", {
+                        page: here.bookPage,
+                        first: unit.pages[0].bookPage,
+                        last: unit.pages.at(-1)!.bookPage,
+                      })
+                    : t("lesson.pageTag", { page: here.bookPage })}
                 </span>
                 <Meter value={unitDone / unit.pages.length} />
               </div>
@@ -83,7 +85,7 @@ export function Home({ initialPage }: { initialPage?: number }) {
                 href={t.href(`/lesson/${here.bookPage}`)}
                 className="nb-cta nb-anim-shine nb-tr-press nb-btn-primary"
               >
-                {t("home.read")} <Icon name="next" size={24} />
+                {t("home.read")} <Icon name="next" size={24} className="nb-dir-flip" />
               </Link>
               {here.drillable > 0 && (
                 <Link href={t.href(`/games?page=${here.bookPage}`)} className="nb-btn-secondary">

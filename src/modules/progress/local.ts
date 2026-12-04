@@ -36,6 +36,8 @@ const mistake = z.object({
   missCount: z.number(),
   correctStreak: z.number(),
   mastered: z.boolean(),
+  /** Taken out of the bank by hand (a teacher's call), not by reading it right: it earns no mastery. */
+  removed: z.boolean().optional(),
   updatedAt: z.string(),
 });
 
@@ -174,6 +176,17 @@ export function finishLesson(
   return { profile: { ...p, records, mistakes, days, pagesByDay }, summary, missed };
 }
 
+/** Takes a word out of the bank by hand. `undo` puts it back as it was. */
+export function removeMistake(p: LocalProfile, itemId: string, now = new Date()) {
+  const m = p.mistakes[itemId];
+  if (!m || m.mastered) return p;
+  return { ...p, mistakes: { ...p.mistakes, [itemId]: { ...m, mastered: true, removed: true, updatedAt: now.toISOString() } } };
+}
+
+export function restoreMistake(p: LocalProfile, before: Mistake) {
+  return { ...p, mistakes: { ...p.mistakes, [before.itemId]: before } };
+}
+
 /** One review read of a banked word. */
 export function reviewMistake(
   p: LocalProfile,
@@ -228,7 +241,8 @@ export const scriptOfMistake = (m: { segments: { text: string; role: string }[];
   m.script ?? scriptOf(m.segments, "naskh");
 
 export const openMistakes = (p: LocalProfile) => Object.values(p.mistakes).filter((m) => !m.mastered);
-export const masteredCount = (p: LocalProfile) => Object.values(p.mistakes).filter((m) => m.mastered).length;
+export const masteredCount = (p: LocalProfile) =>
+  Object.values(p.mistakes).filter((m) => m.mastered && !m.removed).length;
 
 type Criteria = { type: string; count?: number; minStars?: number };
 export type BadgeRule = { key: string; criteria: unknown };
@@ -297,6 +311,7 @@ export function mergeRemote(local: LocalProfile, remote: LocalProfile): LocalPro
       ...newer,
       missCount: Math.max(a.missCount, b.missCount),
       mastered: a.mastered || b.mastered,
+      removed: a.removed || b.removed || undefined,
       segments: a.segments.length ? a.segments : b.segments,
       script: newer.script ?? a.script ?? b.script,
     };

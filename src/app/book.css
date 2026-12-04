@@ -267,20 +267,40 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-narrow{max-width:920px}
 .nb-section{display:flex;flex-direction:column;gap:10px}
 .nb-section-label{margin:4px 0 0;font-weight:900;font-size:18px;color:var(--nb-color-purple)}
-.nb-word-grid{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:10px}
-.nb-word-grid .nb-pill{width:100%;--size:30px}
-.nb-word-grid-tiles .nb-pill{--size:34px;aspect-ratio:1;min-height:0;padding:4px 0 0;border-radius:var(--nb-radius-tile)}
+/* Book words grow with the room they have (a share of their column) times the reader's text size. */
+.nb-word-grid{--cols-now:var(--cols,4);container-type:inline-size;display:grid;grid-template-columns:repeat(var(--cols-now),minmax(0,1fr));gap:10px}
+.nb-word-grid .nb-pill{width:100%;--size:calc(clamp(30px,100cqi / var(--cols-now) * .15,60px) * var(--nb-text-scale,1))}
+.nb-word-grid-tiles .nb-pill{--size:calc(clamp(30px,100cqi / var(--cols-now) * .34,64px) * var(--nb-text-scale,1));aspect-ratio:1;min-height:0;padding:4px 0 0;border-radius:var(--nb-radius-tile)}
 .nb-word-grid-lines{grid-template-columns:repeat(min(var(--cols,1),2),minmax(0,1fr))}
-.nb-word-grid-lines .nb-pill{--size:26px;white-space:normal;padding:10px 16px;min-height:0;line-height:1.9}
+.nb-word-grid-lines .nb-pill{--size:calc(clamp(26px,3cqi,38px) * var(--nb-text-scale,1));white-space:normal;padding:10px 16px;min-height:0;line-height:1.9}
 .nb-word-grid-lines .nb-runs{white-space:normal}
 .nb-rule,.nb-story{display:flex;flex-direction:column;gap:8px;padding:14px 18px;border-radius:18px;border:2px solid var(--nb-color-pill-sky-line);background:var(--nb-color-surface)}
 .nb-story{border-width:4px;border-color:var(--nb-color-pill-pink-line)}
-.nb-rule-line{margin:0;font-weight:700;font-size:22px;line-height:2}
+.nb-rule-line{margin:0;font-weight:700;font-size:calc(22px * var(--nb-text-scale,1));line-height:2}
 .nb-rule-line .nb-runs{white-space:normal}
 .nb-pager{margin-top:4px}
+.nb-book{display:flex;flex-direction:column;gap:14px;min-width:0}
+.nb-pagenum{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:2px 18px;border-radius:999px;border:2px solid var(--nb-color-red-warm);background:var(--nb-color-pill-salmon-fill);color:var(--nb-color-ink);font-weight:900;font-size:22px;white-space:nowrap}
+.nb-btn-share{width:auto;min-height:44px;font-size:15px;padding-inline:14px}
+:root[data-font-scale="large"]{--nb-text-scale:1.2}
+:root[data-font-scale="xlarge"]{--nb-text-scale:1.4}
 .nb-cards{align-items:center;text-align:center;gap:18px}
 .nb-cards .nb-meter{width:100%}
-.nb-bigcard{font-family:var(--nb-font-naskh);font-weight:700;font-size:96px;line-height:1.7;display:flex;align-items:center;justify-content:center;width:min(100%,520px);min-height:230px;box-sizing:border-box;padding:12px 20px 0;border-radius:32px;background:var(--nb-color-surface);border:3px solid var(--line);box-shadow:inset 0 0 30px var(--fill),var(--nb-shadow-soft)}
+/* The card takes focus from script only (for Enter and space), so it shows no focus ring. */
+.nb-cards[tabindex="-1"]:focus{outline:none}
+/* Card by card: a focus screen with only the card, its page number and the two grading buttons. */
+:root[data-focus="cards"] .nb-header{display:none}
+.nb-lesson.nb-focus{padding-top:16px;padding-bottom:24px}
+.nb-cards-focus{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(16px,3vh,28px);min-height:calc(100svh - 40px);box-sizing:border-box;text-align:center}
+.nb-focus-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;width:100%}
+.nb-focus-count{font-weight:800;font-size:16px;color:var(--nb-color-ink-muted);white-space:nowrap}
+/* Same card as before (white, soft row-colour glow, outline), just larger. */
+.nb-cards-focus .nb-bigcard{position:relative;margin-block:auto;width:min(100%,900px);min-height:clamp(260px,54vh,580px);font-size:calc(clamp(110px,14vw,210px) * var(--nb-text-scale,1))}
+.nb-bigcard-timer{position:absolute;top:14px;inset-inline-start:16px;font-family:var(--nb-font-ui);font-size:16px;line-height:1.2}
+.nb-cards-focus .nb-toast{position:absolute;top:72px;left:50%;translate:-50% 0;z-index:2}
+.nb-focus-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(100%,640px)}
+.nb-focus-btns .nb-btn{min-width:0;width:100%}
+.nb-bigcard{font-family:var(--nb-font-naskh);font-weight:700;font-size:calc(clamp(96px,11vw,150px) * var(--nb-text-scale,1));line-height:1.7;display:flex;align-items:center;justify-content:center;width:min(100%,760px);min-height:clamp(230px,34vh,380px);box-sizing:border-box;padding:12px 20px 0;border-radius:32px;background:var(--nb-color-surface);border:3px solid var(--line);box-shadow:inset 0 0 30px var(--fill),var(--nb-shadow-soft)}
 .nb-btn-big{min-width:180px;font-size:20px;min-height:60px}
 /* result */
 .nb-result{align-items:center;text-align:center;gap:16px}
@@ -294,14 +314,17 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-meter-row{display:flex;align-items:center;gap:12px;width:100%;flex-wrap:wrap}
 .nb-meter-row .nb-meter{flex:1}
 @container nb (max-width: 640px){
-.nb-word-grid{grid-template-columns:repeat(min(var(--cols,4),2),minmax(0,1fr));gap:8px}
-.nb-word-grid-tiles{grid-template-columns:repeat(min(var(--cols,4),4),minmax(0,1fr))}
-.nb-word-grid-tiles .nb-pill{--size:26px}
+.nb-word-grid{--cols-now:min(var(--cols,4),2);gap:8px}
+.nb-word-grid-tiles{--cols-now:min(var(--cols,4),4)}
 .nb-word-grid-lines{grid-template-columns:minmax(0,1fr)}
-.nb-bigcard{font-size:68px;min-height:170px}
+.nb-bigcard{font-size:calc(68px * var(--nb-text-scale,1));min-height:170px}
+.nb-cards-focus .nb-bigcard{font-size:calc(100px * var(--nb-text-scale,1));min-height:clamp(200px,44svh,460px)}
+.nb-cards-focus .nb-dua{font-size:13px;padding-block:2px}
+.nb-focus-btns{gap:10px}
+.nb-focus-btns .nb-btn-big{font-size:18px;padding-inline:8px}
 .nb-summary-grid{flex-basis:100%}
 .nb-meter-row .nb-meter{flex:1 1 100%;order:3}
-.nb-rule-line{font-size:19px}
+.nb-rule-line{font-size:calc(19px * var(--nb-text-scale,1))}
 }
 .nb-cards>.nb-row-btns,.nb-result>.nb-row-btns{align-self:stretch}
 .nb-avatar .nb-avatar-level{color:var(--nb-color-ink)}
@@ -329,6 +352,10 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-band-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .nb-legend{flex-wrap:wrap;gap:8px 16px;font-size:13px}
 .nb-mcell{display:flex;flex-direction:column;align-items:center;gap:8px}.nb-mcell .nb-pill{width:100%}
+.nb-mcell-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.nb-chip-btn{font:inherit;font-size:13px;font-weight:900;min-height:32px;padding:0 12px;border-radius:999px;border:2px solid var(--nb-color-red-text);color:var(--nb-color-red-text);background:var(--nb-color-surface);cursor:pointer}
+.nb-chip-btn:hover{background:var(--nb-color-pill-salmon-fill)}
+.nb-undo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 16px;border-radius:18px;border:2px solid var(--nb-color-pill-lavender-line);background:var(--nb-color-pill-lavender-fill);font-weight:800}
 .nb-choice{display:flex;flex-direction:column;gap:8px}
 .nb-choice button{font:inherit;display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 12px;border-radius:16px;border:2px solid var(--nb-color-border);background:var(--nb-color-surface);color:var(--nb-color-ink);text-align:start;cursor:pointer}
 .nb-choice button>span{display:flex;flex-direction:column;gap:2px;line-height:1.3}.nb-choice b{font-size:16px}.nb-choice .nb-muted{font-size:13px}
@@ -742,3 +769,25 @@ html[data-offline] .nb-app{padding-bottom:110px}
 .nb-font-failed{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px auto;max-width:640px;padding:12px 16px;border-radius:18px;background:var(--nb-color-pill-yellow-fill);border:2px solid var(--nb-color-pill-yellow-line);color:var(--nb-color-ink);font-weight:700}
 .nb-font-failed span{flex:1 1 200px}
 .nb-font-failed .nb-btn{min-height:44px}
+
+/* the number box: an arrow either side, the number typed over in the middle */
+.nb-numnav{display:inline-flex;align-items:stretch;align-self:center;max-width:100%;height:56px;box-sizing:border-box;border-radius:18px;border:2px solid var(--nb-color-pill-lavender-line);background:var(--nb-color-surface);box-shadow:0 5px 0 var(--nb-color-pill-lavender-fill);overflow:hidden}
+.nb-numnav-arrow{font:inherit;flex:none;width:56px;border:0;margin:0;padding:0;background:var(--nb-color-pill-lavender-fill);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.nb-numnav-arrow:active{transform:scale(.94)}
+.nb-numnav-arrow:disabled{opacity:.35;cursor:default}
+.nb-numnav-mid{display:flex;align-items:center;justify-content:center;gap:8px;padding-inline:14px;min-width:0;font-weight:800;font-size:16px;color:var(--nb-color-ink);white-space:nowrap;cursor:text}
+.nb-numnav-input{font:inherit;font-weight:900;font-size:20px;width:3.2em;height:40px;box-sizing:border-box;padding:0;text-align:center;border-radius:12px;border:2px dashed var(--nb-color-pill-lavender-line);background:var(--nb-color-paper);color:var(--nb-color-purple-deep)}
+.nb-numnav-input:focus{outline:3px solid var(--nb-color-pill-lavender-line);outline-offset:1px;border-style:solid}
+.nb-numnav-input::placeholder{color:var(--nb-color-ink-muted);opacity:1}
+.nb-focus-bar .nb-numnav{height:50px;box-shadow:none}
+.nb-focus-bar .nb-numnav-arrow{width:46px}
+.nb-focus-navs{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+@container nb (max-width: 640px){
+.nb-focus-navs{width:100%;flex-direction:column;gap:8px}
+.nb-focus-navs .nb-numnav{width:100%}
+.nb-focus-bar .nb-numnav{height:46px}
+.nb-focus-bar .nb-numnav-mid{flex:1}
+.nb-focus-bar .nb-numnav-input{height:36px}
+}
+/* the dedication line at the top of every book page */
+.nb-dua{margin:0;align-self:stretch;text-align:center;font-weight:700;font-size:14px;line-height:1.7;padding:4px 14px;border-radius:14px;border:1.5px solid var(--nb-color-pill-lavender-line);background:var(--nb-color-pill-lavender-fill);color:var(--nb-color-purple-deep)}

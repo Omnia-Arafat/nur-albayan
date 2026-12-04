@@ -3,7 +3,20 @@ import { describe, expect, it } from "vitest";
 import { loadSeed } from "@/db/seed/files";
 import { scoringRules } from "@/modules/scoring/profile";
 
-import { dayKey, earnedBadges, finishLesson, levelOf, newProfile, reviewMistake, streakOf, xpOf } from "./local";
+import {
+  dayKey,
+  earnedBadges,
+  finishLesson,
+  levelOf,
+  masteredCount,
+  newProfile,
+  openMistakes,
+  removeMistake,
+  restoreMistake,
+  reviewMistake,
+  streakOf,
+  xpOf,
+} from "./local";
 
 const seed = loadSeed();
 const rules = scoringRules.parse(seed.scoringProfile.rules);
@@ -34,6 +47,15 @@ describe("device progress", () => {
     let p = finishLesson(fresh, rules, 41, [word("b", "wrong")], day).profile;
     for (let i = 0; i < rules.mastery.consecutiveCorrect; i++) p = reviewMistake(p, rules, "b", "correct", day);
     expect(p.mistakes.b.mastered).toBe(true);
+  });
+
+  it("takes a word out by hand without counting it as mastered, and can put it back", () => {
+    const p = finishLesson(fresh, rules, 41, [word("b", "wrong")], day).profile;
+    const gone = removeMistake(p, "b", day);
+    expect(openMistakes(gone)).toEqual([]);
+    expect(masteredCount(gone)).toBe(0);
+    const back = restoreMistake(gone, p.mistakes.b);
+    expect(openMistakes(back).map((m) => m.itemId)).toEqual(["b"]);
   });
 
   it("counts a streak through yesterday and finds the level by points", () => {
