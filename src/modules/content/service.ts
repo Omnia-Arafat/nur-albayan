@@ -30,7 +30,10 @@ export type Item = {
   searchText: string;
   /** The book's decorative colour for the item's letters (a colour name), or null. */
   tint: string | null;
+  /** The word as it is read, on cards, games and the mistake bank. */
   segments: Segment[];
+  /** Cells printed before the word in its section's strip (the letter's forms over a picture), else empty. */
+  strip: Segment[];
 };
 export type Section = {
   id: string;
@@ -172,11 +175,27 @@ export async function getLesson(db: Db, bookPage: number, locale: string): Promi
             isDrillable: i.isDrillable,
             searchText: i.searchText,
             tint: i.tintTokenKey?.replace(/^color\./, "") ?? null,
-            segments: segs
-              .filter((g) => g.itemId === i.id)
-              .map((g) => ({ text: g.text, role: g.roleKey, cellBreakAfter: g.cellBreakAfter })),
+            ...splitStrip(
+              segs
+                .filter((g) => g.itemId === i.id)
+                .map((g) => ({ text: g.text, role: g.roleKey, cellBreakAfter: g.cellBreakAfter })),
+              Array.isArray((section.config as { stripColors?: unknown }).stripColors),
+            ),
           })),
       };
     }),
   };
+}
+
+/**
+ * In a section printed with a strip of coloured cells (the picture cards: غَـ ـغَـ ـغَ over the picture of
+ * غَسالة), every cell but the last is the strip and the last is the word. Elsewhere the item is all word.
+ */
+export function splitStrip(all: Segment[], hasStrip: boolean): { segments: Segment[]; strip: Segment[] } {
+  if (!hasStrip) return { segments: all, strip: [] };
+  let last = -1;
+  all.forEach((g, k) => {
+    if (g.cellBreakAfter && k < all.length - 1) last = k;
+  });
+  return { strip: all.slice(0, last + 1), segments: all.slice(last + 1) };
 }

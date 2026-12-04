@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { useT } from "@/components/app/app-data";
 import { Icon } from "@/components/book/icon";
@@ -12,6 +12,8 @@ export const typedNumber = (s: string) =>
     s.replace(/\p{Nd}/gu, (c) => String(c.codePointAt(0)! % 16)),
     10,
   );
+
+const REFOCUS = "nb-numnav-refocus";
 
 /**
  * One box to move through numbered things (the book's pages, a deck's cards): an arrow either side and the
@@ -46,6 +48,15 @@ export function NumberNav({
 }) {
   const t = useT();
   const [typed, setTyped] = useState<string | null>(null);
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem(REFOCUS) !== id) return;
+      sessionStorage.removeItem(REFOCUS);
+    } catch {
+      return;
+    }
+    document.getElementById(id)?.focus({ preventScroll: true });
+  }, [id]);
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const n = typedNumber(typed ?? "");
@@ -83,6 +94,16 @@ export function NumberNav({
             // While typing, the arrows and digits belong to the box, not to the page's shortcuts.
             e.stopPropagation();
             if (e.key === "Escape") (e.target as HTMLInputElement).blur();
+            // Up and Down step the number, like a counter.
+            if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+              e.preventDefault();
+              setTyped("");
+              // Stepping to another page opens a new screen: it puts you back in this box.
+              try {
+                sessionStorage.setItem(REFOCUS, id);
+              } catch {}
+              (e.key === "ArrowUp" ? onNext : onPrev)?.();
+            }
           }}
           onChange={(e) => setTyped(e.target.value)}
         />

@@ -291,11 +291,17 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 /* Card by card: a focus screen with only the card, its page number and the two grading buttons. */
 :root[data-focus="cards"] .nb-header{display:none}
 .nb-lesson.nb-focus{padding-top:16px;padding-bottom:24px}
-.nb-cards-focus{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(16px,3vh,28px);min-height:calc(100svh - 40px);box-sizing:border-box;text-align:center}
+.nb-cards-focus{position:relative;overflow-x:clip;display:flex;flex-direction:column;align-items:center;gap:clamp(16px,3vh,28px);min-height:calc(100svh - 40px);box-sizing:border-box;text-align:center}
 .nb-focus-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;width:100%}
 .nb-focus-count{font-weight:800;font-size:16px;color:var(--nb-color-ink-muted);white-space:nowrap}
 /* Same card as before (white, soft row-colour glow, outline), just larger. */
 .nb-cards-focus .nb-bigcard{position:relative;margin-block:auto;width:min(100%,900px);min-height:clamp(260px,54vh,580px);font-size:calc(clamp(110px,14vw,210px) * var(--nb-text-scale,1))}
+.nb-cell-gap{display:inline-block;width:.25em}
+.nb-pill-strip{flex-direction:column;gap:2px;padding-top:10px}
+.nb-strip{display:flex;gap:.5em;justify-content:center;font-size:.6em;line-height:1.6}
+.nb-strip-cell{min-width:1.6em;white-space:nowrap}
+.nb-bigcard-word{display:block;width:100%;min-width:0;text-align:center;white-space:nowrap}
+.nb-bigcard-long{font-size:.4em;line-height:1.9;white-space:normal}.nb-bigcard-long .nb-runs{white-space:normal}
 .nb-bigcard-timer{position:absolute;top:14px;inset-inline-start:16px;font-family:var(--nb-font-ui);font-size:16px;line-height:1.2}
 .nb-cards-focus .nb-toast{position:absolute;top:72px;left:50%;translate:-50% 0;z-index:2}
 .nb-focus-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(100%,640px)}
@@ -779,15 +785,19 @@ html[data-offline] .nb-app{padding-bottom:110px}
 .nb-numnav-input{font:inherit;font-weight:900;font-size:20px;width:3.2em;height:40px;box-sizing:border-box;padding:0;text-align:center;border-radius:12px;border:2px dashed var(--nb-color-pill-lavender-line);background:var(--nb-color-paper);color:var(--nb-color-purple-deep)}
 .nb-numnav-input:focus{outline:3px solid var(--nb-color-pill-lavender-line);outline-offset:1px;border-style:solid}
 .nb-numnav-input::placeholder{color:var(--nb-color-ink-muted);opacity:1}
-.nb-focus-bar .nb-numnav{height:50px;box-shadow:none}
-.nb-focus-bar .nb-numnav-arrow{width:46px}
-.nb-focus-navs{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+/* card screen: a plain counter, "page [41] of 95", with a small step arrow either side */
+.nb-focus-bar .nb-numnav{height:auto;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;align-items:center;gap:2px}
+.nb-focus-bar .nb-numnav-arrow{width:34px;height:34px;border-radius:50%;background:none}
+.nb-focus-bar .nb-numnav-arrow:not(:disabled):hover{background:var(--nb-color-pill-lavender-fill)}
+.nb-focus-bar .nb-numnav-mid{padding-inline:2px;gap:6px;font-weight:700;font-size:15px;color:var(--nb-color-ink-muted)}
+.nb-focus-bar .nb-numnav-input{width:2.4em;height:34px;font-size:18px;border:2px solid var(--nb-color-pill-lavender-line);border-radius:10px;background:var(--nb-color-surface)}
+.nb-focus-bar .nb-numnav-input:focus{outline:none;border-color:var(--nb-color-purple-deep)}
+.nb-focus-navs{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
 @container nb (max-width: 640px){
-.nb-focus-navs{width:100%;flex-direction:column;gap:8px}
-.nb-focus-navs .nb-numnav{width:100%}
-.nb-focus-bar .nb-numnav{height:46px}
-.nb-focus-bar .nb-numnav-mid{flex:1}
-.nb-focus-bar .nb-numnav-input{height:36px}
+.nb-focus-bar{justify-content:center}
+.nb-focus-navs{width:100%;justify-content:center;gap:4px 10px}
+.nb-focus-bar .nb-numnav-mid{font-size:14px;gap:4px}
+.nb-focus-bar .nb-numnav-arrow{width:30px}
 }
 /* the dedication line at the top of every book page */
 .nb-dua{margin:0;align-self:stretch;text-align:center;font-weight:700;font-size:14px;line-height:1.7;padding:4px 14px;border-radius:14px;border:1.5px solid var(--nb-color-pill-lavender-line);background:var(--nb-color-pill-lavender-fill);color:var(--nb-color-purple-deep)}
