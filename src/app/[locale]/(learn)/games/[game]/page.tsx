@@ -1,8 +1,11 @@
-import { notFound } from "next/navigation";
+import { and, eq } from "drizzle-orm";
+import { notFound, redirect } from "next/navigation";
 
 import { ConnectFour, MemoryMatch, TicTacToe } from "@/components/screens/break-games";
 import { Ladder } from "@/components/screens/ladder";
 import { WordWall } from "@/components/screens/word-wall";
+import { getDb } from "@/db/client";
+import * as s from "@/db/schema";
 import { PLAYABLE, WALL_GAMES } from "@/modules/games/screens";
 
 /** The screen for each playable game, by its key in seed/games.json (see modules/games/screens). */
@@ -15,9 +18,16 @@ const SCREENS: Record<string, (p: { from: string }) => React.ReactNode> = {
 };
 
 export default async function Page(props: PageProps<"/[locale]/games/[game]">) {
-  const [{ game }, q] = await Promise.all([props.params, props.searchParams]);
+  const [{ locale, game }, q] = await Promise.all([props.params, props.searchParams]);
   const Screen = SCREENS[game];
   if (!Screen || !PLAYABLE.has(game)) notFound();
+  // A game an admin turned off (or one dropped as a repeat) sends old links back to the games list.
+  const db = await getDb();
+  const [on] = await db
+    .select({ key: s.games.key })
+    .from(s.games)
+    .where(and(eq(s.games.key, game), eq(s.games.enabled, true)));
+  if (!on) redirect(`/${locale}/games`);
   const from = Array.isArray(q.from) ? q.from[0] : q.from;
   // An unknown or missing source falls back to "" and the screen shows its empty state with a way back.
   return <Screen from={from === "bank" || (from && /^\d+$/.test(from)) ? from : ""} />;

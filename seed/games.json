@@ -78,7 +78,7 @@
     "position": 10,
     "iconKey": "box",
     "fillTokenKey": "color.pill.yellow.fill",
-    "enabled": true,
+    "enabled": false,
     "defaultConfig": {
       "boardSize": 12
     },
@@ -97,7 +97,7 @@
     "position": 11,
     "iconKey": "curtain",
     "fillTokenKey": "color.pill.sky.fill",
-    "enabled": true,
+    "enabled": false,
     "defaultConfig": {
       "boardSize": 12
     },
@@ -135,7 +135,7 @@
     "position": 13,
     "iconKey": "cards",
     "fillTokenKey": "color.pill.lime.fill",
-    "enabled": true,
+    "enabled": false,
     "defaultConfig": {
       "boardSize": 12
     },
@@ -177,7 +177,7 @@
     "position": 15,
     "iconKey": "tiles",
     "fillTokenKey": "color.pill.mint.fill",
-    "enabled": true,
+    "enabled": false,
     "defaultConfig": {
       "boardSize": 12
     },
@@ -196,7 +196,7 @@
     "position": 16,
     "iconKey": "hexagon",
     "fillTokenKey": "color.pill.lavender.fill",
-    "enabled": true,
+    "enabled": false,
     "defaultConfig": {
       "boardSize": 12
     },

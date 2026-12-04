@@ -318,7 +318,8 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-word-grid-tiles{--cols-now:min(var(--cols,4),4)}
 .nb-word-grid-lines{grid-template-columns:minmax(0,1fr)}
 .nb-bigcard{font-size:calc(68px * var(--nb-text-scale,1));min-height:170px}
-.nb-cards-focus .nb-bigcard{font-size:calc(100px * var(--nb-text-scale,1));min-height:clamp(240px,50svh,460px)}
+.nb-cards-focus .nb-bigcard{font-size:calc(100px * var(--nb-text-scale,1));min-height:clamp(200px,44svh,460px)}
+.nb-cards-focus .nb-dua{font-size:13px;padding-block:2px}
 .nb-focus-btns{gap:10px}
 .nb-focus-btns .nb-btn-big{font-size:18px;padding-inline:8px}
 .nb-summary-grid{flex-basis:100%}
@@ -788,3 +789,5 @@ html[data-offline] .nb-app{padding-bottom:110px}
 .nb-focus-bar .nb-numnav-mid{flex:1}
 .nb-focus-bar .nb-numnav-input{height:36px}
 }
+/* the dedication line at the top of every book page */
+.nb-dua{margin:0;align-self:stretch;text-align:center;font-weight:700;font-size:14px;line-height:1.7;padding:4px 14px;border-radius:14px;border:1.5px solid var(--nb-color-pill-lavender-line);background:var(--nb-color-pill-lavender-fill);color:var(--nb-color-purple-deep)}

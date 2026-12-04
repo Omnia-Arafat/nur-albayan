@@ -15,6 +15,8 @@ import { active } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
 
 import { bookMap, currentPage, isDone } from "./journey";
+import { Dua } from "@/components/book/dua";
+
 import { NoteText, SectionView } from "./page-view";
 
 /** Pages already asked for, shared by every reader on the device, so turning back and forth is instant. */
@@ -262,6 +264,7 @@ export function BookReader({ initialPage }: { initialPage?: number }) {
           onPointerUp={onPointerUp}
           onPointerCancel={() => (swipe.current = null)}
         >
+          <Dua />
           <div className="nb-row">
             {item.unitTag && <Ribbon colour="color.purple.deep">{item.unitTag}</Ribbon>}
             {item.lessonTag && <Ribbon colour="color.tag.lesson">{item.lessonTag}</Ribbon>}

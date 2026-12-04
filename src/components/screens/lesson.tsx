@@ -11,6 +11,7 @@ import { ariaKeys } from "@/modules/keyboard/keys";
 import { ensureProfile } from "@/components/app/profiles";
 import { Seg } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
+import { Dua } from "@/components/book/dua";
 import { NumberNav } from "@/components/book/number-nav";
 import { PageNumber, ShareButton } from "@/components/book/page-number";
 import { Ribbon, Tag } from "@/components/book/parts";
@@ -266,6 +267,7 @@ export function LessonPlayer({
         </section>
       ) : mode === "page" ? (
         <section className="nb-card nb-anim-rise" aria-label={t("lesson.pageTag", { page: lesson.bookPage })}>
+          <Dua />
           <div className="nb-spread">
             <PageNumber page={lesson.bookPage} />
             <ShareButton page={lesson.bookPage} />
@@ -327,6 +329,7 @@ export function LessonPlayer({
             className="nb-cards nb-cards-focus nb-anim-rise"
             aria-label={t("lesson.cards")}
           >
+            <Dua />
             <div className="nb-focus-bar">
               <button
                 type="button"
