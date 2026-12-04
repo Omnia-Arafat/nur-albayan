@@ -5,10 +5,12 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { useSound } from "@/components/app/sound";
+import { useSpeak } from "@/components/app/speak";
 import { useApp, useT } from "@/components/app/app-data";
 import { useDir, useShortcuts } from "@/components/app/keys";
 import { ariaKeys } from "@/modules/keyboard/keys";
 import { ensureProfile } from "@/components/app/profiles";
+import { Celebrate } from "@/components/book/celebrate";
 import { Seg } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
 import { Dua } from "@/components/book/dua";
@@ -105,14 +107,15 @@ export function LessonPlayer({
   const [breakGame, setBreakGame] = useState<string | null>(null);
   const BreakGame = breakGame ? BREAKS[breakGame] : undefined;
   const card = cards[i];
-  const streak =
-    reads.length && reads.at(-1)!.result === "correct"
-      ? reads
-          .slice()
-          .reverse()
-          .findIndex((r) => r.result !== "correct")
-      : 0;
-  const cheers = feedback.filter((f) => f.kind === "correct");
+  // Right answers in a row at the end of the session (all of them when none was wrong).
+  const lastWrong = reads.findLastIndex((r) => r.result !== "correct");
+  const streak = reads.length - 1 - lastWrong;
+  // Some seeded cheers are empty (they were emoji only); those are skipped.
+  const cheers = feedback.filter((f) => f.kind === "correct" && f.text.trim());
+  // "Sounds and cheers" covers the confetti too; reduced motion hides it (book.css).
+  const celebrate = setting<boolean>("sound.enabled", true) !== false;
+  const [burst, setBurst] = useState(0);
+  const say = useSpeak();
 
   // Speed cards count down; a right read after the timer still scores, at the late rate.
   const timed = card?.it.cardType === "speed";
@@ -166,6 +169,11 @@ export function LessonPlayer({
       },
     ];
     setReads(nextReads);
+    if (result === "correct") {
+      setBurst((n) => n + 1);
+      // The same cheer that pops over the card is said aloud (inside the tap, as phones require).
+      if (cheers.length) say(cheerOf(cheers, nextReads.length));
+    }
     if (i + 1 < cards.length) {
       setI(i + 1);
       if (breakAt.includes(i + 1) && breakGames.length) {
@@ -236,7 +244,13 @@ export function LessonPlayer({
           : {},
   );
 
-  if (result) return <Result lesson={lesson} data={result} next={next} onAgain={restart} />;
+  if (result)
+    return (
+      <>
+        {celebrate && <Celebrate burst={-1} big />}
+        <Result lesson={lesson} data={result} next={next} onAgain={restart} />
+      </>
+    );
 
   return (
     <main className={`nb-page nb-lesson${mode === "cards" ? " nb-focus" : ""}`}>
@@ -395,12 +409,16 @@ export function LessonPlayer({
                 </span>
               )}
               <BigWord segments={card.it.segments} />
+              {/* After a right read the cheer pops out big over the new card, then floats away. */}
+              {streak > 0 && cheers.length > 0 && (
+                <span className="nb-cheer-wrap" role="status">
+                  <span key={reads.length} className="nb-cheer nb-anim-cheer">
+                    <Icon name="star" size={40} /> {cheerOf(cheers, reads.length)}
+                  </span>
+                </span>
+              )}
             </div>
-            {streak > 0 && cheers.length > 0 && (
-              <span key={reads.length} className="nb-toast nb-anim-pop" role="status">
-                <Icon name="star" size={22} /> {cheerOf(cheers, reads.length)}
-              </span>
-            )}
+            {celebrate && burst > 0 && <Celebrate burst={burst} />}
             <div className="nb-focus-btns">
               <button
                 type="button"
