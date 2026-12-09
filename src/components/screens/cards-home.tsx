@@ -3,12 +3,10 @@
 import Link from "next/link";
 
 import { useApp, useT } from "@/components/app/app-data";
-import { Avatar } from "@/components/app/header";
 import { Icon } from "@/components/book/icon";
 import { Ribbon, Tag } from "@/components/book/parts";
-import { ViewSwitch } from "@/components/book/view-switch";
 import { pillVars } from "@/components/book/word";
-import { active, openMistakes, totalStars } from "@/modules/progress/local";
+import { active, openMistakes } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
 
 import { bookMap, isDone } from "./journey";
@@ -28,23 +26,12 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
 
   return (
     <main className="nb-page nb-cards-home">
-      <ViewSwitch view="cards" />
-      <section className="nb-card nb-cards-hero nb-anim-rise" style={pillVars("lavender")}>
-        <h1 className="nb-h1">{t("cards.title")}</h1>
-        <p className="nb-muted nb-m0">{t("cards.subtitle")}</p>
-        <div className="nb-row nb-cards-hero-tags">
-          <Tag palette="lavender">
-            <Icon name="cards" size={20} /> {t("cards.total", { n: withCards.length })}
-          </Tag>
-          <Link href={t.href("/profile")} className="nb-cards-who nb-tr-press">
-            <Avatar profile={me} />
-            <span>{me?.name ?? t("profile.chip")}</span>
-            <Tag palette="yellow">
-              <Icon name="star" size={18} /> {t.num(me ? totalStars(me) : 0)}
-            </Tag>
-          </Link>
-        </div>
-      </section>
+      <div className="nb-cards-head">
+        <h1 className="nb-h2 nb-m0">{t("cards.title")}</h1>
+        <Tag palette="lavender">
+          <Icon name="cards" size={18} /> {t("cards.total", { n: withCards.length })}
+        </Tag>
+      </div>
 
       {/* Like the original pages' page 0: a review of the words this learner still gets wrong. */}
       <section className="nb-cards-stage" aria-labelledby="nb-cards-stage-review">
@@ -60,9 +47,6 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
               <span className="nb-cards-row-top">
                 <span className="nb-cards-num" aria-hidden="true">
                   <Icon name="review" size={30} tone="salmon" />
-                </span>
-                <span className="nb-cards-row-tags">
-                  <Tag palette="salmon">{t("cards.reviewTag")}</Tag>
                 </span>
               </span>
               <span className="nb-cards-row-title">{t("cards.reviewTitle")}</span>

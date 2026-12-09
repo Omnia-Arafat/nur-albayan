@@ -1003,3 +1003,4 @@ html[data-offline] .nb-app{padding-bottom:110px}
 .nb-hd-score>span+span{padding-inline-start:8px}
 .nb-hd-lang{height:38px;min-width:38px;padding-inline:8px}
 }
+.nb-cards-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
