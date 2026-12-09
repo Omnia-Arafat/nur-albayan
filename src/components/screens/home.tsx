@@ -4,30 +4,24 @@ import Link from "next/link";
 
 import { useApp, useT } from "@/components/app/app-data";
 import { Icon } from "@/components/book/icon";
-import { Meter, Ribbon, Ring } from "@/components/book/parts";
-import { ViewSwitch } from "@/components/book/view-switch";
-import { pillVars, tokenVar, Word } from "@/components/book/word";
+import { Ribbon, Ring } from "@/components/book/parts";
+import { pillVars, tokenVar } from "@/components/book/word";
 import { active, openMistakes } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
 
-import { BookReader } from "./book-reader";
 import { bookMap, currentPage, isDone } from "./journey";
-import { useLesson } from "./use-lesson";
 
 /** Where each node sits across the path, as a share of the free width: the book's zigzag. */
 const ZIGZAG = [0, 0.5, 1, 0.5];
 
-/** The learner's home: where to continue, the whole book to page through, the journey path and today's goal. */
-export function Home({ initialPage }: { initialPage?: number }) {
-  const { lessons, catalog, locale } = useApp();
+/** The learner's home: the journey path and today's goal. */
+export function Home() {
+  const { lessons, catalog } = useApp();
   const t = useT();
   const me = active(useDevice());
   const here = currentPage(lessons, me);
-  const lesson = useLesson(here?.bookPage ?? null, locale.code);
   const stages = bookMap(lessons);
   const unit = stages.flatMap((s) => s.units).find((u) => u.pages.some((p) => p.bookPage === here?.bookPage));
-  const unitDone = unit ? unit.pages.filter((p) => isDone(me, p.bookPage)).length : 0;
-  const words = (lesson?.sections ?? []).flatMap((s) => s.items.filter((i) => i.isDrillable)).slice(0, 2);
   const goal = Number(catalog.settings["gamification.dailyGoalLessons"] ?? 1);
   const today = new Date();
   const todayKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
@@ -37,70 +31,6 @@ export function Home({ initialPage }: { initialPage?: number }) {
   return (
     <main className="nb-page nb-home">
       <section className="nb-col-main" aria-label={t("home.journey")}>
-        <ViewSwitch view="book" />
-        {here && (
-          <div className="nb-hero nb-anim-rise">
-            <div className="nb-hero-tags">
-              {here.unitTag && <Ribbon colour="color.purple.deep">{here.unitTag}</Ribbon>}
-              {here.lessonTag && <Ribbon colour="color.tag.lesson">{here.lessonTag}</Ribbon>}
-            </div>
-            <div className="nb-hero-title">
-              <span className="nb-hero-kicker">
-                {me && Object.keys(me.records).length ? t("home.continue") : t("home.start")}
-              </span>
-              <h1 lang="ar">{here.title}</h1>
-              {here.subtitle && <p>{here.subtitle}</p>}
-            </div>
-            {words.length > 0 && (
-              <div className="nb-hero-words">
-                {lesson?.observeTag && <Ribbon colour="color.teal.deep">{lesson.observeTag}</Ribbon>}
-                <div className="nb-anim-float nb-word-row">
-                  {words.map((w) => (
-                    <span
-                      key={w.id}
-                      className="nb-word"
-                      style={{ fontFamily: w.script === "uthmani" ? "var(--nb-font-quran)" : undefined }}
-                    >
-                      <Word segments={w.segments} card={w.card} />
-                    </span>
-                  ))}
-                </div>
-                <span className="nb-hero-note">{t("home.fromPage", { page: here.bookPage })}</span>
-              </div>
-            )}
-            {unit && (
-              <div className="nb-hero-progress">
-                <span className="nb-hero-page">
-                  {unit.pages.length > 1
-                    ? t("home.pageOf", {
-                        page: here.bookPage,
-                        first: unit.pages[0].bookPage,
-                        last: unit.pages.at(-1)!.bookPage,
-                      })
-                    : t("lesson.pageTag", { page: here.bookPage })}
-                </span>
-                <Meter value={unitDone / unit.pages.length} />
-              </div>
-            )}
-            <div className="nb-hero-actions">
-              <Link
-                href={t.href(`/lesson/${here.bookPage}`)}
-                className="nb-cta nb-anim-shine nb-tr-press nb-btn-primary"
-              >
-                {t("home.read")} <Icon name="next" size={24} className="nb-dir-flip" />
-              </Link>
-              {here.drillable > 0 && (
-                <Link href={t.href(`/games?page=${here.bookPage}`)} className="nb-btn-secondary">
-                  <Icon name="cards" size={28} />
-                  {t("home.play")}
-                </Link>
-              )}
-            </div>
-          </div>
-        )}
-
-        <BookReader initialPage={initialPage} />
-
         {stages.map((st, si) => {
           const pal = catalog.palette[si % catalog.palette.length] ?? "yellow";
           const pages = st.units.flatMap((u) => u.pages);
