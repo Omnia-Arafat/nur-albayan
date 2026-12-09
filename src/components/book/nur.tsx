@@ -130,7 +130,7 @@ export function NurPageView({ page, children }: { page: NurPage; children?: Reac
     };
   }, [page.page]);
   return (
-    <div className="nb-page-host">
+    <div className="nb-page-host" dir="rtl" lang="ar">
       <div ref={slot} />
       {drawn !== page.page && children}
     </div>

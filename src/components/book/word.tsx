@@ -127,7 +127,7 @@ export function Pill({
       style={style}
     >
       {strip?.length && !card ? (
-        <span className="nb-strip" lang="ar">
+        <span className="nb-strip" dir="rtl" lang="ar">
           {strip.map((c, k) => (
             <span key={k} className="nb-strip-cell" style={{ color: tokenVar(`color.${c.colour}`) }}>
               {c.text}
