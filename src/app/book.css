@@ -839,17 +839,19 @@ html[data-offline] .nb-app{padding-bottom:110px}
    page's menu, next), then score and praise, and the learner's avatar small at the far end. */
 .nb-cards-lesson{max-width:1240px}
 .nb-cards-bar{position:sticky;top:8px;z-index:20;display:flex;flex-direction:column;gap:6px;padding:6px 8px;border-radius:22px;background:var(--nb-color-surface);border:2px solid var(--nb-color-border);box-shadow:var(--nb-shadow-card)}
-.nb-cards-nav{display:flex;align-items:center;gap:8px}
+.nb-cards-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .nb-cards-nav .nb-numnav{flex:none;height:46px;box-shadow:none;border-radius:14px}
 .nb-cards-nav .nb-numnav-arrow{width:40px}
 .nb-cards-nav .nb-numnav-mid{padding-inline:10px;gap:6px;font-size:15px}
 .nb-cards-nav .nb-numnav-input{height:34px;font-size:18px;width:2.8em}
-.nb-cards-section-menu{flex:0 1 240px;min-width:0}
+.nb-cards-section-menu,.nb-cards-card-menu{flex:0 1 230px;min-width:140px}
+.nb-dropdown-face>b:only-child{font-size:16px;color:var(--nb-color-ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* The page box's list button: a slim chevron between the number and the next arrow. */
 .nb-numnav-list{display:flex;border-inline-start:2px solid var(--nb-color-pill-lavender-fill)}
 .nb-numnav-list .nb-dropdown-btn{width:30px;min-height:0;height:100%;padding:0;justify-content:center;border:0;border-radius:0;background:var(--nb-color-surface)}
 .nb-numnav-list .nb-dropdown-face{display:none}
 .nb-cards-tools{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+.nb-dropdown-face{align-items:flex-start;text-align:start}
 .nb-cards-icon-btn{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:14px;background:var(--nb-color-pill-lavender-fill);border:2px solid var(--nb-color-pill-lavender-line);cursor:pointer}
 .nb-cards-icon-btn:disabled{opacity:.4;cursor:default}
 .nb-cards-me{flex:none;display:flex;border-radius:50%;text-decoration:none}
@@ -862,6 +864,10 @@ html[data-offline] .nb-app{padding-bottom:110px}
 @container nb (max-width: 640px){
 .nb-cards-bar{top:4px;padding:6px;border-radius:18px}
 .nb-cards-nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"home page score me" "menu menu praise praise";gap:6px}
+.nb-cards-nav:has(.nb-cards-card-menu){grid-template-areas:"home page score me" "menu card card card" "praise praise praise praise"}
+.nb-cards-card-menu{grid-area:card}
+.nb-cards-section-menu,.nb-cards-card-menu{min-width:0}
+.nb-cards-nav:has(.nb-cards-card-menu) .nb-praise-bar{justify-self:center}
 .nb-cards-nav>.nb-cards-icon-btn{grid-area:home}
 .nb-cards-nav .nb-numnav{grid-area:page;justify-self:start;max-width:100%;height:42px}
 .nb-cards-nav .nb-numnav-arrow{width:34px}

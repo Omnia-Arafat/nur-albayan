@@ -203,15 +203,9 @@ export function CardsLesson({
           <Dropdown
             label={t("cards.section")}
             className="nb-cards-section-menu"
-            trigger={
-              <>
-                <b>{here.label}</b>
-                {inDeck && <small>{t("lesson.cardOf", { n: t.num(i + 1), total: t.num(cards.length) })}</small>}
-              </>
-            }
+            trigger={<b>{here.label}</b>}
             groups={[
               {
-                title: t("cards.section"),
                 items: sections.map((x) => ({
                   key: x.value,
                   label: x.label,
@@ -221,20 +215,30 @@ export function CardsLesson({
                   onSelect: () => goSection(x.value),
                 })),
               },
-              {
-                title: t("lesson.navCard"),
-                items: inDeck
-                  ? cards.map((c, k) => ({
-                      key: `card-${k}`,
-                      label: c.it.segments.map((g) => g.text).join(""),
-                      hint: t("cards.cardOnly", { n: t.num(k + 1) }),
-                      current: k === i,
-                      onSelect: () => toCard(k),
-                    }))
-                  : [],
-              },
             ]}
           />
+          {inDeck && (
+            <Dropdown
+              label={t("lesson.navCard")}
+              className="nb-cards-card-menu"
+              trigger={
+                <b lang="ar">
+                  {t("cards.cardN", { n: t.num(i + 1), word: card?.it.segments.map((g) => g.text).join("") ?? "" })}
+                </b>
+              }
+              groups={[
+                {
+                  items: cards.map((c, k) => ({
+                    key: `card-${k}`,
+                    label: c.it.segments.map((g) => g.text).join(""),
+                    hint: t("cards.cardOnly", { n: t.num(k + 1) }),
+                    current: k === i,
+                    onSelect: () => toCard(k),
+                  })),
+                },
+              ]}
+            />
+          )}
           <div className="nb-cards-tools">
             <span className="nb-cards-score" role="status" aria-live="polite">
               <Icon name="star" size={18} />
