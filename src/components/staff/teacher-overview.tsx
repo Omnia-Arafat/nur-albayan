@@ -151,7 +151,7 @@ export function TeacherOverview({
             <div className="nb-hard">
               {hardest.map((h) => (
                 <div key={h.itemId} className="nb-spread nb-nowrap">
-                  <Pill segments={h.segments} script={h.script} palette="pink" size={24} />
+                  <Pill segments={h.segments} script={h.script} card={h.card} palette="pink" size={24} />
                   <span className="nb-muted nb-nowrap-text">{t("teacher.nStudents", { n: t.num(h.students) })}</span>
                 </div>
               ))}

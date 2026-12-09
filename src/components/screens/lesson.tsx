@@ -17,6 +17,7 @@ import { Dua } from "@/components/book/dua";
 import { NumberNav } from "@/components/book/number-nav";
 import { PageNumber, ShareButton } from "@/components/book/page-number";
 import { Ribbon, Tag } from "@/components/book/parts";
+import { NurPageView } from "@/components/book/nur";
 import { BigWord, pillVars } from "@/components/book/word";
 import type { Lesson } from "@/modules/content/service";
 import { PLAYABLE } from "@/modules/games/screens";
@@ -85,6 +86,7 @@ export function LessonPlayer({
       s.items
         .map((it, idx) => ({
           it,
+          kind: s.kind,
           palette: paletteOf(s, it, idx, catalog.palette),
         }))
         .filter(({ it }) => it.isDrillable && s.kind !== "rule_definition" && s.kind !== "story"),
@@ -107,6 +109,20 @@ export function LessonPlayer({
   const [breakGame, setBreakGame] = useState<string | null>(null);
   const BreakGame = breakGame ? BREAKS[breakGame] : undefined;
   const card = cards[i];
+  // The page's subtitle, sections and note with the site's own components.
+  const printed = (
+    <>
+      {lesson.subtitle && <p className="nb-sub">{lesson.subtitle}</p>}
+      {lesson.sections.map((s) => (
+        <SectionView key={s.id} section={s} palette={catalog.palette} />
+      ))}
+      {lesson.teacherNote && (
+        <div className="nb-note">
+          <NoteText text={lesson.teacherNote} />
+        </div>
+      )}
+    </>
+  );
   // Right answers in a row at the end of the session (all of them when none was wrong).
   const lastWrong = reads.findLastIndex((r) => r.result !== "correct");
   const streak = reads.length - 1 - lastWrong;
@@ -161,6 +177,7 @@ export function LessonPlayer({
         itemId: card.it.id,
         cardTypeKey: card.it.cardType,
         segments: card.it.segments,
+        card: card.it.card?.id,
         script: card.it.script,
         result,
         gradedBy: grader,
@@ -301,15 +318,17 @@ export function LessonPlayer({
           </div>
           {/* The printed page reads right to left whatever the app's language. */}
           <div className="nb-book" dir="rtl" lang="ar">
-            <h1 className="nb-h1">{lesson.title}</h1>
-            {lesson.subtitle && <p className="nb-sub">{lesson.subtitle}</p>}
-            {lesson.sections.map((s) => (
-              <SectionView key={s.id} section={s} palette={catalog.palette} />
-            ))}
-            {lesson.teacherNote && (
-              <div className="nb-note">
-                <NoteText text={lesson.teacherNote} />
-              </div>
+            {lesson.nurPage ? (
+              // The page as the book prints it, drawn by the dataset viewer's own code (its title is an h2).
+              <>
+                <h1 className="sr-only">{lesson.title}</h1>
+                <NurPageView page={lesson.nurPage}>{printed}</NurPageView>
+              </>
+            ) : (
+              <>
+                <h1 className="nb-h1">{lesson.title}</h1>
+                {printed}
+              </>
             )}
           </div>
           <div className="nb-row nb-row-btns">
@@ -408,7 +427,7 @@ export function LessonPlayer({
                   </Tag>
                 </span>
               )}
-              <BigWord segments={card.it.segments} />
+              <BigWord segments={card.it.segments} card={card.it.card} kind={card.kind} />
               {/* After a right read the cheer pops out big over the new card, then floats away. */}
               {streak > 0 && cheers.length > 0 && (
                 <span className="nb-cheer-wrap" role="status">

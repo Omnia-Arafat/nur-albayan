@@ -348,6 +348,8 @@ export function MemoryMatch({ from, embedded }: { from: string; embedded?: boole
                     <Pill
                       segments={card.w.segments}
                       script={card.w.script}
+                      card={card.w.card}
+                      kind={card.w.kind}
                       palette={r.found.includes(card.w.id) ? "lime" : "yellow"}
                       size={22}
                     />

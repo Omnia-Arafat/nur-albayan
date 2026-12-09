@@ -39,6 +39,8 @@ const contentItem = z.object({
   /** Picture for picture-word cards: book/images/<slug>.webp in storage. */
   image: z.string().optional(),
   segments: z.array(contentSegment).min(1),
+  /** The card as nur-albayan-dataset records it; the lesson and the book draw it with public/nur. */
+  card: z.record(z.string(), z.unknown()).optional(),
 });
 
 export const contentLesson = z.object({
@@ -80,6 +82,8 @@ export const contentLesson = z.object({
     z.object({ enabled: z.boolean().optional(), config: z.record(z.string(), z.unknown()).optional() }),
   ),
   source: z.string().optional(),
+  /** The page's header as nur-albayan-dataset records it. */
+  nur: z.record(z.string(), z.unknown()).optional(),
 });
 export type ContentLesson = z.infer<typeof contentLesson>;
 
@@ -198,6 +202,7 @@ export async function runContentSeed(db: AnyDb, content: ContentSeed) {
           bookPage: lesson.bookPage,
           position: lesson.bookPage,
           status: lesson.status,
+          nur: lesson.nur ?? null,
         })
         .returning({ id: s.lessons.id });
       await tx.insert(s.lessonsI18n).values(i18nRows(lessonRow.id, lesson.i18n));
@@ -225,6 +230,7 @@ export async function runContentSeed(db: AnyDb, content: ContentSeed) {
               tintTokenKey: item.tint ? `color.${item.tint}` : null,
               imageAssetId: imageIds.get(i) ?? null,
               searchText: item.searchText,
+              card: item.card ?? null,
             })),
           )
           .returning({ id: s.items.id, position: s.items.position });

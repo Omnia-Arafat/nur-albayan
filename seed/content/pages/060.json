@@ -28,7 +28,14 @@
           "salmon",
           "salmon"
         ],
-        "markColor": "red"
+        "nur": {
+          "kind": "sentences",
+          "options": {
+            "cols": "2",
+            "colors": "rose,rose,lime,lime,sky,sky,salmon,salmon",
+            "marks": "red"
+          }
+        }
       },
       "items": [
         {
@@ -41,7 +48,139 @@
               "text": "قَرَأْتُ سُورَةً عَظِيمَةً",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p060-r01-i1",
+            "section": 1,
+            "type": "D",
+            "item": 1,
+            "row": 1,
+            "script": "imlaei",
+            "text": "قَرَأْتُ سُورَةً عَظِيمَةً",
+            "pill": "rose",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "ink"
+              ],
+              [
+                10,
+                "mark",
+                "red"
+              ],
+              [
+                11,
+                "base",
+                "ink"
+              ],
+              [
+                12,
+                "base",
+                "ink"
+              ],
+              [
+                13,
+                "mark",
+                "red"
+              ],
+              [
+                14,
+                "base",
+                "ink"
+              ],
+              [
+                15,
+                "mark",
+                "red"
+              ],
+              [
+                17,
+                "base",
+                "ink"
+              ],
+              [
+                18,
+                "mark",
+                "red"
+              ],
+              [
+                19,
+                "base",
+                "ink"
+              ],
+              [
+                20,
+                "mark",
+                "red"
+              ],
+              [
+                21,
+                "base",
+                "ink"
+              ],
+              [
+                22,
+                "base",
+                "ink"
+              ],
+              [
+                23,
+                "mark",
+                "red"
+              ],
+              [
+                24,
+                "base",
+                "ink"
+              ],
+              [
+                25,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -53,7 +192,134 @@
               "text": "دَرَسْتُ عِلْمًا نَافِعًا",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p060-r01-i2",
+            "section": 1,
+            "type": "D",
+            "item": 2,
+            "row": 1,
+            "script": "imlaei",
+            "text": "دَرَسْتُ عِلْمًا نَافِعًا",
+            "pill": "rose",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "ink"
+              ],
+              [
+                10,
+                "mark",
+                "red"
+              ],
+              [
+                11,
+                "base",
+                "ink"
+              ],
+              [
+                12,
+                "mark",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "ink"
+              ],
+              [
+                14,
+                "mark",
+                "red"
+              ],
+              [
+                15,
+                "base",
+                "ink"
+              ],
+              [
+                17,
+                "base",
+                "ink"
+              ],
+              [
+                18,
+                "mark",
+                "red"
+              ],
+              [
+                19,
+                "base",
+                "ink"
+              ],
+              [
+                20,
+                "base",
+                "ink"
+              ],
+              [
+                21,
+                "mark",
+                "red"
+              ],
+              [
+                22,
+                "base",
+                "ink"
+              ],
+              [
+                23,
+                "mark",
+                "red"
+              ],
+              [
+                24,
+                "base",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -65,7 +331,159 @@
               "text": "سَلَكْتُ طَرِيقًا مُسْتَقِيمًا",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p060-r02-i1",
+            "section": 1,
+            "type": "D",
+            "item": 1,
+            "row": 2,
+            "script": "imlaei",
+            "text": "سَلَكْتُ طَرِيقًا مُسْتَقِيمًا",
+            "pill": "rose",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "ink"
+              ],
+              [
+                10,
+                "mark",
+                "red"
+              ],
+              [
+                11,
+                "base",
+                "ink"
+              ],
+              [
+                12,
+                "mark",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "ink"
+              ],
+              [
+                14,
+                "base",
+                "ink"
+              ],
+              [
+                15,
+                "mark",
+                "red"
+              ],
+              [
+                16,
+                "base",
+                "ink"
+              ],
+              [
+                18,
+                "base",
+                "ink"
+              ],
+              [
+                19,
+                "mark",
+                "red"
+              ],
+              [
+                20,
+                "base",
+                "ink"
+              ],
+              [
+                21,
+                "mark",
+                "red"
+              ],
+              [
+                22,
+                "base",
+                "ink"
+              ],
+              [
+                23,
+                "mark",
+                "red"
+              ],
+              [
+                24,
+                "base",
+                "ink"
+              ],
+              [
+                25,
+                "mark",
+                "red"
+              ],
+              [
+                26,
+                "base",
+                "ink"
+              ],
+              [
+                27,
+                "base",
+                "ink"
+              ],
+              [
+                28,
+                "mark",
+                "red"
+              ],
+              [
+                29,
+                "base",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -77,7 +495,139 @@
               "text": "سَافَرْتُ سَفَرًا طَوِيلًا",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p060-r02-i2",
+            "section": 1,
+            "type": "D",
+            "item": 2,
+            "row": 2,
+            "script": "imlaei",
+            "text": "سَافَرْتُ سَفَرًا طَوِيلًا",
+            "pill": "rose",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "base",
+                "ink"
+              ],
+              [
+                4,
+                "mark",
+                "red"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "ink"
+              ],
+              [
+                8,
+                "mark",
+                "red"
+              ],
+              [
+                10,
+                "base",
+                "ink"
+              ],
+              [
+                11,
+                "mark",
+                "red"
+              ],
+              [
+                12,
+                "base",
+                "ink"
+              ],
+              [
+                13,
+                "mark",
+                "red"
+              ],
+              [
+                14,
+                "base",
+                "ink"
+              ],
+              [
+                15,
+                "mark",
+                "red"
+              ],
+              [
+                16,
+                "base",
+                "ink"
+              ],
+              [
+                18,
+                "base",
+                "ink"
+              ],
+              [
+                19,
+                "mark",
+                "red"
+              ],
+              [
+                20,
+                "base",
+                "ink"
+              ],
+              [
+                21,
+                "mark",
+                "red"
+              ],
+              [
+                22,
+                "base",
+                "ink"
+              ],
+              [
+                23,
+                "base",
+                "ink"
+              ],
+              [
+                24,
+                "mark",
+                "red"
+              ],
+              [
+                25,
+                "base",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -89,7 +639,149 @@
               "text": "دَخَلْتُ بُسْتَانًا جَمِيلًا",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p060-r03-i1",
+            "section": 1,
+            "type": "D",
+            "item": 1,
+            "row": 3,
+            "script": "imlaei",
+            "text": "دَخَلْتُ بُسْتَانًا جَمِيلًا",
+            "pill": "lime",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "ink"
+              ],
+              [
+                10,
+                "mark",
+                "red"
+              ],
+              [
+                11,
+                "base",
+                "ink"
+              ],
+              [
+                12,
+                "mark",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "ink"
+              ],
+              [
+                14,
+                "mark",
+                "red"
+              ],
+              [
+                15,
+                "base",
+                "ink"
+              ],
+              [
+                16,
+                "base",
+                "ink"
+              ],
+              [
+                17,
+                "mark",
+                "red"
+              ],
+              [
+                18,
+                "base",
+                "ink"
+              ],
+              [
+                20,
+                "base",
+                "ink"
+              ],
+              [
+                21,
+                "mark",
+                "red"
+              ],
+              [
+                22,
+                "base",
+                "ink"
+              ],
+              [
+                23,
+                "mark",
+                "red"
+              ],
+              [
+                24,
+                "base",
+                "ink"
+              ],
+              [
+                25,
+                "base",
+                "ink"
+              ],
+              [
+                26,
+                "mark",
+                "red"
+              ],
+              [
+                27,
+                "base",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -101,7 +793,139 @@
               "text": "حَفِظْتُ حَدِيثًا شَرِيفًا",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p060-r03-i2",
+            "section": 1,
+            "type": "D",
+            "item": 2,
+            "row": 3,
+            "script": "imlaei",
+            "text": "حَفِظْتُ حَدِيثًا شَرِيفًا",
+            "pill": "lime",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "ink"
+              ],
+              [
+                10,
+                "mark",
+                "red"
+              ],
+              [
+                11,
+                "base",
+                "ink"
+              ],
+              [
+                12,
+                "mark",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "ink"
+              ],
+              [
+                14,
+                "base",
+                "ink"
+              ],
+              [
+                15,
+                "mark",
+                "red"
+              ],
+              [
+                16,
+                "base",
+                "ink"
+              ],
+              [
+                18,
+                "base",
+                "ink"
+              ],
+              [
+                19,
+                "mark",
+                "red"
+              ],
+              [
+                20,
+                "base",
+                "ink"
+              ],
+              [
+                21,
+                "mark",
+                "red"
+              ],
+              [
+                22,
+                "base",
+                "ink"
+              ],
+              [
+                23,
+                "base",
+                "ink"
+              ],
+              [
+                24,
+                "mark",
+                "red"
+              ],
+              [
+                25,
+                "base",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -113,7 +937,144 @@
               "text": "رَكِبْتُ فِي قِطَارٍ سَرِيعٍ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p060-r04-i1",
+            "section": 1,
+            "type": "D",
+            "item": 1,
+            "row": 4,
+            "script": "imlaei",
+            "text": "رَكِبْتُ فِي قِطَارٍ سَرِيعٍ",
+            "pill": "lime",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "ink"
+              ],
+              [
+                10,
+                "mark",
+                "red"
+              ],
+              [
+                11,
+                "base",
+                "ink"
+              ],
+              [
+                13,
+                "base",
+                "ink"
+              ],
+              [
+                14,
+                "mark",
+                "red"
+              ],
+              [
+                15,
+                "base",
+                "ink"
+              ],
+              [
+                16,
+                "mark",
+                "red"
+              ],
+              [
+                17,
+                "base",
+                "ink"
+              ],
+              [
+                18,
+                "base",
+                "ink"
+              ],
+              [
+                19,
+                "mark",
+                "red"
+              ],
+              [
+                21,
+                "base",
+                "ink"
+              ],
+              [
+                22,
+                "mark",
+                "red"
+              ],
+              [
+                23,
+                "base",
+                "ink"
+              ],
+              [
+                24,
+                "mark",
+                "red"
+              ],
+              [
+                25,
+                "base",
+                "ink"
+              ],
+              [
+                26,
+                "base",
+                "ink"
+              ],
+              [
+                27,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -125,7 +1086,144 @@
               "text": "أَكَلْتُ خُبْزًا مِنْ قَمْحٍ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p060-r04-i2",
+            "section": 1,
+            "type": "D",
+            "item": 2,
+            "row": 4,
+            "script": "imlaei",
+            "text": "أَكَلْتُ خُبْزًا مِنْ قَمْحٍ",
+            "pill": "lime",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "ink"
+              ],
+              [
+                10,
+                "mark",
+                "red"
+              ],
+              [
+                11,
+                "base",
+                "ink"
+              ],
+              [
+                12,
+                "mark",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "ink"
+              ],
+              [
+                14,
+                "mark",
+                "red"
+              ],
+              [
+                15,
+                "base",
+                "ink"
+              ],
+              [
+                17,
+                "base",
+                "ink"
+              ],
+              [
+                18,
+                "mark",
+                "red"
+              ],
+              [
+                19,
+                "base",
+                "ink"
+              ],
+              [
+                20,
+                "mark",
+                "red"
+              ],
+              [
+                22,
+                "base",
+                "ink"
+              ],
+              [
+                23,
+                "mark",
+                "red"
+              ],
+              [
+                24,
+                "base",
+                "ink"
+              ],
+              [
+                25,
+                "mark",
+                "red"
+              ],
+              [
+                26,
+                "base",
+                "ink"
+              ],
+              [
+                27,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -137,11 +1235,102 @@
               "text": "تَمْرٌ مِنْ نَخْلٍ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p060-r05-i1",
+            "section": 1,
+            "type": "D",
+            "item": 1,
+            "row": 5,
+            "script": "imlaei",
+            "text": "تَمْرٌ مِنْ نَخْلٍ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "ink"
+              ],
+              [
+                8,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "ink"
+              ],
+              [
+                10,
+                "mark",
+                "red"
+              ],
+              [
+                12,
+                "base",
+                "ink"
+              ],
+              [
+                13,
+                "mark",
+                "red"
+              ],
+              [
+                14,
+                "base",
+                "ink"
+              ],
+              [
+                15,
+                "mark",
+                "red"
+              ],
+              [
+                16,
+                "base",
+                "ink"
+              ],
+              [
+                17,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
-          "image": "pen-p60",
           "script": "naskh",
           "rowBand": 4,
           "searchText": "قلم من خشب",
@@ -150,7 +1339,101 @@
               "text": "قَلَمٌ مِنْ خَشَبٍ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p060-r05-i2",
+            "section": 1,
+            "type": "D",
+            "item": 2,
+            "row": 5,
+            "script": "imlaei",
+            "text": "قَلَمٌ مِنْ خَشَبٍ",
+            "picture": "pen-p60",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "ink"
+              ],
+              [
+                8,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "ink"
+              ],
+              [
+                10,
+                "mark",
+                "red"
+              ],
+              [
+                12,
+                "base",
+                "ink"
+              ],
+              [
+                13,
+                "mark",
+                "red"
+              ],
+              [
+                14,
+                "base",
+                "ink"
+              ],
+              [
+                15,
+                "mark",
+                "red"
+              ],
+              [
+                16,
+                "base",
+                "ink"
+              ],
+              [
+                17,
+                "mark",
+                "red"
+              ]
+            ]
+          },
+          "image": "pen-p60"
         },
         {
           "cardType": "normal",
@@ -162,11 +1445,142 @@
               "text": "شَرِبْتُ لَبَنًا مِنْ كُوبٍ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p060-r06-i1",
+            "section": 1,
+            "type": "D",
+            "item": 1,
+            "row": 6,
+            "script": "imlaei",
+            "text": "شَرِبْتُ لَبَنًا مِنْ كُوبٍ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "ink"
+              ],
+              [
+                10,
+                "mark",
+                "red"
+              ],
+              [
+                11,
+                "base",
+                "ink"
+              ],
+              [
+                12,
+                "mark",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "ink"
+              ],
+              [
+                14,
+                "mark",
+                "red"
+              ],
+              [
+                15,
+                "base",
+                "ink"
+              ],
+              [
+                17,
+                "base",
+                "ink"
+              ],
+              [
+                18,
+                "mark",
+                "red"
+              ],
+              [
+                19,
+                "base",
+                "ink"
+              ],
+              [
+                20,
+                "mark",
+                "red"
+              ],
+              [
+                22,
+                "base",
+                "ink"
+              ],
+              [
+                23,
+                "mark",
+                "red"
+              ],
+              [
+                24,
+                "base",
+                "ink"
+              ],
+              [
+                25,
+                "base",
+                "ink"
+              ],
+              [
+                26,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
-          "image": "quran-reading-p60",
           "script": "naskh",
           "rowBand": 5,
           "searchText": "قرآن كريم حكيم",
@@ -175,7 +1589,126 @@
               "text": "قُرْآنٌ كَرِيمٌ حَكِيمٌ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p060-r06-i2",
+            "section": 1,
+            "type": "D",
+            "item": 2,
+            "row": 6,
+            "script": "imlaei",
+            "text": "قُرْآنٌ كَرِيمٌ حَكِيمٌ",
+            "picture": "quran-reading-p60",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "mark",
+                "red"
+              ],
+              [
+                8,
+                "base",
+                "ink"
+              ],
+              [
+                9,
+                "mark",
+                "red"
+              ],
+              [
+                10,
+                "base",
+                "ink"
+              ],
+              [
+                11,
+                "mark",
+                "red"
+              ],
+              [
+                12,
+                "base",
+                "ink"
+              ],
+              [
+                13,
+                "base",
+                "ink"
+              ],
+              [
+                14,
+                "mark",
+                "red"
+              ],
+              [
+                16,
+                "base",
+                "ink"
+              ],
+              [
+                17,
+                "mark",
+                "red"
+              ],
+              [
+                18,
+                "base",
+                "ink"
+              ],
+              [
+                19,
+                "mark",
+                "red"
+              ],
+              [
+                20,
+                "base",
+                "ink"
+              ],
+              [
+                21,
+                "base",
+                "ink"
+              ],
+              [
+                22,
+                "mark",
+                "red"
+              ]
+            ]
+          },
+          "image": "quran-reading-p60"
         },
         {
           "cardType": "normal",
@@ -187,11 +1720,147 @@
               "text": "أَخَذْتُ وَرَقَةً وَقَلَمًا",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p060-r07-i1",
+            "section": 1,
+            "type": "D",
+            "item": 1,
+            "row": 7,
+            "script": "imlaei",
+            "text": "أَخَذْتُ وَرَقَةً وَقَلَمًا",
+            "pill": "salmon",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "ink"
+              ],
+              [
+                10,
+                "mark",
+                "red"
+              ],
+              [
+                11,
+                "base",
+                "ink"
+              ],
+              [
+                12,
+                "mark",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "ink"
+              ],
+              [
+                14,
+                "mark",
+                "red"
+              ],
+              [
+                15,
+                "base",
+                "ink"
+              ],
+              [
+                16,
+                "mark",
+                "red"
+              ],
+              [
+                18,
+                "base",
+                "ink"
+              ],
+              [
+                19,
+                "mark",
+                "red"
+              ],
+              [
+                20,
+                "base",
+                "ink"
+              ],
+              [
+                21,
+                "mark",
+                "red"
+              ],
+              [
+                22,
+                "base",
+                "ink"
+              ],
+              [
+                23,
+                "mark",
+                "red"
+              ],
+              [
+                24,
+                "base",
+                "ink"
+              ],
+              [
+                25,
+                "mark",
+                "red"
+              ],
+              [
+                26,
+                "base",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
-          "image": "birdcage",
           "script": "naskh",
           "rowBand": 6,
           "searchText": "رأيت عصفورا فى قفص",
@@ -200,7 +1869,156 @@
               "text": "رَأَيْتُ عُصْفُورًا فِى قَفَصٍ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p060-r07-i2",
+            "section": 1,
+            "type": "D",
+            "item": 2,
+            "row": 7,
+            "script": "imlaei",
+            "text": "رَأَيْتُ عُصْفُورًا فِى قَفَصٍ",
+            "picture": "birdcage",
+            "pill": "salmon",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "ink"
+              ],
+              [
+                10,
+                "mark",
+                "red"
+              ],
+              [
+                11,
+                "base",
+                "ink"
+              ],
+              [
+                12,
+                "mark",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "ink"
+              ],
+              [
+                14,
+                "mark",
+                "red"
+              ],
+              [
+                15,
+                "base",
+                "ink"
+              ],
+              [
+                16,
+                "base",
+                "ink"
+              ],
+              [
+                17,
+                "mark",
+                "red"
+              ],
+              [
+                18,
+                "base",
+                "ink"
+              ],
+              [
+                20,
+                "base",
+                "ink"
+              ],
+              [
+                21,
+                "mark",
+                "red"
+              ],
+              [
+                22,
+                "base",
+                "ink"
+              ],
+              [
+                24,
+                "base",
+                "ink"
+              ],
+              [
+                25,
+                "mark",
+                "red"
+              ],
+              [
+                26,
+                "base",
+                "ink"
+              ],
+              [
+                27,
+                "mark",
+                "red"
+              ],
+              [
+                28,
+                "base",
+                "ink"
+              ],
+              [
+                29,
+                "mark",
+                "red"
+              ]
+            ]
+          },
+          "image": "birdcage"
         },
         {
           "cardType": "normal",
@@ -212,11 +2030,92 @@
               "text": "شَارِعٌ وَاسِعٌ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p060-r08-i1",
+            "section": 1,
+            "type": "D",
+            "item": 1,
+            "row": 8,
+            "script": "imlaei",
+            "text": "شَارِعٌ وَاسِعٌ",
+            "pill": "salmon",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "base",
+                "ink"
+              ],
+              [
+                4,
+                "mark",
+                "red"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "mark",
+                "red"
+              ],
+              [
+                8,
+                "base",
+                "ink"
+              ],
+              [
+                9,
+                "mark",
+                "red"
+              ],
+              [
+                10,
+                "base",
+                "ink"
+              ],
+              [
+                11,
+                "base",
+                "ink"
+              ],
+              [
+                12,
+                "mark",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "ink"
+              ],
+              [
+                14,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
-          "image": "playground",
           "script": "naskh",
           "rowBand": 7,
           "searchText": "ميدان فسيح",
@@ -225,12 +2124,127 @@
               "text": "مَيْدَانٌ فَسِيحٌ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p060-r08-i2",
+            "section": 1,
+            "type": "D",
+            "item": 2,
+            "row": 8,
+            "script": "imlaei",
+            "text": "مَيْدَانٌ فَسِيحٌ",
+            "picture": "playground",
+            "pill": "salmon",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "base",
+                "ink"
+              ],
+              [
+                8,
+                "mark",
+                "red"
+              ],
+              [
+                10,
+                "base",
+                "ink"
+              ],
+              [
+                11,
+                "mark",
+                "red"
+              ],
+              [
+                12,
+                "base",
+                "ink"
+              ],
+              [
+                13,
+                "mark",
+                "red"
+              ],
+              [
+                14,
+                "base",
+                "ink"
+              ],
+              [
+                15,
+                "base",
+                "ink"
+              ],
+              [
+                16,
+                "mark",
+                "red"
+              ]
+            ]
+          },
+          "image": "playground"
         }
       ]
     }
   ],
   "rules": [],
   "games": {},
-  "source": "book page 60"
+  "source": "book page 60",
+  "nur": {
+    "page": 60,
+    "script": "imlaei",
+    "check": "manual",
+    "header": {
+      "lesson": "الدرس الثانى",
+      "observe": "اقرأ ولاحظ",
+      "title": "مراجعة",
+      "subtitle": "تدريب ( ٣) على الرسم الإملائى",
+      "note": {
+        "text": "[للمعلم والآباء:] يعرف المتعلم على علامة السكون فى الرسم الإملائى أى فى الكلمات غير القرآنية ويعرف على شكل التنوين فى الرسم الإملائى وأنه يأتى على هذه الصورة ([ٌ]) واو صغيرة فى أخرها منحنى صغير، ويتم مراجعة تدريبات السكون على الرسم الإملائى صفحة [( ٤٨، ٤٩)]",
+        "lone_marks": [
+          {
+            "index": 160,
+            "text": "ٌ",
+            "name": "ARABIC DAMMATAN"
+          }
+        ]
+      }
+    }
+  }
 }

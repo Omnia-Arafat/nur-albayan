@@ -16,33 +16,528 @@
     {
       "kind": "rule_definition",
       "config": {
-        "columns": 1
+        "columns": 1,
+        "rowColors": [
+          "gray"
+        ],
+        "nur": {
+          "kind": "rule_definition",
+          "options": {
+            "cols": "1",
+            "drill": "no",
+            "ink": "purple"
+          }
+        }
       },
       "items": [
         {
           "cardType": "normal",
-          "script": "uthmani",
+          "script": "naskh",
           "rowBand": 0,
-          "drillable": false,
-          "searchText": "١ الإظهار: هو النطق بالنون الساكنة والتنوين من مخرجها مع بيانها وذلك عند ملاقاة حروف الإظهار وهى (ء ه ع ح غ خ) .",
+          "searchText": "الإظهار: هو النطق بالنون الساكنة والتنوين من مخرجها مع بيانها وذلك عند ملاقاة حروف الإظهار وهى (ء ه ع ح غ خ) .",
           "segments": [
             {
-              "text": "١ـ الإظهار:",
+              "text": "الإظهار: ",
               "role": "target"
             },
             {
-              "text": " هو النطق بالنون الساكنة والتنوين من مخرجها مع بيانها وذلك عند ملاقاة حروف الإظهار وهى ",
-              "role": "base"
+              "text": "هو النطق بالنون الساكنة والتنوين من مخرجها مع بيانها وذلك عند ملاقاة حروف الإظهار وهى ",
+              "role": "secondary"
             },
             {
-              "text": "(ء ـ هـ ـ ع ـ ح ـ غ ـ خ)",
+              "text": "(ء ـ ه ـ ع ـ ح ـ غ ـ خ) ",
               "role": "target"
             },
             {
-              "text": " .",
-              "role": "base"
+              "text": ".",
+              "role": "secondary"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r01-i1",
+            "section": 1,
+            "type": "D",
+            "item": 1,
+            "row": 1,
+            "script": "imlaei",
+            "text": "الإظهار: هو النطق بالنون الساكنة والتنوين من مخرجها مع بيانها وذلك عند ملاقاة حروف الإظهار وهى (ء ـ ه ـ ع ـ ح ـ غ ـ خ) .",
+            "number": "١",
+            "forms": [
+              {
+                "start": 100,
+                "end": 101,
+                "form": "initial"
+              }
+            ],
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "base",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "base",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "base",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "base",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "base",
+                "purple"
+              ],
+              [
+                15,
+                "base",
+                "purple"
+              ],
+              [
+                16,
+                "base",
+                "purple"
+              ],
+              [
+                18,
+                "base",
+                "purple"
+              ],
+              [
+                19,
+                "base",
+                "purple"
+              ],
+              [
+                20,
+                "base",
+                "purple"
+              ],
+              [
+                21,
+                "base",
+                "purple"
+              ],
+              [
+                22,
+                "base",
+                "purple"
+              ],
+              [
+                23,
+                "base",
+                "purple"
+              ],
+              [
+                25,
+                "base",
+                "purple"
+              ],
+              [
+                26,
+                "base",
+                "purple"
+              ],
+              [
+                27,
+                "base",
+                "purple"
+              ],
+              [
+                28,
+                "base",
+                "purple"
+              ],
+              [
+                29,
+                "base",
+                "purple"
+              ],
+              [
+                30,
+                "base",
+                "purple"
+              ],
+              [
+                31,
+                "base",
+                "purple"
+              ],
+              [
+                33,
+                "base",
+                "purple"
+              ],
+              [
+                34,
+                "base",
+                "purple"
+              ],
+              [
+                35,
+                "base",
+                "purple"
+              ],
+              [
+                36,
+                "base",
+                "purple"
+              ],
+              [
+                37,
+                "base",
+                "purple"
+              ],
+              [
+                38,
+                "base",
+                "purple"
+              ],
+              [
+                39,
+                "base",
+                "purple"
+              ],
+              [
+                40,
+                "base",
+                "purple"
+              ],
+              [
+                42,
+                "base",
+                "purple"
+              ],
+              [
+                43,
+                "base",
+                "purple"
+              ],
+              [
+                45,
+                "base",
+                "purple"
+              ],
+              [
+                46,
+                "base",
+                "purple"
+              ],
+              [
+                47,
+                "base",
+                "purple"
+              ],
+              [
+                48,
+                "base",
+                "purple"
+              ],
+              [
+                49,
+                "base",
+                "purple"
+              ],
+              [
+                50,
+                "base",
+                "purple"
+              ],
+              [
+                52,
+                "base",
+                "purple"
+              ],
+              [
+                53,
+                "base",
+                "purple"
+              ],
+              [
+                55,
+                "base",
+                "purple"
+              ],
+              [
+                56,
+                "base",
+                "purple"
+              ],
+              [
+                57,
+                "base",
+                "purple"
+              ],
+              [
+                58,
+                "base",
+                "purple"
+              ],
+              [
+                59,
+                "base",
+                "purple"
+              ],
+              [
+                60,
+                "base",
+                "purple"
+              ],
+              [
+                62,
+                "base",
+                "purple"
+              ],
+              [
+                63,
+                "base",
+                "purple"
+              ],
+              [
+                64,
+                "base",
+                "purple"
+              ],
+              [
+                65,
+                "base",
+                "purple"
+              ],
+              [
+                67,
+                "base",
+                "purple"
+              ],
+              [
+                68,
+                "base",
+                "purple"
+              ],
+              [
+                69,
+                "base",
+                "purple"
+              ],
+              [
+                71,
+                "base",
+                "purple"
+              ],
+              [
+                72,
+                "base",
+                "purple"
+              ],
+              [
+                73,
+                "base",
+                "purple"
+              ],
+              [
+                74,
+                "base",
+                "purple"
+              ],
+              [
+                75,
+                "base",
+                "purple"
+              ],
+              [
+                76,
+                "base",
+                "purple"
+              ],
+              [
+                78,
+                "base",
+                "purple"
+              ],
+              [
+                79,
+                "base",
+                "purple"
+              ],
+              [
+                80,
+                "base",
+                "purple"
+              ],
+              [
+                81,
+                "base",
+                "purple"
+              ],
+              [
+                83,
+                "base",
+                "purple"
+              ],
+              [
+                84,
+                "base",
+                "purple"
+              ],
+              [
+                85,
+                "base",
+                "purple"
+              ],
+              [
+                86,
+                "base",
+                "purple"
+              ],
+              [
+                87,
+                "base",
+                "purple"
+              ],
+              [
+                88,
+                "base",
+                "purple"
+              ],
+              [
+                89,
+                "base",
+                "purple"
+              ],
+              [
+                91,
+                "base",
+                "purple"
+              ],
+              [
+                92,
+                "base",
+                "purple"
+              ],
+              [
+                93,
+                "base",
+                "purple"
+              ],
+              [
+                95,
+                "base",
+                "red"
+              ],
+              [
+                96,
+                "base",
+                "red"
+              ],
+              [
+                98,
+                "base",
+                "red"
+              ],
+              [
+                100,
+                "base",
+                "red"
+              ],
+              [
+                102,
+                "base",
+                "red"
+              ],
+              [
+                104,
+                "base",
+                "red"
+              ],
+              [
+                106,
+                "base",
+                "red"
+              ],
+              [
+                108,
+                "base",
+                "red"
+              ],
+              [
+                110,
+                "base",
+                "red"
+              ],
+              [
+                112,
+                "base",
+                "red"
+              ],
+              [
+                114,
+                "base",
+                "red"
+              ],
+              [
+                116,
+                "base",
+                "red"
+              ],
+              [
+                117,
+                "base",
+                "red"
+              ],
+              [
+                119,
+                "base",
+                "purple"
+              ]
+            ]
+          },
+          "drillable": false
         }
       ]
     },
@@ -55,6 +550,17 @@
           "sky",
           "sky"
         ],
+        "nur": {
+          "kind": "rule_table",
+          "options": {
+            "cols": "4",
+            "colors": "sky,sky,sky",
+            "label": "أمثلة النون الساكنة والتنوين مع حروف الإظهار",
+            "inkmarks": "red",
+            "plainletters": "ink@2,4",
+            "recolour": "green:ink"
+          }
+        },
         "label": "أمثلة النون الساكنة والتنوين مع حروف الإظهار"
       },
       "items": [
@@ -68,7 +574,24 @@
               "text": "ء",
               "role": "target"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r02-i1",
+            "section": 2,
+            "type": "C",
+            "item": 1,
+            "row": 2,
+            "script": "uthmani",
+            "text": "ء",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -77,34 +600,152 @@
           "searchText": "من ءامن - مثلا أفلا",
           "segments": [
             {
-              "text": "مَ",
-              "role": "base"
-            },
-            {
-              "text": "نۡ ءَ",
-              "role": "target"
-            },
-            {
-              "text": "امَنَ",
-              "role": "base"
-            },
-            {
-              "text": " - ",
-              "role": "separator"
-            },
-            {
-              "text": "مَثَلً",
-              "role": "base"
-            },
-            {
-              "text": "ا أَ",
-              "role": "target"
-            },
-            {
-              "text": "فَلَا",
+              "text": "مَنۡ ءَامَنَ - مَثَلًا أَفَلَا",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r02-i2",
+            "section": 2,
+            "type": "A",
+            "item": 2,
+            "row": 2,
+            "script": "uthmani",
+            "text": "مَنۡ ءَامَنَ - مَثَلًا أَفَلَا",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "ink"
+              ],
+              [
+                8,
+                "base",
+                "ink"
+              ],
+              [
+                9,
+                "mark",
+                "red"
+              ],
+              [
+                10,
+                "base",
+                "ink"
+              ],
+              [
+                11,
+                "mark",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "ink"
+              ],
+              [
+                15,
+                "base",
+                "ink"
+              ],
+              [
+                16,
+                "mark",
+                "red"
+              ],
+              [
+                17,
+                "base",
+                "ink"
+              ],
+              [
+                18,
+                "mark",
+                "red"
+              ],
+              [
+                19,
+                "base",
+                "ink"
+              ],
+              [
+                20,
+                "mark",
+                "red"
+              ],
+              [
+                21,
+                "base",
+                "ink"
+              ],
+              [
+                23,
+                "base",
+                "ink"
+              ],
+              [
+                24,
+                "mark",
+                "red"
+              ],
+              [
+                25,
+                "base",
+                "ink"
+              ],
+              [
+                26,
+                "mark",
+                "red"
+              ],
+              [
+                27,
+                "base",
+                "ink"
+              ],
+              [
+                28,
+                "mark",
+                "red"
+              ],
+              [
+                29,
+                "base",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -113,10 +754,34 @@
           "searchText": "ه",
           "segments": [
             {
-              "text": "هـ",
+              "text": "ه",
               "role": "target"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r02-i3",
+            "section": 2,
+            "type": "C",
+            "item": 3,
+            "row": 2,
+            "script": "uthmani",
+            "text": "ه",
+            "forms": [
+              {
+                "start": 0,
+                "end": 1,
+                "form": "initial"
+              }
+            ],
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -125,34 +790,127 @@
           "searchText": "ينهون - يوم هو",
           "segments": [
             {
-              "text": "يَ",
-              "role": "base"
-            },
-            {
-              "text": "نۡهَ",
-              "role": "target"
-            },
-            {
-              "text": "وۡنَ",
-              "role": "base"
-            },
-            {
-              "text": " - ",
-              "role": "separator"
-            },
-            {
-              "text": "يَوۡ",
-              "role": "base"
-            },
-            {
-              "text": "مٍ هُ",
-              "role": "target"
-            },
-            {
-              "text": "وَ",
+              "text": "يَنۡهَوۡنَ - يَوۡمٍ هُوَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r02-i4",
+            "section": 2,
+            "type": "A",
+            "item": 4,
+            "row": 2,
+            "script": "uthmani",
+            "text": "يَنۡهَوۡنَ - يَوۡمٍ هُوَ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                8,
+                "base",
+                "ink"
+              ],
+              [
+                9,
+                "mark",
+                "red"
+              ],
+              [
+                11,
+                "base",
+                "ink"
+              ],
+              [
+                13,
+                "base",
+                "ink"
+              ],
+              [
+                14,
+                "mark",
+                "red"
+              ],
+              [
+                15,
+                "base",
+                "ink"
+              ],
+              [
+                16,
+                "mark",
+                "red"
+              ],
+              [
+                17,
+                "base",
+                "ink"
+              ],
+              [
+                18,
+                "mark",
+                "red"
+              ],
+              [
+                20,
+                "base",
+                "ink"
+              ],
+              [
+                21,
+                "mark",
+                "red"
+              ],
+              [
+                22,
+                "base",
+                "ink"
+              ],
+              [
+                23,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -164,7 +922,24 @@
               "text": "ع",
               "role": "target"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r03-i1",
+            "section": 2,
+            "type": "C",
+            "item": 1,
+            "row": 3,
+            "script": "uthmani",
+            "text": "ع",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -173,34 +948,132 @@
           "searchText": "ينعق - يوم عصيبࣱ",
           "segments": [
             {
-              "text": "يَ",
-              "role": "base"
-            },
-            {
-              "text": "نۡعِ",
-              "role": "target"
-            },
-            {
-              "text": "قُ",
-              "role": "base"
-            },
-            {
-              "text": " - ",
-              "role": "separator"
-            },
-            {
-              "text": "يَوۡ",
-              "role": "base"
-            },
-            {
-              "text": "مٌ عَ",
-              "role": "target"
-            },
-            {
-              "text": "صِيبࣱ",
+              "text": "يَنۡعِقُ - يَوۡمٌ عَصِيبࣱ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r03-i2",
+            "section": 2,
+            "type": "A",
+            "item": 2,
+            "row": 3,
+            "script": "uthmani",
+            "text": "يَنۡعِقُ - يَوۡمٌ عَصِيبࣱ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "ink"
+              ],
+              [
+                11,
+                "base",
+                "ink"
+              ],
+              [
+                12,
+                "mark",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "ink"
+              ],
+              [
+                14,
+                "mark",
+                "red"
+              ],
+              [
+                15,
+                "base",
+                "ink"
+              ],
+              [
+                16,
+                "mark",
+                "red"
+              ],
+              [
+                18,
+                "base",
+                "ink"
+              ],
+              [
+                19,
+                "mark",
+                "red"
+              ],
+              [
+                20,
+                "base",
+                "ink"
+              ],
+              [
+                21,
+                "mark",
+                "red"
+              ],
+              [
+                22,
+                "base",
+                "ink"
+              ],
+              [
+                23,
+                "base",
+                "ink"
+              ],
+              [
+                24,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -212,7 +1085,24 @@
               "text": "ح",
               "role": "target"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r03-i3",
+            "section": 2,
+            "type": "C",
+            "item": 3,
+            "row": 3,
+            "script": "uthmani",
+            "text": "ح",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -221,34 +1111,192 @@
           "searchText": "ومن حولها - ملق حسابيه",
           "segments": [
             {
-              "text": "وَمَ",
-              "role": "base"
-            },
-            {
-              "text": "نۡ حَ",
-              "role": "target"
-            },
-            {
-              "text": "وۡلَهَا",
-              "role": "base"
-            },
-            {
-              "text": " - ",
-              "role": "separator"
-            },
-            {
-              "text": "مُلَٰ",
-              "role": "base"
-            },
-            {
-              "text": "قٍ حِ",
-              "role": "target"
-            },
-            {
-              "text": "سَابِيَهۡ",
+              "text": "وَمَنۡ حَوۡلَهَا - مُلَٰقٍ حِسَابِيَهۡ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r03-i4",
+            "section": 2,
+            "type": "A",
+            "item": 4,
+            "row": 3,
+            "script": "uthmani",
+            "text": "وَمَنۡ حَوۡلَهَا - مُلَٰقٍ حِسَابِيَهۡ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "ink"
+              ],
+              [
+                8,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "ink"
+              ],
+              [
+                10,
+                "mark",
+                "red"
+              ],
+              [
+                11,
+                "base",
+                "ink"
+              ],
+              [
+                12,
+                "mark",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "ink"
+              ],
+              [
+                14,
+                "mark",
+                "red"
+              ],
+              [
+                15,
+                "base",
+                "ink"
+              ],
+              [
+                17,
+                "base",
+                "ink"
+              ],
+              [
+                19,
+                "base",
+                "ink"
+              ],
+              [
+                20,
+                "mark",
+                "red"
+              ],
+              [
+                21,
+                "base",
+                "ink"
+              ],
+              [
+                22,
+                "mark",
+                "red"
+              ],
+              [
+                23,
+                "mark",
+                "red"
+              ],
+              [
+                24,
+                "base",
+                "ink"
+              ],
+              [
+                25,
+                "mark",
+                "red"
+              ],
+              [
+                27,
+                "base",
+                "ink"
+              ],
+              [
+                28,
+                "mark",
+                "red"
+              ],
+              [
+                29,
+                "base",
+                "ink"
+              ],
+              [
+                30,
+                "mark",
+                "red"
+              ],
+              [
+                31,
+                "base",
+                "ink"
+              ],
+              [
+                32,
+                "base",
+                "ink"
+              ],
+              [
+                33,
+                "mark",
+                "red"
+              ],
+              [
+                34,
+                "base",
+                "ink"
+              ],
+              [
+                35,
+                "mark",
+                "red"
+              ],
+              [
+                36,
+                "base",
+                "ink"
+              ],
+              [
+                37,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -260,7 +1308,24 @@
               "text": "غ",
               "role": "target"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r04-i1",
+            "section": 2,
+            "type": "C",
+            "item": 1,
+            "row": 4,
+            "script": "uthmani",
+            "text": "غ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -269,34 +1334,177 @@
           "searchText": "من غسلينࣲ - ميثقا غليظࣰا",
           "segments": [
             {
-              "text": "مِ",
-              "role": "base"
-            },
-            {
-              "text": "نۡ غِ",
-              "role": "target"
-            },
-            {
-              "text": "سۡلِينࣲ",
-              "role": "base"
-            },
-            {
-              "text": " - ",
-              "role": "separator"
-            },
-            {
-              "text": "مِيثَٰ",
-              "role": "base"
-            },
-            {
-              "text": "قًا غَ",
-              "role": "target"
-            },
-            {
-              "text": "لِيظࣰا",
+              "text": "مِنۡ غِسۡلِينࣲ - مِيثَٰقًا غَلِيظࣰا",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r04-i2",
+            "section": 2,
+            "type": "A",
+            "item": 2,
+            "row": 4,
+            "script": "uthmani",
+            "text": "مِنۡ غِسۡلِينࣲ - مِيثَٰقًا غَلِيظࣰا",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "ink"
+              ],
+              [
+                8,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "ink"
+              ],
+              [
+                10,
+                "mark",
+                "red"
+              ],
+              [
+                11,
+                "base",
+                "ink"
+              ],
+              [
+                12,
+                "base",
+                "ink"
+              ],
+              [
+                13,
+                "mark",
+                "red"
+              ],
+              [
+                15,
+                "base",
+                "ink"
+              ],
+              [
+                17,
+                "base",
+                "ink"
+              ],
+              [
+                18,
+                "mark",
+                "red"
+              ],
+              [
+                19,
+                "base",
+                "ink"
+              ],
+              [
+                20,
+                "base",
+                "ink"
+              ],
+              [
+                21,
+                "mark",
+                "red"
+              ],
+              [
+                22,
+                "mark",
+                "red"
+              ],
+              [
+                23,
+                "base",
+                "ink"
+              ],
+              [
+                24,
+                "mark",
+                "red"
+              ],
+              [
+                25,
+                "base",
+                "ink"
+              ],
+              [
+                27,
+                "base",
+                "ink"
+              ],
+              [
+                28,
+                "mark",
+                "red"
+              ],
+              [
+                29,
+                "base",
+                "ink"
+              ],
+              [
+                30,
+                "mark",
+                "red"
+              ],
+              [
+                31,
+                "base",
+                "ink"
+              ],
+              [
+                32,
+                "base",
+                "ink"
+              ],
+              [
+                33,
+                "mark",
+                "red"
+              ],
+              [
+                34,
+                "base",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -308,7 +1516,24 @@
               "text": "خ",
               "role": "target"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r04-i3",
+            "section": 2,
+            "type": "C",
+            "item": 3,
+            "row": 4,
+            "script": "uthmani",
+            "text": "خ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -317,71 +1542,763 @@
           "searchText": "ومن خفت - مؤمن خيرࣱ",
           "segments": [
             {
-              "text": "وَمَ",
-              "role": "base"
-            },
-            {
-              "text": "نۡ خَ",
-              "role": "target"
-            },
-            {
-              "text": "فَّتۡ",
-              "role": "base"
-            },
-            {
-              "text": " - ",
-              "role": "separator"
-            },
-            {
-              "text": "مُؤۡمِ",
-              "role": "base"
-            },
-            {
-              "text": "نٌ خَ",
-              "role": "target"
-            },
-            {
-              "text": "يۡرࣱ",
+              "text": "وَمَنۡ خَفَّتۡ - مُؤۡمِنٌ خَيۡرࣱ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r04-i4",
+            "section": 2,
+            "type": "A",
+            "item": 4,
+            "row": 4,
+            "script": "uthmani",
+            "text": "وَمَنۡ خَفَّتۡ - مُؤۡمِنٌ خَيۡرࣱ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "ink"
+              ],
+              [
+                8,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "ink"
+              ],
+              [
+                10,
+                "mark",
+                "red"
+              ],
+              [
+                11,
+                "mark",
+                "red"
+              ],
+              [
+                12,
+                "base",
+                "ink"
+              ],
+              [
+                13,
+                "mark",
+                "red"
+              ],
+              [
+                15,
+                "base",
+                "ink"
+              ],
+              [
+                17,
+                "base",
+                "ink"
+              ],
+              [
+                18,
+                "mark",
+                "red"
+              ],
+              [
+                19,
+                "base",
+                "ink"
+              ],
+              [
+                20,
+                "mark",
+                "red"
+              ],
+              [
+                21,
+                "base",
+                "ink"
+              ],
+              [
+                22,
+                "mark",
+                "red"
+              ],
+              [
+                23,
+                "base",
+                "ink"
+              ],
+              [
+                24,
+                "mark",
+                "red"
+              ],
+              [
+                26,
+                "base",
+                "ink"
+              ],
+              [
+                27,
+                "mark",
+                "red"
+              ],
+              [
+                28,
+                "base",
+                "ink"
+              ],
+              [
+                29,
+                "mark",
+                "red"
+              ],
+              [
+                30,
+                "base",
+                "ink"
+              ],
+              [
+                31,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         }
       ]
     },
     {
       "kind": "rule_definition",
       "config": {
-        "columns": 1
+        "columns": 1,
+        "rowColors": [
+          "gray"
+        ],
+        "nur": {
+          "kind": "rule_definition",
+          "options": {
+            "cols": "1",
+            "drill": "no",
+            "ink": "purple"
+          }
+        }
       },
       "items": [
         {
           "cardType": "normal",
-          "script": "uthmani",
+          "script": "naskh",
           "rowBand": 0,
-          "drillable": false,
-          "searchText": "٢ الإدغام بغنه: هو ادخال النون الساكنة والتنوين فى حروف الإدغام بحيث يصيران حرفا واحدا وحروف الإدغام بغنه (م ن و ي) ومن الأمثلة:",
+          "searchText": "الإدغام بغنه: هو ادخال النون الساكنة والتنوين فى حروف الإدغام بحيث يصيران حرفا واحدا وحروف الإدغام بغنه (م ن و ي) ومن الأمثلة:",
           "segments": [
             {
-              "text": "٢ـ الإدغام بغنه:",
+              "text": "الإدغام بغنه: ",
               "role": "target"
             },
             {
-              "text": " هو ادخال النون الساكنة والتنوين فى حروف الإدغام بحيث يصيران حرفًا واحدًا وحروف الإدغام بغنه ",
-              "role": "base"
+              "text": "هو ادخال النون الساكنة والتنوين فى حروف الإدغام بحيث يصيران حرفًا واحدًا وحروف الإدغام بغنه ",
+              "role": "secondary"
             },
             {
-              "text": "(م ـ ن ـ و ـ ي)",
+              "text": "(م ـ ن ـ و ـ ي) ",
               "role": "target"
-            },
-            {
-              "text": " ",
-              "role": "base"
             },
             {
               "text": "ومن الأمثلة:",
-              "role": "rule"
+              "role": "secondary"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r05-i1",
+            "section": 3,
+            "type": "D",
+            "item": 1,
+            "row": 5,
+            "script": "imlaei",
+            "text": "الإدغام بغنه: هو ادخال النون الساكنة والتنوين فى حروف الإدغام بحيث يصيران حرفًا واحدًا وحروف الإدغام بغنه (م ـ ن ـ و ـ ي) ومن الأمثلة:",
+            "number": "٢",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "base",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "base",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "base",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "red"
+              ],
+              [
+                8,
+                "base",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "red"
+              ],
+              [
+                10,
+                "base",
+                "red"
+              ],
+              [
+                11,
+                "base",
+                "red"
+              ],
+              [
+                12,
+                "base",
+                "red"
+              ],
+              [
+                14,
+                "base",
+                "purple"
+              ],
+              [
+                15,
+                "base",
+                "purple"
+              ],
+              [
+                17,
+                "base",
+                "purple"
+              ],
+              [
+                18,
+                "base",
+                "purple"
+              ],
+              [
+                19,
+                "base",
+                "purple"
+              ],
+              [
+                20,
+                "base",
+                "purple"
+              ],
+              [
+                21,
+                "base",
+                "purple"
+              ],
+              [
+                23,
+                "base",
+                "purple"
+              ],
+              [
+                24,
+                "base",
+                "purple"
+              ],
+              [
+                25,
+                "base",
+                "purple"
+              ],
+              [
+                26,
+                "base",
+                "purple"
+              ],
+              [
+                27,
+                "base",
+                "purple"
+              ],
+              [
+                29,
+                "base",
+                "purple"
+              ],
+              [
+                30,
+                "base",
+                "purple"
+              ],
+              [
+                31,
+                "base",
+                "purple"
+              ],
+              [
+                32,
+                "base",
+                "purple"
+              ],
+              [
+                33,
+                "base",
+                "purple"
+              ],
+              [
+                34,
+                "base",
+                "purple"
+              ],
+              [
+                35,
+                "base",
+                "purple"
+              ],
+              [
+                37,
+                "base",
+                "purple"
+              ],
+              [
+                38,
+                "base",
+                "purple"
+              ],
+              [
+                39,
+                "base",
+                "purple"
+              ],
+              [
+                40,
+                "base",
+                "purple"
+              ],
+              [
+                41,
+                "base",
+                "purple"
+              ],
+              [
+                42,
+                "base",
+                "purple"
+              ],
+              [
+                43,
+                "base",
+                "purple"
+              ],
+              [
+                44,
+                "base",
+                "purple"
+              ],
+              [
+                46,
+                "base",
+                "purple"
+              ],
+              [
+                47,
+                "base",
+                "purple"
+              ],
+              [
+                49,
+                "base",
+                "purple"
+              ],
+              [
+                50,
+                "base",
+                "purple"
+              ],
+              [
+                51,
+                "base",
+                "purple"
+              ],
+              [
+                52,
+                "base",
+                "purple"
+              ],
+              [
+                54,
+                "base",
+                "purple"
+              ],
+              [
+                55,
+                "base",
+                "purple"
+              ],
+              [
+                56,
+                "base",
+                "purple"
+              ],
+              [
+                57,
+                "base",
+                "purple"
+              ],
+              [
+                58,
+                "base",
+                "purple"
+              ],
+              [
+                59,
+                "base",
+                "purple"
+              ],
+              [
+                60,
+                "base",
+                "purple"
+              ],
+              [
+                62,
+                "base",
+                "purple"
+              ],
+              [
+                63,
+                "base",
+                "purple"
+              ],
+              [
+                64,
+                "base",
+                "purple"
+              ],
+              [
+                65,
+                "base",
+                "purple"
+              ],
+              [
+                67,
+                "base",
+                "purple"
+              ],
+              [
+                68,
+                "base",
+                "purple"
+              ],
+              [
+                69,
+                "base",
+                "purple"
+              ],
+              [
+                70,
+                "base",
+                "purple"
+              ],
+              [
+                71,
+                "base",
+                "purple"
+              ],
+              [
+                72,
+                "base",
+                "purple"
+              ],
+              [
+                74,
+                "base",
+                "purple"
+              ],
+              [
+                75,
+                "base",
+                "purple"
+              ],
+              [
+                76,
+                "base",
+                "purple"
+              ],
+              [
+                77,
+                "mark",
+                "purple"
+              ],
+              [
+                78,
+                "base",
+                "purple"
+              ],
+              [
+                80,
+                "base",
+                "purple"
+              ],
+              [
+                81,
+                "base",
+                "purple"
+              ],
+              [
+                82,
+                "base",
+                "purple"
+              ],
+              [
+                83,
+                "base",
+                "purple"
+              ],
+              [
+                84,
+                "mark",
+                "purple"
+              ],
+              [
+                85,
+                "base",
+                "purple"
+              ],
+              [
+                87,
+                "base",
+                "purple"
+              ],
+              [
+                88,
+                "base",
+                "purple"
+              ],
+              [
+                89,
+                "base",
+                "purple"
+              ],
+              [
+                90,
+                "base",
+                "purple"
+              ],
+              [
+                91,
+                "base",
+                "purple"
+              ],
+              [
+                93,
+                "base",
+                "purple"
+              ],
+              [
+                94,
+                "base",
+                "purple"
+              ],
+              [
+                95,
+                "base",
+                "purple"
+              ],
+              [
+                96,
+                "base",
+                "purple"
+              ],
+              [
+                97,
+                "base",
+                "purple"
+              ],
+              [
+                98,
+                "base",
+                "purple"
+              ],
+              [
+                99,
+                "base",
+                "purple"
+              ],
+              [
+                101,
+                "base",
+                "purple"
+              ],
+              [
+                102,
+                "base",
+                "purple"
+              ],
+              [
+                103,
+                "base",
+                "purple"
+              ],
+              [
+                104,
+                "base",
+                "purple"
+              ],
+              [
+                106,
+                "base",
+                "red"
+              ],
+              [
+                107,
+                "base",
+                "red"
+              ],
+              [
+                109,
+                "base",
+                "red"
+              ],
+              [
+                111,
+                "base",
+                "red"
+              ],
+              [
+                113,
+                "base",
+                "red"
+              ],
+              [
+                115,
+                "base",
+                "red"
+              ],
+              [
+                117,
+                "base",
+                "red"
+              ],
+              [
+                119,
+                "base",
+                "red"
+              ],
+              [
+                120,
+                "base",
+                "red"
+              ],
+              [
+                122,
+                "base",
+                "green"
+              ],
+              [
+                123,
+                "base",
+                "green"
+              ],
+              [
+                124,
+                "base",
+                "green"
+              ],
+              [
+                126,
+                "base",
+                "green"
+              ],
+              [
+                127,
+                "base",
+                "green"
+              ],
+              [
+                128,
+                "base",
+                "green"
+              ],
+              [
+                129,
+                "base",
+                "green"
+              ],
+              [
+                130,
+                "base",
+                "green"
+              ],
+              [
+                131,
+                "base",
+                "green"
+              ],
+              [
+                132,
+                "base",
+                "green"
+              ],
+              [
+                133,
+                "base",
+                "green"
+              ]
+            ]
+          },
+          "drillable": false
         }
       ]
     },
@@ -394,7 +2311,16 @@
           "pink",
           "pink",
           "pink"
-        ]
+        ],
+        "nur": {
+          "kind": "rule_table",
+          "options": {
+            "cols": "4",
+            "colors": "pink,pink,pink,pink",
+            "inkmarks": "red",
+            "plainletters": "ink@2,3,4"
+          }
+        }
       },
       "items": [
         {
@@ -407,7 +2333,24 @@
               "text": "م",
               "role": "secondary"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r06-i1",
+            "section": 4,
+            "type": "C",
+            "item": 1,
+            "row": 6,
+            "script": "uthmani",
+            "text": "م",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "purple"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -416,18 +2359,91 @@
           "searchText": "ومن معه",
           "segments": [
             {
-              "text": "وَمَن ",
+              "text": "وَمَن مَّعَهُ",
               "role": "base"
             },
             {
-              "text": "مَّ",
+              "text": "ۥ",
               "role": "target"
-            },
-            {
-              "text": "عَهُۥ",
-              "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r06-i2",
+            "section": 4,
+            "type": "A",
+            "item": 2,
+            "row": 6,
+            "script": "uthmani",
+            "text": "وَمَن مَّعَهُۥ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                8,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "ink"
+              ],
+              [
+                10,
+                "mark",
+                "red"
+              ],
+              [
+                11,
+                "base",
+                "ink"
+              ],
+              [
+                12,
+                "mark",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -436,18 +2452,107 @@
           "searchText": "مالࣰا ممدودࣰا",
           "segments": [
             {
-              "text": "مَالࣰا ",
-              "role": "base"
-            },
-            {
-              "text": "مَّ",
-              "role": "target"
-            },
-            {
-              "text": "مۡدُودࣰا",
+              "text": "مَالࣰا مَّمۡدُودࣰا",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r06-i3",
+            "section": 4,
+            "type": "A",
+            "item": 3,
+            "row": 6,
+            "script": "uthmani",
+            "text": "مَالࣰا مَّمۡدُودࣰا",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "base",
+                "ink"
+              ],
+              [
+                4,
+                "mark",
+                "red"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "base",
+                "ink"
+              ],
+              [
+                8,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "mark",
+                "red"
+              ],
+              [
+                10,
+                "base",
+                "ink"
+              ],
+              [
+                11,
+                "mark",
+                "red"
+              ],
+              [
+                12,
+                "base",
+                "ink"
+              ],
+              [
+                13,
+                "mark",
+                "red"
+              ],
+              [
+                14,
+                "base",
+                "ink"
+              ],
+              [
+                15,
+                "base",
+                "ink"
+              ],
+              [
+                16,
+                "mark",
+                "red"
+              ],
+              [
+                17,
+                "base",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -456,18 +2561,117 @@
           "searchText": "مباركࣱ مصدق",
           "segments": [
             {
-              "text": "مُبَارَكࣱ ",
-              "role": "base"
-            },
-            {
-              "text": "مُّ",
-              "role": "target"
-            },
-            {
-              "text": "صَدِّقٌ",
+              "text": "مُبَارَكࣱ مُّصَدِّقٌ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r06-i4",
+            "section": 4,
+            "type": "A",
+            "item": 4,
+            "row": 6,
+            "script": "uthmani",
+            "text": "مُبَارَكࣱ مُّصَدِّقٌ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "ink"
+              ],
+              [
+                8,
+                "mark",
+                "red"
+              ],
+              [
+                10,
+                "base",
+                "ink"
+              ],
+              [
+                11,
+                "mark",
+                "red"
+              ],
+              [
+                12,
+                "mark",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "ink"
+              ],
+              [
+                14,
+                "mark",
+                "red"
+              ],
+              [
+                15,
+                "base",
+                "ink"
+              ],
+              [
+                16,
+                "mark",
+                "red"
+              ],
+              [
+                17,
+                "mark",
+                "red"
+              ],
+              [
+                18,
+                "base",
+                "ink"
+              ],
+              [
+                19,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -479,7 +2683,24 @@
               "text": "ن",
               "role": "secondary"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r07-i1",
+            "section": 4,
+            "type": "C",
+            "item": 1,
+            "row": 7,
+            "script": "uthmani",
+            "text": "ن",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "purple"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -488,18 +2709,77 @@
           "searchText": "من نشآء",
           "segments": [
             {
-              "text": "مَن ",
-              "role": "base"
-            },
-            {
-              "text": "نَّ",
-              "role": "target"
-            },
-            {
-              "text": "شَآءُ",
+              "text": "مَن نَّشَآءُ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r07-i2",
+            "section": 4,
+            "type": "A",
+            "item": 2,
+            "row": 7,
+            "script": "uthmani",
+            "text": "مَن نَّشَآءُ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "ink"
+              ],
+              [
+                8,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "ink"
+              ],
+              [
+                10,
+                "base",
+                "ink"
+              ],
+              [
+                11,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -508,38 +2788,216 @@
           "searchText": "يومئذࣲ ناضرة",
           "segments": [
             {
-              "text": "يَوۡمَئِذࣲ ",
-              "role": "base"
-            },
-            {
-              "text": "نَّ",
-              "role": "target"
-            },
-            {
-              "text": "اضِرَةٌ",
+              "text": "يَوۡمَئِذࣲ نَّاضِرَةٌ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r07-i3",
+            "section": 4,
+            "type": "A",
+            "item": 3,
+            "row": 7,
+            "script": "uthmani",
+            "text": "يَوۡمَئِذࣲ نَّاضِرَةٌ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                8,
+                "base",
+                "ink"
+              ],
+              [
+                9,
+                "mark",
+                "red"
+              ],
+              [
+                11,
+                "base",
+                "ink"
+              ],
+              [
+                12,
+                "mark",
+                "red"
+              ],
+              [
+                13,
+                "mark",
+                "red"
+              ],
+              [
+                14,
+                "base",
+                "ink"
+              ],
+              [
+                15,
+                "base",
+                "ink"
+              ],
+              [
+                16,
+                "mark",
+                "red"
+              ],
+              [
+                17,
+                "base",
+                "ink"
+              ],
+              [
+                18,
+                "mark",
+                "red"
+              ],
+              [
+                19,
+                "base",
+                "ink"
+              ],
+              [
+                20,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
           "script": "uthmani",
           "rowBand": 1,
-          "searchText": "خيرࣱ نزلࣰا",
+          "searchText": "خيرࣱ نزلا",
           "segments": [
             {
-              "text": "خَيۡرࣱ ",
-              "role": "base"
-            },
-            {
-              "text": "نُّ",
-              "role": "target"
-            },
-            {
-              "text": "زُلࣰا",
+              "text": "خَيۡرࣱ نُّزُلًا",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r07-i4",
+            "section": 4,
+            "type": "A",
+            "item": 4,
+            "row": 7,
+            "script": "uthmani",
+            "text": "خَيۡرࣱ نُّزُلًا",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "ink"
+              ],
+              [
+                8,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "mark",
+                "red"
+              ],
+              [
+                10,
+                "base",
+                "ink"
+              ],
+              [
+                11,
+                "mark",
+                "red"
+              ],
+              [
+                12,
+                "base",
+                "ink"
+              ],
+              [
+                13,
+                "mark",
+                "red"
+              ],
+              [
+                14,
+                "base",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -551,7 +3009,24 @@
               "text": "و",
               "role": "secondary"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r08-i1",
+            "section": 4,
+            "type": "C",
+            "item": 1,
+            "row": 8,
+            "script": "uthmani",
+            "text": "و",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "purple"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -560,18 +3035,67 @@
           "searchText": "من وجد",
           "segments": [
             {
-              "text": "مَن ",
-              "role": "base"
-            },
-            {
-              "text": "وُ",
-              "role": "target"
-            },
-            {
-              "text": "جِدَ",
+              "text": "مَن وُجِدَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r08-i2",
+            "section": 4,
+            "type": "A",
+            "item": 2,
+            "row": 8,
+            "script": "uthmani",
+            "text": "مَن وُجِدَ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                8,
+                "base",
+                "ink"
+              ],
+              [
+                9,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -580,18 +3104,97 @@
           "searchText": "مالࣰا وولدا",
           "segments": [
             {
-              "text": "مَالࣰا ",
-              "role": "base"
-            },
-            {
-              "text": "وَ",
-              "role": "target"
-            },
-            {
-              "text": "وَلَدًا",
+              "text": "مَالࣰا وَوَلَدًا",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r08-i3",
+            "section": 4,
+            "type": "A",
+            "item": 3,
+            "row": 8,
+            "script": "uthmani",
+            "text": "مَالࣰا وَوَلَدًا",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "base",
+                "ink"
+              ],
+              [
+                4,
+                "mark",
+                "red"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "base",
+                "ink"
+              ],
+              [
+                8,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "ink"
+              ],
+              [
+                10,
+                "mark",
+                "red"
+              ],
+              [
+                11,
+                "base",
+                "ink"
+              ],
+              [
+                12,
+                "mark",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "ink"
+              ],
+              [
+                14,
+                "mark",
+                "red"
+              ],
+              [
+                15,
+                "base",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -600,18 +3203,107 @@
           "searchText": "مالࣱ ولا بنون",
           "segments": [
             {
-              "text": "مَالࣱ ",
-              "role": "base"
-            },
-            {
-              "text": "وَ",
-              "role": "target"
-            },
-            {
-              "text": "لَا بَنُونَ",
+              "text": "مَالࣱ وَلَا بَنُونَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r08-i4",
+            "section": 4,
+            "type": "A",
+            "item": 4,
+            "row": 8,
+            "script": "uthmani",
+            "text": "مَالࣱ وَلَا بَنُونَ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "base",
+                "ink"
+              ],
+              [
+                4,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                8,
+                "base",
+                "ink"
+              ],
+              [
+                9,
+                "mark",
+                "red"
+              ],
+              [
+                10,
+                "base",
+                "ink"
+              ],
+              [
+                12,
+                "base",
+                "ink"
+              ],
+              [
+                13,
+                "mark",
+                "red"
+              ],
+              [
+                14,
+                "base",
+                "ink"
+              ],
+              [
+                15,
+                "mark",
+                "red"
+              ],
+              [
+                16,
+                "base",
+                "ink"
+              ],
+              [
+                17,
+                "base",
+                "ink"
+              ],
+              [
+                18,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -623,7 +3315,24 @@
               "text": "ي",
               "role": "secondary"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r09-i1",
+            "section": 4,
+            "type": "C",
+            "item": 1,
+            "row": 9,
+            "script": "uthmani",
+            "text": "ي",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "purple"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -632,18 +3341,72 @@
           "searchText": "من يقول",
           "segments": [
             {
-              "text": "مَن ",
-              "role": "base"
-            },
-            {
-              "text": "يَ",
-              "role": "target"
-            },
-            {
-              "text": "قُولُ",
+              "text": "مَن يَقُولُ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r09-i2",
+            "section": 4,
+            "type": "A",
+            "item": 2,
+            "row": 9,
+            "script": "uthmani",
+            "text": "مَن يَقُولُ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                8,
+                "base",
+                "ink"
+              ],
+              [
+                9,
+                "base",
+                "ink"
+              ],
+              [
+                10,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -652,18 +3415,107 @@
           "searchText": "يومئذࣲ يود",
           "segments": [
             {
-              "text": "يَوۡمَئِذࣲ ",
-              "role": "base"
-            },
-            {
-              "text": "يَ",
-              "role": "target"
-            },
-            {
-              "text": "وَدُّ",
+              "text": "يَوۡمَئِذࣲ يَوَدُّ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r09-i3",
+            "section": 4,
+            "type": "A",
+            "item": 3,
+            "row": 9,
+            "script": "uthmani",
+            "text": "يَوۡمَئِذࣲ يَوَدُّ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                8,
+                "base",
+                "ink"
+              ],
+              [
+                9,
+                "mark",
+                "red"
+              ],
+              [
+                11,
+                "base",
+                "ink"
+              ],
+              [
+                12,
+                "mark",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "ink"
+              ],
+              [
+                14,
+                "mark",
+                "red"
+              ],
+              [
+                15,
+                "base",
+                "ink"
+              ],
+              [
+                16,
+                "mark",
+                "red"
+              ],
+              [
+                17,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -672,55 +3524,713 @@
           "searchText": "يومࣰا يجعل",
           "segments": [
             {
-              "text": "يَوۡمࣰا ",
-              "role": "base"
-            },
-            {
-              "text": "يَ",
-              "role": "target"
-            },
-            {
-              "text": "جۡعَلُ",
+              "text": "يَوۡمࣰا يَجۡعَلُ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r09-i4",
+            "section": 4,
+            "type": "A",
+            "item": 4,
+            "row": 9,
+            "script": "uthmani",
+            "text": "يَوۡمࣰا يَجۡعَلُ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "ink"
+              ],
+              [
+                8,
+                "base",
+                "ink"
+              ],
+              [
+                9,
+                "mark",
+                "red"
+              ],
+              [
+                10,
+                "base",
+                "ink"
+              ],
+              [
+                11,
+                "mark",
+                "red"
+              ],
+              [
+                12,
+                "base",
+                "ink"
+              ],
+              [
+                13,
+                "mark",
+                "red"
+              ],
+              [
+                14,
+                "base",
+                "ink"
+              ],
+              [
+                15,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         }
       ]
     },
     {
       "kind": "rule_definition",
       "config": {
-        "columns": 1
+        "columns": 1,
+        "rowColors": [
+          "gray"
+        ],
+        "nur": {
+          "kind": "rule_definition",
+          "options": {
+            "cols": "1",
+            "drill": "no",
+            "ink": "purple"
+          }
+        }
       },
       "items": [
         {
           "cardType": "normal",
-          "script": "uthmani",
+          "script": "naskh",
           "rowBand": 0,
-          "drillable": false,
-          "searchText": "٣ الإدغام بغير غنه: هو إدخال النون الساكنة والتنوين فى حرفى ( الراء واللام ) بحيث لا يبقى للنون الساكنة والتنوين أثر فى النطق ومن الأمثلة:",
+          "searchText": "الإدغام بغير غنه: هو إدخال النون الساكنة والتنوين فى حرفى ( الراء واللام ) بحيث لا يبقى للنون الساكنة والتنوين أثر فى النطق ومن الأمثلة:",
           "segments": [
             {
-              "text": "٣ـ الإدغام بغير غنه:",
+              "text": "الإدغام بغير غنه: ",
               "role": "target"
             },
             {
-              "text": " هو إدخال النون الساكنة والتنوين فى حرفى ",
-              "role": "base"
+              "text": "هو إدخال النون الساكنة والتنوين فى حرفى ",
+              "role": "secondary"
             },
             {
-              "text": "( الراء واللام )",
+              "text": "( الراء واللام ) ",
               "role": "target"
             },
             {
-              "text": " بحيث لا يبقى للنون الساكنة والتنوين أثر فى النطق ",
-              "role": "base"
-            },
-            {
-              "text": "ومن الأمثلة:",
-              "role": "rule"
+              "text": "بحيث لا يبقى للنون الساكنة والتنوين أثر فى النطق ومن الأمثلة:",
+              "role": "secondary"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r10-i1",
+            "section": 5,
+            "type": "D",
+            "item": 1,
+            "row": 10,
+            "script": "imlaei",
+            "text": "الإدغام بغير غنه: هو إدخال النون الساكنة والتنوين فى حرفى ( الراء واللام ) بحيث لا يبقى للنون الساكنة والتنوين أثر فى النطق ومن الأمثلة:",
+            "number": "٣",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "base",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "base",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "base",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "red"
+              ],
+              [
+                8,
+                "base",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "red"
+              ],
+              [
+                10,
+                "base",
+                "red"
+              ],
+              [
+                11,
+                "base",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "red"
+              ],
+              [
+                14,
+                "base",
+                "red"
+              ],
+              [
+                15,
+                "base",
+                "red"
+              ],
+              [
+                16,
+                "base",
+                "red"
+              ],
+              [
+                18,
+                "base",
+                "purple"
+              ],
+              [
+                19,
+                "base",
+                "purple"
+              ],
+              [
+                21,
+                "base",
+                "purple"
+              ],
+              [
+                22,
+                "base",
+                "purple"
+              ],
+              [
+                23,
+                "base",
+                "purple"
+              ],
+              [
+                24,
+                "base",
+                "purple"
+              ],
+              [
+                25,
+                "base",
+                "purple"
+              ],
+              [
+                27,
+                "base",
+                "purple"
+              ],
+              [
+                28,
+                "base",
+                "purple"
+              ],
+              [
+                29,
+                "base",
+                "purple"
+              ],
+              [
+                30,
+                "base",
+                "purple"
+              ],
+              [
+                31,
+                "base",
+                "purple"
+              ],
+              [
+                33,
+                "base",
+                "purple"
+              ],
+              [
+                34,
+                "base",
+                "purple"
+              ],
+              [
+                35,
+                "base",
+                "purple"
+              ],
+              [
+                36,
+                "base",
+                "purple"
+              ],
+              [
+                37,
+                "base",
+                "purple"
+              ],
+              [
+                38,
+                "base",
+                "purple"
+              ],
+              [
+                39,
+                "base",
+                "purple"
+              ],
+              [
+                41,
+                "base",
+                "purple"
+              ],
+              [
+                42,
+                "base",
+                "purple"
+              ],
+              [
+                43,
+                "base",
+                "purple"
+              ],
+              [
+                44,
+                "base",
+                "purple"
+              ],
+              [
+                45,
+                "base",
+                "purple"
+              ],
+              [
+                46,
+                "base",
+                "purple"
+              ],
+              [
+                47,
+                "base",
+                "purple"
+              ],
+              [
+                48,
+                "base",
+                "purple"
+              ],
+              [
+                50,
+                "base",
+                "purple"
+              ],
+              [
+                51,
+                "base",
+                "purple"
+              ],
+              [
+                53,
+                "base",
+                "purple"
+              ],
+              [
+                54,
+                "base",
+                "purple"
+              ],
+              [
+                55,
+                "base",
+                "purple"
+              ],
+              [
+                56,
+                "base",
+                "purple"
+              ],
+              [
+                58,
+                "base",
+                "red"
+              ],
+              [
+                60,
+                "base",
+                "red"
+              ],
+              [
+                61,
+                "base",
+                "red"
+              ],
+              [
+                62,
+                "base",
+                "red"
+              ],
+              [
+                63,
+                "base",
+                "red"
+              ],
+              [
+                64,
+                "base",
+                "red"
+              ],
+              [
+                66,
+                "base",
+                "red"
+              ],
+              [
+                67,
+                "base",
+                "red"
+              ],
+              [
+                68,
+                "base",
+                "red"
+              ],
+              [
+                69,
+                "base",
+                "red"
+              ],
+              [
+                70,
+                "base",
+                "red"
+              ],
+              [
+                71,
+                "base",
+                "red"
+              ],
+              [
+                73,
+                "base",
+                "red"
+              ],
+              [
+                75,
+                "base",
+                "purple"
+              ],
+              [
+                76,
+                "base",
+                "purple"
+              ],
+              [
+                77,
+                "base",
+                "purple"
+              ],
+              [
+                78,
+                "base",
+                "purple"
+              ],
+              [
+                80,
+                "base",
+                "purple"
+              ],
+              [
+                81,
+                "base",
+                "purple"
+              ],
+              [
+                83,
+                "base",
+                "purple"
+              ],
+              [
+                84,
+                "base",
+                "purple"
+              ],
+              [
+                85,
+                "base",
+                "purple"
+              ],
+              [
+                86,
+                "base",
+                "purple"
+              ],
+              [
+                88,
+                "base",
+                "purple"
+              ],
+              [
+                89,
+                "base",
+                "purple"
+              ],
+              [
+                90,
+                "base",
+                "purple"
+              ],
+              [
+                91,
+                "base",
+                "purple"
+              ],
+              [
+                92,
+                "base",
+                "purple"
+              ],
+              [
+                94,
+                "base",
+                "purple"
+              ],
+              [
+                95,
+                "base",
+                "purple"
+              ],
+              [
+                96,
+                "base",
+                "purple"
+              ],
+              [
+                97,
+                "base",
+                "purple"
+              ],
+              [
+                98,
+                "base",
+                "purple"
+              ],
+              [
+                99,
+                "base",
+                "purple"
+              ],
+              [
+                100,
+                "base",
+                "purple"
+              ],
+              [
+                102,
+                "base",
+                "purple"
+              ],
+              [
+                103,
+                "base",
+                "purple"
+              ],
+              [
+                104,
+                "base",
+                "purple"
+              ],
+              [
+                105,
+                "base",
+                "purple"
+              ],
+              [
+                106,
+                "base",
+                "purple"
+              ],
+              [
+                107,
+                "base",
+                "purple"
+              ],
+              [
+                108,
+                "base",
+                "purple"
+              ],
+              [
+                109,
+                "base",
+                "purple"
+              ],
+              [
+                111,
+                "base",
+                "purple"
+              ],
+              [
+                112,
+                "base",
+                "purple"
+              ],
+              [
+                113,
+                "base",
+                "purple"
+              ],
+              [
+                115,
+                "base",
+                "purple"
+              ],
+              [
+                116,
+                "base",
+                "purple"
+              ],
+              [
+                118,
+                "base",
+                "purple"
+              ],
+              [
+                119,
+                "base",
+                "purple"
+              ],
+              [
+                120,
+                "base",
+                "purple"
+              ],
+              [
+                121,
+                "base",
+                "purple"
+              ],
+              [
+                122,
+                "base",
+                "purple"
+              ],
+              [
+                124,
+                "base",
+                "green"
+              ],
+              [
+                125,
+                "base",
+                "green"
+              ],
+              [
+                126,
+                "base",
+                "green"
+              ],
+              [
+                128,
+                "base",
+                "green"
+              ],
+              [
+                129,
+                "base",
+                "green"
+              ],
+              [
+                130,
+                "base",
+                "green"
+              ],
+              [
+                131,
+                "base",
+                "green"
+              ],
+              [
+                132,
+                "base",
+                "green"
+              ],
+              [
+                133,
+                "base",
+                "green"
+              ],
+              [
+                134,
+                "base",
+                "green"
+              ],
+              [
+                135,
+                "base",
+                "green"
+              ]
+            ]
+          },
+          "drillable": false
         }
       ]
     },
@@ -731,7 +4241,16 @@
         "rowColors": [
           "lime",
           "lime"
-        ]
+        ],
+        "nur": {
+          "kind": "rule_table",
+          "options": {
+            "cols": "5",
+            "colors": "lime,lime",
+            "inkmarks": "red",
+            "plainletters": "ink@2,3,4,5"
+          }
+        }
       },
       "items": [
         {
@@ -744,7 +4263,44 @@
               "text": "الراء",
               "role": "target"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r11-i1",
+            "section": 6,
+            "type": "B1",
+            "item": 1,
+            "row": 11,
+            "script": "uthmani",
+            "text": "الراء",
+            "pill": "lime",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "base",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "base",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -753,18 +4309,72 @@
           "searchText": "من رحم",
           "segments": [
             {
-              "text": "مَن ",
-              "role": "base"
-            },
-            {
-              "text": "رَّ",
-              "role": "target"
-            },
-            {
-              "text": "حِمَ",
+              "text": "مَن رَّحِمَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r11-i2",
+            "section": 6,
+            "type": "A",
+            "item": 2,
+            "row": 11,
+            "script": "uthmani",
+            "text": "مَن رَّحِمَ",
+            "pill": "lime",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "ink"
+              ],
+              [
+                8,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "ink"
+              ],
+              [
+                10,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -773,18 +4383,117 @@
           "searchText": "خافضةࣱ رافعة",
           "segments": [
             {
-              "text": "خَافِضَةࣱ ",
-              "role": "base"
-            },
-            {
-              "text": "رَّ",
-              "role": "target"
-            },
-            {
-              "text": "افِعَةٌ",
+              "text": "خَافِضَةࣱ رَّافِعَةٌ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r11-i3",
+            "section": 6,
+            "type": "A",
+            "item": 3,
+            "row": 11,
+            "script": "uthmani",
+            "text": "خَافِضَةࣱ رَّافِعَةٌ",
+            "pill": "lime",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "base",
+                "ink"
+              ],
+              [
+                4,
+                "mark",
+                "red"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "ink"
+              ],
+              [
+                8,
+                "mark",
+                "red"
+              ],
+              [
+                10,
+                "base",
+                "ink"
+              ],
+              [
+                11,
+                "mark",
+                "red"
+              ],
+              [
+                12,
+                "mark",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "ink"
+              ],
+              [
+                14,
+                "base",
+                "ink"
+              ],
+              [
+                15,
+                "mark",
+                "red"
+              ],
+              [
+                16,
+                "base",
+                "ink"
+              ],
+              [
+                17,
+                "mark",
+                "red"
+              ],
+              [
+                18,
+                "base",
+                "ink"
+              ],
+              [
+                19,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -793,18 +4502,97 @@
           "searchText": "شىءࣲ رحمةࣰ",
           "segments": [
             {
-              "text": "شَىۡءࣲ ",
-              "role": "base"
-            },
-            {
-              "text": "رَّ",
-              "role": "target"
-            },
-            {
-              "text": "حۡمَةࣰ",
+              "text": "شَىۡءࣲ رَّحۡمَةࣰ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r11-i4",
+            "section": 6,
+            "type": "A",
+            "item": 4,
+            "row": 11,
+            "script": "uthmani",
+            "text": "شَىۡءࣲ رَّحۡمَةࣰ",
+            "pill": "lime",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "ink"
+              ],
+              [
+                8,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "mark",
+                "red"
+              ],
+              [
+                10,
+                "base",
+                "ink"
+              ],
+              [
+                11,
+                "mark",
+                "red"
+              ],
+              [
+                12,
+                "base",
+                "ink"
+              ],
+              [
+                13,
+                "mark",
+                "red"
+              ],
+              [
+                14,
+                "base",
+                "ink"
+              ],
+              [
+                15,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -813,18 +4601,112 @@
           "searchText": "مثلࣰا رجلين",
           "segments": [
             {
-              "text": "مَثَلࣰا ",
-              "role": "base"
-            },
-            {
-              "text": "رَّ",
-              "role": "target"
-            },
-            {
-              "text": "جُلَيۡنِ",
+              "text": "مَثَلࣰا رَّجُلَيۡنِ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r11-i5",
+            "section": 6,
+            "type": "A",
+            "item": 5,
+            "row": 11,
+            "script": "uthmani",
+            "text": "مَثَلࣰا رَّجُلَيۡنِ",
+            "pill": "lime",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "ink"
+              ],
+              [
+                8,
+                "base",
+                "ink"
+              ],
+              [
+                9,
+                "mark",
+                "red"
+              ],
+              [
+                10,
+                "mark",
+                "red"
+              ],
+              [
+                11,
+                "base",
+                "ink"
+              ],
+              [
+                12,
+                "mark",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "ink"
+              ],
+              [
+                14,
+                "mark",
+                "red"
+              ],
+              [
+                15,
+                "base",
+                "ink"
+              ],
+              [
+                16,
+                "mark",
+                "red"
+              ],
+              [
+                17,
+                "base",
+                "ink"
+              ],
+              [
+                18,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -836,7 +4718,44 @@
               "text": "اللام",
               "role": "target"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r12-i1",
+            "section": 6,
+            "type": "B1",
+            "item": 1,
+            "row": 12,
+            "script": "uthmani",
+            "text": "اللام",
+            "pill": "lime",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "base",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "base",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -845,18 +4764,72 @@
           "searchText": "ومن لم",
           "segments": [
             {
-              "text": "وَمَن ",
-              "role": "base"
-            },
-            {
-              "text": "لَّ",
-              "role": "target"
-            },
-            {
-              "text": "مۡ",
+              "text": "وَمَن لَّمۡ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r12-i2",
+            "section": 6,
+            "type": "A",
+            "item": 2,
+            "row": 12,
+            "script": "uthmani",
+            "text": "وَمَن لَّمۡ",
+            "pill": "lime",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                8,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "ink"
+              ],
+              [
+                10,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -865,18 +4838,152 @@
           "searchText": "مبركࣱ ليدبروا",
           "segments": [
             {
-              "text": "مُبَٰرَكࣱ ",
-              "role": "base"
-            },
-            {
-              "text": "لِّ",
-              "role": "target"
-            },
-            {
-              "text": "يَدَّبَّرُوٓا۟",
+              "text": "مُبَٰرَكࣱ لِّيَدَّبَّرُوٓا۟",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r12-i3",
+            "section": 6,
+            "type": "A",
+            "item": 3,
+            "row": 12,
+            "script": "uthmani",
+            "text": "مُبَٰرَكࣱ لِّيَدَّبَّرُوٓا۟",
+            "pill": "lime",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "mark",
+                "red"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "ink"
+              ],
+              [
+                8,
+                "mark",
+                "red"
+              ],
+              [
+                10,
+                "base",
+                "ink"
+              ],
+              [
+                11,
+                "mark",
+                "red"
+              ],
+              [
+                12,
+                "mark",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "ink"
+              ],
+              [
+                14,
+                "mark",
+                "red"
+              ],
+              [
+                15,
+                "base",
+                "ink"
+              ],
+              [
+                16,
+                "mark",
+                "red"
+              ],
+              [
+                17,
+                "mark",
+                "red"
+              ],
+              [
+                18,
+                "base",
+                "ink"
+              ],
+              [
+                19,
+                "mark",
+                "red"
+              ],
+              [
+                20,
+                "mark",
+                "red"
+              ],
+              [
+                21,
+                "base",
+                "ink"
+              ],
+              [
+                22,
+                "mark",
+                "red"
+              ],
+              [
+                23,
+                "base",
+                "ink"
+              ],
+              [
+                24,
+                "mark",
+                "red"
+              ],
+              [
+                25,
+                "base",
+                "ink"
+              ],
+              [
+                26,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -885,18 +4992,122 @@
           "searchText": "وملكࣲ لا يبلى",
           "segments": [
             {
-              "text": "وَمُلۡكࣲ ",
-              "role": "base"
-            },
-            {
-              "text": "لَّا ",
-              "role": "target"
-            },
-            {
-              "text": "يَبۡلَىٰ",
+              "text": "وَمُلۡكࣲ لَّا يَبۡلَىٰ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r12-i4",
+            "section": 6,
+            "type": "A",
+            "item": 4,
+            "row": 12,
+            "script": "uthmani",
+            "text": "وَمُلۡكࣲ لَّا يَبۡلَىٰ",
+            "pill": "lime",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "ink"
+              ],
+              [
+                10,
+                "mark",
+                "red"
+              ],
+              [
+                11,
+                "mark",
+                "red"
+              ],
+              [
+                12,
+                "base",
+                "ink"
+              ],
+              [
+                14,
+                "base",
+                "ink"
+              ],
+              [
+                15,
+                "mark",
+                "red"
+              ],
+              [
+                16,
+                "base",
+                "ink"
+              ],
+              [
+                17,
+                "mark",
+                "red"
+              ],
+              [
+                18,
+                "base",
+                "ink"
+              ],
+              [
+                19,
+                "mark",
+                "red"
+              ],
+              [
+                20,
+                "base",
+                "ink"
+              ],
+              [
+                21,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -905,23 +5116,111 @@
           "searchText": "مالࣰا لبدا",
           "segments": [
             {
-              "text": "مَالࣰا ",
-              "role": "base"
-            },
-            {
-              "text": "لُّ",
-              "role": "target"
-            },
-            {
-              "text": "بَدًا",
+              "text": "مَالࣰا لُّبَدًا",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p080-r12-i5",
+            "section": 6,
+            "type": "A",
+            "item": 5,
+            "row": 12,
+            "script": "uthmani",
+            "text": "مَالࣰا لُّبَدًا",
+            "pill": "lime",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "base",
+                "ink"
+              ],
+              [
+                4,
+                "mark",
+                "red"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "base",
+                "ink"
+              ],
+              [
+                8,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "mark",
+                "red"
+              ],
+              [
+                10,
+                "base",
+                "ink"
+              ],
+              [
+                11,
+                "mark",
+                "red"
+              ],
+              [
+                12,
+                "base",
+                "ink"
+              ],
+              [
+                13,
+                "mark",
+                "red"
+              ],
+              [
+                14,
+                "base",
+                "ink"
+              ]
+            ]
+          }
         }
       ]
     }
   ],
   "rules": [],
   "games": {},
-  "source": "book page 80"
+  "source": "book page 80",
+  "nur": {
+    "page": 80,
+    "script": "uthmani",
+    "check": "mixed",
+    "header": {
+      "lesson": "الدرس الأول",
+      "title": "أحكام الترتيل",
+      "subtitle": {
+        "text": "أحكام النون الساكنة والتنوين",
+        "number": "٢"
+      },
+      "note": "[للمعلم والآباء:] عند النطق بالإظهار نحرص على بيان الغنة فى النون المظهرة من غير اخفاء لها، ولا تشويه [وعند النطق بالإدغام:] يكون الإدغام كاملاً عند حروف الإدغام [(الميم والنون واللام والراء)] وناقصًا عند حرفى (الواو والياء)"
+    }
+  }
 }

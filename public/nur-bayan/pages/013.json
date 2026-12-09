@@ -1,0 +1,722 @@
+{
+ "page": 13,
+ "script": "imlaei",
+ "check": "manual",
+ "header": {
+  "unit": "الحركات",
+  "lesson": "الدرس الأول",
+  "observe": "اقرأ ولاحظ",
+  "title": {
+   "text": "الحروف بحركة الكسر",
+   "number": "٢"
+  },
+  "note": {
+   "text": "[للمعلم والآباء:] يحرص المتعلم على خفض شفتيه عند النطق بالحرف المكسور مع عدم إطالة الصوت، عند قراءة الحرف يتم قراءته بالهجاء همزه كسر [(ئِ)] باء كسرة [(بِ)] ثم نقرأ بدون هجاء [(ئِ ، بِ ، تِ)]",
+   "forms": [
+    {
+     "start": 136,
+     "end": 138,
+     "form": "initial"
+    },
+    {
+     "start": 152,
+     "end": 154,
+     "form": "initial"
+    },
+    {
+     "start": 177,
+     "end": 179,
+     "form": "initial"
+    },
+    {
+     "start": 182,
+     "end": 184,
+     "form": "initial"
+    },
+    {
+     "start": 187,
+     "end": 189,
+     "form": "initial"
+    }
+   ]
+  }
+ },
+ "sections": [
+  {
+   "kind": "letter_tiles",
+   "options": {
+    "cols": "5",
+    "frame": "oval",
+    "recolour": "teal:green"
+   },
+   "cards": [
+    {
+     "id": "p013-r01-i1",
+     "section": 1,
+     "type": "C",
+     "item": 1,
+     "row": 1,
+     "script": "imlaei",
+     "text": "ئِ",
+     "forms": [
+      {
+       "start": 0,
+       "end": 2,
+       "form": "medial"
+      }
+     ],
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p013-r01-i2",
+     "section": 1,
+     "type": "C",
+     "item": 2,
+     "row": 1,
+     "script": "imlaei",
+     "text": "بِ",
+     "forms": [
+      {
+       "start": 0,
+       "end": 2,
+       "form": "medial"
+      }
+     ],
+     "colours": [
+      [0, "base", "green"],
+      [1, "mark", "green"]
+     ]
+    },
+    {
+     "id": "p013-r01-i3",
+     "section": 1,
+     "type": "C",
+     "item": 3,
+     "row": 1,
+     "script": "imlaei",
+     "text": "تِ",
+     "forms": [
+      {
+       "start": 0,
+       "end": 2,
+       "form": "medial"
+      }
+     ],
+     "colours": [
+      [0, "base", "purple"],
+      [1, "mark", "purple"]
+     ]
+    },
+    {
+     "id": "p013-r01-i4",
+     "section": 1,
+     "type": "C",
+     "item": 4,
+     "row": 1,
+     "script": "imlaei",
+     "text": "ثِ",
+     "forms": [
+      {
+       "start": 0,
+       "end": 2,
+       "form": "medial"
+      }
+     ],
+     "colours": [
+      [0, "base", "magenta"],
+      [1, "mark", "magenta"]
+     ]
+    },
+    {
+     "id": "p013-r01-i5",
+     "section": 1,
+     "type": "C",
+     "item": 5,
+     "row": 1,
+     "script": "imlaei",
+     "text": "جِ",
+     "forms": [
+      {
+       "start": 0,
+       "end": 2,
+       "form": "initial"
+      }
+     ],
+     "colours": [
+      [0, "base", "orange"],
+      [1, "mark", "orange"]
+     ]
+    },
+    {
+     "id": "p013-r02-i1",
+     "section": 1,
+     "type": "C",
+     "item": 1,
+     "row": 2,
+     "script": "imlaei",
+     "text": "حِ",
+     "forms": [
+      {
+       "start": 0,
+       "end": 2,
+       "form": "initial"
+      }
+     ],
+     "colours": [
+      [0, "base", "olive"],
+      [1, "mark", "olive"]
+     ]
+    },
+    {
+     "id": "p013-r02-i2",
+     "section": 1,
+     "type": "C",
+     "item": 2,
+     "row": 2,
+     "script": "imlaei",
+     "text": "خِ",
+     "forms": [
+      {
+       "start": 0,
+       "end": 2,
+       "form": "initial"
+      }
+     ],
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p013-r02-i3",
+     "section": 1,
+     "type": "C",
+     "item": 3,
+     "row": 2,
+     "script": "imlaei",
+     "text": "دِ",
+     "forms": [
+      {
+       "start": 0,
+       "end": 2,
+       "form": "final"
+      }
+     ],
+     "colours": [
+      [0, "base", "blue"],
+      [1, "mark", "blue"]
+     ]
+    },
+    {
+     "id": "p013-r02-i4",
+     "section": 1,
+     "type": "C",
+     "item": 4,
+     "row": 2,
+     "script": "imlaei",
+     "text": "ذِ",
+     "forms": [
+      {
+       "start": 0,
+       "end": 2,
+       "form": "final"
+      }
+     ],
+     "colours": [
+      [0, "base", "green"],
+      [1, "mark", "green"]
+     ]
+    },
+    {
+     "id": "p013-r03-i1",
+     "section": 1,
+     "type": "C",
+     "item": 1,
+     "row": 3,
+     "script": "imlaei",
+     "text": "رِ",
+     "forms": [
+      {
+       "start": 0,
+       "end": 2,
+       "form": "final"
+      }
+     ],
+     "colours": [
+      [0, "base", "purple"],
+      [1, "mark", "purple"]
+     ]
+    },
+    {
+     "id": "p013-r03-i2",
+     "section": 1,
+     "type": "C",
+     "item": 2,
+     "row": 3,
+     "script": "imlaei",
+     "text": "زِ",
+     "forms": [
+      {
+       "start": 0,
+       "end": 2,
+       "form": "final"
+      }
+     ],
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "ink"]
+     ]
+    },
+    {
+     "id": "p013-r03-i3",
+     "section": 1,
+     "type": "C",
+     "item": 3,
+     "row": 3,
+     "script": "imlaei",
+     "text": "سِ",
+     "forms": [
+      {
+       "start": 0,
+       "end": 2,
+       "form": "medial"
+      }
+     ],
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p013-r03-i4",
+     "section": 1,
+     "type": "C",
+     "item": 4,
+     "row": 3,
+     "script": "imlaei",
+     "text": "شِ",
+     "forms": [
+      {
+       "start": 0,
+       "end": 2,
+       "form": "medial"
+      }
+     ],
+     "colours": [
+      [0, "base", "orange"],
+      [1, "mark", "orange"]
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "letter_tiles",
+   "options": {
+    "cols": "4",
+    "colors": "pink,green,peach,pink,pink"
+   },
+   "cards": [
+    {
+     "id": "p013-r04-i1",
+     "section": 2,
+     "type": "C",
+     "item": 1,
+     "row": 4,
+     "script": "imlaei",
+     "text": "صَصِ",
+     "forms": [
+      {
+       "start": 0,
+       "end": 4,
+       "form": "initial"
+      }
+     ],
+     "pill": "pink",
+     "colours": [
+      [0, "base", "blue"],
+      [1, "mark", "blue"],
+      [2, "base", "red"],
+      [3, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p013-r04-i2",
+     "section": 2,
+     "type": "C",
+     "item": 2,
+     "row": 4,
+     "script": "imlaei",
+     "text": "ضَضِ",
+     "forms": [
+      {
+       "start": 0,
+       "end": 4,
+       "form": "initial"
+      }
+     ],
+     "pill": "pink",
+     "colours": [
+      [0, "base", "blue"],
+      [1, "mark", "blue"],
+      [2, "base", "red"],
+      [3, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p013-r04-i3",
+     "section": 2,
+     "type": "C",
+     "item": 3,
+     "row": 4,
+     "script": "imlaei",
+     "text": "طَطِ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "blue"],
+      [1, "mark", "blue"],
+      [2, "base", "red"],
+      [3, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p013-r04-i4",
+     "section": 2,
+     "type": "C",
+     "item": 4,
+     "row": 4,
+     "script": "imlaei",
+     "text": "ظَظِ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "blue"],
+      [1, "mark", "blue"],
+      [2, "base", "red"],
+      [3, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p013-r05-i1",
+     "section": 2,
+     "type": "C",
+     "item": 1,
+     "row": 5,
+     "script": "imlaei",
+     "text": "عَعِ",
+     "forms": [
+      {
+       "start": 0,
+       "end": 4,
+       "form": "initial"
+      }
+     ],
+     "pill": "green",
+     "colours": [
+      [0, "base", "blue"],
+      [1, "mark", "blue"],
+      [2, "base", "red"],
+      [3, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p013-r05-i2",
+     "section": 2,
+     "type": "C",
+     "item": 2,
+     "row": 5,
+     "script": "imlaei",
+     "text": "غَغِ",
+     "forms": [
+      {
+       "start": 0,
+       "end": 4,
+       "form": "initial"
+      }
+     ],
+     "pill": "green",
+     "colours": [
+      [0, "base", "blue"],
+      [1, "mark", "blue"],
+      [2, "base", "red"],
+      [3, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p013-r05-i3",
+     "section": 2,
+     "type": "C",
+     "item": 3,
+     "row": 5,
+     "script": "imlaei",
+     "text": "فَفِ",
+     "forms": [
+      {
+       "start": 0,
+       "end": 4,
+       "form": "initial"
+      }
+     ],
+     "pill": "green",
+     "colours": [
+      [0, "base", "blue"],
+      [1, "mark", "blue"],
+      [2, "base", "red"],
+      [3, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p013-r05-i4",
+     "section": 2,
+     "type": "C",
+     "item": 4,
+     "row": 5,
+     "script": "imlaei",
+     "text": "قَقِ",
+     "forms": [
+      {
+       "start": 0,
+       "end": 4,
+       "form": "initial"
+      }
+     ],
+     "pill": "green",
+     "colours": [
+      [0, "base", "blue"],
+      [1, "mark", "blue"],
+      [2, "base", "red"],
+      [3, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p013-r06-i1",
+     "section": 2,
+     "type": "C",
+     "item": 1,
+     "row": 6,
+     "script": "imlaei",
+     "text": "كَكِ",
+     "pill": "peach",
+     "colours": [
+      [0, "base", "blue"],
+      [1, "mark", "blue"],
+      [2, "base", "red"],
+      [3, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p013-r06-i2",
+     "section": 2,
+     "type": "C",
+     "item": 2,
+     "row": 6,
+     "script": "imlaei",
+     "text": "لِلَ",
+     "forms": [
+      {
+       "start": 0,
+       "end": 4,
+       "form": "initial"
+      }
+     ],
+     "pill": "peach",
+     "colours": [
+      [0, "base", "blue"],
+      [1, "mark", "blue"],
+      [2, "base", "red"],
+      [3, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p013-r06-i3",
+     "section": 2,
+     "type": "C",
+     "item": 3,
+     "row": 6,
+     "script": "imlaei",
+     "text": "مِمَ",
+     "forms": [
+      {
+       "start": 0,
+       "end": 4,
+       "form": "initial"
+      }
+     ],
+     "pill": "peach",
+     "colours": [
+      [0, "base", "blue"],
+      [1, "mark", "blue"],
+      [2, "base", "red"],
+      [3, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p013-r06-i4",
+     "section": 2,
+     "type": "C",
+     "item": 4,
+     "row": 6,
+     "script": "imlaei",
+     "text": "نَنِ",
+     "pill": "peach",
+     "colours": [
+      [0, "base", "blue"],
+      [1, "mark", "blue"],
+      [2, "base", "red"],
+      [3, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p013-r07-i1",
+     "section": 2,
+     "type": "C",
+     "item": 1,
+     "row": 7,
+     "script": "imlaei",
+     "text": "هِهَ",
+     "forms": [
+      {
+       "start": 0,
+       "end": 4,
+       "form": "initial"
+      }
+     ],
+     "pill": "pink",
+     "colours": [
+      [0, "base", "blue"],
+      [1, "mark", "blue"],
+      [2, "base", "red"],
+      [3, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p013-r07-i2",
+     "section": 2,
+     "type": "C",
+     "item": 2,
+     "row": 7,
+     "script": "imlaei",
+     "text": "وَوِ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "blue"],
+      [1, "mark", "blue"],
+      [2, "base", "red"],
+      [3, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p013-r07-i3",
+     "section": 2,
+     "type": "C",
+     "item": 3,
+     "row": 7,
+     "script": "imlaei",
+     "text": "يِيَ",
+     "forms": [
+      {
+       "start": 0,
+       "end": 4,
+       "form": "initial"
+      }
+     ],
+     "pill": "pink",
+     "colours": [
+      [0, "base", "blue"],
+      [1, "mark", "blue"],
+      [2, "base", "red"],
+      [3, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p013-r07-i4",
+     "section": 2,
+     "type": "C",
+     "item": 4,
+     "row": 7,
+     "script": "imlaei",
+     "text": "يَىِ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "blue"],
+      [1, "mark", "blue"],
+      [2, "base", "red"],
+      [3, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p013-r08-i1",
+     "section": 2,
+     "type": "C",
+     "item": 1,
+     "row": 8,
+     "script": "imlaei",
+     "text": "تِبَ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "blue"],
+      [1, "mark", "blue"],
+      [2, "base", "red"],
+      [3, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p013-r08-i2",
+     "section": 2,
+     "type": "C",
+     "item": 2,
+     "row": 8,
+     "script": "imlaei",
+     "text": "نَبِ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "blue"],
+      [1, "mark", "blue"],
+      [2, "base", "red"],
+      [3, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p013-r08-i3",
+     "section": 2,
+     "type": "C",
+     "item": 3,
+     "row": 8,
+     "script": "imlaei",
+     "text": "غِعَ",
+     "forms": [
+      {
+       "start": 0,
+       "end": 4,
+       "form": "initial"
+      }
+     ],
+     "pill": "pink",
+     "colours": [
+      [0, "base", "blue"],
+      [1, "mark", "blue"],
+      [2, "base", "red"],
+      [3, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p013-r08-i4",
+     "section": 2,
+     "type": "C",
+     "item": 4,
+     "row": 8,
+     "script": "imlaei",
+     "text": "ضَطِ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "blue"],
+      [1, "mark", "blue"],
+      [2, "base", "red"],
+      [3, "mark", "red"]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+  "about": "Fonts for showing the cards as the book prints them. book_font is what the 5th edition appears to use, matched by eye against the 1914px scan (2026-12-08); free_font is the open font shipped in this folder and used when book_font is not installed.",
+  "roles": {
+    "card": {
+      "use": "every card except the Qur'anic examples (role quran): letters, syllables, words, sentences, stories and rule text",
+      "book_font": "Simplified Arabic",
+      "book_weight": 700,
+      "book_font_license": "Monotype, ships with Windows; not redistributable, so not in this folder",
+      "free_font": "Noto Naskh Arabic",
+      "free_file": "NotoNaskhArabic.ttf",
+      "free_weight": 700,
+      "free_license": "OFL-notonaskharabic.txt",
+      "imlaei_font_file": "config.local.ini [paths] imlaei_font_file (here C:/Windows/Fonts/simpbdo.ttf) is embedded by scripts/build_viewer.py; without it the shipped free_file draws the cards",
+      "drawing": "render.js shapes each word with harfbuzzjs in the chosen card font (Noto at wght 700) and draws every glyph as an SVG path in its character's colour; lam-alif stays one ligature in the lam's colour (p. 24); a kashida after a form goes before a trailing dagger alif (p. 27)"
+    },
+    "heading": {
+      "use": "page title and section labels around the cards",
+      "book_font": "unidentified heavy display Naskh",
+      "free_font": "Lalezar",
+      "free_file": "Lalezar-Regular.ttf",
+      "free_weight": 400,
+      "free_license": "OFL-lalezar.txt"
+    },
+    "quran": {
+      "use": "cards whose script is uthmani: the Qur'anic examples, which the book sets in the Madinah Mushaf hand",
+      "font": "KFGQPC Uthmanic Hafs v3.0",
+      "file": "UthmanicHafs-v-3.0.ttf",
+      "source": "pip package quran-text 0.1.0, quran_text_data/UthmanicHafs-v-3.0.ttf",
+      "license": "King Fahd Glorious Quran Printing Complex terms, not OFL",
+      "drawing": "viewer/render.js shapes each word with harfbuzzjs 0.10.3 (cluster level 2) and draws every glyph as an SVG path in its character's colour; calt/liga/rlig are switched off on a ligature component coloured apart from its ligature",
+      "display_map": {"U+06DF": "U+0652", "U+0622": "U+0627 U+0653"},
+      "as_text": "- : = . ( ) and U+2190 stay text in the card font",
+      "naskh_kinds": ["letter_tiles", "segmented_rows"],
+      "naskh_kinds_note": "the book prints its uthmani letter tiles and syllable rows in the heavy card Naskh, not the Mushaf hand (pp. 27, 39, 80, checked 2026-12-08)",
+      "naskh_last_page": 76,
+      "naskh_last_page_note": "from unit 6 (p. 77, tarteel rules) the tiles hold Mushaf words printed in the Mushaf hand (pp. 77, 78, 83, 86, checked 2026-12-08)"
+    }
+  },
+  "colours": {
+    "ink": "#1E1B1A",
+    "red": "#ED425B",
+    "blue": "#3D68CA",
+    "purple": "#6A3FA0",
+    "green": "#2CA775",
+    "cyan": "#16A5C3",
+    "teal": "#25A792",
+    "magenta": "#DE5698",
+    "orange": "#E09D5E",
+    "olive": "#A59C34"
+  },
+  "pills": {
+    "yellow": ["#FDFCCD", "#C9C06A"],
+    "peach": ["#FBE5CC", "#C9A47A"],
+    "sky": ["#D5F4F8", "#4FB3CC"],
+    "mint": ["#DBF8F5", "#4DB8A8"],
+    "green": ["#F1F9EE", "#5DB55A"],
+    "gray": ["#F4F4F2", "#8C8C8C"],
+    "lime": ["#EEFCDC", "#8CC46A"],
+    "pink": ["#F5D7F0", "#C66BB4"],
+    "rose": ["#FACCE5", "#C74C8A"],
+    "lavender": ["#E8DCF3", "#9A7BC4"],
+    "salmon": ["#FCD5CC", "#D07A66"]
+  },
+  "paper": "#FEFBDA"
+}

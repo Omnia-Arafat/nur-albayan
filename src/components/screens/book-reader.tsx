@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { useApp, useT } from "@/components/app/app-data";
 import { Caps, openShortcuts, useDir, useShortcuts } from "@/components/app/keys";
 import { Icon } from "@/components/book/icon";
+import { NurPageView } from "@/components/book/nur";
 import { Ribbon, Tag } from "@/components/book/parts";
 import { pillVars } from "@/components/book/word";
 import type { Lesson } from "@/modules/content/service";
@@ -57,6 +58,21 @@ const typedNumber = (s: string) => parseInt(s.replace(/\p{Nd}/gu, (c) => String(
  * turned with the arrows (in reading direction), a swipe, or the page strip, without leaving home.
  */
 export function BookReader({ initialPage }: { initialPage?: number }) {
+  // Title, sections and note of a page with the site's own components.
+  const printed = (lesson: Lesson) => (
+    <>
+      <h3 className="nb-h1">{lesson.title}</h3>
+      {lesson.subtitle && <p className="nb-sub">{lesson.subtitle}</p>}
+      {lesson.sections.map((s) => (
+        <SectionView key={s.id} section={s} palette={catalog.palette} />
+      ))}
+      {lesson.teacherNote && (
+        <div className="nb-note">
+          <NoteText text={lesson.teacherNote} />
+        </div>
+      )}
+    </>
+  );
   const { lessons, catalog, locale } = useApp();
   const t = useT();
   const dir = useDir();
@@ -288,19 +304,12 @@ export function BookReader({ initialPage }: { initialPage?: number }) {
             {item.unitTag && <Ribbon colour="color.purple.deep">{item.unitTag}</Ribbon>}
             {item.lessonTag && <Ribbon colour="color.tag.lesson">{item.lessonTag}</Ribbon>}
           </div>
-          <h3 className="nb-h1">{item.title}</h3>
-          {item.subtitle && <p className="nb-sub">{item.subtitle}</p>}
-          {lesson ? (
-            <>
-              {lesson.sections.map((s) => (
-                <SectionView key={s.id} section={s} palette={catalog.palette} />
-              ))}
-              {lesson.teacherNote && (
-                <div className="nb-note">
-                  <NoteText text={lesson.teacherNote} />
-                </div>
-              )}
-            </>
+          {lesson?.nurPage ? (
+            // The page as the book prints it, drawn by the dataset viewer's own code; the site's rendering shows
+            // until the fonts are ready.
+            <NurPageView page={lesson.nurPage}>{printed(lesson)}</NurPageView>
+          ) : lesson ? (
+            printed(lesson)
           ) : failed === page ? (
             <p className="nb-muted" role="alert">
               {t("report.failed")}{" "}

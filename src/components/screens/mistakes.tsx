@@ -92,7 +92,7 @@ export function Mistakes() {
                   fontFamily: scriptOfMistake(w) === "uthmani" ? "var(--nb-font-quran)" : undefined,
                 }}
               >
-                <BigWord segments={w.segments} />
+                <BigWord segments={w.segments} card={w.card} />
               </div>
               <p className="nb-muted nb-center">{t("lesson.readAloud")}</p>
               <div className="nb-row nb-row-btns nb-center">
@@ -194,7 +194,7 @@ export function Mistakes() {
                 <div className="nb-grid nb-grid-140">
                   {words.map((m) => (
                     <div key={m.itemId} className="nb-mcell">
-                      <Pill segments={m.segments} script={scriptOfMistake(m)} palette="pink" size={26} />
+                      <Pill segments={m.segments} script={scriptOfMistake(m)} card={m.card} palette="pink" size={26} />
                       <span className="nb-mcell-foot">
                         <Dots
                           n={m.correctStreak}

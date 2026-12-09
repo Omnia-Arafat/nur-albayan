@@ -22,42 +22,113 @@
           "sky",
           "green",
           "green"
-        ]
+        ],
+        "nur": {
+          "kind": "word_rows",
+          "options": {
+            "cols": "4",
+            "colors": "sky,sky,green,green"
+          }
+        }
       },
       "items": [
         {
           "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
-          "searchText": "ضحك",
+          "searchText": "ضح ك",
           "segments": [
             {
               "text": "ضَ",
               "role": "target"
             },
             {
-              "text": "حِـ",
+              "text": "حِ ",
               "role": "contrast",
               "cellBreakAfter": true
             },
             {
-              "text": "ـكَ",
+              "text": "كَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r01-i1",
+            "section": 1,
+            "type": "C",
+            "item": 1,
+            "row": 1,
+            "script": "imlaei",
+            "text": "ضَحِ كَ",
+            "cells": [
+              [
+                0,
+                4
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            "forms": [
+              {
+                "start": 0,
+                "end": 4,
+                "form": "initial"
+              },
+              {
+                "start": 5,
+                "end": 7,
+                "form": "final"
+              }
+            ],
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
-          "searchText": "مرح",
+          "searchText": "مر ح",
           "segments": [
             {
               "text": "مَ",
               "role": "target"
             },
             {
-              "text": "رِ",
+              "text": "رِ ",
               "role": "contrast",
               "cellBreakAfter": true
             },
@@ -65,146 +136,582 @@
               "text": "حَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r01-i2",
+            "section": 1,
+            "type": "C",
+            "item": 2,
+            "row": 1,
+            "script": "imlaei",
+            "text": "مَرِ حَ",
+            "cells": [
+              [
+                0,
+                4
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
-          "searchText": "عمل",
+          "searchText": "عم ل",
           "segments": [
             {
               "text": "عَ",
               "role": "target"
             },
             {
-              "text": "مِـ",
+              "text": "مِ ",
               "role": "contrast",
               "cellBreakAfter": true
             },
             {
-              "text": "ـلَ",
+              "text": "لَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r01-i3",
+            "section": 1,
+            "type": "C",
+            "item": 3,
+            "row": 1,
+            "script": "imlaei",
+            "text": "عَمِ لَ",
+            "cells": [
+              [
+                0,
+                4
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            "forms": [
+              {
+                "start": 0,
+                "end": 4,
+                "form": "initial"
+              },
+              {
+                "start": 5,
+                "end": 7,
+                "form": "final"
+              }
+            ],
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
-          "searchText": "عقل",
+          "searchText": "عق ل",
           "segments": [
             {
               "text": "عَ",
               "role": "target"
             },
             {
-              "text": "قِـ",
+              "text": "قِ ",
               "role": "contrast",
               "cellBreakAfter": true
             },
             {
-              "text": "ـلَ",
+              "text": "لَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r01-i4",
+            "section": 1,
+            "type": "C",
+            "item": 4,
+            "row": 1,
+            "script": "imlaei",
+            "text": "عَقِ لَ",
+            "cells": [
+              [
+                0,
+                4
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            "forms": [
+              {
+                "start": 0,
+                "end": 4,
+                "form": "initial"
+              },
+              {
+                "start": 5,
+                "end": 7,
+                "form": "final"
+              }
+            ],
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
           "script": "naskh",
           "rowBand": 1,
-          "searchText": "حيى",
+          "searchText": "حي ى",
           "segments": [
             {
               "text": "حَ",
               "role": "target"
             },
             {
-              "text": "يِـ",
+              "text": "يِ ",
               "role": "contrast",
               "cellBreakAfter": true
             },
             {
-              "text": "ـىَ",
+              "text": "ىَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r02-i1",
+            "section": 1,
+            "type": "C",
+            "item": 1,
+            "row": 2,
+            "script": "imlaei",
+            "text": "حَيِ ىَ",
+            "cells": [
+              [
+                0,
+                4
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            "forms": [
+              {
+                "start": 0,
+                "end": 4,
+                "form": "initial"
+              },
+              {
+                "start": 5,
+                "end": 7,
+                "form": "final"
+              }
+            ],
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
           "script": "naskh",
           "rowBand": 1,
-          "searchText": "غضب",
+          "searchText": "غض ب",
           "segments": [
             {
               "text": "غَ",
               "role": "target"
             },
             {
-              "text": "ضِـ",
+              "text": "ضِ ",
               "role": "contrast",
               "cellBreakAfter": true
             },
             {
-              "text": "ـبَ",
+              "text": "بَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r02-i2",
+            "section": 1,
+            "type": "C",
+            "item": 2,
+            "row": 2,
+            "script": "imlaei",
+            "text": "غَضِ بَ",
+            "cells": [
+              [
+                0,
+                4
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            "forms": [
+              {
+                "start": 0,
+                "end": 4,
+                "form": "initial"
+              },
+              {
+                "start": 5,
+                "end": 7,
+                "form": "final"
+              }
+            ],
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
           "script": "naskh",
           "rowBand": 1,
-          "searchText": "خجل",
+          "searchText": "خج ل",
           "segments": [
             {
               "text": "خَ",
               "role": "target"
             },
             {
-              "text": "جِـ",
+              "text": "جِ ",
               "role": "contrast",
               "cellBreakAfter": true
             },
             {
-              "text": "ـلَ",
+              "text": "لَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r02-i3",
+            "section": 1,
+            "type": "C",
+            "item": 3,
+            "row": 2,
+            "script": "imlaei",
+            "text": "خَجِ لَ",
+            "cells": [
+              [
+                0,
+                4
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            "forms": [
+              {
+                "start": 0,
+                "end": 4,
+                "form": "initial"
+              },
+              {
+                "start": 5,
+                "end": 7,
+                "form": "final"
+              }
+            ],
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
           "script": "naskh",
           "rowBand": 1,
-          "searchText": "جهل",
+          "searchText": "جه ل",
           "segments": [
             {
               "text": "جَ",
               "role": "target"
             },
             {
-              "text": "هِـ",
+              "text": "هِ ",
               "role": "contrast",
               "cellBreakAfter": true
             },
             {
-              "text": "ـلَ",
+              "text": "لَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r02-i4",
+            "section": 1,
+            "type": "C",
+            "item": 4,
+            "row": 2,
+            "script": "imlaei",
+            "text": "جَهِ لَ",
+            "cells": [
+              [
+                0,
+                4
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            "forms": [
+              {
+                "start": 0,
+                "end": 4,
+                "form": "initial"
+              },
+              {
+                "start": 5,
+                "end": 7,
+                "form": "final"
+              }
+            ],
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
           "script": "naskh",
           "rowBand": 2,
-          "searchText": "أذن",
+          "searchText": "أذ ن",
           "segments": [
             {
               "text": "أَ",
               "role": "target"
             },
             {
-              "text": "ذِ",
+              "text": "ذِ ",
               "role": "contrast",
               "cellBreakAfter": true
             },
@@ -212,154 +719,654 @@
               "text": "نَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r03-i1",
+            "section": 1,
+            "type": "C",
+            "item": 1,
+            "row": 3,
+            "script": "imlaei",
+            "text": "أَذِ نَ",
+            "cells": [
+              [
+                0,
+                4
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            "pill": "green",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
           "script": "naskh",
           "rowBand": 2,
-          "searchText": "ألف",
+          "searchText": "أل ف",
           "segments": [
             {
               "text": "أَ",
               "role": "target"
             },
             {
-              "text": "لِـ",
+              "text": "لِ ",
               "role": "contrast",
               "cellBreakAfter": true
             },
             {
-              "text": "ـفَ",
+              "text": "فَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r03-i2",
+            "section": 1,
+            "type": "C",
+            "item": 2,
+            "row": 3,
+            "script": "imlaei",
+            "text": "أَلِ فَ",
+            "cells": [
+              [
+                0,
+                4
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            "forms": [
+              {
+                "start": 0,
+                "end": 4,
+                "form": "initial"
+              },
+              {
+                "start": 5,
+                "end": 7,
+                "form": "final"
+              }
+            ],
+            "pill": "green",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
           "script": "naskh",
           "rowBand": 2,
-          "searchText": "صحب",
+          "searchText": "صح ب",
           "segments": [
             {
               "text": "صَ",
               "role": "target"
             },
             {
-              "text": "حِـ",
+              "text": "حِ ",
               "role": "contrast",
               "cellBreakAfter": true
             },
             {
-              "text": "ـبَ",
+              "text": "بَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r03-i3",
+            "section": 1,
+            "type": "C",
+            "item": 3,
+            "row": 3,
+            "script": "imlaei",
+            "text": "صَحِ بَ",
+            "cells": [
+              [
+                0,
+                4
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            "forms": [
+              {
+                "start": 0,
+                "end": 4,
+                "form": "initial"
+              },
+              {
+                "start": 5,
+                "end": 7,
+                "form": "final"
+              }
+            ],
+            "pill": "green",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
           "script": "naskh",
           "rowBand": 2,
-          "searchText": "عنت",
+          "searchText": "عن ت",
           "segments": [
             {
               "text": "عَ",
               "role": "target"
             },
             {
-              "text": "نِـ",
+              "text": "نِ ",
               "role": "contrast",
               "cellBreakAfter": true
             },
             {
-              "text": "ـتَ",
+              "text": "تَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r03-i4",
+            "section": 1,
+            "type": "C",
+            "item": 4,
+            "row": 3,
+            "script": "imlaei",
+            "text": "عَنِ تَ",
+            "cells": [
+              [
+                0,
+                4
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            "forms": [
+              {
+                "start": 0,
+                "end": 4,
+                "form": "initial"
+              },
+              {
+                "start": 5,
+                "end": 7,
+                "form": "final"
+              }
+            ],
+            "pill": "green",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
           "script": "naskh",
           "rowBand": 3,
-          "searchText": "شعث",
+          "searchText": "شع ث",
           "segments": [
             {
               "text": "شَ",
               "role": "target"
             },
             {
-              "text": "عِـ",
+              "text": "عِ ",
               "role": "contrast",
               "cellBreakAfter": true
             },
             {
-              "text": "ـثَ",
+              "text": "ثَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r04-i1",
+            "section": 1,
+            "type": "C",
+            "item": 1,
+            "row": 4,
+            "script": "imlaei",
+            "text": "شَعِ ثَ",
+            "cells": [
+              [
+                0,
+                4
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            "forms": [
+              {
+                "start": 0,
+                "end": 4,
+                "form": "initial"
+              },
+              {
+                "start": 5,
+                "end": 7,
+                "form": "final"
+              }
+            ],
+            "pill": "green",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
           "script": "naskh",
           "rowBand": 3,
-          "searchText": "رقب",
+          "searchText": "رق ب",
           "segments": [
             {
               "text": "رَ",
               "role": "target"
             },
             {
-              "text": "قِـ",
+              "text": "قِ ",
               "role": "contrast",
               "cellBreakAfter": true
             },
             {
-              "text": "ـبَ",
+              "text": "بَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r04-i2",
+            "section": 1,
+            "type": "C",
+            "item": 2,
+            "row": 4,
+            "script": "imlaei",
+            "text": "رَقِ بَ",
+            "cells": [
+              [
+                0,
+                4
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            "forms": [
+              {
+                "start": 0,
+                "end": 4,
+                "form": "initial"
+              },
+              {
+                "start": 5,
+                "end": 7,
+                "form": "final"
+              }
+            ],
+            "pill": "green",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
           "script": "naskh",
           "rowBand": 3,
-          "searchText": "دكن",
+          "searchText": "دك ن",
           "segments": [
             {
               "text": "دَ",
               "role": "target"
             },
             {
-              "text": "كِـ",
+              "text": "كِ ",
               "role": "contrast",
               "cellBreakAfter": true
             },
             {
-              "text": "ـنَ",
+              "text": "نَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r04-i3",
+            "section": 1,
+            "type": "C",
+            "item": 3,
+            "row": 4,
+            "script": "imlaei",
+            "text": "دَكِ نَ",
+            "cells": [
+              [
+                0,
+                4
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            "forms": [
+              {
+                "start": 0,
+                "end": 4,
+                "form": "initial"
+              },
+              {
+                "start": 5,
+                "end": 7,
+                "form": "final"
+              }
+            ],
+            "pill": "green",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
           "script": "naskh",
           "rowBand": 3,
-          "searchText": "صئب",
+          "searchText": "صئ ب",
           "segments": [
             {
               "text": "صَ",
               "role": "target"
             },
             {
-              "text": "ئِـ",
+              "text": "ئِ ",
               "role": "contrast",
               "cellBreakAfter": true
             },
             {
-              "text": "ـبَ",
+              "text": "بَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r04-i4",
+            "section": 1,
+            "type": "C",
+            "item": 4,
+            "row": 4,
+            "script": "imlaei",
+            "text": "صَئِ بَ",
+            "cells": [
+              [
+                0,
+                4
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            "forms": [
+              {
+                "start": 0,
+                "end": 4,
+                "form": "initial"
+              },
+              {
+                "start": 5,
+                "end": 7,
+                "form": "final"
+              }
+            ],
+            "pill": "green",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         }
       ]
     },
@@ -372,7 +1379,14 @@
           "peach",
           "pink",
           "pink"
-        ]
+        ],
+        "nur": {
+          "kind": "word_rows",
+          "options": {
+            "cols": "4",
+            "colors": "peach,peach,pink,pink"
+          }
+        }
       },
       "items": [
         {
@@ -393,7 +1407,49 @@
               "text": "بَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r05-i1",
+            "section": 2,
+            "type": "D",
+            "item": 1,
+            "row": 5,
+            "script": "imlaei",
+            "text": "كَئِبَ",
+            "pill": "peach",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -413,7 +1469,49 @@
               "text": "مَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r05-i2",
+            "section": 2,
+            "type": "D",
+            "item": 2,
+            "row": 5,
+            "script": "imlaei",
+            "text": "بَشِمَ",
+            "pill": "peach",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -433,7 +1531,49 @@
               "text": "بَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r05-i3",
+            "section": 2,
+            "type": "D",
+            "item": 3,
+            "row": 5,
+            "script": "imlaei",
+            "text": "خَصِبَ",
+            "pill": "peach",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -453,7 +1593,49 @@
               "text": "مَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r05-i4",
+            "section": 2,
+            "type": "D",
+            "item": 4,
+            "row": 5,
+            "script": "imlaei",
+            "text": "دَسِمَ",
+            "pill": "peach",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -473,7 +1655,49 @@
               "text": "ئَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r06-i1",
+            "section": 2,
+            "type": "D",
+            "item": 1,
+            "row": 6,
+            "script": "imlaei",
+            "text": "صَدِئَ",
+            "pill": "peach",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -493,7 +1717,49 @@
               "text": "جَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r06-i2",
+            "section": 2,
+            "type": "D",
+            "item": 2,
+            "row": 6,
+            "script": "imlaei",
+            "text": "نَضِجَ",
+            "pill": "peach",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -513,7 +1779,49 @@
               "text": "مَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r06-i3",
+            "section": 2,
+            "type": "D",
+            "item": 3,
+            "row": 6,
+            "script": "imlaei",
+            "text": "قَضِمَ",
+            "pill": "peach",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -533,7 +1841,49 @@
               "text": "ىَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r06-i4",
+            "section": 2,
+            "type": "D",
+            "item": 4,
+            "row": 6,
+            "script": "imlaei",
+            "text": "لَظِىَ",
+            "pill": "peach",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -549,7 +1899,49 @@
               "text": "غِصَ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r07-i1",
+            "section": 2,
+            "type": "D",
+            "item": 1,
+            "row": 7,
+            "script": "imlaei",
+            "text": "نَغِصَ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -565,7 +1957,49 @@
               "text": "غِبَ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r07-i2",
+            "section": 2,
+            "type": "D",
+            "item": 2,
+            "row": 7,
+            "script": "imlaei",
+            "text": "لَغِبَ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -581,7 +2015,49 @@
               "text": "يِلَ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r07-i3",
+            "section": 2,
+            "type": "D",
+            "item": 3,
+            "row": 7,
+            "script": "imlaei",
+            "text": "نَيِلَ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -601,7 +2077,49 @@
               "text": "شَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r07-i4",
+            "section": 2,
+            "type": "D",
+            "item": 4,
+            "row": 7,
+            "script": "imlaei",
+            "text": "دَهِشَ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -621,7 +2139,49 @@
               "text": "فَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r08-i1",
+            "section": 2,
+            "type": "D",
+            "item": 1,
+            "row": 8,
+            "script": "imlaei",
+            "text": "جَنِفَ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -641,7 +2201,49 @@
               "text": "ئَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r08-i2",
+            "section": 2,
+            "type": "D",
+            "item": 2,
+            "row": 8,
+            "script": "imlaei",
+            "text": "دَفِئَ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -661,7 +2263,49 @@
               "text": "ئَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r08-i3",
+            "section": 2,
+            "type": "D",
+            "item": 3,
+            "row": 8,
+            "script": "imlaei",
+            "text": "ظَمِئَ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -681,12 +2325,79 @@
               "text": "ئَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p015-r08-i4",
+            "section": 2,
+            "type": "D",
+            "item": 4,
+            "row": 8,
+            "script": "imlaei",
+            "text": "بَرِئَ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "blue"
+              ],
+              [
+                3,
+                "mark",
+                "blue"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         }
       ]
     }
   ],
   "rules": [],
   "games": {},
-  "source": "book page 15"
+  "source": "book page 15",
+  "nur": {
+    "page": 15,
+    "script": "imlaei",
+    "check": "manual",
+    "header": {
+      "lesson": "الدرس الثالث",
+      "observe": "اقرأ ولاحظ",
+      "title": "حركة الكسر",
+      "note": {
+        "text": "[للمعلم والآباء:] يتم قراءة الحرفين [(ضَحِ)] بدون تقطيع ثم يقرأ الحرف الثالث [(كَ)] ثم تقرأ الكلمة كاملة. [ولا تنسى] المراجعة للصفحة رقم [( ٦، ٧، ١٣)] قبل بداية الدرس الجديد",
+        "forms": [
+          {
+            "start": 38,
+            "end": 42,
+            "form": "initial"
+          },
+          {
+            "start": 79,
+            "end": 81,
+            "form": "final"
+          }
+        ]
+      }
+    }
+  }
 }

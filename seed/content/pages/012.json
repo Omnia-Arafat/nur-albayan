@@ -20,7 +20,14 @@
         "rowColors": [
           "sky",
           "sky"
-        ]
+        ],
+        "nur": {
+          "kind": "sentences",
+          "options": {
+            "cols": "3",
+            "colors": "sky,sky"
+          }
+        }
       },
       "items": [
         {
@@ -30,18 +37,96 @@
           "searchText": "ركع وسجد",
           "segments": [
             {
-              "text": "رَكَعَ",
+              "text": "رَكَعَ ",
               "role": "target"
-            },
-            {
-              "text": " ",
-              "role": "base"
             },
             {
               "text": "وَسَجَدَ",
               "role": "secondary"
             }
-          ]
+          ],
+          "card": {
+            "id": "p012-r01-i1",
+            "section": 1,
+            "type": "D",
+            "item": 1,
+            "row": 1,
+            "script": "imlaei",
+            "text": "رَكَعَ وَسَجَدَ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "purple"
+              ],
+              [
+                8,
+                "mark",
+                "purple"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "purple"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -50,18 +135,96 @@
           "searchText": "دخل وجلس",
           "segments": [
             {
-              "text": "دَخَلَ",
+              "text": "دَخَلَ ",
               "role": "target"
-            },
-            {
-              "text": " ",
-              "role": "base"
             },
             {
               "text": "وَجَلَسَ",
               "role": "secondary"
             }
-          ]
+          ],
+          "card": {
+            "id": "p012-r01-i2",
+            "section": 1,
+            "type": "D",
+            "item": 2,
+            "row": 1,
+            "script": "imlaei",
+            "text": "دَخَلَ وَجَلَسَ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "purple"
+              ],
+              [
+                8,
+                "mark",
+                "purple"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "purple"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -70,18 +233,96 @@
           "searchText": "مسك فنظر",
           "segments": [
             {
-              "text": "مَسَكَ",
+              "text": "مَسَكَ ",
               "role": "target"
-            },
-            {
-              "text": " ",
-              "role": "base"
             },
             {
               "text": "فَنَظَرَ",
               "role": "secondary"
             }
-          ]
+          ],
+          "card": {
+            "id": "p012-r01-i3",
+            "section": 1,
+            "type": "D",
+            "item": 3,
+            "row": 1,
+            "script": "imlaei",
+            "text": "مَسَكَ فَنَظَرَ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "purple"
+              ],
+              [
+                8,
+                "mark",
+                "purple"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "purple"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -90,18 +331,96 @@
           "searchText": "قنت فذكر",
           "segments": [
             {
-              "text": "قَنَتَ",
+              "text": "قَنَتَ ",
               "role": "target"
-            },
-            {
-              "text": " ",
-              "role": "base"
             },
             {
               "text": "فَذَكَرَ",
               "role": "secondary"
             }
-          ]
+          ],
+          "card": {
+            "id": "p012-r02-i1",
+            "section": 1,
+            "type": "D",
+            "item": 1,
+            "row": 2,
+            "script": "imlaei",
+            "text": "قَنَتَ فَذَكَرَ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "purple"
+              ],
+              [
+                8,
+                "mark",
+                "purple"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "purple"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -110,18 +429,96 @@
           "searchText": "زرع وحصد",
           "segments": [
             {
-              "text": "زَرَعَ",
+              "text": "زَرَعَ ",
               "role": "target"
-            },
-            {
-              "text": " ",
-              "role": "base"
             },
             {
               "text": "وَحَصَدَ",
               "role": "secondary"
             }
-          ]
+          ],
+          "card": {
+            "id": "p012-r02-i2",
+            "section": 1,
+            "type": "D",
+            "item": 2,
+            "row": 2,
+            "script": "imlaei",
+            "text": "زَرَعَ وَحَصَدَ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "purple"
+              ],
+              [
+                8,
+                "mark",
+                "purple"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "purple"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -130,18 +527,96 @@
           "searchText": "عرف وكتم",
           "segments": [
             {
-              "text": "عَرَفَ",
+              "text": "عَرَفَ ",
               "role": "target"
-            },
-            {
-              "text": " ",
-              "role": "base"
             },
             {
               "text": "وَكَتَمَ",
               "role": "secondary"
             }
-          ]
+          ],
+          "card": {
+            "id": "p012-r02-i3",
+            "section": 1,
+            "type": "D",
+            "item": 3,
+            "row": 2,
+            "script": "imlaei",
+            "text": "عَرَفَ وَكَتَمَ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "purple"
+              ],
+              [
+                8,
+                "mark",
+                "purple"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "purple"
+              ]
+            ]
+          }
         }
       ]
     },
@@ -156,7 +631,14 @@
           "sky",
           "green",
           "green"
-        ]
+        ],
+        "nur": {
+          "kind": "sentences",
+          "options": {
+            "cols": "2",
+            "colors": "pink,pink,sky,sky,green,green"
+          }
+        }
       },
       "items": [
         {
@@ -166,18 +648,96 @@
           "searchText": "حلف فصدق",
           "segments": [
             {
-              "text": "حَلَفَ",
+              "text": "حَلَفَ ",
               "role": "target"
-            },
-            {
-              "text": " ",
-              "role": "base"
             },
             {
               "text": "فَصَدَقَ",
               "role": "secondary"
             }
-          ]
+          ],
+          "card": {
+            "id": "p012-r03-i1",
+            "section": 2,
+            "type": "D",
+            "item": 1,
+            "row": 3,
+            "script": "imlaei",
+            "text": "حَلَفَ فَصَدَقَ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "purple"
+              ],
+              [
+                8,
+                "mark",
+                "purple"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "purple"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -186,18 +746,96 @@
           "searchText": "سأل فعرف",
           "segments": [
             {
-              "text": "سَأَلَ",
+              "text": "سَأَلَ ",
               "role": "target"
-            },
-            {
-              "text": " ",
-              "role": "base"
             },
             {
               "text": "فَعَرَفَ",
               "role": "secondary"
             }
-          ]
+          ],
+          "card": {
+            "id": "p012-r03-i2",
+            "section": 2,
+            "type": "D",
+            "item": 2,
+            "row": 3,
+            "script": "imlaei",
+            "text": "سَأَلَ فَعَرَفَ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "purple"
+              ],
+              [
+                8,
+                "mark",
+                "purple"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "purple"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -206,18 +844,96 @@
           "searchText": "غرس فنبت",
           "segments": [
             {
-              "text": "غَرَسَ",
+              "text": "غَرَسَ ",
               "role": "target"
-            },
-            {
-              "text": " ",
-              "role": "base"
             },
             {
               "text": "فَنَبَتَ",
               "role": "secondary"
             }
-          ]
+          ],
+          "card": {
+            "id": "p012-r04-i1",
+            "section": 2,
+            "type": "D",
+            "item": 1,
+            "row": 4,
+            "script": "imlaei",
+            "text": "غَرَسَ فَنَبَتَ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "purple"
+              ],
+              [
+                8,
+                "mark",
+                "purple"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "purple"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -226,18 +942,96 @@
           "searchText": "خلق فرزق",
           "segments": [
             {
-              "text": "خَلَقَ",
+              "text": "خَلَقَ ",
               "role": "target"
-            },
-            {
-              "text": " ",
-              "role": "base"
             },
             {
               "text": "فَرَزَقَ",
               "role": "secondary"
             }
-          ]
+          ],
+          "card": {
+            "id": "p012-r04-i2",
+            "section": 2,
+            "type": "D",
+            "item": 2,
+            "row": 4,
+            "script": "imlaei",
+            "text": "خَلَقَ فَرَزَقَ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "purple"
+              ],
+              [
+                8,
+                "mark",
+                "purple"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "purple"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -246,18 +1040,96 @@
           "searchText": "بسط فوهب",
           "segments": [
             {
-              "text": "بَسَطَ",
+              "text": "بَسَطَ ",
               "role": "target"
-            },
-            {
-              "text": " ",
-              "role": "base"
             },
             {
               "text": "فَوَهَبَ",
               "role": "secondary"
             }
-          ]
+          ],
+          "card": {
+            "id": "p012-r05-i1",
+            "section": 2,
+            "type": "D",
+            "item": 1,
+            "row": 5,
+            "script": "imlaei",
+            "text": "بَسَطَ فَوَهَبَ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "purple"
+              ],
+              [
+                8,
+                "mark",
+                "purple"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "purple"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -266,18 +1138,96 @@
           "searchText": "عبد فشكر",
           "segments": [
             {
-              "text": "عَبَدَ",
+              "text": "عَبَدَ ",
               "role": "target"
-            },
-            {
-              "text": " ",
-              "role": "base"
             },
             {
               "text": "فَشَكَرَ",
               "role": "secondary"
             }
-          ]
+          ],
+          "card": {
+            "id": "p012-r05-i2",
+            "section": 2,
+            "type": "D",
+            "item": 2,
+            "row": 5,
+            "script": "imlaei",
+            "text": "عَبَدَ فَشَكَرَ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "purple"
+              ],
+              [
+                8,
+                "mark",
+                "purple"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "purple"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -286,18 +1236,96 @@
           "searchText": "قفز فوقع",
           "segments": [
             {
-              "text": "قَفَزَ",
+              "text": "قَفَزَ ",
               "role": "target"
-            },
-            {
-              "text": " ",
-              "role": "base"
             },
             {
               "text": "فَوَقَعَ",
               "role": "secondary"
             }
-          ]
+          ],
+          "card": {
+            "id": "p012-r06-i1",
+            "section": 2,
+            "type": "D",
+            "item": 1,
+            "row": 6,
+            "script": "imlaei",
+            "text": "قَفَزَ فَوَقَعَ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "purple"
+              ],
+              [
+                8,
+                "mark",
+                "purple"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "purple"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -306,18 +1334,96 @@
           "searchText": "عبس وبسر",
           "segments": [
             {
-              "text": "عَبَسَ",
+              "text": "عَبَسَ ",
               "role": "target"
-            },
-            {
-              "text": " ",
-              "role": "base"
             },
             {
               "text": "وَبَسَرَ",
               "role": "secondary"
             }
-          ]
+          ],
+          "card": {
+            "id": "p012-r06-i2",
+            "section": 2,
+            "type": "D",
+            "item": 2,
+            "row": 6,
+            "script": "imlaei",
+            "text": "عَبَسَ وَبَسَرَ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "purple"
+              ],
+              [
+                8,
+                "mark",
+                "purple"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "purple"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -326,22 +1432,140 @@
           "searchText": "قرأ وكتب فنجح",
           "segments": [
             {
-              "text": "قَرَأَ",
+              "text": "قَرَأَ ",
               "role": "target"
             },
             {
-              "text": " ",
-              "role": "base"
-            },
-            {
-              "text": "وَكَتَبَ",
+              "text": "وَكَتَبَ ",
               "role": "secondary"
             },
             {
-              "text": " فَنَجَحَ",
+              "text": "فَنَجَحَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p012-r07-i1",
+            "section": 2,
+            "type": "D",
+            "item": 1,
+            "row": 7,
+            "script": "imlaei",
+            "text": "قَرَأَ وَكَتَبَ فَنَجَحَ",
+            "pill": "green",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "purple"
+              ],
+              [
+                8,
+                "mark",
+                "purple"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "purple"
+              ],
+              [
+                16,
+                "base",
+                "ink"
+              ],
+              [
+                17,
+                "mark",
+                "ink"
+              ],
+              [
+                18,
+                "base",
+                "ink"
+              ],
+              [
+                19,
+                "mark",
+                "ink"
+              ],
+              [
+                20,
+                "base",
+                "ink"
+              ],
+              [
+                21,
+                "mark",
+                "ink"
+              ],
+              [
+                22,
+                "base",
+                "ink"
+              ],
+              [
+                23,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -350,22 +1574,140 @@
           "searchText": "حكم وعدل فصدق",
           "segments": [
             {
-              "text": "حَكَمَ",
+              "text": "حَكَمَ ",
               "role": "target"
             },
             {
-              "text": " ",
-              "role": "base"
-            },
-            {
-              "text": "وَعَدَلَ",
+              "text": "وَعَدَلَ ",
               "role": "secondary"
             },
             {
-              "text": " فَصَدَقَ",
+              "text": "فَصَدَقَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p012-r07-i2",
+            "section": 2,
+            "type": "D",
+            "item": 2,
+            "row": 7,
+            "script": "imlaei",
+            "text": "حَكَمَ وَعَدَلَ فَصَدَقَ",
+            "pill": "green",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "purple"
+              ],
+              [
+                8,
+                "mark",
+                "purple"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "purple"
+              ],
+              [
+                16,
+                "base",
+                "ink"
+              ],
+              [
+                17,
+                "mark",
+                "ink"
+              ],
+              [
+                18,
+                "base",
+                "ink"
+              ],
+              [
+                19,
+                "mark",
+                "ink"
+              ],
+              [
+                20,
+                "base",
+                "ink"
+              ],
+              [
+                21,
+                "mark",
+                "ink"
+              ],
+              [
+                22,
+                "base",
+                "ink"
+              ],
+              [
+                23,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -374,22 +1716,140 @@
           "searchText": "قطع ونشر فصنع",
           "segments": [
             {
-              "text": "قَطَعَ",
+              "text": "قَطَعَ ",
               "role": "target"
             },
             {
-              "text": " ",
-              "role": "base"
-            },
-            {
-              "text": "وَنَشَرَ",
+              "text": "وَنَشَرَ ",
               "role": "secondary"
             },
             {
-              "text": " فَصَنَعَ",
+              "text": "فَصَنَعَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p012-r08-i1",
+            "section": 2,
+            "type": "D",
+            "item": 1,
+            "row": 8,
+            "script": "imlaei",
+            "text": "قَطَعَ وَنَشَرَ فَصَنَعَ",
+            "pill": "green",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "purple"
+              ],
+              [
+                8,
+                "mark",
+                "purple"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "purple"
+              ],
+              [
+                16,
+                "base",
+                "ink"
+              ],
+              [
+                17,
+                "mark",
+                "ink"
+              ],
+              [
+                18,
+                "base",
+                "ink"
+              ],
+              [
+                19,
+                "mark",
+                "ink"
+              ],
+              [
+                20,
+                "base",
+                "ink"
+              ],
+              [
+                21,
+                "mark",
+                "ink"
+              ],
+              [
+                22,
+                "base",
+                "ink"
+              ],
+              [
+                23,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -398,27 +1858,156 @@
           "searchText": "طحن ونخل فعجن",
           "segments": [
             {
-              "text": "طَحَنَ",
+              "text": "طَحَنَ ",
               "role": "target"
             },
             {
-              "text": " ",
-              "role": "base"
-            },
-            {
-              "text": "وَنَخَلَ",
+              "text": "وَنَخَلَ ",
               "role": "secondary"
             },
             {
-              "text": " فَعَجَنَ",
+              "text": "فَعَجَنَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p012-r08-i2",
+            "section": 2,
+            "type": "D",
+            "item": 2,
+            "row": 8,
+            "script": "imlaei",
+            "text": "طَحَنَ وَنَخَلَ فَعَجَنَ",
+            "pill": "green",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "purple"
+              ],
+              [
+                8,
+                "mark",
+                "purple"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "purple"
+              ],
+              [
+                16,
+                "base",
+                "ink"
+              ],
+              [
+                17,
+                "mark",
+                "ink"
+              ],
+              [
+                18,
+                "base",
+                "ink"
+              ],
+              [
+                19,
+                "mark",
+                "ink"
+              ],
+              [
+                20,
+                "base",
+                "ink"
+              ],
+              [
+                21,
+                "mark",
+                "ink"
+              ],
+              [
+                22,
+                "base",
+                "ink"
+              ],
+              [
+                23,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         }
       ]
     }
   ],
   "rules": [],
   "games": {},
-  "source": "book page 12"
+  "source": "book page 12",
+  "nur": {
+    "page": 12,
+    "script": "imlaei",
+    "check": "manual",
+    "header": {
+      "lesson": "الدرس العاشر",
+      "observe": "اقرأ ولاحظ",
+      "title": "حركة الفتح",
+      "note": "[للمعلم والآباء:] يتم قراءة الكلمة الأولى فى الجملة بدون تقطيع ثم تقرأ الثانية ثم يجمع بينهما فى صوت واحد [(رَكَعَ وَسَجَدَ)] ، [هام جداً المراجعة اليومية] للصفحة رقم ( [٦، ٧])"
+    }
+  }
 }

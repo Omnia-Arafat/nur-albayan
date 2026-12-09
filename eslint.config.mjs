@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    // Copied byte for byte from nur-albayan-dataset by `pnpm book:import-dataset`, not this repo's code.
+    "public/nur-bayan/**",
     "out/**",
     "build/**",
     "next-env.d.ts",

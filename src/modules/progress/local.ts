@@ -33,6 +33,8 @@ const mistake = z.object({
   segments: z.array(segment),
   /** Uthmani for a Qur'anic word. Older records have none: see scriptOfMistake. */
   script: z.enum(["naskh", "uthmani"]).optional(),
+  /** The word's card id in nur-albayan-dataset (p043-r01-i1), drawn as the book prints it. Older records have none. */
+  card: z.string().optional(),
   missCount: z.number(),
   correctStreak: z.number(),
   mastered: z.boolean(),
@@ -132,6 +134,8 @@ export type CardRead = {
   cardTypeKey: string;
   segments: { text: string; role: string }[];
   script?: "naskh" | "uthmani";
+  /** The dataset card id, when the word comes from nur-albayan-dataset. */
+  card?: string;
   result: "correct" | "wrong";
   gradedBy: "self" | "teacher";
   /** A speed card read after its timer ran out. */
@@ -165,7 +169,15 @@ export function finishLesson(
     if (!prev && r.result === "correct") continue;
     const base = prev ?? { missCount: 0, correctStreak: 0, mastered: false };
     const step = masteryStep(rules, base, r.result);
-    mistakes[r.itemId] = { ...step, itemId: r.itemId, bookPage, segments: r.segments, script: r.script, updatedAt: now.toISOString() };
+    mistakes[r.itemId] = {
+      ...step,
+      itemId: r.itemId,
+      bookPage,
+      segments: r.segments,
+      script: r.script,
+      card: r.card ?? prev?.card,
+      updatedAt: now.toISOString(),
+    };
   }
   const day = dayKey(now);
   const days = p.days.includes(day) ? p.days : [...p.days, day];
@@ -213,6 +225,7 @@ export function gameRead(
     bookPage: number;
     segments: { text: string; role: string }[];
     script?: "naskh" | "uthmani";
+    card?: string;
     result: "correct" | "wrong";
   },
   points: number,
@@ -230,6 +243,7 @@ export function gameRead(
             bookPage: prev?.bookPage ?? read.bookPage,
             segments: prev?.segments ?? read.segments,
             script: prev?.script ?? read.script,
+            card: prev?.card ?? read.card,
             updatedAt: now.toISOString(),
           },
         };
@@ -314,6 +328,7 @@ export function mergeRemote(local: LocalProfile, remote: LocalProfile): LocalPro
       removed: a.removed || b.removed || undefined,
       segments: a.segments.length ? a.segments : b.segments,
       script: newer.script ?? a.script ?? b.script,
+      card: newer.card ?? a.card ?? b.card,
     };
   }
   const pagesByDay = { ...remote.pagesByDay };

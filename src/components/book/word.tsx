@@ -1,6 +1,8 @@
 import { Fragment } from "react";
 
+import { NurText } from "@/components/book/nur";
 import { joinRuns } from "@/modules/book/joining";
+import type { NurCard } from "@/modules/content/service";
 import { cssVar } from "@/modules/theme/css";
 
 export type Run = { text: string; role: string; cellBreakAfter?: boolean };
@@ -19,12 +21,24 @@ export function Word({
   colours = true,
   marks,
   tint,
+  card,
+  kind = "word_rows",
 }: {
   segments: Run[];
   colours?: boolean;
   marks?: string;
   tint?: string;
+  /** The dataset's card, or its id: drawn exactly as the dataset viewer draws it, the segments showing until then. */
+  card?: NurCard | string | null;
+  /** The card's section kind (word_rows, sentences...), which picks its font as in the viewer. */
+  kind?: string;
 }) {
+  if (card && colours)
+    return (
+      <NurText card={card} kind={kind}>
+        <Word segments={segments} marks={marks} tint={tint} />
+      </NurText>
+    );
   // Letters join only inside one of the book's cells: a cell break (the letter, then its name; the letters
   // of a word spelled out) is a gap, never a joined letter.
   const texts: string[] = [];
@@ -80,9 +94,13 @@ export function Pill({
   marks,
   tint,
   strip,
+  card,
+  kind,
   ...rest
 }: {
   segments: Run[];
+  card?: NurCard | string | null;
+  kind?: string;
   /** The letter's forms printed in coloured cells over a picture word, each with its cell colour. */
   strip?: { text: string; colour: string }[];
   palette: string;
@@ -108,7 +126,7 @@ export function Pill({
       aria-label={rest["aria-label"] ?? segments.map((s) => s.text).join("")}
       style={style}
     >
-      {strip?.length ? (
+      {strip?.length && !card ? (
         <span className="nb-strip" lang="ar">
           {strip.map((c, k) => (
             <span key={k} className="nb-strip-cell" style={{ color: tokenVar(`color.${c.colour}`) }}>
@@ -117,7 +135,7 @@ export function Pill({
           ))}
         </span>
       ) : null}
-      <Word segments={segments} marks={marks} tint={tint} />
+      <Word segments={segments} marks={marks} tint={tint} card={card} kind={kind} />
     </Tag>
   );
 }
@@ -126,11 +144,11 @@ export function Pill({
  * The word on a big card (card by card, the mistake bank, teacher grading). It shrinks to stay inside the card;
  * a whole verse or sentence is drawn smaller and wraps between its words instead.
  */
-export function BigWord({ segments }: { segments: Run[] }) {
+export function BigWord({ segments, card, kind }: { segments: Run[]; card?: NurCard | string | null; kind?: string }) {
   const long = /\s/.test(segments.map((s) => s.text).join("").trim());
   return (
     <span className={`nb-bigcard-word nb-fit${long ? " nb-bigcard-long" : ""}`} data-fit-min="0.3">
-      <Word segments={segments} />
+      <Word segments={segments} card={card} kind={kind} />
     </span>
   );
 }

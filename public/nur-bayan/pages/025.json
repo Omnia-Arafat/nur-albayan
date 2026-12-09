@@ -1,0 +1,836 @@
+{
+ "page": 25,
+ "script": "imlaei",
+ "check": "quran",
+ "header": {
+  "lesson": "الدرس الثانى",
+  "observe": "اقرأ ولاحظ",
+  "title": "المد بالألف",
+  "subtitle": "تدريب ( ٢) أمثلة قرآنية",
+  "note": "[للمعلم والآباء:] يتم قراءة الكلمة من خلال مقطعين اللون [الأحمر (ءَا)] ثم اللون الأسود (دَمُ) [ولا تنسى] قبل بداية الدرس الجديد قراءة صفحة [( ٧، ١٨)]"
+ },
+ "sections": [
+  {
+   "kind": "word_rows",
+   "options": {
+    "cols": "5",
+    "colors": "peach,peach,sky,sky,pink,pink,green,green",
+    "inkmarks": "red"
+   },
+   "cards": [
+    {
+     "id": "p025-r01-i1",
+     "section": 1,
+     "type": "B1",
+     "item": 1,
+     "row": 1,
+     "script": "imlaei",
+     "text": "ءَادَمُ",
+     "pill": "peach",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "base", "ink"],
+      [4, "mark", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r01-i2",
+     "section": 1,
+     "type": "B1",
+     "item": 2,
+     "row": 1,
+     "script": "imlaei",
+     "text": "هَاجَرَ",
+     "pill": "peach",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "base", "ink"],
+      [4, "mark", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r01-i3",
+     "section": 1,
+     "type": "B1",
+     "item": 3,
+     "row": 1,
+     "script": "imlaei",
+     "text": "طَاقَةَ",
+     "pill": "peach",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "base", "ink"],
+      [4, "mark", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r01-i4",
+     "section": 1,
+     "type": "B1",
+     "item": 4,
+     "row": 1,
+     "script": "imlaei",
+     "text": "نَاقَةُ",
+     "pill": "peach",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "base", "ink"],
+      [4, "mark", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r01-i5",
+     "section": 1,
+     "type": "B1",
+     "item": 5,
+     "row": 1,
+     "script": "imlaei",
+     "text": "غَالِبَ",
+     "pill": "peach",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "base", "ink"],
+      [4, "mark", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r02-i1",
+     "section": 1,
+     "type": "B1",
+     "item": 1,
+     "row": 2,
+     "script": "imlaei",
+     "text": "ظَالِمُ",
+     "pill": "peach",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "base", "ink"],
+      [4, "mark", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r02-i2",
+     "section": 1,
+     "type": "B1",
+     "item": 2,
+     "row": 2,
+     "script": "imlaei",
+     "text": "حَارَبَ",
+     "pill": "peach",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "base", "ink"],
+      [4, "mark", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r02-i3",
+     "section": 1,
+     "type": "B1",
+     "item": 3,
+     "row": 2,
+     "script": "imlaei",
+     "text": "جَامِعُ",
+     "pill": "peach",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "base", "ink"],
+      [4, "mark", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r02-i4",
+     "section": 1,
+     "type": "B1",
+     "item": 4,
+     "row": 2,
+     "script": "imlaei",
+     "text": "ثَالِثُ",
+     "pill": "peach",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "base", "ink"],
+      [4, "mark", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r02-i5",
+     "section": 1,
+     "type": "B1",
+     "item": 5,
+     "row": 2,
+     "script": "imlaei",
+     "text": "دَابِرُ",
+     "pill": "peach",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "base", "ink"],
+      [4, "mark", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r03-i1",
+     "section": 1,
+     "type": "B1",
+     "item": 1,
+     "row": 3,
+     "script": "imlaei",
+     "text": "ثَانِىَ",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "base", "ink"],
+      [4, "mark", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r03-i2",
+     "section": 1,
+     "type": "B1",
+     "item": 2,
+     "row": 3,
+     "script": "imlaei",
+     "text": "خَالِكَ",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "base", "ink"],
+      [4, "mark", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r03-i3",
+     "section": 1,
+     "type": "B1",
+     "item": 3,
+     "row": 3,
+     "script": "imlaei",
+     "text": "بَادِىَ",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "base", "ink"],
+      [4, "mark", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r03-i4",
+     "section": 1,
+     "type": "B1",
+     "item": 4,
+     "row": 3,
+     "script": "imlaei",
+     "text": "فَاطِرِ",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "base", "ink"],
+      [4, "mark", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r03-i5",
+     "section": 1,
+     "type": "B1",
+     "item": 5,
+     "row": 3,
+     "script": "imlaei",
+     "text": "دَاعِىَ",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "base", "ink"],
+      [4, "mark", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r04-i1",
+     "section": 1,
+     "type": "B1",
+     "item": 1,
+     "row": 4,
+     "script": "imlaei",
+     "text": "يَخَافُ",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r04-i2",
+     "section": 1,
+     "type": "B1",
+     "item": 2,
+     "row": 4,
+     "script": "imlaei",
+     "text": "يَزَالُ",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r04-i3",
+     "section": 1,
+     "type": "B1",
+     "item": 3,
+     "row": 4,
+     "script": "imlaei",
+     "text": "يُغَاثُ",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r04-i4",
+     "section": 1,
+     "type": "B1",
+     "item": 4,
+     "row": 4,
+     "script": "imlaei",
+     "text": "يُطَافُ",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r04-i5",
+     "section": 1,
+     "type": "B1",
+     "item": 5,
+     "row": 4,
+     "script": "imlaei",
+     "text": "يُحَاسَبُ",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"],
+      [7, "base", "ink"],
+      [8, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r05-i1",
+     "section": 1,
+     "type": "B1",
+     "item": 1,
+     "row": 5,
+     "script": "imlaei",
+     "text": "مَئَارِبُ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"],
+      [7, "base", "ink"],
+      [8, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r05-i2",
+     "section": 1,
+     "type": "B1",
+     "item": 2,
+     "row": 5,
+     "script": "imlaei",
+     "text": "مَغَانِمُ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"],
+      [7, "base", "ink"],
+      [8, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r05-i3",
+     "section": 1,
+     "type": "B1",
+     "item": 3,
+     "row": 5,
+     "script": "imlaei",
+     "text": "لَيَالِىَ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"],
+      [7, "base", "ink"],
+      [8, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r05-i4",
+     "section": 1,
+     "type": "B1",
+     "item": 4,
+     "row": 5,
+     "script": "imlaei",
+     "text": "مَفَاتِحُ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"],
+      [7, "base", "ink"],
+      [8, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r05-i5",
+     "section": 1,
+     "type": "B1",
+     "item": 5,
+     "row": 5,
+     "script": "imlaei",
+     "text": "هُنَالِكَ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"],
+      [7, "base", "ink"],
+      [8, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r06-i1",
+     "section": 1,
+     "type": "B1",
+     "item": 1,
+     "row": 6,
+     "script": "imlaei",
+     "text": "دَعَانَا",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"],
+      [7, "base", "ink"]
+     ]
+    },
+    {
+     "id": "p025-r06-i2",
+     "section": 1,
+     "type": "B1",
+     "item": 2,
+     "row": 6,
+     "script": "imlaei",
+     "text": "قَالَتَا",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "base", "ink"],
+      [4, "mark", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"],
+      [7, "base", "ink"]
+     ]
+    },
+    {
+     "id": "p025-r06-i3",
+     "section": 1,
+     "type": "B1",
+     "item": 3,
+     "row": 6,
+     "script": "imlaei",
+     "text": "مَاذَا",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "base", "ink"],
+      [4, "mark", "red"],
+      [5, "base", "ink"]
+     ]
+    },
+    {
+     "id": "p025-r06-i4",
+     "section": 1,
+     "type": "B1",
+     "item": 4,
+     "row": 6,
+     "script": "imlaei",
+     "text": "طَعَامِكَ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"],
+      [7, "base", "ink"],
+      [8, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r06-i5",
+     "section": 1,
+     "type": "B1",
+     "item": 5,
+     "row": 6,
+     "script": "imlaei",
+     "text": "مِزَاجُهَا",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"],
+      [7, "base", "ink"],
+      [8, "mark", "red"],
+      [9, "base", "ink"]
+     ]
+    },
+    {
+     "id": "p025-r07-i1",
+     "section": 1,
+     "type": "B1",
+     "item": 1,
+     "row": 7,
+     "script": "imlaei",
+     "text": "يُدَافِعُ",
+     "pill": "green",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"],
+      [7, "base", "ink"],
+      [8, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r07-i2",
+     "section": 1,
+     "type": "B1",
+     "item": 2,
+     "row": 7,
+     "script": "imlaei",
+     "text": "أُكُلِهَا",
+     "pill": "green",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "mark", "red"],
+      [4, "base", "ink"],
+      [5, "mark", "red"],
+      [6, "base", "red"],
+      [7, "mark", "red"],
+      [8, "base", "red"]
+     ]
+    },
+    {
+     "id": "p025-r07-i3",
+     "section": 1,
+     "type": "B1",
+     "item": 3,
+     "row": 7,
+     "script": "imlaei",
+     "text": "شَنَئَانُ",
+     "pill": "green",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "mark", "red"],
+      [6, "base", "red"],
+      [7, "base", "ink"],
+      [8, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r07-i4",
+     "section": 1,
+     "type": "B1",
+     "item": 4,
+     "row": 7,
+     "script": "imlaei",
+     "text": "نَاشِئَةَ",
+     "pill": "green",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "base", "ink"],
+      [4, "mark", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"],
+      [7, "base", "ink"],
+      [8, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r07-i5",
+     "section": 1,
+     "type": "B1",
+     "item": 5,
+     "row": 7,
+     "script": "imlaei",
+     "text": "فَأَذَاقَهُ",
+     "pill": "green",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "mark", "red"],
+      [6, "base", "red"],
+      [7, "base", "ink"],
+      [8, "mark", "red"],
+      [9, "base", "ink"],
+      [10, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p025-r08-i1",
+     "section": 1,
+     "type": "B1",
+     "item": 1,
+     "row": 8,
+     "script": "imlaei",
+     "text": "مَنَاكِبِهَا",
+     "pill": "green",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "mark", "red"],
+      [4, "base", "ink"],
+      [5, "base", "ink"],
+      [6, "mark", "red"],
+      [7, "base", "ink"],
+      [8, "mark", "red"],
+      [9, "base", "red"],
+      [10, "mark", "red"],
+      [11, "base", "red"]
+     ]
+    },
+    {
+     "id": "p025-r08-i2",
+     "section": 1,
+     "type": "B1",
+     "item": 2,
+     "row": 8,
+     "script": "imlaei",
+     "text": "أَصَابَهَا",
+     "pill": "green",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"],
+      [7, "base", "ink"],
+      [8, "mark", "red"],
+      [9, "base", "ink"]
+     ]
+    },
+    {
+     "id": "p025-r08-i3",
+     "section": 1,
+     "type": "B1",
+     "item": 3,
+     "row": 8,
+     "script": "imlaei",
+     "text": "تَحَاوُرَكُمَا",
+     "pill": "green",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "mark", "red"],
+      [4, "base", "ink"],
+      [5, "base", "ink"],
+      [6, "mark", "red"],
+      [7, "base", "ink"],
+      [8, "mark", "red"],
+      [9, "base", "ink"],
+      [10, "mark", "red"],
+      [11, "base", "red"],
+      [12, "mark", "red"],
+      [13, "base", "red"]
+     ]
+    },
+    {
+     "id": "p025-r08-i4",
+     "section": 1,
+     "type": "B1",
+     "item": 4,
+     "row": 8,
+     "script": "imlaei",
+     "text": "رِعَايَتِهَا",
+     "pill": "green",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"],
+      [7, "base", "ink"],
+      [8, "mark", "red"],
+      [9, "base", "ink"],
+      [10, "mark", "red"],
+      [11, "base", "ink"]
+     ]
+    },
+    {
+     "id": "p025-r08-i5",
+     "section": 1,
+     "type": "B1",
+     "item": 5,
+     "row": 8,
+     "script": "imlaei",
+     "text": "كَوَاعِبَ",
+     "pill": "green",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "base", "ink"],
+      [6, "mark", "red"],
+      [7, "base", "ink"],
+      [8, "mark", "red"]
+     ]
+    }
+   ]
+  }
+ ]
+}

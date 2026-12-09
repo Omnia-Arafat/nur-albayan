@@ -102,7 +102,14 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
       >
         {shown ? (
           <span className={game === "tiles" && isOpen ? "nb-anim-flip nb-flex" : "nb-flex"}>
-            <Pill segments={w.segments} script={w.script} palette={mark === "done" ? "lime" : "yellow"} size={24} />
+            <Pill
+              segments={w.segments}
+              script={w.script}
+              card={w.card}
+              kind={w.kind}
+              palette={mark === "done" ? "lime" : "yellow"}
+              size={24}
+            />
           </span>
         ) : (
           <b className="nb-wall-no">{t.num(k + 1)}</b>
@@ -182,7 +189,7 @@ function Reveal({ word, flip, onGrade }: { word: Word; flip: boolean; onGrade: (
   const t = useT();
   return (
     <div className={`nb-wall-reveal ${flip ? "nb-anim-flip" : "nb-anim-pop"}`} aria-live="polite">
-      <Pill segments={word.segments} script={word.script} palette="yellow" size={40} />
+      <Pill segments={word.segments} script={word.script} card={word.card} kind={word.kind} palette="yellow" size={40} />
       <div className="nb-row nb-row-btns nb-center">
         <button type="button" className="nb-btn nb-btn-ok nb-btn-big" onClick={() => onGrade("correct")}>
           <Icon name="check" size={24} colours={{ fill: "color.surface", line: "color.surface" }} /> {t("lesson.right")}

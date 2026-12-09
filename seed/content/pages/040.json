@@ -27,7 +27,14 @@
           "sky",
           "peach",
           "peach"
-        ]
+        ],
+        "nur": {
+          "kind": "word_rows",
+          "options": {
+            "cols": "4",
+            "colors": "pink,pink,green,green,sky,sky,peach,peach"
+          }
+        }
       },
       "items": [
         {
@@ -44,7 +51,49 @@
               "text": "تَ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r01-i1",
+            "section": 1,
+            "type": "B1",
+            "item": 1,
+            "row": 1,
+            "script": "uthmani",
+            "text": "شِئۡتَ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -60,7 +109,59 @@
               "text": "بِطُ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r01-i2",
+            "section": 1,
+            "type": "B1",
+            "item": 2,
+            "row": 1,
+            "script": "uthmani",
+            "text": "يَهۡبِطُ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ],
+              [
+                6,
+                "base",
+                "blue"
+              ],
+              [
+                7,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -76,7 +177,59 @@
               "text": "بُدُ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r01-i3",
+            "section": 1,
+            "type": "B1",
+            "item": 3,
+            "row": 1,
+            "script": "uthmani",
+            "text": "نَعۡبُدُ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ],
+              [
+                6,
+                "base",
+                "blue"
+              ],
+              [
+                7,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -92,7 +245,59 @@
               "text": "فِرُ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r01-i4",
+            "section": 1,
+            "type": "B1",
+            "item": 4,
+            "row": 1,
+            "script": "uthmani",
+            "text": "يَغۡفِرُ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ],
+              [
+                6,
+                "base",
+                "blue"
+              ],
+              [
+                7,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -108,7 +313,59 @@
               "text": "سِمُ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r02-i1",
+            "section": 1,
+            "type": "B1",
+            "item": 1,
+            "row": 2,
+            "script": "uthmani",
+            "text": "أُقۡسِمُ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ],
+              [
+                6,
+                "base",
+                "blue"
+              ],
+              [
+                7,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -124,7 +381,59 @@
               "text": "سِبُ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r02-i2",
+            "section": 1,
+            "type": "B1",
+            "item": 2,
+            "row": 2,
+            "script": "uthmani",
+            "text": "تَكۡسِبُ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ],
+              [
+                6,
+                "base",
+                "blue"
+              ],
+              [
+                7,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -140,7 +449,59 @@
               "text": "رَحُ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r02-i3",
+            "section": 1,
+            "type": "B1",
+            "item": 3,
+            "row": 2,
+            "script": "uthmani",
+            "text": "يَشۡرَحُ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ],
+              [
+                6,
+                "base",
+                "blue"
+              ],
+              [
+                7,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -156,7 +517,59 @@
               "text": "دَرُ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r02-i4",
+            "section": 1,
+            "type": "B1",
+            "item": 4,
+            "row": 2,
+            "script": "uthmani",
+            "text": "أَجۡدَرُ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ],
+              [
+                6,
+                "base",
+                "blue"
+              ],
+              [
+                7,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -172,7 +585,59 @@
               "text": "حَكَ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r03-i1",
+            "section": 1,
+            "type": "B1",
+            "item": 1,
+            "row": 3,
+            "script": "uthmani",
+            "text": "أَضۡحَكَ",
+            "pill": "green",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ],
+              [
+                6,
+                "base",
+                "blue"
+              ],
+              [
+                7,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -188,7 +653,59 @@
               "text": "عَبُ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r03-i2",
+            "section": 1,
+            "type": "B1",
+            "item": 2,
+            "row": 3,
+            "script": "uthmani",
+            "text": "نَلۡعَبُ",
+            "pill": "green",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ],
+              [
+                6,
+                "base",
+                "blue"
+              ],
+              [
+                7,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -204,7 +721,59 @@
               "text": "عَمَ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r03-i3",
+            "section": 1,
+            "type": "B1",
+            "item": 3,
+            "row": 3,
+            "script": "uthmani",
+            "text": "أَنۡعَمَ",
+            "pill": "green",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ],
+              [
+                6,
+                "base",
+                "blue"
+              ],
+              [
+                7,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -220,7 +789,59 @@
               "text": "نَعُ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r03-i4",
+            "section": 1,
+            "type": "B1",
+            "item": 4,
+            "row": 3,
+            "script": "uthmani",
+            "text": "يَصۡنَعُ",
+            "pill": "green",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ],
+              [
+                6,
+                "base",
+                "blue"
+              ],
+              [
+                7,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -236,7 +857,59 @@
               "text": "رَفَ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r04-i1",
+            "section": 1,
+            "type": "B1",
+            "item": 1,
+            "row": 4,
+            "script": "uthmani",
+            "text": "أَسۡرَفَ",
+            "pill": "green",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ],
+              [
+                6,
+                "base",
+                "blue"
+              ],
+              [
+                7,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -252,7 +925,59 @@
               "text": "هِرُ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r04-i2",
+            "section": 1,
+            "type": "B1",
+            "item": 2,
+            "row": 4,
+            "script": "uthmani",
+            "text": "يُظۡهِرُ",
+            "pill": "green",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ],
+              [
+                6,
+                "base",
+                "blue"
+              ],
+              [
+                7,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -268,7 +993,69 @@
               "text": "رَجَ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r04-i3",
+            "section": 1,
+            "type": "B1",
+            "item": 3,
+            "row": 4,
+            "script": "uthmani",
+            "text": "فَأَخۡرَجَ",
+            "pill": "green",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "blue"
+              ],
+              [
+                7,
+                "mark",
+                "blue"
+              ],
+              [
+                8,
+                "base",
+                "blue"
+              ],
+              [
+                9,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -284,7 +1071,59 @@
               "text": "مَعُ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r04-i4",
+            "section": 1,
+            "type": "B1",
+            "item": 4,
+            "row": 4,
+            "script": "uthmani",
+            "text": "أَطۡمَعُ",
+            "pill": "green",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ],
+              [
+                6,
+                "base",
+                "blue"
+              ],
+              [
+                7,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -300,7 +1139,59 @@
               "text": "قَنَ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r05-i1",
+            "section": 1,
+            "type": "B1",
+            "item": 1,
+            "row": 5,
+            "script": "uthmani",
+            "text": "أَتۡقَنَ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ],
+              [
+                6,
+                "base",
+                "blue"
+              ],
+              [
+                7,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -316,7 +1207,59 @@
               "text": "خُلِ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r05-i2",
+            "section": 1,
+            "type": "B1",
+            "item": 2,
+            "row": 5,
+            "script": "uthmani",
+            "text": "يَدۡخُلِ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ],
+              [
+                6,
+                "base",
+                "blue"
+              ],
+              [
+                7,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -332,7 +1275,54 @@
               "text": "ىِۦ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r05-i3",
+            "section": 1,
+            "type": "B1",
+            "item": 3,
+            "row": 5,
+            "script": "uthmani",
+            "text": "يُحۡىِۦ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ],
+              [
+                6,
+                "base",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -348,7 +1338,59 @@
               "text": "قَىٰ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r05-i4",
+            "section": 1,
+            "type": "B1",
+            "item": 4,
+            "row": 5,
+            "script": "uthmani",
+            "text": "أَلۡقَىٰ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ],
+              [
+                6,
+                "base",
+                "blue"
+              ],
+              [
+                7,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -364,7 +1406,59 @@
               "text": "نَىٰ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r06-i1",
+            "section": 1,
+            "type": "B1",
+            "item": 1,
+            "row": 6,
+            "script": "uthmani",
+            "text": "مَثۡنَىٰ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ],
+              [
+                6,
+                "base",
+                "blue"
+              ],
+              [
+                7,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -380,7 +1474,59 @@
               "text": "صَرَ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r06-i2",
+            "section": 1,
+            "type": "B1",
+            "item": 2,
+            "row": 6,
+            "script": "uthmani",
+            "text": "أَبۡصَرَ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ],
+              [
+                6,
+                "base",
+                "blue"
+              ],
+              [
+                7,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -396,7 +1542,59 @@
               "text": "هَبَ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r06-i3",
+            "section": 1,
+            "type": "B1",
+            "item": 3,
+            "row": 6,
+            "script": "uthmani",
+            "text": "أَذۡهَبَ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ],
+              [
+                6,
+                "base",
+                "blue"
+              ],
+              [
+                7,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -412,7 +1610,59 @@
               "text": "سَلَ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r06-i4",
+            "section": 1,
+            "type": "B1",
+            "item": 4,
+            "row": 6,
+            "script": "uthmani",
+            "text": "أَرۡسَلَ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ],
+              [
+                6,
+                "base",
+                "blue"
+              ],
+              [
+                7,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -428,7 +1678,59 @@
               "text": "تَ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r07-i1",
+            "section": 1,
+            "type": "B1",
+            "item": 1,
+            "row": 7,
+            "script": "uthmani",
+            "text": "فَرَغۡتَ",
+            "pill": "peach",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "blue"
+              ],
+              [
+                7,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -444,7 +1746,49 @@
               "text": "دُ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r07-i2",
+            "section": 1,
+            "type": "B1",
+            "item": 2,
+            "row": 7,
+            "script": "uthmani",
+            "text": "كَيۡدُ",
+            "pill": "peach",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -460,7 +1804,59 @@
               "text": "هَنَ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r07-i3",
+            "section": 1,
+            "type": "B1",
+            "item": 3,
+            "row": 7,
+            "script": "uthmani",
+            "text": "أَوۡهَنَ",
+            "pill": "peach",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ],
+              [
+                6,
+                "base",
+                "blue"
+              ],
+              [
+                7,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -476,7 +1872,54 @@
               "text": "دِى",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r07-i4",
+            "section": 1,
+            "type": "B1",
+            "item": 4,
+            "row": 7,
+            "script": "uthmani",
+            "text": "يَهۡدِى",
+            "pill": "peach",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ],
+              [
+                6,
+                "base",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -492,7 +1935,59 @@
               "text": "طَفُ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r08-i1",
+            "section": 1,
+            "type": "B1",
+            "item": 1,
+            "row": 8,
+            "script": "uthmani",
+            "text": "يَخۡطَفُ",
+            "pill": "peach",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ],
+              [
+                6,
+                "base",
+                "blue"
+              ],
+              [
+                7,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -508,7 +2003,49 @@
               "text": "ىِ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r08-i2",
+            "section": 1,
+            "type": "B1",
+            "item": 2,
+            "row": 8,
+            "script": "uthmani",
+            "text": "خِزۡىِ",
+            "pill": "peach",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -524,7 +2061,64 @@
               "text": "غَٰثُ",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r08-i3",
+            "section": 1,
+            "type": "B1",
+            "item": 3,
+            "row": 8,
+            "script": "uthmani",
+            "text": "أَضۡغَٰثُ",
+            "pill": "peach",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ],
+              [
+                6,
+                "mark",
+                "blue"
+              ],
+              [
+                7,
+                "base",
+                "blue"
+              ],
+              [
+                8,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -540,12 +2134,109 @@
               "text": "خَلُوا۟",
               "role": "contrast"
             }
-          ]
+          ],
+          "card": {
+            "id": "p040-r08-i4",
+            "section": 1,
+            "type": "B1",
+            "item": 4,
+            "row": 8,
+            "script": "uthmani",
+            "text": "تَبۡخَلُوا۟",
+            "pill": "peach",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "blue"
+              ],
+              [
+                5,
+                "mark",
+                "blue"
+              ],
+              [
+                6,
+                "base",
+                "blue"
+              ],
+              [
+                7,
+                "mark",
+                "blue"
+              ],
+              [
+                8,
+                "base",
+                "blue"
+              ],
+              [
+                9,
+                "base",
+                "blue"
+              ],
+              [
+                10,
+                "mark",
+                "blue"
+              ]
+            ]
+          }
         }
       ]
     }
   ],
   "rules": [],
   "games": {},
-  "source": "book page 40"
+  "source": "book page 40",
+  "nur": {
+    "page": 40,
+    "script": "uthmani",
+    "check": "quran",
+    "header": {
+      "lesson": "الدرس الثانى",
+      "observe": "اقرأ ولاحظ",
+      "title": {
+        "text": "السُّكُونُ ( ۡ )",
+        "lone_marks": [
+          {
+            "index": 13,
+            "text": "ۡ",
+            "name": "ARABIC SMALL HIGH DOTLESS HEAD OF KHAH"
+          }
+        ]
+      },
+      "subtitle": "تدريب ( ١) أمثلة قرآنية",
+      "note": {
+        "text": "[للمعلم والآباء:] تقرأ الكلمات من خلال المقاطع مقطع باللون الأحمر [(شِئۡ)] ثم مقطع اللون الأزرق [(تَ)] ثم تقرأ تجميعاً [(شِئۡتَ)] وهكذا فى جميع الأمثلة، [ولا تنسى] القراءة اليومية لصفحة [( ١٨، ٣٢، ٣٩)] ، مع مراجعة تدريبات على المدود صفحات [( ٣٤حتى ٣٧)]",
+        "forms": [
+          {
+            "start": 98,
+            "end": 100,
+            "form": "final"
+          }
+        ]
+      }
+    }
+  }
 }

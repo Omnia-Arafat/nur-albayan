@@ -34,6 +34,17 @@ export type Item = {
   segments: Segment[];
   /** Cells printed before the word in its section's strip (the letter's forms over a picture), else empty. */
   strip: Segment[];
+  /** The card as nur-albayan-dataset records it, drawn letter by letter in its colours by public/nur; else null. */
+  card: NurCard | null;
+};
+/** A card of nur-albayan-dataset (pages/NNN.json): its text and the colour of every letter and mark. */
+export type NurCard = { id: string; script: string; text: string; [key: string]: unknown };
+/** A printed page in the shape nur-albayan-dataset gives it, for public/nur/render.js. */
+export type NurPage = {
+  page: number;
+  script: string;
+  header: Record<string, unknown>;
+  sections: { kind: string; options: Record<string, unknown>; cards: NurCard[] }[];
 };
 export type Section = {
   id: string;
@@ -45,7 +56,13 @@ export type Section = {
   rowsPerColor: number;
   items: Item[];
 };
-export type Lesson = LessonListItem & { teacherNote: string | null; observeTag: string | null; sections: Section[] };
+export type Lesson = LessonListItem & {
+  teacherNote: string | null;
+  observeTag: string | null;
+  sections: Section[];
+  /** The page as the dataset prints it, when every card of it comes from the dataset; else null. */
+  nurPage: NurPage | null;
+};
 
 const pick = <T extends { locale: string }>(rows: T[], locale: string, fallback: string) =>
   rows.find((r) => r.locale === locale) ?? rows.find((r) => r.locale === fallback) ?? rows[0];
@@ -146,7 +163,7 @@ export async function getLesson(db: Db, bookPage: number, locale: string): Promi
         .where(and(inArray(s.itemSegments.itemId, itemIds)))
         .orderBy(asc(s.itemSegments.position))
     : [];
-  return {
+  const built = {
     ...head,
     teacherNote: t?.teacherNote ?? null,
     observeTag: t?.observeTag ?? null,
@@ -175,6 +192,7 @@ export async function getLesson(db: Db, bookPage: number, locale: string): Promi
             isDrillable: i.isDrillable,
             searchText: i.searchText,
             tint: i.tintTokenKey?.replace(/^color\./, "") ?? null,
+            card: (i.card as NurCard | null) ?? null,
             ...splitStrip(
               segs
                 .filter((g) => g.itemId === i.id)
@@ -185,6 +203,20 @@ export async function getLesson(db: Db, bookPage: number, locale: string): Promi
       };
     }),
   };
+  return { ...built, nurPage: nurPageOf(lesson.nur, built.sections) };
+}
+
+/** The dataset's page from the lesson's header and its sections' cards; null unless every card has one. */
+export function nurPageOf(nur: unknown, sections: Section[]): NurPage | null {
+  const head = nur as { page?: number; script?: string; header?: Record<string, unknown> } | null;
+  if (!head?.page || !sections.length) return null;
+  const out: NurPage["sections"] = [];
+  for (const sec of sections) {
+    const def = (sec.config as { nur?: { kind: string; options: Record<string, unknown> } }).nur;
+    if (!def || sec.items.some((i) => !i.card)) return null;
+    out.push({ kind: def.kind, options: def.options, cards: sec.items.map((i) => i.card!) });
+  }
+  return { page: head.page, script: head.script ?? "", header: head.header ?? {}, sections: out };
 }
 
 /**

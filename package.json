@@ -17,6 +17,7 @@
     "book:build": "tsx scripts/book/build.ts",
     "book:dump": "tsx scripts/book/dump-import.ts",
     "book:sync": "tsx --conditions react-server scripts/book/sync.ts",
+    "book:import-dataset": "tsx scripts/book/import-dataset.ts",
     "db:local": "tsx --conditions react-server scripts/db-local.ts"
   },
   "dependencies": {

@@ -1,0 +1,768 @@
+{
+ "page": 56,
+ "script": "uthmani",
+ "check": "mixed",
+ "header": {
+  "lesson": "الدرس الأول",
+  "observe": "اقرأ ولاحظ",
+  "title": "التنوين",
+  "subtitle": {
+   "text": "تنوين الضم (ࣱ) الضمتان",
+   "number": "٣",
+   "lone_marks": [
+    {
+     "index": 12,
+     "text": "ࣱ",
+     "name": "ARABIC OPEN DAMMATAN"
+    }
+   ]
+  },
+  "note": "[للمعلم والآباء:] يعرف المتعلم على الفرق بين أشكال التنوين كما سبق فى الدرس السابق على أن يتم التطبيق لها فى درس أحكام ترتيل القرآن، [مع المراجعة اليومية] لقاعدة الحركات والمدود والسكون صفحة [( ١٨، ٣٢، ٣٩)]"
+ },
+ "sections": [
+  {
+   "kind": "letter_tiles",
+   "options": {
+    "cols": "3",
+    "colors": "salmon",
+    "frame": "salmon",
+    "marks": "red",
+    "recolour": "green:ink"
+   },
+   "cards": [
+    {
+     "id": "p056-r01-i1",
+     "section": 1,
+     "type": "C",
+     "item": 1,
+     "row": 1,
+     "script": "uthmani",
+     "text": "ثُنۡ - ثࣱ",
+     "pill": "salmon",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "mark", "red"],
+      [5, "base", "ink"],
+      [7, "base", "red"],
+      [8, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r01-i2",
+     "section": 1,
+     "type": "C",
+     "item": 2,
+     "row": 1,
+     "script": "uthmani",
+     "text": "خُنۡ - خࣱ",
+     "pill": "salmon",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "mark", "red"],
+      [5, "base", "ink"],
+      [7, "base", "red"],
+      [8, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r01-i3",
+     "section": 1,
+     "type": "C",
+     "item": 3,
+     "row": 1,
+     "script": "uthmani",
+     "text": "رُنۡ - رࣱ",
+     "pill": "salmon",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "mark", "red"],
+      [5, "base", "ink"],
+      [7, "base", "red"],
+      [8, "mark", "red"]
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "letter_tiles",
+   "options": {
+    "cols": "6",
+    "colors": "lime,lime",
+    "marks": "red"
+   },
+   "cards": [
+    {
+     "id": "p056-r02-i1",
+     "section": 2,
+     "type": "C",
+     "item": 1,
+     "row": 2,
+     "script": "uthmani",
+     "text": "بࣱ",
+     "pill": "lime",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r02-i2",
+     "section": 2,
+     "type": "C",
+     "item": 2,
+     "row": 2,
+     "script": "uthmani",
+     "text": "تࣱ",
+     "pill": "lime",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r02-i3",
+     "section": 2,
+     "type": "C",
+     "item": 3,
+     "row": 2,
+     "script": "uthmani",
+     "text": "جࣱ",
+     "pill": "lime",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r02-i4",
+     "section": 2,
+     "type": "C",
+     "item": 4,
+     "row": 2,
+     "script": "uthmani",
+     "text": "حࣱ",
+     "pill": "lime",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r02-i5",
+     "section": 2,
+     "type": "C",
+     "item": 5,
+     "row": 2,
+     "script": "uthmani",
+     "text": "دࣱ",
+     "pill": "lime",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r02-i6",
+     "section": 2,
+     "type": "C",
+     "item": 6,
+     "row": 2,
+     "script": "uthmani",
+     "text": "زࣱ",
+     "pill": "lime",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r03-i1",
+     "section": 2,
+     "type": "C",
+     "item": 1,
+     "row": 3,
+     "script": "uthmani",
+     "text": "سࣱ",
+     "pill": "lime",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r03-i2",
+     "section": 2,
+     "type": "C",
+     "item": 2,
+     "row": 3,
+     "script": "uthmani",
+     "text": "صࣱ",
+     "pill": "lime",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r03-i3",
+     "section": 2,
+     "type": "C",
+     "item": 3,
+     "row": 3,
+     "script": "uthmani",
+     "text": "عٌ",
+     "pill": "lime",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r03-i4",
+     "section": 2,
+     "type": "C",
+     "item": 4,
+     "row": 3,
+     "script": "uthmani",
+     "text": "لٌ",
+     "pill": "lime",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r03-i5",
+     "section": 2,
+     "type": "C",
+     "item": 5,
+     "row": 3,
+     "script": "uthmani",
+     "text": "هٌ",
+     "forms": [
+      {
+       "start": 0,
+       "end": 2,
+       "form": "final"
+      }
+     ],
+     "pill": "lime",
+     "colours": [
+      [0, "base", "blue"],
+      [1, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r03-i6",
+     "section": 2,
+     "type": "C",
+     "item": 6,
+     "row": 3,
+     "script": "uthmani",
+     "text": "ىٌ",
+     "pill": "lime",
+     "colours": [
+      [0, "base", "blue"],
+      [1, "mark", "red"]
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "word_rows",
+   "options": {
+    "cols": "5",
+    "colors": "sky,sky,sky,pink,pink",
+    "label": "تدريب (١) أمثلة قرآنية",
+    "inkmarks": "red"
+   },
+   "cards": [
+    {
+     "id": "p056-r04-i1",
+     "section": 3,
+     "type": "B1",
+     "item": 1,
+     "row": 4,
+     "script": "uthmani",
+     "text": "ظَمَأࣱ",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r04-i2",
+     "section": 3,
+     "type": "B1",
+     "item": 2,
+     "row": 4,
+     "script": "uthmani",
+     "text": "خُشُبࣱ",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r04-i3",
+     "section": 3,
+     "type": "B1",
+     "item": 3,
+     "row": 4,
+     "script": "uthmani",
+     "text": "فُرَاتࣱ",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "mark", "red"],
+      [4, "base", "ink"],
+      [5, "base", "red"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r04-i4",
+     "section": 3,
+     "type": "B1",
+     "item": 4,
+     "row": 4,
+     "script": "uthmani",
+     "text": "ثَابِتࣱ",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "base", "ink"],
+      [4, "mark", "red"],
+      [5, "base", "red"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r04-i5",
+     "section": 3,
+     "type": "B1",
+     "item": 5,
+     "row": 4,
+     "script": "uthmani",
+     "text": "حَرَجࣱ",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r05-i1",
+     "section": 3,
+     "type": "B1",
+     "item": 1,
+     "row": 5,
+     "script": "uthmani",
+     "text": "كَادِحٌ",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "base", "ink"],
+      [4, "mark", "red"],
+      [5, "base", "red"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r05-i2",
+     "section": 3,
+     "type": "B1",
+     "item": 2,
+     "row": 5,
+     "script": "uthmani",
+     "text": "شَيۡخࣱ",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r05-i3",
+     "section": 3,
+     "type": "B1",
+     "item": 3,
+     "row": 5,
+     "script": "uthmani",
+     "text": "عَابِدࣱ",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "base", "ink"],
+      [4, "mark", "red"],
+      [5, "base", "red"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r05-i4",
+     "section": 3,
+     "type": "B1",
+     "item": 4,
+     "row": 5,
+     "script": "uthmani",
+     "text": "شَاكِرٌ",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "base", "ink"],
+      [4, "mark", "red"],
+      [5, "base", "red"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r05-i5",
+     "section": 3,
+     "type": "B1",
+     "item": 5,
+     "row": 5,
+     "script": "uthmani",
+     "text": "صَبۡرًا",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "mark", "red"],
+      [6, "base", "red"]
+     ]
+    },
+    {
+     "id": "p056-r06-i1",
+     "section": 3,
+     "type": "B1",
+     "item": 1,
+     "row": 6,
+     "script": "uthmani",
+     "text": "ذَرۡعࣰا",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "mark", "red"],
+      [6, "base", "red"]
+     ]
+    },
+    {
+     "id": "p056-r06-i2",
+     "section": 3,
+     "type": "B1",
+     "item": 2,
+     "row": 6,
+     "script": "uthmani",
+     "text": "عَرۡشٌ",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r06-i3",
+     "section": 3,
+     "type": "B1",
+     "item": 3,
+     "row": 6,
+     "script": "uthmani",
+     "text": "قِصَاصࣱ",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "mark", "red"],
+      [4, "base", "ink"],
+      [5, "base", "red"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r06-i4",
+     "section": 3,
+     "type": "B1",
+     "item": 4,
+     "row": 6,
+     "script": "uthmani",
+     "text": "يَوۡمَئِذٍ",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "mark", "red"],
+      [4, "base", "ink"],
+      [5, "mark", "red"],
+      [6, "base", "ink"],
+      [7, "mark", "red"],
+      [8, "base", "red"],
+      [9, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r06-i5",
+     "section": 3,
+     "type": "B1",
+     "item": 5,
+     "row": 6,
+     "script": "uthmani",
+     "text": "مَعَادࣲ",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "mark", "red"],
+      [4, "base", "ink"],
+      [5, "base", "red"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r07-i1",
+     "section": 3,
+     "type": "B1",
+     "item": 1,
+     "row": 7,
+     "script": "uthmani",
+     "text": "شُوَاظࣱ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "mark", "red"],
+      [4, "base", "ink"],
+      [5, "base", "red"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r07-i2",
+     "section": 3,
+     "type": "B1",
+     "item": 2,
+     "row": 7,
+     "script": "uthmani",
+     "text": "مَتَٰعُۢ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "mark", "red"],
+      [4, "mark", "red"],
+      [5, "base", "red"],
+      [6, "mark", "red"],
+      [7, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r07-i3",
+     "section": 3,
+     "type": "B1",
+     "item": 3,
+     "row": 7,
+     "script": "uthmani",
+     "text": "مَكۡرُوهࣰا",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "mark", "red"],
+      [4, "base", "ink"],
+      [5, "mark", "red"],
+      [6, "base", "ink"],
+      [7, "base", "red"],
+      [8, "mark", "red"],
+      [9, "base", "red"]
+     ]
+    },
+    {
+     "id": "p056-r07-i4",
+     "section": 3,
+     "type": "B1",
+     "item": 4,
+     "row": 7,
+     "script": "uthmani",
+     "text": "عَاصِفࣱ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "base", "ink"],
+      [4, "mark", "red"],
+      [5, "base", "red"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r07-i5",
+     "section": 3,
+     "type": "B1",
+     "item": 5,
+     "row": 7,
+     "script": "uthmani",
+     "text": "زَاهِقࣱ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "base", "ink"],
+      [4, "mark", "red"],
+      [5, "base", "red"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r08-i1",
+     "section": 3,
+     "type": "B1",
+     "item": 1,
+     "row": 8,
+     "script": "uthmani",
+     "text": "قَرۡيَةٍ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "mark", "red"],
+      [4, "base", "ink"],
+      [5, "mark", "red"],
+      [6, "base", "red"],
+      [7, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r08-i2",
+     "section": 3,
+     "type": "B1",
+     "item": 2,
+     "row": 8,
+     "script": "uthmani",
+     "text": "رِجَالࣱ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "mark", "red"],
+      [4, "base", "ink"],
+      [5, "base", "red"],
+      [6, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r08-i3",
+     "section": 3,
+     "type": "B1",
+     "item": 3,
+     "row": 8,
+     "script": "uthmani",
+     "text": "أُمَمٌ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "mark", "red"]
+     ]
+    },
+    {
+     "id": "p056-r08-i4",
+     "section": 3,
+     "type": "B1",
+     "item": 4,
+     "row": 8,
+     "script": "uthmani",
+     "text": "كَرِيمࣰا",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "mark", "red"],
+      [4, "base", "ink"],
+      [5, "base", "red"],
+      [6, "mark", "red"],
+      [7, "base", "red"]
+     ]
+    },
+    {
+     "id": "p056-r08-i5",
+     "section": 3,
+     "type": "B1",
+     "item": 5,
+     "row": 8,
+     "script": "uthmani",
+     "text": "رَبۡوَةࣲ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "ink"],
+      [1, "mark", "red"],
+      [2, "base", "ink"],
+      [3, "mark", "red"],
+      [4, "base", "ink"],
+      [5, "mark", "red"],
+      [6, "base", "red"],
+      [7, "mark", "red"]
+     ]
+    }
+   ]
+  }
+ ]
+}

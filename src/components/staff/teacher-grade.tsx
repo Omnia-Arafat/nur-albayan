@@ -44,6 +44,7 @@ export function TeacherGrade({
         s.items
           .map((it, idx) => ({
             it,
+            kind: s.kind,
             palette: paletteOf(s, it, idx, catalog.palette),
           }))
           .filter(({ it }) => it.isDrillable && s.kind !== "rule_definition" && s.kind !== "story"),
@@ -146,6 +147,7 @@ export function TeacherGrade({
                   ? {
                       segments: card.it.segments,
                       script: card.it.script,
+                      nur: card.it.card?.id ?? null,
                       palette: card.palette,
                     }
                   : null,
@@ -203,7 +205,7 @@ export function TeacherGrade({
                 fontFamily: card.it.script === "uthmani" ? "var(--nb-font-quran)" : undefined,
               }}
             >
-              <BigWord segments={card.it.segments} />
+              <BigWord segments={card.it.segments} card={card.it.card} kind={card.kind} />
             </div>
             <div className="nb-row nb-row-btns nb-center">
               <button type="button" className="nb-btn nb-btn-ok nb-btn-big" onClick={() => grade("correct")}>

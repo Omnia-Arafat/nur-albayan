@@ -1,0 +1,726 @@
+{
+ "page": 41,
+ "script": "uthmani",
+ "check": "quran",
+ "header": {
+  "lesson": "الدرس الثالث",
+  "observe": "اقرأ ولاحظ",
+  "title": {
+   "text": "السُّكُونُ ( ۡ )",
+   "lone_marks": [
+    {
+     "index": 13,
+     "text": "ۡ",
+     "name": "ARABIC SMALL HIGH DOTLESS HEAD OF KHAH"
+    }
+   ]
+  },
+  "subtitle": "تدريب ( ٢) أمثلة قرآنية",
+  "note": "[للمعلم والآباء:] يتم قراءة الكلمات من خلال مقطعين [اللون الأحمر مقطع واللون الأزرق مقطعاً] [ولاتنسى قراءة] قاعدة السكون يومياً صفحة رقم [( ٣٩)] يعرف المتعلم أن الألف التى تأتى عليها صفر مستدير لا ينطق مثل كلمة [( يَتۡلُوا۟ )]"
+ },
+ "sections": [
+  {
+   "kind": "word_rows",
+   "options": {
+    "cols": "4",
+    "colors": "peach,peach,pink,pink,sky,sky,pink,pink",
+    "inkmarks": "red"
+   },
+   "cards": [
+    {
+     "id": "p041-r01-i1",
+     "section": 1,
+     "type": "B1",
+     "item": 1,
+     "row": 1,
+     "script": "uthmani",
+     "text": "يُزۡجِى",
+     "pill": "peach",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "blue"],
+      [5, "mark", "blue"],
+      [6, "base", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r01-i2",
+     "section": 1,
+     "type": "B1",
+     "item": 2,
+     "row": 1,
+     "script": "uthmani",
+     "text": "يَمۡحَقُ",
+     "pill": "peach",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "blue"],
+      [5, "mark", "blue"],
+      [6, "base", "blue"],
+      [7, "mark", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r01-i3",
+     "section": 1,
+     "type": "B1",
+     "item": 3,
+     "row": 1,
+     "script": "uthmani",
+     "text": "يَتۡلُونَ",
+     "pill": "peach",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "blue"],
+      [5, "mark", "blue"],
+      [6, "base", "blue"],
+      [7, "base", "blue"],
+      [8, "mark", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r01-i4",
+     "section": 1,
+     "type": "B1",
+     "item": 4,
+     "row": 1,
+     "script": "uthmani",
+     "text": "أُفۡرِغۡ",
+     "pill": "peach",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "blue"],
+      [5, "mark", "blue"],
+      [6, "base", "blue"],
+      [7, "mark", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r02-i1",
+     "section": 1,
+     "type": "B1",
+     "item": 1,
+     "row": 2,
+     "script": "uthmani",
+     "text": "يُدۡرِيكَ",
+     "pill": "peach",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "blue"],
+      [5, "mark", "blue"],
+      [6, "base", "blue"],
+      [7, "base", "blue"],
+      [8, "mark", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r02-i2",
+     "section": 1,
+     "type": "B1",
+     "item": 2,
+     "row": 2,
+     "script": "uthmani",
+     "text": "رِحۡلَةَ",
+     "pill": "peach",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "blue"],
+      [5, "mark", "blue"],
+      [6, "base", "blue"],
+      [7, "mark", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r02-i3",
+     "section": 1,
+     "type": "B1",
+     "item": 3,
+     "row": 2,
+     "script": "uthmani",
+     "text": "إِطۡعَامُ",
+     "pill": "peach",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "blue"],
+      [5, "mark", "blue"],
+      [6, "base", "blue"],
+      [7, "base", "blue"],
+      [8, "mark", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r02-i4",
+     "section": 1,
+     "type": "B1",
+     "item": 4,
+     "row": 2,
+     "script": "uthmani",
+     "text": "أَتَوۡهُ",
+     "pill": "peach",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "blue"],
+      [5, "mark", "blue"],
+      [6, "base", "blue"],
+      [7, "mark", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r03-i1",
+     "section": 1,
+     "type": "B1",
+     "item": 1,
+     "row": 3,
+     "script": "uthmani",
+     "text": "مِثۡلُهَا",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "blue"],
+      [5, "mark", "blue"],
+      [6, "base", "blue"],
+      [7, "mark", "blue"],
+      [8, "base", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r03-i2",
+     "section": 1,
+     "type": "B1",
+     "item": 2,
+     "row": 3,
+     "script": "uthmani",
+     "text": "يُثۡبِتُ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "blue"],
+      [5, "mark", "blue"],
+      [6, "base", "blue"],
+      [7, "mark", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r03-i3",
+     "section": 1,
+     "type": "B1",
+     "item": 3,
+     "row": 3,
+     "script": "uthmani",
+     "text": "عَسۡعَسَ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "blue"],
+      [5, "mark", "blue"],
+      [6, "base", "blue"],
+      [7, "mark", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r03-i4",
+     "section": 1,
+     "type": "B1",
+     "item": 4,
+     "row": 3,
+     "script": "uthmani",
+     "text": "يَتۡلُونَ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "blue"],
+      [5, "mark", "blue"],
+      [6, "base", "blue"],
+      [7, "base", "blue"],
+      [8, "mark", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r04-i1",
+     "section": 1,
+     "type": "B1",
+     "item": 1,
+     "row": 4,
+     "script": "uthmani",
+     "text": "فَدَمۡدَمَ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "mark", "red"],
+      [6, "base", "blue"],
+      [7, "mark", "blue"],
+      [8, "base", "blue"],
+      [9, "mark", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r04-i2",
+     "section": 1,
+     "type": "B1",
+     "item": 2,
+     "row": 4,
+     "script": "uthmani",
+     "text": "لَتَأۡتُونَ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "mark", "red"],
+      [6, "base", "blue"],
+      [7, "mark", "blue"],
+      [8, "base", "blue"],
+      [9, "base", "blue"],
+      [10, "mark", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r04-i3",
+     "section": 1,
+     "type": "B1",
+     "item": 3,
+     "row": 4,
+     "script": "uthmani",
+     "text": "يَلۡمِزُكَ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "blue"],
+      [5, "mark", "blue"],
+      [6, "base", "blue"],
+      [7, "mark", "blue"],
+      [8, "base", "blue"],
+      [9, "mark", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r04-i4",
+     "section": 1,
+     "type": "B1",
+     "item": 4,
+     "row": 4,
+     "script": "uthmani",
+     "text": "مُمۡسِكَ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "blue"],
+      [5, "mark", "blue"],
+      [6, "base", "blue"],
+      [7, "mark", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r05-i1",
+     "section": 1,
+     "type": "B1",
+     "item": 1,
+     "row": 5,
+     "script": "uthmani",
+     "text": "يَتۡلُوا۟",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "blue"],
+      [5, "mark", "blue"],
+      [6, "base", "blue"],
+      [7, "base", "blue"],
+      [8, "mark", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r05-i2",
+     "section": 1,
+     "type": "B1",
+     "item": 2,
+     "row": 5,
+     "script": "uthmani",
+     "text": "أَشۡكُوا۟",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "blue"],
+      [5, "mark", "blue"],
+      [6, "base", "blue"],
+      [7, "base", "blue"],
+      [8, "mark", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r05-i3",
+     "section": 1,
+     "type": "B1",
+     "item": 3,
+     "row": 5,
+     "script": "uthmani",
+     "text": "يَشۡرَبُ",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "blue"],
+      [5, "mark", "blue"],
+      [6, "base", "blue"],
+      [7, "mark", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r05-i4",
+     "section": 1,
+     "type": "B1",
+     "item": 4,
+     "row": 5,
+     "script": "uthmani",
+     "text": "خَمۡسِينَ",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "blue"],
+      [5, "mark", "blue"],
+      [6, "base", "blue"],
+      [7, "base", "blue"],
+      [8, "mark", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r06-i1",
+     "section": 1,
+     "type": "B1",
+     "item": 1,
+     "row": 6,
+     "script": "uthmani",
+     "text": "أَهۡلَكۡنَا",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "blue"],
+      [5, "mark", "blue"],
+      [6, "base", "blue"],
+      [7, "mark", "blue"],
+      [8, "base", "ink"],
+      [9, "mark", "red"],
+      [10, "base", "ink"]
+     ]
+    },
+    {
+     "id": "p041-r06-i2",
+     "section": 1,
+     "type": "B1",
+     "item": 2,
+     "row": 6,
+     "script": "uthmani",
+     "text": "ءَأَسۡجُدُ",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "mark", "red"],
+      [6, "base", "blue"],
+      [7, "mark", "blue"],
+      [8, "base", "blue"],
+      [9, "mark", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r06-i3",
+     "section": 1,
+     "type": "B1",
+     "item": 3,
+     "row": 6,
+     "script": "uthmani",
+     "text": "عَلَيۡهُ",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "blue"],
+      [5, "mark", "blue"],
+      [6, "base", "blue"],
+      [7, "mark", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r06-i4",
+     "section": 1,
+     "type": "B1",
+     "item": 4,
+     "row": 6,
+     "script": "uthmani",
+     "text": "يُعۡطِيكَ",
+     "pill": "sky",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "blue"],
+      [5, "mark", "blue"],
+      [6, "base", "blue"],
+      [7, "base", "blue"],
+      [8, "mark", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r07-i1",
+     "section": 1,
+     "type": "B1",
+     "item": 1,
+     "row": 7,
+     "script": "uthmani",
+     "text": "مَبۡعُوثُونَ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "blue"],
+      [5, "mark", "blue"],
+      [6, "base", "blue"],
+      [7, "base", "red"],
+      [8, "mark", "red"],
+      [9, "base", "red"],
+      [10, "base", "blue"],
+      [11, "mark", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r07-i2",
+     "section": 1,
+     "type": "B1",
+     "item": 2,
+     "row": 7,
+     "script": "uthmani",
+     "text": "رَأَوۡهُمۡ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "mark", "red"],
+      [6, "base", "blue"],
+      [7, "mark", "blue"],
+      [8, "base", "blue"],
+      [9, "mark", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r07-i3",
+     "section": 1,
+     "type": "B1",
+     "item": 3,
+     "row": 7,
+     "script": "uthmani",
+     "text": "قَضَيۡتُمۡ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "mark", "red"],
+      [6, "base", "red"],
+      [7, "mark", "red"],
+      [8, "base", "blue"],
+      [9, "mark", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r07-i4",
+     "section": 1,
+     "type": "B1",
+     "item": 4,
+     "row": 7,
+     "script": "uthmani",
+     "text": "يُوَسۡوِسُ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "mark", "red"],
+      [6, "base", "blue"],
+      [7, "mark", "blue"],
+      [8, "base", "blue"],
+      [9, "mark", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r08-i1",
+     "section": 1,
+     "type": "B1",
+     "item": 1,
+     "row": 8,
+     "script": "uthmani",
+     "text": "أَنُلۡزِمُكُمُوهَا",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "mark", "red"],
+      [6, "base", "red"],
+      [7, "mark", "red"],
+      [8, "base", "blue"],
+      [9, "mark", "blue"],
+      [10, "base", "blue"],
+      [11, "mark", "blue"],
+      [12, "base", "blue"],
+      [13, "mark", "blue"],
+      [14, "base", "ink"],
+      [15, "base", "ink"],
+      [16, "mark", "red"],
+      [17, "base", "ink"]
+     ]
+    },
+    {
+     "id": "p041-r08-i2",
+     "section": 1,
+     "type": "B1",
+     "item": 2,
+     "row": 8,
+     "script": "uthmani",
+     "text": "فَتَخۡطَفُهُ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "mark", "red"],
+      [6, "base", "blue"],
+      [7, "mark", "blue"],
+      [8, "base", "blue"],
+      [9, "mark", "blue"],
+      [10, "base", "blue"],
+      [11, "mark", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r08-i3",
+     "section": 1,
+     "type": "B1",
+     "item": 3,
+     "row": 8,
+     "script": "uthmani",
+     "text": "وَلۡيَضۡرِبۡنَ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "red"],
+      [1, "mark", "red"],
+      [2, "base", "red"],
+      [3, "mark", "red"],
+      [4, "base", "red"],
+      [5, "mark", "red"],
+      [6, "base", "red"],
+      [7, "mark", "red"],
+      [8, "base", "red"],
+      [9, "mark", "red"],
+      [10, "base", "blue"],
+      [11, "mark", "blue"],
+      [12, "base", "blue"],
+      [13, "mark", "blue"]
+     ]
+    },
+    {
+     "id": "p041-r08-i4",
+     "section": 1,
+     "type": "B1",
+     "item": 4,
+     "row": 8,
+     "script": "uthmani",
+     "text": "قُوتِلۡتُمۡ",
+     "pill": "pink",
+     "colours": [
+      [0, "base", "blue"],
+      [1, "mark", "blue"],
+      [2, "base", "blue"],
+      [3, "base", "red"],
+      [4, "mark", "red"],
+      [5, "base", "red"],
+      [6, "mark", "red"],
+      [7, "base", "red"],
+      [8, "mark", "red"],
+      [9, "base", "red"],
+      [10, "mark", "red"]
+     ]
+    }
+   ]
+  }
+ ]
+}

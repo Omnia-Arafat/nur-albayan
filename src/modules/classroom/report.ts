@@ -30,6 +30,8 @@ export type StudentReport = {
     bookPage: number;
     script: "naskh" | "uthmani";
     segments: { text: string; role: string }[];
+    /** The word's nur-albayan-dataset card id, or null. */
+    card: string | null;
     missCount: number;
     correctStreak: number;
   }[];
@@ -57,7 +59,7 @@ export async function studentReport(
       .where(eq(s.lessonRecords.studentId, studentId))
       .orderBy(asc(s.lessons.bookPage)),
     db
-      .select({ m: s.mistakeBank, bookPage: s.lessons.bookPage, script: s.items.script })
+      .select({ m: s.mistakeBank, bookPage: s.lessons.bookPage, script: s.items.script, card: s.items.card })
       .from(s.mistakeBank)
       .innerJoin(s.lessons, eq(s.lessons.id, s.mistakeBank.lessonId))
       .innerJoin(s.items, eq(s.items.id, s.mistakeBank.itemId))
@@ -118,10 +120,11 @@ export async function studentReport(
       completedCount: r.completedCount,
       lastStudiedAt: r.lastStudiedAt?.toISOString() ?? null,
     })),
-    bank: bankRows.map(({ m, bookPage, script }) => ({
+    bank: bankRows.map(({ m, bookPage, script, card }) => ({
       itemId: m.itemId,
       bookPage,
       script,
+      card: (card as { id?: string } | null)?.id ?? null,
       missCount: m.missCount,
       correctStreak: m.correctStreak,
       segments: segs.filter((g) => g.itemId === m.itemId).map((g) => ({ text: g.text, role: g.roleKey })),
