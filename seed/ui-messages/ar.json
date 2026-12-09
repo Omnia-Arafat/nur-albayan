@@ -1182,6 +1182,18 @@
     "cards.start": "بدء التحدي",
     "cards.ruleOf": "القاعدة {n} من {total}",
     "cards.rulePrev": "السابق",
-    "cards.ruleNext": "التالي"
+    "cards.ruleNext": "التالي",
+    "cards.nav": "التنقل في الدرس",
+    "cards.section": "القسم",
+    "cards.challenge": "التحدي",
+    "cards.cardN": "بطاقة {n}: {word}",
+    "cards.praise": "تشجيع المعلم",
+    "cards.praiseStar": "نجمة! أحسنت",
+    "cards.praiseHeart": "قلب! رائع",
+    "cards.praiseCrown": "تاج! ممتاز",
+    "cards.praiseTrophy": "كأس! بطل",
+    "cards.reviewStage": "المعالجة والمراجعة",
+    "cards.reviewTag": "بنك الأخطاء",
+    "cards.reviewTitle": "جلسة تدريب بنك الأخطاء"
   }
 }

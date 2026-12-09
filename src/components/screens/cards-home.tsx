@@ -8,7 +8,7 @@ import { Icon } from "@/components/book/icon";
 import { Ribbon, Tag } from "@/components/book/parts";
 import { ViewSwitch } from "@/components/book/view-switch";
 import { pillVars } from "@/components/book/word";
-import { active, totalStars } from "@/modules/progress/local";
+import { active, openMistakes, totalStars } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
 
 import { bookMap, isDone } from "./journey";
@@ -23,6 +23,7 @@ export function CardsHome() {
   const me = active(useDevice());
   const withCards = lessons.filter((l) => l.drillable > 0);
   const stages = bookMap(withCards);
+  const bank = me ? openMistakes(me) : [];
 
   return (
     <main className="nb-page nb-cards-home">
@@ -42,6 +43,33 @@ export function CardsHome() {
             </Tag>
           </Link>
         </div>
+      </section>
+
+      {/* Like the original pages' page 0: a review of the words this learner still gets wrong. */}
+      <section className="nb-cards-stage" aria-labelledby="nb-cards-stage-review">
+        <div className="nb-row">
+          <Ribbon colour="color.danger">{t.num(0)}</Ribbon>
+          <h2 id="nb-cards-stage-review" className="nb-stage-title">
+            {t("cards.reviewStage")}
+          </h2>
+        </div>
+        <ol className="nb-cards-list">
+          <li>
+            <Link href={t.href("/mistakes")} className="nb-cards-row nb-tr-press" style={pillVars("salmon")}>
+              <span className="nb-cards-num" aria-hidden="true">
+                <Icon name="review" size={30} tone="salmon" />
+              </span>
+              <span className="nb-cards-row-text">
+                <span className="nb-cards-row-tags">
+                  <Tag palette="salmon">{t("cards.reviewTag")}</Tag>
+                  <span className="nb-muted">{t("cards.count", { n: bank.length })}</span>
+                </span>
+                <span className="nb-cards-row-title">{t("cards.reviewTitle")}</span>
+              </span>
+              <Icon name="next" size={26} tone="lavender" className="nb-dir-flip" />
+            </Link>
+          </li>
+        </ol>
       </section>
 
       {stages.map((st, si) => {

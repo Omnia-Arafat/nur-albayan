@@ -1182,6 +1182,18 @@
     "cards.start": "Start the challenge",
     "cards.ruleOf": "Rule {n} of {total}",
     "cards.rulePrev": "Previous",
-    "cards.ruleNext": "Next"
+    "cards.ruleNext": "Next",
+    "cards.nav": "Lesson navigation",
+    "cards.section": "Section",
+    "cards.challenge": "Challenge",
+    "cards.cardN": "Card {n}: {word}",
+    "cards.praise": "Teacher praise",
+    "cards.praiseStar": "A star! Well done",
+    "cards.praiseHeart": "A heart! Wonderful",
+    "cards.praiseCrown": "A crown! Excellent",
+    "cards.praiseTrophy": "A trophy! Champion",
+    "cards.reviewStage": "Remediation and review",
+    "cards.reviewTag": "Mistake bank",
+    "cards.reviewTitle": "Mistake-bank practice"
   }
 }

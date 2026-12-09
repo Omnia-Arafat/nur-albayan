@@ -8,7 +8,8 @@ import { useApp, useT } from "@/components/app/app-data";
 import { Avatar } from "@/components/app/header";
 import { useDir, useShortcuts } from "@/components/app/keys";
 import { Celebrate } from "@/components/book/celebrate";
-import { Seg, Switch } from "@/components/book/controls";
+import { Seg, Select, Switch } from "@/components/book/controls";
+import { PraiseBar } from "@/components/book/praise";
 import { Dua } from "@/components/book/dua";
 import { Icon } from "@/components/book/icon";
 import { NumberNav } from "@/components/book/number-nav";
@@ -84,6 +85,23 @@ export function CardsLesson({ lesson, prev, next }: { lesson: Lesson; prev: numb
     setStage("menu");
   };
 
+  type Section = "menu" | "rules" | "deck" | "games";
+  const section: Section = stage;
+  const sections: { value: Section; label: string }[] = [
+    { value: "menu", label: t("cards.menu") },
+    ...(rules.length ? [{ value: "rules" as const, label: t("cards.rules") }] : []),
+    ...(cards.length ? [{ value: "deck" as const, label: t("cards.challenge") }] : []),
+    ...(cards.length ? [{ value: "games" as const, label: t("lesson.wordGames") }] : []),
+  ];
+  const goSection = (v: Section) => {
+    if (v === "games") router.push(t.href(`/games?page=${lesson.bookPage}`));
+    else if (v === "menu") toMenu();
+    else if (v === "rules") {
+      setRule(0);
+      setStage("rules");
+    } else if (stage !== "deck") start();
+  };
+
   useShortcuts(
     result || session.onBreak
       ? {}
@@ -121,25 +139,25 @@ export function CardsLesson({ lesson, prev, next }: { lesson: Lesson; prev: numb
     <main className="nb-page nb-lesson nb-focus nb-cards-lesson">
       {/* The lesson bar: back to every lesson, score, learner, the page box and (in the challenge) the card box. */}
       <header className="nb-cards-bar">
-        <div className="nb-cards-bar-row">
-          <Link href={t.href("/cards")} className="nb-btn nb-btn-soft nb-cards-bar-home" aria-label={t("cards.home")}>
-            <Icon name="grid-3" size={22} tone="lavender" />
-            <span className="nb-cards-bar-label">{t("cards.home")}</span>
+        {/* A clean navbar: home, the section (and in the challenge, the card) in the middle, the page box. */}
+        <nav className="nb-cards-nav" aria-label={t("cards.nav")}>
+          <Link href={t.href("/cards")} className="nb-cards-icon-btn nb-tr-press" aria-label={t("cards.home")}>
+            <Icon name="grid-3" size={24} tone="lavender" />
           </Link>
-          <span className="nb-cards-score" role="status" aria-live="polite">
-            <span>{t("cards.score")}</span>
-            <b>{t.num(session.points)}</b>
-          </span>
-          <Link
-            href={t.href("/profile")}
-            className="nb-cards-who nb-tr-press"
-            aria-label={me?.name ?? t("profile.chip")}
-          >
-            <Avatar profile={me} />
-            <span className="nb-cards-bar-label">{me?.name ?? t("profile.chip")}</span>
-          </Link>
-        </div>
-        <div className="nb-cards-bar-row nb-focus-bar">
+          <div className="nb-cards-nav-mid">
+            <Select label={t("cards.section")} value={section} onChange={goSection} options={sections} />
+            {stage === "deck" && !session.onBreak && cards.length > 0 && (
+              <Select
+                label={t("lesson.navCard")}
+                value={String(i)}
+                onChange={(v) => toCard(Number(v))}
+                options={cards.map((c, k) => ({
+                  value: String(k),
+                  label: t("cards.cardN", { n: k + 1, word: c.it.segments.map((g) => g.text).join("") }),
+                }))}
+              />
+            )}
+          </div>
           <NumberNav
             id="nb-cards-page"
             label={t("lesson.navPage")}
@@ -151,26 +169,17 @@ export function CardsLesson({ lesson, prev, next }: { lesson: Lesson; prev: numb
             prevLabel={t("lesson.prev")}
             nextLabel={t("lesson.next")}
           />
-          {stage === "deck" && !session.onBreak && (
-            <NumberNav
-              id="nb-cards-card"
-              label={t("lesson.navCard")}
-              value={i + 1}
-              total={t("lesson.navOf", { total: cards.length })}
-              onGo={(n) => toCard(n - 1)}
-              onPrev={i > 0 ? () => toCard(i - 1) : null}
-              onNext={i + 1 < cards.length ? () => toCard(i + 1) : null}
-              prevLabel={t("lesson.prevCard")}
-              nextLabel={t("lesson.nextCard")}
-              prevKeys={ariaKeys("book.prev", dir)}
-              nextKeys={ariaKeys("book.next", dir)}
-            />
-          )}
-          {stage !== "menu" && (
-            <button type="button" className="nb-btn nb-btn-quiet" onClick={toMenu}>
-              <Icon name="next" size={20} tone="lavender" className="nb-flip nb-dir-flip" /> {t("cards.menu")}
-            </button>
-          )}
+        </nav>
+        <div className="nb-cards-sub">
+          <span className="nb-cards-score" role="status" aria-live="polite">
+            <span>{t("cards.score")}</span>
+            <b>{t.num(session.points)}</b>
+          </span>
+          <Link href={t.href("/profile")} className="nb-cards-who nb-tr-press">
+            <Avatar profile={me} />
+            <span>{me?.name ?? t("profile.chip")}</span>
+          </Link>
+          <PraiseBar />
         </div>
         {stage === "deck" && cards.length > 0 && (
           <Meter

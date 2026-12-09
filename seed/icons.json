@@ -850,6 +850,32 @@
           "width": 1.9
         }
       ]
+    },
+    {
+      "key": "heart",
+      "label": {
+        "ar": "قلب",
+        "en": "Heart"
+      },
+      "defaults": {
+        "fill": "color.pill.rose.fill",
+        "line": "color.red",
+        "accent": "color.surface"
+      },
+      "parts": [
+        {
+          "d": "M12 20.2s-7.6-4.6-7.6-10.1A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.6 2.5c0 5.5-7.6 10.1-7.6 10.1z",
+          "paint": "fill",
+          "stroke": "line",
+          "width": 1.6
+        },
+        {
+          "d": "M7.6 9.6a1.8 1.8 0 0 1 1.7-1.5",
+          "paint": "none",
+          "stroke": "accent",
+          "width": 1.6
+        }
+      ]
     }
   ]
 }
