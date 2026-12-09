@@ -222,8 +222,19 @@ export function CardsLesson({
               label={t("lesson.navCard")}
               className="nb-cards-card-menu"
               trigger={
-                <b lang="ar">
-                  {t("cards.cardN", { n: t.num(i + 1), word: card?.it.segments.map((g) => g.text).join("") ?? "" })}
+                <b>
+                  {t("cards.cardN", { n: t.num(i + 1), word: "\u0000" })
+                    .split("\u0000")
+                    .flatMap((part, k) =>
+                      k
+                        ? [
+                            <bdi key={k} dir="rtl" lang="ar">
+                              {card?.it.segments.map((g) => g.text).join("") ?? ""}
+                            </bdi>,
+                            part,
+                          ]
+                        : [part],
+                    )}
                 </b>
               }
               groups={[

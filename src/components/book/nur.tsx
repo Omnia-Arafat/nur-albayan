@@ -89,7 +89,7 @@ export function NurText({
     };
   }, [card, kind]);
   return (
-    <span ref={host} className="nur-bayan">
+    <span ref={host} className="nur-bayan" dir="rtl" lang="ar">
       {children}
     </span>
   );

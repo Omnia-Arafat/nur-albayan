@@ -51,7 +51,7 @@ export function Word({
   const colourOf = (role: string) =>
     !colours ? undefined : role === "base" && tint ? tokenVar(`color.${tint}`) : `var(--nb-role-${role})`;
   return (
-    <span className="nb-runs" lang="ar">
+    <span className="nb-runs" dir="rtl" lang="ar">
       {segments.map((s, i) => (
         <Fragment key={i}>
           <span style={colours ? { color: colourOf(s.role) } : undefined}>
@@ -147,7 +147,7 @@ export function Pill({
 export function BigWord({ segments, card, kind }: { segments: Run[]; card?: NurCard | string | null; kind?: string }) {
   const long = /\s/.test(segments.map((s) => s.text).join("").trim());
   return (
-    <span className={`nb-bigcard-word nb-fit${long ? " nb-bigcard-long" : ""}`} data-fit-min="0.3">
+    <span className={`nb-bigcard-word nb-fit${long ? " nb-bigcard-long" : ""}`} data-fit-min="0.3" dir="rtl">
       <Word segments={segments} card={card} kind={kind} />
     </span>
   );
