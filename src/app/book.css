@@ -835,30 +835,51 @@ html[data-offline] .nb-app{padding-bottom:110px}
 .nb-cards-row-sub{grid-area:sub;font-weight:700;font-size:15px;line-height:1.5;color:var(--nb-color-purple)}
 .nb-cards-row-foot{grid-area:foot;padding-block-start:8px;border-block-start:2px dashed var(--nb-color-divider);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:800;color:var(--nb-color-ink-muted)}
 
-/* The lesson bar replaces the site header for the whole cards lesson: one row on wide screens
-   (home, section, tools, page box), two on narrow ones (the tools drop under the navigation). */
+/* The lesson bar replaces the site header for the whole cards lesson: all pages, the pager (previous, this
+   page's menu, next), then score and praise, and the learner's avatar small at the far end. */
 .nb-cards-lesson{max-width:1240px}
-.nb-cards-bar{position:sticky;top:8px;z-index:20;display:flex;flex-direction:column;gap:8px;padding:8px 10px;border-radius:24px;background:var(--nb-color-surface);border:2px solid var(--nb-color-border);box-shadow:var(--nb-shadow-card)}
-.nb-cards-nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"home mid tools page";align-items:center;gap:10px}
-.nb-cards-nav>.nb-cards-icon-btn{grid-area:home}
-.nb-cards-nav-mid{grid-area:mid;min-width:0;display:flex;gap:8px}
-.nb-cards-nav-mid>*{flex:0 1 240px;min-width:0}
-.nb-cards-tools{grid-area:tools;display:flex;align-items:center;gap:8px}
-.nb-cards-nav .nb-numnav{grid-area:page;height:50px}
-.nb-cards-nav .nb-numnav-arrow{width:46px}
-.nb-cards-icon-btn{flex:none;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:16px;background:var(--nb-color-pill-lavender-fill);border:2px solid var(--nb-color-pill-lavender-line)}
-.nb-cards-score{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-inline:14px;border-radius:999px;background:var(--nb-color-pill-lime-fill);border:2px solid var(--nb-color-pill-green-line);font-weight:800;color:var(--nb-color-ink);white-space:nowrap}
-.nb-cards-score b{font-size:22px;color:var(--nb-color-success)}
-.nb-praise-bar{display:inline-flex;gap:5px;padding:3px;border-radius:999px;background:var(--nb-color-paper);border:2px solid var(--nb-color-border)}
-.nb-praise-btn{display:flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border-radius:50%;background:var(--fill);border:2px solid var(--line);cursor:pointer;transition:transform .12s ease}
+.nb-cards-bar{position:sticky;top:8px;z-index:20;display:flex;flex-direction:column;gap:6px;padding:6px 8px;border-radius:22px;background:var(--nb-color-surface);border:2px solid var(--nb-color-border);box-shadow:var(--nb-shadow-card)}
+.nb-cards-nav{display:flex;align-items:center;gap:8px}
+.nb-cards-pager{display:flex;align-items:center;gap:6px;flex:0 1 380px;min-width:0}
+.nb-cards-pager .nb-dropdown{flex:1;min-width:0}
+.nb-cards-tools{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+.nb-cards-icon-btn{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:14px;background:var(--nb-color-pill-lavender-fill);border:2px solid var(--nb-color-pill-lavender-line);cursor:pointer}
+.nb-cards-icon-btn:disabled{opacity:.4;cursor:default}
+.nb-cards-me{flex:none;display:flex;border-radius:50%;text-decoration:none}
+.nb-cards-me .nb-avatar{width:36px;height:36px;font-size:16px}
+.nb-cards-score{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding-inline:12px;border-radius:999px;background:var(--nb-color-pill-lime-fill);border:2px solid var(--nb-color-pill-green-line);font-weight:800;font-size:14px;color:var(--nb-color-ink);white-space:nowrap}
+.nb-cards-score b{font-size:20px;color:var(--nb-color-success)}
+.nb-praise-bar{display:inline-flex;gap:4px;padding:3px;border-radius:999px;background:var(--nb-color-paper);border:2px solid var(--nb-color-border)}
+.nb-praise-btn{display:flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border-radius:50%;background:var(--fill);border:2px solid var(--line);cursor:pointer;transition:transform .12s ease}
 .nb-praise-btn:hover{transform:scale(1.1)}
-/* In the lesson navbar the dropdowns speak their names to screen readers only. */
-.nb-cards-bar .nb-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.nb-cards-bar .nb-select>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@container nb (max-width: 1100px){
-.nb-cards-nav{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"home mid page" "tools tools tools";row-gap:8px}
-.nb-cards-tools{justify-content:center}
+@container nb (max-width: 640px){
+.nb-cards-bar{top:4px;padding:6px;border-radius:18px}
+.nb-cards-nav{flex-wrap:wrap;gap:6px}
+.nb-cards-pager{flex:1 1 0}
+.nb-cards-tools{order:3;flex-basis:100%;justify-content:space-between;margin:0}
+.nb-cards-icon-btn{width:40px;height:40px}
+.nb-praise-btn{width:36px;height:36px}
 }
+
+/* Dropdown (controls.tsx): a menu button whose face is a title and a line, and a floating card of items. */
+.nb-dropdown-btn{font:inherit;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;box-sizing:border-box;padding:2px 12px;border-radius:14px;border:2px solid var(--nb-color-pill-lavender-line);background:var(--nb-color-surface);color:var(--nb-color-ink);cursor:pointer;text-align:center}
+.nb-dropdown-btn .chev{flex:none;width:9px;height:9px;border-left:3px solid var(--nb-color-pill-lavender-line);border-bottom:3px solid var(--nb-color-pill-lavender-line);transform:translateY(-3px) rotate(-45deg);border-radius:2px}
+.nb-dropdown-btn[aria-expanded="true"]{background:var(--nb-color-pill-lavender-fill)}
+.nb-dropdown-btn[aria-expanded="true"] .chev{transform:translateY(2px) rotate(135deg)}
+.nb-dropdown-face{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;line-height:1.25}
+.nb-dropdown-face b{font-size:15px;font-weight:900;color:var(--nb-color-purple-deep)}
+.nb-dropdown-face small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:700;color:var(--nb-color-ink-muted)}
+.nb-dropdown-menu{display:flex;flex-direction:column;gap:6px;padding:8px;overflow:auto;background:var(--nb-color-surface);border:2px solid var(--nb-color-pill-lavender-line);border-radius:20px;box-shadow:var(--nb-shadow-card)}
+.nb-dropdown-group{display:flex;flex-direction:column;gap:2px}
+.nb-dropdown-group+.nb-dropdown-group{padding-block-start:6px;border-block-start:2px dashed var(--nb-color-divider)}
+.nb-dropdown-title{padding:4px 10px;font-size:12px;font-weight:800;color:var(--nb-color-ink-muted)}
+.nb-dropdown-item{font:inherit;display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 10px;border:2px solid transparent;border-radius:14px;background:transparent;color:var(--nb-color-ink);text-align:start;cursor:pointer}
+.nb-dropdown-item:hover,.nb-dropdown-item:focus-visible{background:var(--nb-color-paper);outline:none;border-color:var(--nb-color-border)}
+.nb-dropdown-item[aria-checked="true"]{background:var(--nb-color-pill-lavender-fill);border-color:var(--nb-color-pill-lavender-line)}
+.nb-dropdown-icon{flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:12px;background:var(--nb-color-surface);border:2px solid var(--nb-color-border)}
+.nb-dropdown-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.nb-dropdown-text b{font-size:16px;font-weight:900;line-height:1.35}
+.nb-dropdown-text small{font-size:12px;font-weight:700;color:var(--nb-color-ink-muted)}
 /* A praise pops big in the middle of the screen, over the confetti, then floats away (motion "cheer"). */
 .nb-praise-wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:60}
 .nb-praise-pop{display:inline-flex;flex-direction:column;align-items:center;gap:6px;padding:22px 40px;border-radius:36px;background:var(--fill);border:4px solid var(--line);color:var(--nb-color-ink);font-weight:900;font-size:clamp(28px,5vw,46px);line-height:1.3;box-shadow:var(--nb-shadow-soft);white-space:nowrap}
@@ -916,19 +937,6 @@ html[data-offline] .nb-app{padding-bottom:110px}
 .nb-cards-row-title{font-size:16px}
 .nb-cards-row-sub{font-size:13px}
 .nb-cards-row-foot{font-size:12px}
-.nb-cards-bar{top:4px;padding:8px;border-radius:20px}
-.nb-cards-nav{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"home page" "mid mid" "tools tools"}
-.nb-cards-nav .nb-numnav{justify-self:end;height:48px}
-.nb-cards-nav .nb-numnav-arrow{width:40px}
-.nb-cards-nav .nb-numnav-mid{padding-inline:8px;gap:6px;font-size:15px}
-.nb-cards-nav .nb-numnav-mid>span:last-child{display:none}
-.nb-cards-nav-mid>*{flex:1 1 0}
-.nb-cards-tools{gap:6px}
-.nb-cards-tools .nb-cards-who{padding:3px}
-.nb-cards-tools .nb-cards-who>span:last-child{display:none}
-.nb-cards-score{padding-inline:10px;gap:6px;font-size:14px}
-.nb-praise-bar{gap:4px;padding:3px}
-.nb-praise-btn{width:38px;height:38px}
 .nb-cards-intro{padding:16px;gap:8px}
 .nb-cards-intro-num{display:none}
 .nb-cards-intro .nb-h1{font-size:30px}

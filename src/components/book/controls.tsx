@@ -180,6 +180,167 @@ export function Select<T extends string>({
   );
 }
 
+export type DropdownItem = {
+  key: string;
+  label: string;
+  /** A second, quieter line under the label. */
+  hint?: string;
+  icon?: React.ReactNode;
+  /** The item the reader is on now: drawn selected. */
+  current?: boolean;
+  onSelect: () => void;
+};
+
+/**
+ * A menu button in the book's look: the trigger is any content (a title and a line under it), the menu a
+ * floating card of grouped items with an icon, a label and a hint. Like Select, the menu sits on the page's
+ * top layer, follows the trigger and flips up when there is no room below; arrows, Home, End and Escape work.
+ */
+export function Dropdown({
+  label,
+  trigger,
+  groups,
+  className,
+}: {
+  label: string;
+  trigger: React.ReactNode;
+  groups: { title?: string; items: DropdownItem[] }[];
+  className?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  const box = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const [place, setPlace] = useState<React.CSSProperties>({});
+  const items = groups.flatMap((g) => g.items);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: MouseEvent) => {
+      const at = e.target as Node;
+      if (!box.current?.contains(at) && !panel.current?.contains(at)) setOpen(false);
+    };
+    document.addEventListener("mousedown", close);
+    return () => document.removeEventListener("mousedown", close);
+  }, [open]);
+  useLayoutEffect(() => {
+    if (!open) return;
+    const follow = () => {
+      const r = button.current?.getBoundingClientRect();
+      if (!r) return;
+      const gap = 6;
+      const width = Math.min(Math.max(r.width, 280), window.innerWidth - 16);
+      const left = Math.min(Math.max(8, r.left + r.width / 2 - width / 2), window.innerWidth - width - 8);
+      const below = window.innerHeight - r.bottom - gap;
+      const up = below < 200 && r.top > below;
+      setPlace({
+        left,
+        width,
+        maxHeight: Math.min(420, (up ? r.top : below) - gap * 2),
+        ...(up ? { bottom: window.innerHeight - r.top + gap } : { top: r.bottom + gap }),
+      });
+    };
+    follow();
+    window.addEventListener("scroll", follow, true);
+    window.addEventListener("resize", follow);
+    return () => {
+      window.removeEventListener("scroll", follow, true);
+      window.removeEventListener("resize", follow);
+    };
+  }, [open]);
+  useEffect(() => {
+    if (!open) return;
+    const all = [...(panel.current?.querySelectorAll<HTMLElement>("[role=menuitemradio]") ?? [])];
+    (all.find((b) => b.getAttribute("aria-checked") === "true") ?? all[0])?.focus();
+  }, [open]);
+
+  const keys = (e: React.KeyboardEvent) => {
+    if (e.key === "Escape" && open) {
+      e.stopPropagation();
+      setOpen(false);
+      button.current?.focus();
+      return;
+    }
+    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (!open) return setOpen(true);
+    const all = [...(panel.current?.querySelectorAll<HTMLElement>("[role=menuitemradio]") ?? [])];
+    const at = all.indexOf(document.activeElement as HTMLElement);
+    const to =
+      e.key === "Home"
+        ? 0
+        : e.key === "End"
+          ? all.length - 1
+          : (at + (e.key === "ArrowDown" ? 1 : -1) + all.length) % all.length;
+    all[to]?.focus();
+  };
+
+  return (
+    <div className={`nb-dropdown${className ? ` ${className}` : ""}`} ref={box} onKeyDown={keys}>
+      <button
+        type="button"
+        ref={button}
+        className="nb-dropdown-btn nb-tr-state"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={open ? `${id}-menu` : undefined}
+        aria-label={label}
+        onClick={() => setOpen(!open)}
+      >
+        <span className="nb-dropdown-face">{trigger}</span>
+        <span className="chev" aria-hidden="true" />
+      </button>
+      {open &&
+        items.length > 0 &&
+        createPortal(
+          <div
+            id={`${id}-menu`}
+            className="nb-dropdown-menu nb-menu-float nb-scroll nb-anim-pop"
+            role="menu"
+            aria-label={label}
+            ref={panel}
+            style={place}
+            onKeyDown={keys}
+          >
+            {groups.map((g, gi) =>
+              g.items.length ? (
+                <div key={gi} role="group" aria-label={g.title} className="nb-dropdown-group">
+                  {g.title && (
+                    <span className="nb-dropdown-title" aria-hidden="true">
+                      {g.title}
+                    </span>
+                  )}
+                  {g.items.map((it) => (
+                    <button
+                      key={it.key}
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked={!!it.current}
+                      className="nb-dropdown-item"
+                      onClick={() => {
+                        setOpen(false);
+                        it.onSelect();
+                      }}
+                    >
+                      {it.icon && <span className="nb-dropdown-icon">{it.icon}</span>}
+                      <span className="nb-dropdown-text">
+                        <b>{it.label}</b>
+                        {it.hint && <small>{it.hint}</small>}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              ) : null,
+            )}
+          </div>,
+          document.body,
+        )}
+    </div>
+  );
+}
+
 /** Number with minus and plus buttons in the book's pill (no browser number input). */
 export function Stepper({
   label,

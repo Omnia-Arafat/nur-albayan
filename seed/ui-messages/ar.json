@@ -1197,6 +1197,7 @@
     "cards.reviewTitle": "جلسة تدريب بنك الأخطاء",
     "cards.ruleCount": "شرائح القاعدة: {n}",
     "cards.gamesHint": "العب بكلمات هذه الصفحة",
-    "cards.rulesTag": "قاعدة"
+    "cards.rulesTag": "قاعدة",
+    "cards.cardOnly": "البطاقة {n}"
   }
 }

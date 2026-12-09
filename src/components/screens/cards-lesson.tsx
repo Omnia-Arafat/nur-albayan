@@ -8,11 +8,10 @@ import { useApp, useT } from "@/components/app/app-data";
 import { Avatar } from "@/components/app/header";
 import { useDir, useShortcuts } from "@/components/app/keys";
 import { Celebrate } from "@/components/book/celebrate";
-import { Seg, Select, Switch } from "@/components/book/controls";
+import { Dropdown, Seg, Switch } from "@/components/book/controls";
 import { PraiseBar } from "@/components/book/praise";
 import { Dua } from "@/components/book/dua";
 import { Icon } from "@/components/book/icon";
-import { NumberNav } from "@/components/book/number-nav";
 import { Meter, Ribbon, Tag } from "@/components/book/parts";
 import { RuleSlideView } from "@/components/book/rule-slide";
 import { ViewSwitch } from "@/components/book/view-switch";
@@ -46,7 +45,7 @@ export function CardsLesson({
   prev: number | null;
   next: number | null;
 }) {
-  const { catalog, lessons } = useApp();
+  const { catalog } = useApp();
   const t = useT();
   const router = useRouter();
   const dir = useDir();
@@ -90,14 +89,6 @@ export function CardsLesson({
       deck.current?.focus({ preventScroll: true });
   }, [stage, i]);
 
-  const pages = lessons.filter((l) => l.drillable > 0).map((l) => l.bookPage);
-  const lastPage = pages.at(-1) ?? lesson.bookPage;
-  // A typed page with no cards opens the nearest one that has them.
-  const openPage = (n: number) => {
-    if (!pages.length) return;
-    const near = pages.reduce((a, b) => (Math.abs(b - n) < Math.abs(a - n) ? b : a));
-    if (near !== lesson.bookPage) router.push(t.href(`/cards/${near}`));
-  };
   const start = () => {
     session.restart();
     setStage("deck");
@@ -109,12 +100,34 @@ export function CardsLesson({
 
   type Section = "menu" | "rules" | "deck" | "games";
   const section: Section = stage;
-  const sections: { value: Section; label: string }[] = [
-    { value: "menu", label: t("cards.menu") },
-    ...(rules.length ? [{ value: "rules" as const, label: t("cards.rules") }] : []),
-    ...(cards.length ? [{ value: "deck" as const, label: t("cards.challenge") }] : []),
-    ...(cards.length ? [{ value: "games" as const, label: t("lesson.wordGames") }] : []),
+  const sections: { value: Section; label: string; icon: string; hint?: string }[] = [
+    { value: "menu", label: t("cards.menu"), icon: "grid-3" },
+    ...(rules.length
+      ? [
+          {
+            value: "rules" as const,
+            label: t("cards.rules"),
+            icon: "book",
+            hint: t("cards.ruleCount", { n: rules.length }),
+          },
+        ]
+      : []),
+    ...(cards.length
+      ? [
+          {
+            value: "deck" as const,
+            label: t("cards.challenge"),
+            icon: "flag",
+            hint: t("cards.count", { n: cards.length }),
+          },
+        ]
+      : []),
+    ...(cards.length
+      ? [{ value: "games" as const, label: t("lesson.wordGames"), icon: "wheel", hint: t("cards.gamesHint") }]
+      : []),
   ];
+  const here = sections.find((x) => x.value === section) ?? sections[0];
+  const inDeck = stage === "deck" && !session.onBreak && cards.length > 0;
   const goSection = (v: Section) => {
     if (v === "games") router.push(t.href(`/games?page=${lesson.bookPage}`));
     else if (v === "menu") toMenu();
@@ -161,47 +174,84 @@ export function CardsLesson({
     <main className="nb-page nb-lesson nb-focus nb-cards-lesson">
       {/* The lesson bar: back to every lesson, score, learner, the page box and (in the challenge) the card box. */}
       <header className="nb-cards-bar">
-        {/* A clean navbar: home, the section (and in the challenge, the card) in the middle, the page box. */}
+        {/* A slim navbar: all pages, then previous / this page's menu / next, then score, praise and the learner. */}
         <nav className="nb-cards-nav" aria-label={t("cards.nav")}>
           <Link href={t.href("/cards")} className="nb-cards-icon-btn nb-tr-press" aria-label={t("cards.home")}>
-            <Icon name="grid-3" size={24} tone="lavender" />
+            <Icon name="grid-3" size={22} tone="lavender" />
           </Link>
-          <div className="nb-cards-nav-mid">
-            <Select label={t("cards.section")} value={section} onChange={goSection} options={sections} />
-            {stage === "deck" && !session.onBreak && cards.length > 0 && (
-              <Select
-                label={t("lesson.navCard")}
-                value={String(i)}
-                onChange={(v) => toCard(Number(v))}
-                options={cards.map((c, k) => ({
-                  value: String(k),
-                  label: t("cards.cardN", { n: k + 1, word: c.it.segments.map((g) => g.text).join("") }),
-                }))}
-              />
-            )}
+          <div className="nb-cards-pager">
+            <button
+              type="button"
+              className="nb-cards-icon-btn nb-tr-press"
+              aria-label={t("lesson.prev")}
+              disabled={prev === null}
+              onClick={() => prev !== null && router.push(t.href(`/cards/${prev}`))}
+            >
+              <Icon name="next" size={20} tone="lavender" className="nb-flip nb-dir-flip" />
+            </button>
+            <Dropdown
+              label={t("cards.section")}
+              className="nb-cards-page-menu"
+              trigger={
+                <>
+                  <b>{t("lesson.pageTag", { page: lesson.bookPage })}</b>
+                  <small>
+                    {here.label}
+                    {inDeck && ` · ${t.num(i + 1)}/${t.num(cards.length)}`}
+                  </small>
+                </>
+              }
+              groups={[
+                {
+                  title: t("cards.section"),
+                  items: sections.map((x) => ({
+                    key: x.value,
+                    label: x.label,
+                    hint: x.hint,
+                    icon: <Icon name={x.icon} size={22} />,
+                    current: x.value === section,
+                    onSelect: () => goSection(x.value),
+                  })),
+                },
+                {
+                  title: t("lesson.navCard"),
+                  items: inDeck
+                    ? cards.map((c, k) => ({
+                        key: `card-${k}`,
+                        label: c.it.segments.map((g) => g.text).join(""),
+                        hint: t("cards.cardOnly", { n: t.num(k + 1) }),
+                        current: k === i,
+                        onSelect: () => toCard(k),
+                      }))
+                    : [],
+                },
+              ]}
+            />
+            <button
+              type="button"
+              className="nb-cards-icon-btn nb-tr-press"
+              aria-label={t("lesson.next")}
+              disabled={next === null}
+              onClick={() => next !== null && router.push(t.href(`/cards/${next}`))}
+            >
+              <Icon name="next" size={20} tone="lavender" className="nb-dir-flip" />
+            </button>
           </div>
           <div className="nb-cards-tools">
             <span className="nb-cards-score" role="status" aria-live="polite">
               <span>{t("cards.score")}</span>
               <b>{t.num(session.points)}</b>
             </span>
-            <Link href={t.href("/profile")} className="nb-cards-who nb-tr-press">
-              <Avatar profile={me} />
-              <span>{me?.name ?? t("profile.chip")}</span>
-            </Link>
             <PraiseBar />
           </div>
-          <NumberNav
-            id="nb-cards-page"
-            label={t("lesson.navPage")}
-            value={lesson.bookPage}
-            total={t("lesson.navOf", { total: lastPage })}
-            onGo={openPage}
-            onPrev={prev !== null ? () => router.push(t.href(`/cards/${prev}`)) : null}
-            onNext={next !== null ? () => router.push(t.href(`/cards/${next}`)) : null}
-            prevLabel={t("lesson.prev")}
-            nextLabel={t("lesson.next")}
-          />
+          <Link
+            href={t.href("/profile")}
+            className="nb-cards-me nb-tr-press"
+            aria-label={me?.name ?? t("profile.chip")}
+            title={me?.name ?? t("profile.chip")}
+          >
+            <Avatar profile={me} />
+          </Link>
         </nav>
         {stage === "deck" && cards.length > 0 && (
           <Meter
