@@ -808,3 +808,54 @@ html[data-offline] .nb-app{padding-bottom:110px}
 .nb-confetti-bit{position:absolute;left:50%;top:45%;display:block}
 @media (prefers-reduced-motion: reduce){.nb-confetti{display:none}}
 [data-motion="less"] .nb-confetti{display:none}
+/* ---- Cards view: the original interactive pages' flow (lesson list, menu, rules, challenge) in the book's look ---- */
+.nb-view-switch{align-self:center}
+.nb-view-switch a{display:inline-flex;align-items:center;gap:8px;padding:6px 18px;font-weight:800;font-size:15px;color:var(--nb-color-purple-deep);text-decoration:none}
+.nb-view-switch a[aria-current="page"]{background:var(--nb-color-pill-lavender-fill);font-weight:900}
+.nb-view-switch a+a{border-inline-start:2px solid var(--nb-color-divider)}
+.nb-cards-home{max-width:900px}
+.nb-cards-hero{align-items:center;text-align:center;background:var(--fill);border-color:var(--line)}
+.nb-cards-hero-tags{justify-content:center}
+.nb-cards-who{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 6px;border-radius:999px;background:var(--nb-color-surface);border:2px solid var(--nb-color-pill-sky-line);color:var(--nb-color-ink);font-weight:800;text-decoration:none}
+.nb-cards-stage{display:flex;flex-direction:column;gap:12px}
+.nb-cards-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.nb-cards-row{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:24px;background:var(--nb-color-surface);border:2px solid var(--nb-color-border);box-shadow:var(--nb-shadow-card);color:var(--nb-color-ink);text-decoration:none}
+.nb-cards-row:hover{border-color:var(--line)}
+.nb-cards-num{flex:none;display:flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:18px;background:var(--fill);border:3px solid var(--line);font-weight:900;font-size:26px;color:var(--nb-color-purple-deep)}
+.nb-cards-row[data-done] .nb-cards-num{background:var(--nb-color-pill-lime-fill);border-color:var(--nb-color-pill-green-line)}
+.nb-cards-row-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.nb-cards-row-tags{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
+.nb-cards-row-title{font-weight:900;font-size:19px;line-height:1.4}
+.nb-cards-row-sub{font-weight:700;font-size:15px;color:var(--nb-color-purple)}
+.nb-cards-row-stars{display:flex;gap:2px;flex:none}
+/* The lesson bar replaces the site header for the whole cards lesson. */
+.nb-cards-lesson{max-width:980px}
+.nb-cards-bar{display:flex;flex-direction:column;gap:10px;padding:12px 14px;border-radius:24px;background:var(--nb-color-surface);border:2px solid var(--nb-color-border);box-shadow:var(--nb-shadow-card)}
+.nb-cards-bar-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.nb-cards-bar .nb-btn{min-height:44px;padding-inline:12px;font-size:15px;width:auto}
+.nb-cards-score{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-inline:14px;border-radius:999px;background:var(--nb-color-pill-lime-fill);border:2px solid var(--nb-color-pill-green-line);font-weight:800;color:var(--nb-color-ink)}
+.nb-cards-score b{font-size:22px;color:var(--nb-color-success)}
+.nb-cards-menu{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.nb-cards-menu-tags{justify-content:center}
+.nb-cards-menu-head{display:flex;flex-direction:column;align-items:center;gap:8px}
+.nb-cards-dua,.nb-cards-breaks{width:min(100%,560px);box-sizing:border-box}
+.nb-cards-dua{align-items:center;padding-block:10px}
+.nb-cards-breaks{padding-block:6px;background:var(--fill);border-color:var(--line)}
+.nb-cards-menu-btns{display:flex;flex-direction:column;gap:14px;width:min(100%,560px)}
+.nb-cards-menu-btns .nb-btn{width:100%;min-height:64px;font-size:21px}
+.nb-btn-games{background:var(--nb-color-surface);color:var(--nb-color-ink);border-color:var(--nb-color-gold);box-shadow:0 6px 0 var(--nb-color-pill-yellow-line)}
+.nb-cards-rules{display:flex;flex-direction:column;align-items:center;gap:18px}
+.nb-cards-rule{width:min(100%,760px);box-sizing:border-box;min-height:clamp(200px,36vh,360px);justify-content:center}
+.nb-cards-deck{min-height:auto}
+@container nb (max-width: 640px){
+.nb-cards-row{gap:10px;padding:10px 12px;border-radius:20px}
+.nb-cards-num{width:50px;height:50px;font-size:22px;border-radius:14px}
+.nb-cards-row-title{font-size:17px}
+.nb-cards-bar{padding:10px;border-radius:20px}
+.nb-cards-bar-label{display:none}
+.nb-cards-bar .nb-focus-bar{justify-content:center}
+.nb-cards-menu-btns .nb-btn{min-height:58px;font-size:19px}
+.nb-view-switch{width:100%}.nb-view-switch a{flex:1;justify-content:center}
+}
+.nb-cards-rule-btns{display:flex;justify-content:center;flex-wrap:wrap}
+.nb-cards-rule-btns .nb-btn{flex:1 1 200px;max-width:320px}

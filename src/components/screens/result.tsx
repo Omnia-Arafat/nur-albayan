@@ -23,11 +23,14 @@ export function Result({
   data,
   next,
   onAgain,
+  base = "/lesson",
 }: {
   lesson: Lesson;
   data: ResultData;
   next: number | null;
   onAgain: () => void;
+  /** Where the next page opens: the book view (/lesson) or the cards view (/cards). */
+  base?: string;
 }) {
   const { catalog } = useApp();
   const t = useT();
@@ -148,7 +151,7 @@ export function Result({
 
       <div className="nb-row nb-row-btns nb-center">
         {next !== null && (
-          <Link href={t.href(`/lesson/${next}`)} className="nb-btn nb-btn-ok nb-anim-shine nb-cta">
+          <Link href={t.href(`${base}/${next}`)} className="nb-btn nb-btn-ok nb-anim-shine nb-cta">
             {t("result.next", { page: next })} <Icon name="next" size={22} className="nb-dir-flip" />
           </Link>
         )}

@@ -1164,6 +1164,24 @@
     "keys.hintFirst": "أول الكتاب",
     "keys.hintLast": "آخر الكتاب",
     "font.failed": "تعذّر تحميل خط كلمات الكتاب، فأُخفيت الكلمات حتى لا تظهر ناقصة. تحقّق من الاتصال ثم أعد المحاولة.",
-    "font.retry": "أعد المحاولة"
+    "font.retry": "أعد المحاولة",
+    "nav.cards": "البطاقات",
+    "view.label": "طريقة العرض",
+    "view.book": "الكتاب",
+    "view.cards": "البطاقات",
+    "cards.title": "بطاقات نور البيان",
+    "cards.subtitle": "اقرأ كل صفحة بطاقةً بطاقة: القواعد ثم التحدي ثم الألعاب",
+    "cards.total": "{n} صفحة تفاعلية",
+    "cards.count": "{n} بطاقة",
+    "cards.stars": "{n} من ٣ نجوم",
+    "cards.home": "كل الدروس",
+    "cards.score": "الدرجة",
+    "cards.menu": "القائمة",
+    "cards.breaks": "استراحات الألعاب",
+    "cards.rules": "قواعد الدرس",
+    "cards.start": "بدء التحدي",
+    "cards.ruleOf": "القاعدة {n} من {total}",
+    "cards.rulePrev": "السابق",
+    "cards.ruleNext": "التالي"
   }
 }

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useApp, useT } from "@/components/app/app-data";
 import { Icon } from "@/components/book/icon";
 import { Meter, Ribbon, Ring } from "@/components/book/parts";
+import { ViewSwitch } from "@/components/book/view-switch";
 import { pillVars, tokenVar, Word } from "@/components/book/word";
 import { active, openMistakes } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
@@ -36,6 +37,7 @@ export function Home({ initialPage }: { initialPage?: number }) {
   return (
     <main className="nb-page nb-home">
       <section className="nb-col-main" aria-label={t("home.journey")}>
+        <ViewSwitch view="book" />
         {here && (
           <div className="nb-hero nb-anim-rise">
             <div className="nb-hero-tags">

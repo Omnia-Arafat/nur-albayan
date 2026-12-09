@@ -1,0 +1,216 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+
+import { useApp, useT } from "@/components/app/app-data";
+import { ensureProfile } from "@/components/app/profiles";
+import { useSound } from "@/components/app/sound";
+import { useSpeak } from "@/components/app/speak";
+import type { Lesson } from "@/modules/content/service";
+import { PLAYABLE } from "@/modules/games/screens";
+import { active, type CardRead, earnedBadges, finishLesson } from "@/modules/progress/local";
+import { updateProfile, useDevice } from "@/modules/progress/store";
+import { summarize } from "@/modules/scoring/engine";
+
+import { ConnectFour, MemoryMatch, TicTacToe } from "./break-games";
+import { paletteOf } from "./page-view";
+import type { ResultData } from "./result";
+import { shuffled } from "./word-game";
+
+/** The short games that can pause a deck, by game key. */
+export const BREAKS: Record<string, (p: { from: string; embedded?: boolean }) => React.ReactNode> = {
+  xo: TicTacToe,
+  connect4: ConnectFour,
+  memory: MemoryMatch,
+};
+
+/** Pick a cheer by weight. */
+export function cheerOf(list: { text: string; weight: number }[], seed: number) {
+  const total = list.reduce((n, m) => n + m.weight, 0);
+  let x = (seed * 9301 + 49297) % 233280;
+  x = (x / 233280) * total;
+  for (const m of list) if ((x -= m.weight) < 0) return m.text;
+  return list[0]?.text ?? "";
+}
+
+/** A learner's choice on this device first, then the platform setting, then the fallback. */
+export function useLessonSetting() {
+  const { catalog } = useApp();
+  const mine = active(useDevice())?.settings ?? {};
+  return <T>(key: string, fallback: T) => (mine[key] ?? catalog.settings[key] ?? fallback) as T;
+}
+
+/**
+ * One reading session of a page's cards, shared by the book view and the cards view: the deck in order (or
+ * shuffled), grading with sound, voice and confetti, the speed timer, game breaks inside the deck, and the
+ * finished session folded into the learner's profile on this device.
+ *
+ * `running` is true while the deck is on screen (the speed timer only counts then).
+ * `breaksOn` lets a screen switch the in-deck breaks off for this session.
+ */
+export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { running: boolean; breaksOn?: boolean }) {
+  const { catalog, feedback } = useApp();
+  const t = useT();
+  const device = useDevice();
+  const play = useSound();
+  const say = useSpeak();
+  const setting = useLessonSetting();
+  const rules = catalog.scoring;
+  // The teacher or a parent always grades the cards (the user's call, 2026-12-03).
+  const grader = "teacher" as const;
+  const shuffle = setting<boolean>("lesson.shuffleCards", false) === true;
+  const noPenalty = setting("lesson.noPenalty", false);
+  const speedSeconds = setting("lesson.speedTimerSeconds", 10);
+
+  const [round, setRound] = useState(1);
+  const [i, setI] = useState(0);
+  const [reads, setReads] = useState<CardRead[]>([]);
+  const [result, setResult] = useState<ResultData | null>(null);
+  const [burst, setBurst] = useState(0);
+  const [breakGame, setBreakGame] = useState<string | null>(null);
+  const [onBreak, setOnBreak] = useState(false);
+
+  const cards = useMemo(() => {
+    const all = lesson.sections.flatMap((s) =>
+      s.items
+        .map((it, idx) => ({
+          it,
+          kind: s.kind,
+          palette: paletteOf(s, it, idx, catalog.palette),
+        }))
+        .filter(({ it }) => it.isDrillable && s.kind !== "rule_definition" && s.kind !== "story"),
+    );
+    return shuffle ? shuffled(all, round) : all;
+  }, [lesson, catalog.palette, shuffle, round]);
+  const card = cards[i];
+
+  // Breaks fall inside the deck (the one at the end is offered on the result screen).
+  const breakGames = catalog.games.filter((g) => g.kind === "break" && PLAYABLE.has(g.key) && BREAKS[g.key]);
+  const breakAt =
+    breaksOn && setting("games.breaksEnabled", true)
+      ? [
+          ...new Set(
+            setting<number[]>("games.breakPositions", [])
+              .map((p) => Math.round(p * cards.length))
+              .filter((n) => n > 0 && n < cards.length),
+          ),
+        ]
+      : [];
+
+  // Right answers in a row at the end of the session (all of them when none was wrong).
+  const lastWrong = reads.findLastIndex((r) => r.result !== "correct");
+  const streak = reads.length - 1 - lastWrong;
+  // Some seeded cheers are empty (they were emoji only); those are skipped.
+  const cheers = feedback.filter((f) => f.kind === "correct" && f.text.trim());
+  const cheer = streak > 0 && cheers.length > 0 ? cheerOf(cheers, reads.length) : null;
+  // "Sounds and cheers" covers the confetti too; reduced motion hides it (book.css).
+  const celebrate = setting<boolean>("sound.enabled", true) !== false;
+
+  // Speed cards count down; a right read after the timer still scores, at the late rate.
+  const timed = card?.it.cardType === "speed";
+  const [left, setLeft] = useState(speedSeconds);
+  const [cardKey, setCardKey] = useState("");
+  const thisKey = `${round}:${i}`;
+  if (cardKey !== thisKey) {
+    setCardKey(thisKey);
+    setLeft(speedSeconds);
+  }
+  useEffect(() => {
+    if (!timed || !running || onBreak || left <= 0) return;
+    const id = setTimeout(() => setLeft((n) => n - 1), 1000);
+    return () => clearTimeout(id);
+  }, [timed, running, onBreak, left]);
+
+  /** Points so far this session, scored as the finished session will be (shown live in the cards view). */
+  const points = rules
+    ? summarize(
+        rules,
+        reads.map((r) => ({ ...r, surface: "card" as const })),
+      ).score
+    : 0;
+
+  const toCard = (n: number) => setI(Math.min(Math.max(n, 0), cards.length - 1));
+
+  const grade = (res: "correct" | "wrong") => {
+    if (!card || !rules) return;
+    play(i + 1 < cards.length ? (res === "correct" ? "correct" : "again") : "finish");
+    // Going back to a card and grading it again replaces its earlier grade.
+    const nextReads = [
+      ...reads.filter((r) => r.itemId !== card.it.id),
+      {
+        itemId: card.it.id,
+        cardTypeKey: card.it.cardType,
+        segments: card.it.segments,
+        card: card.it.card?.id,
+        script: card.it.script,
+        result: res,
+        gradedBy: grader,
+        timedOut: timed && left <= 0,
+        noPenalty,
+      },
+    ];
+    setReads(nextReads);
+    if (res === "correct") {
+      setBurst((n) => n + 1);
+      // The same cheer that pops over the card is said aloud (inside the tap, as phones require).
+      if (cheers.length) say(cheerOf(cheers, nextReads.length));
+    }
+    if (i + 1 < cards.length) {
+      setI(i + 1);
+      if (breakAt.includes(i + 1) && breakGames.length) {
+        setBreakGame(breakGames[breakAt.indexOf(i + 1) % breakGames.length].key);
+        setOnBreak(true);
+      }
+      return;
+    }
+    // Finished: fold the session into the active device profile (one is created on first use).
+    const me = ensureProfile(device, catalog, t("profile.defaultName"));
+    const done = finishLesson(me, rules, lesson.bookPage, nextReads);
+    const before = new Set(me.badges);
+    const badges = earnedBadges(done.profile, catalog.badges);
+    const profile = {
+      ...done.profile,
+      badges: [...new Set([...me.badges, ...badges])],
+    };
+    updateProfile(me.id, () => profile);
+    setResult({
+      summary: done.summary,
+      missed: done.missed,
+      newBadges: badges.filter((b) => !before.has(b)),
+      profile,
+      total: nextReads.length,
+    });
+  };
+
+  const restart = () => {
+    setReads([]);
+    setI(0);
+    setResult(null);
+    setOnBreak(false);
+    setRound(round + 1);
+  };
+
+  return {
+    cards,
+    card,
+    i,
+    toCard,
+    reads,
+    result,
+    grade,
+    restart,
+    points,
+    timed,
+    left,
+    streak,
+    cheer,
+    burst,
+    celebrate,
+    breakGames,
+    breakGame,
+    setBreakGame,
+    BreakGame: breakGame ? BREAKS[breakGame] : undefined,
+    onBreak,
+    resume: () => setOnBreak(false),
+  };
+}

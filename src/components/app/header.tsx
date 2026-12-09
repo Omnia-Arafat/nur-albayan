@@ -15,6 +15,7 @@ import { useStickyHeader } from "./sticky-header";
 /** Sections in the header's tab strip: route, label key and icon. */
 const TABS = [
   { path: "", key: "nav.journey", icon: "journey" },
+  { path: "/cards", key: "nav.cards", icon: "grid-3" },
   { path: "/games", key: "nav.games", icon: "cards" },
   { path: "/review", key: "nav.review", icon: "review" },
   { path: "/mistakes", key: "nav.mistakes", icon: "box" },

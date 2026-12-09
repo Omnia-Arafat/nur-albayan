@@ -1164,6 +1164,24 @@
     "keys.hintFirst": "Start of the book",
     "keys.hintLast": "End of the book",
     "font.failed": "The font for the book words could not load, so the words are hidden rather than shown with missing marks. Check the connection and try again.",
-    "font.retry": "Try again"
+    "font.retry": "Try again",
+    "nav.cards": "Cards",
+    "view.label": "View",
+    "view.book": "Book",
+    "view.cards": "Cards",
+    "cards.title": "Nur Al-Bayan cards",
+    "cards.subtitle": "Read each page card by card: the rules, then the challenge, then the games",
+    "cards.total": "{n} interactive pages",
+    "cards.count": "{n} cards",
+    "cards.stars": "{n} of 3 stars",
+    "cards.home": "All lessons",
+    "cards.score": "Score",
+    "cards.menu": "Menu",
+    "cards.breaks": "Game breaks",
+    "cards.rules": "Lesson rules",
+    "cards.start": "Start the challenge",
+    "cards.ruleOf": "Rule {n} of {total}",
+    "cards.rulePrev": "Previous",
+    "cards.ruleNext": "Next"
   }
 }
