@@ -1194,6 +1194,9 @@
     "cards.praiseTrophy": "كأس! بطل",
     "cards.reviewStage": "المعالجة والمراجعة",
     "cards.reviewTag": "بنك الأخطاء",
-    "cards.reviewTitle": "جلسة تدريب بنك الأخطاء"
+    "cards.reviewTitle": "جلسة تدريب بنك الأخطاء",
+    "cards.ruleCount": "شرائح القاعدة: {n}",
+    "cards.gamesHint": "العب بكلمات هذه الصفحة",
+    "cards.rulesTag": "قاعدة"
   }
 }

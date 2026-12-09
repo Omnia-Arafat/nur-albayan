@@ -1194,6 +1194,9 @@
     "cards.praiseTrophy": "A trophy! Champion",
     "cards.reviewStage": "Remediation and review",
     "cards.reviewTag": "Mistake bank",
-    "cards.reviewTitle": "Mistake-bank practice"
+    "cards.reviewTitle": "Mistake-bank practice",
+    "cards.ruleCount": "{n} rule slides",
+    "cards.gamesHint": "Play with this page's words",
+    "cards.rulesTag": "Rule"
   }
 }

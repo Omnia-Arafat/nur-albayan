@@ -815,82 +815,127 @@ html[data-offline] .nb-app{padding-bottom:110px}
 .nb-view-switch a+a{border-inline-start:2px solid var(--nb-color-divider)}
 .nb-cards-hero{align-items:center;text-align:center;background:var(--fill);border-color:var(--line)}
 .nb-cards-hero-tags{justify-content:center}
-.nb-cards-who{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 6px;border-radius:999px;background:var(--nb-color-surface);border:2px solid var(--nb-color-pill-sky-line);color:var(--nb-color-ink);font-weight:800;text-decoration:none}
-.nb-cards-stage{display:flex;flex-direction:column;gap:12px}
-.nb-cards-row{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:24px;background:var(--nb-color-surface);border:2px solid var(--nb-color-border);box-shadow:var(--nb-shadow-card);color:var(--nb-color-ink);text-decoration:none}
-.nb-cards-row:hover{border-color:var(--line)}
-.nb-cards-num{flex:none;display:flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:18px;background:var(--fill);border:3px solid var(--line);font-weight:900;font-size:26px;color:var(--nb-color-purple-deep)}
-.nb-cards-row[data-done] .nb-cards-num{background:var(--nb-color-pill-lime-fill);border-color:var(--nb-color-pill-green-line)}
-.nb-cards-row-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.nb-cards-row-tags{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
-.nb-cards-row-title{font-weight:900;font-size:19px;line-height:1.4}
-.nb-cards-row-sub{font-weight:700;font-size:15px;color:var(--nb-color-purple)}
-.nb-cards-row-stars{display:flex;gap:2px;flex:none}
-/* The lesson bar replaces the site header for the whole cards lesson. */
-.nb-cards-lesson{max-width:980px}
-.nb-cards-score{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-inline:14px;border-radius:999px;background:var(--nb-color-pill-lime-fill);border:2px solid var(--nb-color-pill-green-line);font-weight:800;color:var(--nb-color-ink)}
-.nb-cards-score b{font-size:22px;color:var(--nb-color-success)}
-.nb-cards-menu{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
-.nb-cards-menu-tags{justify-content:center}
-.nb-cards-menu-head{display:flex;flex-direction:column;align-items:center;gap:8px}
-.nb-cards-dua,.nb-cards-breaks{width:min(100%,560px);box-sizing:border-box}
-.nb-cards-dua{align-items:center;padding-block:10px}
-.nb-cards-breaks{padding-block:6px;background:var(--fill);border-color:var(--line)}
-.nb-cards-menu-btns{display:flex;flex-direction:column;gap:14px;width:min(100%,560px)}
-.nb-cards-menu-btns .nb-btn{width:100%;min-height:64px;font-size:21px}
-.nb-btn-games{background:var(--nb-color-surface);color:var(--nb-color-ink);border-color:var(--nb-color-gold);box-shadow:0 6px 0 var(--nb-color-pill-yellow-line)}
-.nb-cards-rules{display:flex;flex-direction:column;align-items:center;gap:18px}
-.nb-cards-rule{width:min(100%,760px);box-sizing:border-box;min-height:clamp(200px,36vh,360px);justify-content:center}
-.nb-cards-deck{min-height:auto}
-@container nb (max-width: 640px){
-.nb-cards-row{gap:10px;padding:10px 12px;border-radius:20px}
-.nb-cards-num{width:50px;height:50px;font-size:22px;border-radius:14px}
-.nb-cards-row-title{font-size:17px}
-.nb-cards-menu-btns .nb-btn{min-height:58px;font-size:19px}
-.nb-view-switch{width:100%}.nb-view-switch a{flex:1;justify-content:center}
-}
-.nb-cards-rule-btns{display:flex;justify-content:center;flex-wrap:wrap}
-.nb-cards-rule-btns .nb-btn{flex:1 1 200px;max-width:320px}
+.nb-cards-who{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 6px;border-radius:999px;background:var(--nb-color-surface);border:2px solid var(--nb-color-pill-sky-line);color:var(--nb-color-ink);font-weight:800;text-decoration:none;white-space:nowrap}
+
+/* The page grid: each page a tile with its number, its badges, the title and a footer that opens it. */
 .nb-cards-home{max-width:1240px}
-.nb-cards-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
-.nb-cards-list>li{display:flex}.nb-cards-list .nb-cards-row{flex:1}
-/* The lesson's navbar: one clean row (home, section and card, page box), then score, learner and praise. */
+.nb-cards-stage{display:flex;flex-direction:column;gap:14px}
+.nb-cards-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.nb-cards-list>li{display:flex}
+.nb-cards-row{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"num title" "num sub" "tags tags" "foot foot";grid-template-rows:auto 1fr auto auto;column-gap:12px;row-gap:6px;align-items:start;padding:14px 16px 12px;border-radius:26px;background:var(--nb-color-surface);border:2px solid var(--nb-color-border);border-block-start:8px solid var(--line);box-shadow:0 5px 0 var(--nb-color-border);color:var(--nb-color-ink);text-decoration:none;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.nb-cards-row:hover{transform:translateY(-3px);border-color:var(--line);box-shadow:0 8px 0 var(--line)}
+.nb-cards-row-top{display:contents}
+.nb-cards-row .nb-cards-num{grid-area:num}
+.nb-cards-num{flex:none;display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:18px;background:var(--fill);border:3px solid var(--line);font-weight:900;font-size:24px;color:var(--nb-color-purple-deep)}
+.nb-cards-row[data-done] .nb-cards-num{background:var(--nb-color-pill-lime-fill);border-color:var(--nb-color-pill-green-line)}
+.nb-cards-row-tags{grid-area:tags;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px}
+.nb-cards-row-tags:empty{display:none}
+.nb-cards-row-stars{display:flex;gap:2px}
+.nb-cards-row-title{grid-area:title;align-self:center;font-weight:900;font-size:19px;line-height:1.45}
+.nb-cards-row-sub{grid-area:sub;font-weight:700;font-size:15px;line-height:1.5;color:var(--nb-color-purple)}
+.nb-cards-row-foot{grid-area:foot;padding-block-start:8px;border-block-start:2px dashed var(--nb-color-divider);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:800;color:var(--nb-color-ink-muted)}
+
+/* The lesson bar replaces the site header for the whole cards lesson: one row on wide screens
+   (home, section, tools, page box), two on narrow ones (the tools drop under the navigation). */
 .nb-cards-lesson{max-width:1240px}
-.nb-cards-bar{position:sticky;top:8px;z-index:20;display:flex;flex-direction:column;gap:8px;padding:8px 12px;border-radius:24px;background:var(--nb-color-surface);border:2px solid var(--nb-color-border);box-shadow:var(--nb-shadow-card)}
-.nb-cards-nav{display:flex;align-items:center;gap:10px}
-.nb-cards-nav-mid{flex:1;min-width:0;display:flex;justify-content:center;gap:8px}
-.nb-cards-nav-mid>*{flex:0 1 260px;min-width:0}
-.nb-cards-nav .nb-numnav{flex:none}
+.nb-cards-bar{position:sticky;top:8px;z-index:20;display:flex;flex-direction:column;gap:8px;padding:8px 10px;border-radius:24px;background:var(--nb-color-surface);border:2px solid var(--nb-color-border);box-shadow:var(--nb-shadow-card)}
+.nb-cards-nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"home mid tools page";align-items:center;gap:10px}
+.nb-cards-nav>.nb-cards-icon-btn{grid-area:home}
+.nb-cards-nav-mid{grid-area:mid;min-width:0;display:flex;gap:8px}
+.nb-cards-nav-mid>*{flex:0 1 240px;min-width:0}
+.nb-cards-tools{grid-area:tools;display:flex;align-items:center;gap:8px}
+.nb-cards-nav .nb-numnav{grid-area:page;height:50px}
+.nb-cards-nav .nb-numnav-arrow{width:46px}
 .nb-cards-icon-btn{flex:none;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:16px;background:var(--nb-color-pill-lavender-fill);border:2px solid var(--nb-color-pill-lavender-line)}
-.nb-cards-sub{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
-.nb-praise-bar{display:inline-flex;gap:6px;padding:4px;border-radius:999px;background:var(--nb-color-paper);border:2px solid var(--nb-color-border)}
-.nb-praise-btn{display:flex;align-items:center;justify-content:center;width:46px;height:46px;padding:0;border-radius:50%;background:var(--fill);border:2px solid var(--line);cursor:pointer}
-.nb-praise-btn:hover{transform:scale(1.08)}
-/* A praise pops big in the middle of the screen, over the confetti, then floats away (motion "cheer"). */
-.nb-praise-wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:60}
-.nb-praise-pop{display:inline-flex;flex-direction:column;align-items:center;gap:6px;padding:22px 40px;border-radius:36px;background:var(--fill);border:4px solid var(--line);color:var(--nb-color-ink);font-weight:900;font-size:clamp(28px,5vw,46px);line-height:1.3;box-shadow:var(--nb-shadow-soft);white-space:nowrap}
-@container nb (max-width: 640px){
-.nb-cards-list{grid-template-columns:minmax(0,1fr)}
-.nb-cards-bar{top:4px;padding:8px;border-radius:20px}
-.nb-cards-nav{flex-wrap:wrap;justify-content:space-between}
-.nb-cards-nav-mid{order:3;flex-basis:100%}
-.nb-cards-nav-mid>*{flex:1 1 0}
-.nb-praise-btn{width:40px;height:40px}
-}
+.nb-cards-score{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-inline:14px;border-radius:999px;background:var(--nb-color-pill-lime-fill);border:2px solid var(--nb-color-pill-green-line);font-weight:800;color:var(--nb-color-ink);white-space:nowrap}
+.nb-cards-score b{font-size:22px;color:var(--nb-color-success)}
+.nb-praise-bar{display:inline-flex;gap:5px;padding:3px;border-radius:999px;background:var(--nb-color-paper);border:2px solid var(--nb-color-border)}
+.nb-praise-btn{display:flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border-radius:50%;background:var(--fill);border:2px solid var(--line);cursor:pointer;transition:transform .12s ease}
+.nb-praise-btn:hover{transform:scale(1.1)}
 /* In the lesson navbar the dropdowns speak their names to screen readers only. */
 .nb-cards-bar .nb-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .nb-cards-bar .nb-select>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nb-cards-nav .nb-numnav{height:50px}
-.nb-cards-nav .nb-numnav-arrow{width:46px}
+@container nb (max-width: 1100px){
+.nb-cards-nav{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"home mid page" "tools tools tools";row-gap:8px}
+.nb-cards-tools{justify-content:center}
+}
+/* A praise pops big in the middle of the screen, over the confetti, then floats away (motion "cheer"). */
+.nb-praise-wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:60}
+.nb-praise-pop{display:inline-flex;flex-direction:column;align-items:center;gap:6px;padding:22px 40px;border-radius:36px;background:var(--fill);border:4px solid var(--line);color:var(--nb-color-ink);font-weight:900;font-size:clamp(28px,5vw,46px);line-height:1.3;box-shadow:var(--nb-shadow-soft);white-space:nowrap}
+
+/* The page menu: the page's card on one side, its actions as a grid of big tiles on the other. */
+.nb-cards-menu{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:stretch}
+.nb-cards-intro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;background:var(--fill);border-color:var(--line)}
+.nb-cards-menu-tags,.nb-cards-intro-tags{justify-content:center}
+.nb-cards-intro-num{display:flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:24px;background:var(--nb-color-surface);border:3px solid var(--line);font-weight:900;font-size:34px;color:var(--nb-color-purple-deep)}
+.nb-cards-intro .nb-dua{align-self:stretch}
+.nb-cards-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
+.nb-cards-tile{display:flex;align-items:center;gap:14px;min-height:96px;padding:14px 18px;box-sizing:border-box;border-radius:26px;background:var(--fill);border:3px solid var(--line);box-shadow:0 6px 0 var(--line);color:var(--nb-color-ink);font:inherit;text-align:start;text-decoration:none;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.nb-cards-tile:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--line)}
+.nb-cards-tile-icon{flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:18px;background:var(--nb-color-surface);border:2px solid var(--line)}
+.nb-cards-tile-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.nb-cards-tile-text b{font-size:21px;font-weight:900;line-height:1.3}
+.nb-cards-tile-text small{font-size:14px;font-weight:700;color:var(--nb-color-ink-muted)}
+.nb-cards-tile-main{grid-column:1/-1;min-height:120px;background:var(--nb-color-success);border-color:var(--nb-color-success);box-shadow:0 7px 0 var(--nb-color-green-shadow);color:var(--nb-color-surface)}
+.nb-cards-tile-main:hover{box-shadow:0 9px 0 var(--nb-color-green-shadow)}
+.nb-cards-tile-main .nb-cards-tile-icon{background:transparent;border-color:var(--nb-color-surface)}
+.nb-cards-tile-main .nb-cards-tile-text b{font-size:27px}
+.nb-cards-tile-main .nb-cards-tile-text small{color:var(--nb-color-surface)}
+.nb-cards-tile-switch{grid-column:1/-1;min-height:64px;padding-block:6px;cursor:default}
+.nb-cards-tile-switch .nb-cards-tile-icon{width:44px;height:44px;border-radius:14px}
+.nb-cards-tile-switch:hover{transform:none;box-shadow:0 6px 0 var(--line)}
+.nb-cards-tile-switch>:last-child{flex:1;min-width:0}
+.nb-cards-tile-switch .nb-switch,.nb-cards-tile-switch>:last-child{font-size:18px;font-weight:900}
+
+/* The rules step: progress dots, then one slide at a time. */
+.nb-cards-rules{display:flex;flex-direction:column;align-items:center;gap:18px}
+.nb-cards-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.nb-cards-dots>span{width:12px;height:12px;border-radius:50%;background:var(--nb-color-divider)}
+.nb-cards-dots>span[data-on]{background:var(--nb-color-purple)}
+.nb-cards-rule{width:min(100%,860px);box-sizing:border-box;min-height:clamp(220px,40vh,400px);justify-content:center}
+.nb-cards-rule[style]{background:var(--nb-color-surface);border-color:var(--line);border-width:3px}
+.nb-slide{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.nb-slide-sum{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px clamp(12px,3vw,32px);border-radius:24px;background:var(--fill);border:2px dashed var(--line);font-size:calc(clamp(40px,6.5vw,76px) * var(--nb-text-scale,1));line-height:1.6}
+.nb-slide-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(8px,2vw,24px)}
+.nb-slide-word{font-weight:800}
+.nb-slide-op{font-weight:900;font-size:.6em;color:var(--nb-color-success)}
+.nb-slide-op.quiet{color:var(--nb-color-divider)}
+.nb-slide-text{max-width:640px;font-size:clamp(17px,2.2vw,21px);font-weight:700;line-height:1.8;color:var(--nb-color-ink)}
+.nb-cards-rule-btns{display:flex;justify-content:center;flex-wrap:wrap}
+.nb-cards-rule-btns .nb-btn{flex:1 1 200px;max-width:320px}
+.nb-cards-deck{min-height:auto}
+.nb-btn-games{background:var(--nb-color-surface);color:var(--nb-color-ink);border-color:var(--nb-color-gold);box-shadow:0 6px 0 var(--nb-color-pill-yellow-line)}
+
+@container nb (max-width: 860px){
+.nb-cards-menu{grid-template-columns:minmax(0,1fr)}
+}
 @container nb (max-width: 640px){
-.nb-cards-nav .nb-numnav{height:48px}
+.nb-cards-list{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.nb-cards-row{padding:12px;border-radius:22px;border-block-start-width:6px}
+.nb-cards-num{width:46px;height:46px;font-size:20px;border-radius:14px}
+.nb-cards-row-title{font-size:16px}
+.nb-cards-row-sub{font-size:13px}
+.nb-cards-row-foot{font-size:12px}
+.nb-cards-bar{top:4px;padding:8px;border-radius:20px}
+.nb-cards-nav{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"home page" "mid mid" "tools tools"}
+.nb-cards-nav .nb-numnav{justify-self:end;height:48px}
 .nb-cards-nav .nb-numnav-arrow{width:40px}
 .nb-cards-nav .nb-numnav-mid{padding-inline:8px;gap:6px;font-size:15px}
 .nb-cards-nav .nb-numnav-mid>span:last-child{display:none}
-.nb-cards-sub{gap:6px;flex-wrap:nowrap}
-.nb-cards-sub .nb-cards-who{padding:3px}
-.nb-cards-sub .nb-cards-who>span:last-child{display:none}
+.nb-cards-nav-mid>*{flex:1 1 0}
+.nb-cards-tools{gap:6px}
+.nb-cards-tools .nb-cards-who{padding:3px}
+.nb-cards-tools .nb-cards-who>span:last-child{display:none}
 .nb-cards-score{padding-inline:10px;gap:6px;font-size:14px}
 .nb-praise-bar{gap:4px;padding:3px}
 .nb-praise-btn{width:38px;height:38px}
+.nb-cards-intro{padding:16px;gap:8px}
+.nb-cards-intro-num{display:none}
+.nb-cards-intro .nb-h1{font-size:30px}
+.nb-cards-menu{gap:14px}
+.nb-cards-tiles{grid-template-columns:minmax(0,1fr);gap:12px}
+.nb-cards-tile{min-height:80px}
+.nb-cards-tile-main{min-height:96px}
+.nb-cards-tile-main .nb-cards-tile-text b{font-size:23px}
+.nb-view-switch{width:100%}.nb-view-switch a{flex:1;justify-content:center}
 }

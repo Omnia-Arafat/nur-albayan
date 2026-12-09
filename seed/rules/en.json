@@ -1,0 +1,3862 @@
+{
+ "25": [
+  {
+   "title": "Natural Madd with Alif (Madd Tabee'ee)",
+   "text": "A silent Alif preceded by a letter with Fatha. It is stretched smoothly for exactly 2 beats (Natural Madd).",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "بَـ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "+",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "ا",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "=",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "بَـ",
+        "role": "base"
+       },
+       {
+        "text": "ا",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "قَـ",
+        "role": "base"
+       },
+       {
+        "text": "ا",
+        "role": "target"
+       },
+       {
+        "text": "لَ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Alif Madd Application (Madd Tabee'ee)",
+   "text": "Prolong the Fatha sound for 2 counts without cutting or overextending.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "ءَا",
+        "role": "target"
+       },
+       {
+        "text": "دَمُ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "هَا",
+        "role": "target"
+       },
+       {
+        "text": "جَرَ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "طَا",
+        "role": "target"
+       },
+       {
+        "text": "قَةَ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "27": [
+  {
+   "title": "Dagger Alif Madd (Alif Khanjariyya)",
+   "text": "A small superscript Alif (ٰ) in Quranic script. It functions exactly like a full Madd Alif and takes 2 beats.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "بَـ",
+        "role": "base"
+       },
+       {
+        "text": "ا",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "=",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "بَـ",
+        "role": "base"
+       },
+       {
+        "text": "ٰ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "مَـ",
+        "role": "base"
+       },
+       {
+        "text": "ٰ",
+        "role": "target"
+       },
+       {
+        "text": "لِكِ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Dagger Alif Positions (Alif Khanjariyya)",
+   "text": "It can be written directly above a letter, over a dotless Yaa (ـىٰ), or over a Waw (ـوٰ).",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "سَـ",
+        "role": "base"
+       },
+       {
+        "text": "ىٰ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "نَـ",
+        "role": "base"
+       },
+       {
+        "text": "وٰ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "إِلَـ",
+        "role": "base"
+       },
+       {
+        "text": "ىٰ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "ذَ",
+        "role": "base"
+       },
+       {
+        "text": "ٰ",
+        "role": "target"
+       },
+       {
+        "text": "لِكَ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "28": [
+  {
+   "title": "Natural Madd with Yaa (Madd Tabee'ee)",
+   "text": "A silent Yaa preceded by a letter with Kasra. It stretches the Kasra sound for exactly 2 beats.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "بِـ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "+",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "ى",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "=",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "بِـ",
+        "role": "base"
+       },
+       {
+        "text": "ى",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "قِـ",
+        "role": "base"
+       },
+       {
+        "text": "يـ",
+        "role": "target"
+       },
+       {
+        "text": "لَ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Short Kasra vs Madd Yaa (Phonetic Contrast)",
+   "text": "Contrast the 1-beat short Kasra against the 2-beat elongated Madd Yaa.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "إِ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "⟷",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "إِ",
+        "role": "base"
+       },
+       {
+        "text": "ى",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "دِ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "⟷",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "دِ",
+        "role": "base"
+       },
+       {
+        "text": "ى",
+        "role": "target"
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "31": [
+  {
+   "title": "Small Yaa Connection (Mad Silah Sughra)",
+   "text": "Connecting Haa of pronoun with a small Yaa (ۦ) prolonged for 2 beats when between two voweled letters.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "هِى",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "=",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "ـهِ",
+        "role": "base"
+       },
+       {
+        "text": "ۦ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "=",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "هِ",
+        "role": "base"
+       },
+       {
+        "text": "ۦ",
+        "role": "target"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Small Yaa Script Behavior (Yaa Saghirah)",
+   "text": "The small Yaa in Quranic script behaves exactly like a regular Madd Yaa.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "يِ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "=",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "ۦِ",
+        "role": "target"
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "word": [
+       {
+        "text": "يَ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "=",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "ۦَ",
+        "role": "target"
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "32": [
+  {
+   "title": "Short Vowels (Harakat: 1 Beat)",
+   "text": "Fatha, Kasra, and Damma are short vowels. They take exactly 1 beat.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "ب",
+        "role": "base"
+       },
+       {
+        "text": "َ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "-",
+      "quiet": true
+     },
+     {
+      "word": [
+       {
+        "text": "ب",
+        "role": "base"
+       },
+       {
+        "text": "ِ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "-",
+      "quiet": true
+     },
+     {
+      "word": [
+       {
+        "text": "ب",
+        "role": "base"
+       },
+       {
+        "text": "ُ",
+        "role": "target"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Long Vowels (Madd Letters: 2 Beats)",
+   "text": "Alif, Yaa, and Waw are Madd letters. They stretch the sound to 2 beats.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "ب",
+        "role": "base"
+       },
+       {
+        "text": "َا",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "-",
+      "quiet": true
+     },
+     {
+      "word": [
+       {
+        "text": "ب",
+        "role": "base"
+       },
+       {
+        "text": "ِي",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "-",
+      "quiet": true
+     },
+     {
+      "word": [
+       {
+        "text": "ب",
+        "role": "base"
+       },
+       {
+        "text": "ُو",
+        "role": "target"
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "33": [
+  {
+   "title": "Natural Madd with Waw (Madd Tabee'ee)",
+   "text": "A silent Waw preceded by a letter with Damma. It is stretched smoothly for 2 beats.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "بُـ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "+",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "و",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "=",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "بُـ",
+        "role": "base"
+       },
+       {
+        "text": "و",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "يَـ",
+        "role": "base"
+       },
+       {
+        "text": "قُـو",
+        "role": "target"
+       },
+       {
+        "text": "لُ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Short Damma vs Madd Waw (Phonetic Contrast)",
+   "text": "Prolong the Damma sound for 2 counts to generate the long Madd Waw sound.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "صُمِ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "⟷",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "صُـ",
+        "role": "base"
+       },
+       {
+        "text": "و",
+        "role": "target"
+       },
+       {
+        "text": "مِى",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "قُلِ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "⟷",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "قُـ",
+        "role": "base"
+       },
+       {
+        "text": "و",
+        "role": "target"
+       },
+       {
+        "text": "لِى",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "35": [
+  {
+   "title": "Small Waw Connection (Mad Silah Sughra)",
+   "text": "Connecting Haa of pronoun with a small Waw (ۥ) prolonged for 2 beats when situated between two voweled letters.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "هُو",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "=",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "ـهُ",
+        "role": "base"
+       },
+       {
+        "text": "ۥ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "=",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "هُ",
+        "role": "base"
+       },
+       {
+        "text": "ۥ",
+        "role": "target"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Small Waw Script Behavior (Waw Saghirah)",
+   "text": "The small subscript Waw in Quranic orthography behaves like a standard Madd Waw.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "دَاوُ",
+        "role": "base"
+       },
+       {
+        "text": "ۥ",
+        "role": "target"
+       },
+       {
+        "text": "دُ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "وُ",
+        "role": "base"
+       },
+       {
+        "text": "ۥ",
+        "role": "target"
+       },
+       {
+        "text": "رِىَ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "لَهُ",
+        "role": "base"
+       },
+       {
+        "text": "ۥ",
+        "role": "target"
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "39": [
+  {
+   "title": "Quranic Sukun Symbol (Ras Khaa)",
+   "text": "Marked by a small headless Khaa (ۡ) above the letter, denoting clear and distinct pronunciation (Izhar).",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "أَ",
+        "role": "base"
+       },
+       {
+        "text": "بۡ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "أَ",
+        "role": "base"
+       },
+       {
+        "text": "تۡ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "أَ",
+        "role": "base"
+       },
+       {
+        "text": "ثۡ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "أَ",
+        "role": "base"
+       },
+       {
+        "text": "جۡ",
+        "role": "target"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Pronunciation of Sukun (Silent Letters)",
+   "text": "A silent letter cannot be initiated alone; it must be pronounced coupled with the preceding voweled letter.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "بَـ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "+",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "حۡ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "=",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "بَ",
+        "role": "base"
+       },
+       {
+        "text": "حۡ",
+        "role": "target"
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "42": [
+  {
+   "title": "Definite Moon Lam (Lam Qamariyyah)",
+   "text": "An extra Lam that is written and pronounced clearly. Marked in Quranic script with a Sukun (ۡ) over the Lam.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "ٱ",
+        "role": "base"
+       },
+       {
+        "text": "لۡـ",
+        "role": "target"
+       },
+       {
+        "text": "بَلَدِ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "ٱ",
+        "role": "base"
+       },
+       {
+        "text": "لۡـ",
+        "role": "target"
+       },
+       {
+        "text": "أَمِينِ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "ٱ",
+        "role": "base"
+       },
+       {
+        "text": "لۡـ",
+        "role": "target"
+       },
+       {
+        "text": "مَلِكُ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Moon Lam 14 Letters (Huroof Qamariyyah)",
+   "text": "Followed by 14 specific letters grouped in: (اِبۡغِ حَجَّكَ وَخَفۡ عَقِيمَهُ).",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "ٱلۡـ",
+        "role": "base"
+       },
+       {
+        "text": "أَ",
+        "role": "target"
+       },
+       {
+        "text": "تۡقَىٰ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "ٱلۡـ",
+        "role": "base"
+       },
+       {
+        "text": "بُ",
+        "role": "target"
+       },
+       {
+        "text": "رُوجِ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "ٱلۡـ",
+        "role": "base"
+       },
+       {
+        "text": "غَ",
+        "role": "target"
+       },
+       {
+        "text": "اوُونَ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "50": [
+  {
+   "title": "Double Fatha Tanween (Tanween Fath)",
+   "text": "An extra unwritten silent Noon pronounced in continuity, written as double Fatha (ً) with an appended Alif.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "بَـ",
+        "role": "base"
+       },
+       {
+        "text": "نۡ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "=",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "بً",
+        "role": "base"
+       },
+       {
+        "text": "ا",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "دَ",
+        "role": "base"
+       },
+       {
+        "text": "نۡ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "=",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "دً",
+        "role": "base"
+       },
+       {
+        "text": "ا",
+        "role": "target"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Exceptions to Appended Alif (Tanween Fath)",
+   "text": "No Alif is added after Taa Marbutah (ـةً), Hamza preceded by Alif (ـاءً), or Alif Maqsurah (ـدًى).",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "رَحۡمَ",
+        "role": "base"
+       },
+       {
+        "text": "ةً",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "مَ",
+        "role": "base"
+       },
+       {
+        "text": "آءً",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "هُ",
+        "role": "base"
+       },
+       {
+        "text": "دًى",
+        "role": "target"
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "53": [
+  {
+   "title": "Double Kasra Tanween (Tanween Kasr)",
+   "text": "An extra unwritten silent Noon pronounced in continuity, written as double Kasra (ٍ) beneath the letter.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "تِـ",
+        "role": "base"
+       },
+       {
+        "text": "نۡ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "=",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "تٍ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "جِـ",
+        "role": "base"
+       },
+       {
+        "text": "نۡ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "=",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "جٍ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Pronunciation of Tanween Kasr",
+   "text": "Pronounced like a Kasra-voweled letter immediately followed by a silent Noon sound.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "عَمَ",
+        "role": "base"
+       },
+       {
+        "text": "لٍ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "رَسُ",
+        "role": "base"
+       },
+       {
+        "text": "ولٍ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "يَوۡ",
+        "role": "base"
+       },
+       {
+        "text": "مٍ",
+        "role": "target"
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "56": [
+  {
+   "title": "Double Damma Tanween (Tanween Damm)",
+   "text": "An extra unwritten silent Noon pronounced in continuity, written as double Damma (ٌ) above the letter.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "ثُـ",
+        "role": "base"
+       },
+       {
+        "text": "نۡ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "=",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "ثٌ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "خُـ",
+        "role": "base"
+       },
+       {
+        "text": "نۡ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "=",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "خٌ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Pronunciation of Tanween Damm",
+   "text": "Pronounced like a Damma-voweled letter immediately followed by a silent Noon sound.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "عَلِ",
+        "role": "base"
+       },
+       {
+        "text": "يمٌ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "حَكِ",
+        "role": "base"
+       },
+       {
+        "text": "يمٌ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "سَمِ",
+        "role": "base"
+       },
+       {
+        "text": "يعٌ",
+        "role": "target"
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "62": [
+  {
+   "title": "Doubled Letter with Fatha (Shaddah bi-Fath)",
+   "text": "Two identical letters merged into one: the first is silent and the second is voweled with Fatha.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "بَدۡدَ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "=",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "بَ",
+        "role": "base"
+       },
+       {
+        "text": "دَّ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "وَفۡفَ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "=",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "وَ",
+        "role": "base"
+       },
+       {
+        "text": "فَّ",
+        "role": "target"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Shaddah with Fatha and Madd Alif",
+   "text": "Hold on the silent letter first, then prolong the second Fatha-voweled letter for 2 beats.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "فَـ",
+        "role": "base"
+       },
+       {
+        "text": "صَّـا",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "تَـ",
+        "role": "base"
+       },
+       {
+        "text": "وَّابًا",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "غَـ",
+        "role": "base"
+       },
+       {
+        "text": "فَّارًا",
+        "role": "target"
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "64": [
+  {
+   "title": "Definite Sun Lam (Lam Shamsiyyah)",
+   "text": "An extra Lam that is written but not pronounced, merging fully into the following letter marked with Shaddah.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "ٱلـ",
+        "role": "base"
+       },
+       {
+        "text": "شَّـ",
+        "role": "target"
+       },
+       {
+        "text": "مۡسُ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "ٱلـ",
+        "role": "base"
+       },
+       {
+        "text": "نَّـ",
+        "role": "target"
+       },
+       {
+        "text": "اسُ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "ٱلـ",
+        "role": "base"
+       },
+       {
+        "text": "رَّ",
+        "role": "target"
+       },
+       {
+        "text": "حۡمَـٰنُ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Sun Lam 14 Letters (Huroof Shamsiyyah)",
+   "text": "Followed by 14 specific letters: (ط، ث، ص، ر، ت، ض، ذ، ن، د، س، ظ، ز، ش، ل).",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "ٱلـ",
+        "role": "base"
+       },
+       {
+        "text": "طَّـ",
+        "role": "target"
+       },
+       {
+        "text": "ارِقِ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "ٱلـ",
+        "role": "base"
+       },
+       {
+        "text": "ثَّـ",
+        "role": "target"
+       },
+       {
+        "text": "وَابُ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "ٱلـ",
+        "role": "base"
+       },
+       {
+        "text": "صَّـ",
+        "role": "target"
+       },
+       {
+        "text": "اعِقَةُ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "66": [
+  {
+   "title": "Doubled Letter with Kasra (Shaddah bi-Kasr)",
+   "text": "Merges a silent letter into a Kasra-voweled letter; the Kasra sign is placed beneath the Shaddah.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "رَبۡـبِ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "=",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "رَ",
+        "role": "base"
+       },
+       {
+        "text": "بِّ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "عَفۡـفِ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "=",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "عَ",
+        "role": "base"
+       },
+       {
+        "text": "فِّ",
+        "role": "target"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Shaddah with Kasra and Madd Yaa",
+   "text": "Hold on the doubled letter with Kasra and stretch for 2 beats into the long Madd Yaa.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "أَ",
+        "role": "base"
+       },
+       {
+        "text": "ذِّ",
+        "role": "target"
+       },
+       {
+        "text": "ى",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "جَ",
+        "role": "base"
+       },
+       {
+        "text": "دِّ",
+        "role": "target"
+       },
+       {
+        "text": "ى",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "ذُرِّ",
+        "role": "base"
+       },
+       {
+        "text": "يَّ",
+        "role": "target"
+       },
+       {
+        "text": "ةً",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "70": [
+  {
+   "title": "Doubled Letter with Damma (Shaddah bi-Damm)",
+   "text": "Merges a silent letter into a Damma-voweled letter; the Damma sign is placed above the Shaddah.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "أُفۡـفُ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "=",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "أُ",
+        "role": "base"
+       },
+       {
+        "text": "فُّ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "عَدۡدُ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "=",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "عَ",
+        "role": "base"
+       },
+       {
+        "text": "دُّ",
+        "role": "target"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Shaddah with Damma and Madd Waw",
+   "text": "Hold on the doubled letter with Damma and stretch for 2 beats into the long Madd Waw.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "عَ",
+        "role": "base"
+       },
+       {
+        "text": "دُّ",
+        "role": "target"
+       },
+       {
+        "text": "و",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "يَـ",
+        "role": "base"
+       },
+       {
+        "text": "ظُـنُّ",
+        "role": "target"
+       },
+       {
+        "text": "ونَ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "يَـ",
+        "role": "base"
+       },
+       {
+        "text": "مُـدُّ",
+        "role": "target"
+       },
+       {
+        "text": "ونَ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "75": [
+  {
+   "title": "Doubled Letter with Tanween (Shaddah with Tanween)",
+   "text": "Combines letter doubling (Shaddah) with Tanween (Fath, Kasr, or Damm) on the same letter.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "أَ",
+        "role": "base"
+       },
+       {
+        "text": "بًّا",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "فَ",
+        "role": "base"
+       },
+       {
+        "text": "كٍّ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "صَ",
+        "role": "base"
+       },
+       {
+        "text": "بٌّ",
+        "role": "target"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Pronunciation of Shaddah with Tanween",
+   "text": "Apply firm pressure on the doubled letter's articulation point, then articulate the silent Noon of Tanween.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "حَـ",
+        "role": "base"
+       },
+       {
+        "text": "ظًّا",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "غَـ",
+        "role": "base"
+       },
+       {
+        "text": "ضٍّ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "حَـ",
+        "role": "base"
+       },
+       {
+        "text": "قٌّ",
+        "role": "target"
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "77": [
+  {
+   "title": "Mandatory Connected Madd (Madd Muttasil)",
+   "text": "When a Madd letter is followed by a Hamza within the same word. Stretched for 4 or 5 beats.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "جَ",
+        "role": "base"
+       },
+       {
+        "text": "آ",
+        "role": "target"
+       },
+       {
+        "text": "ءَ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "الـ",
+        "role": "base"
+       },
+       {
+        "text": "سُّ",
+        "role": "target"
+       },
+       {
+        "text": "وٓ",
+        "role": "target"
+       },
+       {
+        "text": "ءَ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "حُنَفَ",
+        "role": "base"
+       },
+       {
+        "text": "آ",
+        "role": "target"
+       },
+       {
+        "text": "ءَ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Permissible Separated Madd (Madd Munfasil)",
+   "text": "When a Madd letter ends a word and Hamza begins the next word. Stretched for 4 or 5 beats.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "إِذَ",
+        "role": "base"
+       },
+       {
+        "text": "آ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "word": [
+       {
+        "text": "أَصَابَتۡهُم",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "وَمَ",
+        "role": "base"
+       },
+       {
+        "text": "آ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "label": "أُمِرُوٓاْ"
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Substituted Madd (Madd Badal)",
+   "text": "When a Hamza precedes the Madd letter within a single word. Stretched for 2 beats.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "ءَ",
+        "role": "target"
+       },
+       {
+        "text": "امَنُواْ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "أُ",
+        "role": "target"
+       },
+       {
+        "text": "وتُواْ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "إِ",
+        "role": "target"
+       },
+       {
+        "text": "يمَـٰنًا",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "78": [
+  {
+   "title": "Temporary Stopping Madd (Madd Aarid & Leen)",
+   "text": "When pausing causes the letter after a Madd or Leen letter to become temporarily silent (2, 4, or 6 beats).",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "نَسۡتَعِ",
+        "role": "base"
+       },
+       {
+        "text": "يـ",
+        "role": "target"
+       },
+       {
+        "text": "نُ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "الْـبَ",
+        "role": "base"
+       },
+       {
+        "text": "يۡ",
+        "role": "target"
+       },
+       {
+        "text": "تِ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "خَ",
+        "role": "base"
+       },
+       {
+        "text": "وۡ",
+        "role": "target"
+       },
+       {
+        "text": "فٍ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Compulsory Word Madd (Madd Lazim Kalimi)",
+   "text": "When a permanent Sukun or Shaddah follows a Madd letter within a word. Must be stretched for 6 full beats.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "الـ",
+        "role": "base"
+       },
+       {
+        "text": "ضَّـآ",
+        "role": "target"
+       },
+       {
+        "text": "لِّ",
+        "role": "base"
+       },
+       {
+        "text": "يـ",
+        "role": "target"
+       },
+       {
+        "text": "نَ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "الْـحَ",
+        "role": "base"
+       },
+       {
+        "text": "آ",
+        "role": "target"
+       },
+       {
+        "text": "قَّةُ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "ءَ",
+        "role": "base"
+       },
+       {
+        "text": "آ",
+        "role": "target"
+       },
+       {
+        "text": "لۡـَٔـٰنَ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Compulsory Letter Madd (Madd Lazim Harfi)",
+   "text": "Occurs in disjointed Surah opening letters (نَقَصَ عَسَلُكُمْ). Must be stretched for 6 full beats.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "الٓمٓ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "كهيعٓصٓ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "حمٓ عٓسٓقٓ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "80": [
+  {
+   "title": "Throat Clear Pronunciation (Izhar Halqi)",
+   "text": "Pronounce silent Noon or Tanween clearly without Ghunnah before the 6 throat letters: (ء، هـ، ع، ح، غ، خ).",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "مَ",
+        "role": "base"
+       },
+       {
+        "text": "نۡ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "word": [
+       {
+        "text": "ءَامَنَ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "يَ",
+        "role": "base"
+       },
+       {
+        "text": "نۡ",
+        "role": "target"
+       },
+       {
+        "text": "هَوۡنَ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "مِيثَـٰقًا غَلِيـظًا",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Merging with Nasalization (Idgham bi-Ghunnah)",
+   "text": "Merge silent Noon or Tanween into (ي، ن، م، و) with a 2-beat nasal resonance (Ghunnah).",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "مَن ",
+        "role": "base"
+       },
+       {
+        "text": "يَّ",
+        "role": "target"
+       },
+       {
+        "text": "قُولُ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "مَالًا ",
+        "role": "base"
+       },
+       {
+        "text": "مَّ",
+        "role": "target"
+       },
+       {
+        "text": "مۡدُودًا",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "خَيۡرٌ ",
+        "role": "base"
+       },
+       {
+        "text": "نُّ",
+        "role": "target"
+       },
+       {
+        "text": "زُلًا",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Complete Merging without Ghunnah (Idgham bila-Ghunnah)",
+   "text": "Merge silent Noon or Tanween completely into (ل، ر) without nasalization.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "مِن ",
+        "role": "base"
+       },
+       {
+        "text": "رَّ",
+        "role": "target"
+       },
+       {
+        "text": "حِيمٍ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "وَمَن ",
+        "role": "base"
+       },
+       {
+        "text": "لَّ",
+        "role": "target"
+       },
+       {
+        "text": "مۡ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "مَالًا ",
+        "role": "base"
+       },
+       {
+        "text": "لُّ",
+        "role": "target"
+       },
+       {
+        "text": "بَدًا",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "81": [
+  {
+   "title": "Conversion to Meem (Iqlab)",
+   "text": "Convert silent Noon or Tanween into a concealed Meem with Ghunnah when followed by Baa (marked by ۢ).",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "مِ",
+        "role": "base"
+       },
+       {
+        "text": "نۢ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "word": [
+       {
+        "text": "بَعۡدِ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "مُنۢبَثًّا",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "عَلِيمُ",
+        "role": "base"
+       },
+       {
+        "text": "ۢ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "word": [
+       {
+        "text": "بِذَاتِ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "True Concealment (Ikhfa Haqiqi)",
+   "text": "Conceal silent Noon or Tanween between Izhar and Idgham with Ghunnah before 15 specific letters.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "مِن ",
+        "role": "base"
+       },
+       {
+        "text": "قَـ",
+        "role": "target"
+       },
+       {
+        "text": "بۡلُ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "أَنتُمۡ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "شَجَرَةٍ تَخۡرُجُ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Absolute Manifestation (Izhar Mutlaq)",
+   "text": "Mandatory clear pronunciation when silent Noon meets an Idgham letter in a single word (دُنۡيَا، بُنۡيَـٰنٌ، قِنۡوَانٌ، صِنۡوَانٌ).",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "دُ",
+        "role": "base"
+       },
+       {
+        "text": "نۡ",
+        "role": "target"
+       },
+       {
+        "text": "يَا",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "بُ",
+        "role": "base"
+       },
+       {
+        "text": "نۡ",
+        "role": "target"
+       },
+       {
+        "text": "يَـٰنٌ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "قِ",
+        "role": "base"
+       },
+       {
+        "text": "نۡ",
+        "role": "target"
+       },
+       {
+        "text": "وَانٌ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "83": [
+  {
+   "title": "Labial Concealment (Ikhfa Shafawi)",
+   "text": "Conceal silent Meem with a 2-beat Ghunnah when followed immediately by the letter Baa.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "تَرۡمِيهِم ",
+        "role": "base"
+       },
+       {
+        "text": "بِ",
+        "role": "target"
+       },
+       {
+        "text": "حِجَارَةٍ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "هُم ",
+        "role": "base"
+       },
+       {
+        "text": "بِ",
+        "role": "target"
+       },
+       {
+        "text": "هِۦ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Identical Meem Merging (Idgham Mithlayn Saghir)",
+   "text": "Merge silent Meem into a following voweled Meem with a 2-beat Ghunnah.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "لَهُم ",
+        "role": "base"
+       },
+       {
+        "text": "مَّ",
+        "role": "target"
+       },
+       {
+        "text": "ا يَشَاءُونَ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "كُنتُم ",
+        "role": "base"
+       },
+       {
+        "text": "مُّ",
+        "role": "target"
+       },
+       {
+        "text": "ؤۡمِنِينَ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Labial Clarity (Izhar Shafawi)",
+   "text": "Pronounce silent Meem clearly without Ghunnah before the other 26 letters (especially Waw and Faa).",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "لَمۡ ",
+        "role": "base"
+       },
+       {
+        "text": "يَـ",
+        "role": "target"
+       },
+       {
+        "text": "لِدۡ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "عَلَيۡهِمۡ ",
+        "role": "base"
+       },
+       {
+        "text": "وَلَا",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "هُمۡ ",
+        "role": "base"
+       },
+       {
+        "text": "فِ",
+        "role": "target"
+       },
+       {
+        "text": "يهَا",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Doubled Noon & Meem Ghunnah",
+   "text": "Mandatory 2-beat clear nasalization (Ghunnah) on doubled Noon (نّ) and doubled Meem (مّ) in continuity and stopping.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "إِ",
+        "role": "base"
+       },
+       {
+        "text": "نَّ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "ثُ",
+        "role": "base"
+       },
+       {
+        "text": "مَّ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "الـ",
+        "role": "base"
+       },
+       {
+        "text": "نَّـ",
+        "role": "target"
+       },
+       {
+        "text": "اسِ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "85": [
+  {
+   "title": "Identical Letters Merging (Idgham Mutamathilayn)",
+   "text": "When two identical letters meet where the first is silent and the second is voweled, merge fully into the second.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "ٱضۡرِب ",
+        "role": "base"
+       },
+       {
+        "text": "بِّ",
+        "role": "target"
+       },
+       {
+        "text": "عَصَاكَ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "بَل ",
+        "role": "base"
+       },
+       {
+        "text": "لَّ",
+        "role": "target"
+       },
+       {
+        "text": "جُّواْ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "يُدۡرِك",
+        "role": "base"
+       },
+       {
+        "text": "كُّ",
+        "role": "target"
+       },
+       {
+        "text": "مُ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Close Letters Merging (Idgham Mutaqaribayn)",
+   "text": "When two letters close in articulation point and attributes meet with the first silent (e.g. Lam into Raa, Qaf into Kaf).",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "وَقُل ",
+        "role": "base"
+       },
+       {
+        "text": "رَّ",
+        "role": "target"
+       },
+       {
+        "text": "بِّ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "أَلَمۡ نَخۡلُ",
+        "role": "base"
+       },
+       {
+        "text": "قكُّ",
+        "role": "target"
+       },
+       {
+        "text": "م",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Homogeneous Letters Merging (Idgham Mutajanisayn)",
+   "text": "When two letters share articulation point but differ in attributes (e.g. Taa into Taa/Daal, Dhal into Zhaa, Baa into Meem).",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "قَد ",
+        "role": "base"
+       },
+       {
+        "text": "تَّ",
+        "role": "target"
+       },
+       {
+        "text": "بَيَّنَ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "أَثۡقَلَت ",
+        "role": "base"
+       },
+       {
+        "text": "دَّ",
+        "role": "target"
+       },
+       {
+        "text": "عَوَا",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "يَـٰبُنَيَّ ٱرۡكَب ",
+        "role": "base"
+       },
+       {
+        "text": "مَّ",
+        "role": "target"
+       },
+       {
+        "text": "عَنَا",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "86": [
+  {
+   "title": "Echoing Consonants (Qalqalah)",
+   "text": "A rhythmic bouncing echo when pronouncing the 5 silent letters of (قَطۡبُ جَدٍّ).",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "ٱ",
+        "role": "base"
+       },
+       {
+        "text": "قۡ",
+        "role": "target"
+       },
+       {
+        "text": "تَرَبَ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "فَوَسَ",
+        "role": "base"
+       },
+       {
+        "text": "طۡ",
+        "role": "target"
+       },
+       {
+        "text": "نَ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "أَ",
+        "role": "base"
+       },
+       {
+        "text": "جۡ",
+        "role": "target"
+       },
+       {
+        "text": "دَرُ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "يَ",
+        "role": "base"
+       },
+       {
+        "text": "بۡ",
+        "role": "target"
+       },
+       {
+        "text": "حَثُ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "يُ",
+        "role": "base"
+       },
+       {
+        "text": "دۡ",
+        "role": "target"
+       },
+       {
+        "text": "خِلُ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Rules of Letter Raa (Tafkheem & Tarqeeq)",
+   "text": "Raa is heavy (Tafkheem) with Fatha/Damma or after them; it is light (Tarqeeq) with Kasra or after an original Kasra.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "رَ",
+        "role": "target"
+       },
+       {
+        "text": "حۡمَةً",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "رُ",
+        "role": "target"
+       },
+       {
+        "text": "سُلًا",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "رِ",
+        "role": "target"
+       },
+       {
+        "text": "زۡقًا",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "فِ",
+        "role": "base"
+       },
+       {
+        "text": "رۡ",
+        "role": "target"
+       },
+       {
+        "text": "عَوۡنَ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Connecting Hamza (Hamzat Wasl)",
+   "text": "Pronounced at the start of speech and dropped in continuity; starts with Fatha on (Al), Damma on third letter Damma, and Kasra otherwise.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "ٱلۡـحَمۡدُ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "ٱدۡعُ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "ٱهۡدِنَا",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "ٱبۡنَ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "89": [
+  {
+   "title": "Quranic vs Standard Sukun (Orthography Differences)",
+   "text": "Quranic Sukun is shaped as a headless Khaa (ۡ) signifying clarity, whereas standard dictation uses a circle (ْ).",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "فِ",
+        "role": "base"
+       },
+       {
+        "text": "عۡ",
+        "role": "target"
+       },
+       {
+        "text": "لَ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "label": "Quranic"
+     },
+     {
+      "op": "⟷",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "فِ",
+        "role": "base"
+       },
+       {
+        "text": "عْ",
+        "role": "target"
+       },
+       {
+        "text": "لَ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "label": "Standard"
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Quranic vs Standard Tanween (Orthography Differences)",
+   "text": "Quranic Tanween marks pronunciation rules (parallel for Izhar, sequential for Idgham/Ikhfa, Meem for Iqlab).",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "عَلِيمٌ حَكِيمٌ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "سَمِيعُ",
+        "role": "base"
+       },
+       {
+        "text": "ۢ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "word": [
+       {
+        "text": "بَصِيرٌ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Connecting Alif & Madd Signs (Orthography Differences)",
+   "text": "Marked by a miniature Saad (ٱ) for Hamzat Wasl and an authentic tilde wave (ٓ) for prolonged Madd.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "ٱ",
+        "role": "target"
+       },
+       {
+        "text": "لۡـمَلِكُ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "بِمَ",
+        "role": "base"
+       },
+       {
+        "text": "آ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "label": "أُنزِلَ"
+     }
+    ]
+   ]
+  }
+ ],
+ "90": [
+  {
+   "title": "Spoken Letters Omitted in Dictation",
+   "text": "Alif is pronounced but omitted in standard writing in specific words (هذا, ذلك, الله, الرحمن), while preserved as dagger Alif (ٰ) in Quranic script.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "هَـٰ",
+        "role": "target"
+       },
+       {
+        "text": "ذَا",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "label": "Quranic"
+     },
+     {
+      "op": "⟷",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "هَذَا",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "label": "Standard"
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Dagger Alif Pronunciation in Quran",
+   "text": "Behaves exactly like a standard full-length Madd Alif, stretched for 2 full counts in recitation.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "ذَٰ",
+        "role": "target"
+       },
+       {
+        "text": "لِكَ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "هَـٰ",
+        "role": "target"
+       },
+       {
+        "text": "ؤُلَاءِ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "ٱلرَّحۡ",
+        "role": "base"
+       },
+       {
+        "text": "مَـٰ",
+        "role": "target"
+       },
+       {
+        "text": "نِ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "91": [
+  {
+   "title": "Medial Hamza on Nabrah / Yaa (Hamza Mutawassitah)",
+   "text": "Written on a Nabrah (seat) if the Hamza is with Kasra, or preceded by Kasra or a silent Yaa.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "سُ",
+        "role": "base"
+       },
+       {
+        "text": "ئِ",
+        "role": "target"
+       },
+       {
+        "text": "لَ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "يَوۡمَ",
+        "role": "base"
+       },
+       {
+        "text": "ئِ",
+        "role": "target"
+       },
+       {
+        "text": "ذٍ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "خَـٰطِ",
+        "role": "base"
+       },
+       {
+        "text": "ئِ",
+        "role": "target"
+       },
+       {
+        "text": "ينَ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Medial Hamza on Waw (Hamza Mutawassitah)",
+   "text": "Written on Waw if the Hamza has Damma (and not preceded by Kasra), or is silent preceded by Damma.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "مُ",
+        "role": "base"
+       },
+       {
+        "text": "ؤۡ",
+        "role": "target"
+       },
+       {
+        "text": "مِنُونَ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "يَ",
+        "role": "base"
+       },
+       {
+        "text": "ؤُ",
+        "role": "target"
+       },
+       {
+        "text": "وسٌ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "تَـ",
+        "role": "base"
+       },
+       {
+        "text": "فَـٰؤُ",
+        "role": "target"
+       },
+       {
+        "text": "لٌ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "92": [
+  {
+   "title": "Medial Hamza on Alif (Dictation)",
+   "text": "Written on Alif in standard dictation if open after a silent letter or silent after a fatha vowel.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "حَفِظْتُ جُزْ",
+        "role": "base"
+       },
+       {
+        "text": "أَ",
+        "role": "target"
+       },
+       {
+        "text": "يْنِ مِنَ الْقُرْآنِ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "تَ",
+        "role": "base"
+       },
+       {
+        "text": "أْ",
+        "role": "target"
+       },
+       {
+        "text": "ثِيرُ الْأُمِّ عَلَى أَبْنَائِهَا كَبِيرٌ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Medial Hamza on Baseline (Dictation)",
+   "text": "Written standalone on the baseline when preceded by a Madd letter or a silent letter.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "سَمِعْتُ نِدَا",
+        "role": "base"
+       },
+       {
+        "text": "ءَ",
+        "role": "target"
+       },
+       {
+        "text": "هُ مِنْ بَعِيدٍ",
+        "role": "base"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "إِنَّ ضَوْ",
+        "role": "base"
+       },
+       {
+        "text": "ءَ",
+        "role": "target"
+       },
+       {
+        "text": "هُ شَدِيدٌ",
+        "role": "base"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Terminal Hamza (Hamza Mutatarriqah)",
+   "text": "Written matching the preceding vowel: on Yaa after Kasra, on Alif after Fatha, on Waw after Damma, and on the line after Sukun or Madd.",
+   "lines": [
+    [
+     {
+      "word": [
+       {
+        "text": "يُبۡ",
+        "role": "base"
+       },
+       {
+        "text": "دِئُ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "نَ",
+        "role": "base"
+       },
+       {
+        "text": "بَأَ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "ٱللُّؤۡ",
+        "role": "base"
+       },
+       {
+        "text": "لُؤُ",
+        "role": "target"
+       }
+      ]
+     },
+     {
+      "op": "•",
+      "quiet": false
+     },
+     {
+      "word": [
+       {
+        "text": "شَىۡ",
+        "role": "base"
+       },
+       {
+        "text": "ءٍ",
+        "role": "target"
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ]
+}

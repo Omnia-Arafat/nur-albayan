@@ -14,8 +14,10 @@ import { Dua } from "@/components/book/dua";
 import { Icon } from "@/components/book/icon";
 import { NumberNav } from "@/components/book/number-nav";
 import { Meter, Ribbon, Tag } from "@/components/book/parts";
+import { RuleSlideView } from "@/components/book/rule-slide";
 import { ViewSwitch } from "@/components/book/view-switch";
 import { BigWord, pillVars } from "@/components/book/word";
+import type { RuleSlide } from "@/modules/content/rules";
 import type { Lesson } from "@/modules/content/service";
 import { ariaKeys } from "@/modules/keyboard/keys";
 import { active } from "@/modules/progress/local";
@@ -32,7 +34,18 @@ type Stage = "menu" | "rules" | "deck";
  * games), the page's rules one at a time, then the challenge card by card with a bar for the score, the
  * learner, the page and the card. Grading, breaks and the summary are the book view's own (useCardSession).
  */
-export function CardsLesson({ lesson, prev, next }: { lesson: Lesson; prev: number | null; next: number | null }) {
+export function CardsLesson({
+  lesson,
+  slides,
+  prev,
+  next,
+}: {
+  lesson: Lesson;
+  /** The original book's rule slides for this page (seed/rules), shown before the page's own rule sections. */
+  slides: RuleSlide[];
+  prev: number | null;
+  next: number | null;
+}) {
   const { catalog, lessons } = useApp();
   const t = useT();
   const router = useRouter();
@@ -46,8 +59,17 @@ export function CardsLesson({ lesson, prev, next }: { lesson: Lesson; prev: numb
     breaksOn,
   });
   const { cards, card, i, toCard, reads, result, grade, timed, left, cheer, burst, celebrate } = session;
-  const rules = lesson.sections.filter((s) => s.kind === "rule_definition" && s.items.length > 0);
+  const rules: (
+    | { kind: "slide"; key: string; slide: RuleSlide }
+    | { kind: "section"; key: string; section: Lesson["sections"][number] }
+  )[] = [
+    ...slides.map((slide, k) => ({ kind: "slide" as const, key: `slide-${k}`, slide })),
+    ...lesson.sections
+      .filter((s) => s.kind === "rule_definition" && s.items.length > 0)
+      .map((section) => ({ kind: "section" as const, key: `section-${section.id}`, section })),
+  ];
   const [rule, setRule] = useState(0);
+  const step = rules[rule];
 
   // Like the original pages, the lesson is its own screen: the site header steps aside for the lesson bar.
   useEffect(() => {
@@ -158,6 +180,17 @@ export function CardsLesson({ lesson, prev, next }: { lesson: Lesson; prev: numb
               />
             )}
           </div>
+          <div className="nb-cards-tools">
+            <span className="nb-cards-score" role="status" aria-live="polite">
+              <span>{t("cards.score")}</span>
+              <b>{t.num(session.points)}</b>
+            </span>
+            <Link href={t.href("/profile")} className="nb-cards-who nb-tr-press">
+              <Avatar profile={me} />
+              <span>{me?.name ?? t("profile.chip")}</span>
+            </Link>
+            <PraiseBar />
+          </div>
           <NumberNav
             id="nb-cards-page"
             label={t("lesson.navPage")}
@@ -170,17 +203,6 @@ export function CardsLesson({ lesson, prev, next }: { lesson: Lesson; prev: numb
             nextLabel={t("lesson.next")}
           />
         </nav>
-        <div className="nb-cards-sub">
-          <span className="nb-cards-score" role="status" aria-live="polite">
-            <span>{t("cards.score")}</span>
-            <b>{t.num(session.points)}</b>
-          </span>
-          <Link href={t.href("/profile")} className="nb-cards-who nb-tr-press">
-            <Avatar profile={me} />
-            <span>{me?.name ?? t("profile.chip")}</span>
-          </Link>
-          <PraiseBar />
-        </div>
         {stage === "deck" && cards.length > 0 && (
           <Meter
             value={reads.length / cards.length}
@@ -191,12 +213,15 @@ export function CardsLesson({ lesson, prev, next }: { lesson: Lesson; prev: numb
 
       {stage === "menu" && (
         <section className="nb-cards-menu nb-anim-rise" aria-labelledby="nb-cards-title">
-          <div className="nb-row nb-cards-menu-tags" dir="rtl" lang="ar">
-            {lesson.unitTag && <Ribbon colour="color.purple.deep">{lesson.unitTag}</Ribbon>}
-            {lesson.lessonTag && <Ribbon colour="color.tag.lesson">{lesson.lessonTag}</Ribbon>}
-          </div>
-          <div className="nb-cards-menu-head">
-            <h1 id="nb-cards-title" className="nb-h1" lang="ar">
+          <div className="nb-card nb-cards-intro" style={pillVars("lavender")}>
+            <div className="nb-row nb-cards-menu-tags" dir="rtl" lang="ar">
+              {lesson.unitTag && <Ribbon colour="color.purple.deep">{lesson.unitTag}</Ribbon>}
+              {lesson.lessonTag && <Ribbon colour="color.tag.lesson">{lesson.lessonTag}</Ribbon>}
+            </div>
+            <span className="nb-cards-intro-num" aria-hidden="true">
+              {t.num(lesson.bookPage)}
+            </span>
+            <h1 id="nb-cards-title" className="nb-h1 nb-m0" lang="ar">
               {lesson.title}
             </h1>
             {lesson.subtitle && (
@@ -204,54 +229,100 @@ export function CardsLesson({ lesson, prev, next }: { lesson: Lesson; prev: numb
                 {lesson.subtitle}
               </p>
             )}
-            <Tag palette="lavender">
-              {t("lesson.pageTag", { page: lesson.bookPage })} · {t("cards.count", { n: cards.length })}
-            </Tag>
-          </div>
-          <div className="nb-card nb-cards-dua">
+            <div className="nb-row nb-cards-intro-tags">
+              <Tag palette="lavender">{t("lesson.pageTag", { page: lesson.bookPage })}</Tag>
+              <Tag palette="sky">{t("cards.count", { n: cards.length })}</Tag>
+              {rules.length > 0 && <Tag palette="peach">{t("cards.ruleCount", { n: rules.length })}</Tag>}
+            </div>
             <Dua />
+            <ViewSwitch view="cards" page={lesson.bookPage} />
           </div>
-          <div className="nb-card nb-cards-breaks" style={pillVars("lime")}>
-            <Switch label={t("cards.breaks")} checked={breaksOn} onChange={setBreaksOn} />
-          </div>
-          <div className="nb-cards-menu-btns" role="group" aria-label={t("cards.menu")}>
+
+          <div className="nb-cards-tiles" role="group" aria-label={t("cards.menu")}>
+            {cards.length > 0 && (
+              <button
+                type="button"
+                className="nb-cards-tile nb-cards-tile-main nb-tr-press nb-anim-shine"
+                onClick={start}
+              >
+                <span className="nb-cards-tile-icon">
+                  <Icon name="flag" size={34} colours={{ fill: "color.surface", line: "color.surface" }} />
+                </span>
+                <span className="nb-cards-tile-text">
+                  <b>{t("cards.start")}</b>
+                  <small>{t("cards.count", { n: cards.length })}</small>
+                </span>
+                <Icon
+                  name="next"
+                  size={26}
+                  className="nb-dir-flip"
+                  colours={{ fill: "color.surface", line: "color.surface" }}
+                />
+              </button>
+            )}
             {rules.length > 0 && (
               <button
                 type="button"
-                className="nb-btn nb-btn-soft nb-btn-big"
+                className="nb-cards-tile nb-tr-press"
+                style={pillVars("peach")}
                 onClick={() => {
                   setRule(0);
                   setStage("rules");
                 }}
               >
-                <Icon name="book" size={28} /> {t("cards.rules")}
+                <span className="nb-cards-tile-icon">
+                  <Icon name="book" size={32} />
+                </span>
+                <span className="nb-cards-tile-text">
+                  <b>{t("cards.rules")}</b>
+                  <small>{t("cards.ruleCount", { n: rules.length })}</small>
+                </span>
               </button>
             )}
             {cards.length > 0 && (
-              <button type="button" className="nb-btn nb-btn-ok nb-btn-big nb-anim-shine nb-cta" onClick={start}>
-                <Icon name="flag" size={28} colours={{ fill: "color.surface", line: "color.surface" }} />
-                {t("cards.start")}
-                <Icon name="next" size={24} className="nb-dir-flip" />
-              </button>
-            )}
-            {cards.length > 0 && (
-              <Link href={t.href(`/games?page=${lesson.bookPage}`)} className="nb-btn nb-btn-games nb-btn-big">
-                <Icon name="wheel" size={28} /> {t("lesson.wordGames")}
+              <Link
+                href={t.href(`/games?page=${lesson.bookPage}`)}
+                className="nb-cards-tile nb-tr-press"
+                style={pillVars("yellow")}
+              >
+                <span className="nb-cards-tile-icon">
+                  <Icon name="wheel" size={32} />
+                </span>
+                <span className="nb-cards-tile-text">
+                  <b>{t("lesson.wordGames")}</b>
+                  <small>{t("cards.gamesHint")}</small>
+                </span>
               </Link>
             )}
+            <div className="nb-cards-tile nb-cards-tile-switch" style={pillVars("lime")}>
+              <span className="nb-cards-tile-icon">
+                <Icon name="cards" size={32} />
+              </span>
+              <Switch label={t("cards.breaks")} checked={breaksOn} onChange={setBreaksOn} />
+            </div>
           </div>
-          <ViewSwitch view="cards" page={lesson.bookPage} />
         </section>
       )}
 
-      {stage === "rules" && rules[rule] && (
+      {stage === "rules" && step && (
         <section className="nb-cards-rules nb-anim-rise" aria-label={t("cards.rules")}>
           <Tag palette="lavender">
             <span aria-live="polite">{t("cards.ruleOf", { n: rule + 1, total: rules.length })}</span>
           </Tag>
-          <div key={rules[rule].id} className="nb-card nb-cards-rule nb-anim-pop" dir="rtl" lang="ar">
-            <SectionView section={rules[rule]} palette={catalog.palette} />
+          <div className="nb-cards-dots" aria-hidden="true">
+            {rules.map((r, k) => (
+              <span key={r.key} data-on={k <= rule ? "" : undefined} />
+            ))}
           </div>
+          {step.kind === "slide" ? (
+            <div key={step.key} className="nb-card nb-cards-rule nb-anim-pop" style={pillVars("peach")}>
+              <RuleSlideView slide={step.slide} />
+            </div>
+          ) : (
+            <div key={step.key} className="nb-card nb-cards-rule nb-anim-pop" dir="rtl" lang="ar">
+              <SectionView section={step.section} palette={catalog.palette} />
+            </div>
+          )}
           <div className="nb-focus-btns nb-cards-rule-btns">
             {rule > 0 ? (
               <button type="button" className="nb-btn nb-btn-soft nb-btn-big" onClick={() => setRule(rule - 1)}>

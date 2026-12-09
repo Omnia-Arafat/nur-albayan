@@ -17,13 +17,14 @@ import { bookMap, isDone } from "./journey";
  * The cards view's front page: every page that has words to read, stage by stage, each one a row that opens
  * that page card by card. The same flow as the original interactive pages, drawn with the book's own parts.
  */
-export function CardsHome() {
+export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
   const { lessons, catalog } = useApp();
   const t = useT();
   const me = active(useDevice());
   const withCards = lessons.filter((l) => l.drillable > 0);
   const stages = bookMap(withCards);
   const bank = me ? openMistakes(me) : [];
+  const withRules = new Set(rulePages);
 
   return (
     <main className="nb-page nb-cards-home">
@@ -56,17 +57,19 @@ export function CardsHome() {
         <ol className="nb-cards-list">
           <li>
             <Link href={t.href("/mistakes")} className="nb-cards-row nb-tr-press" style={pillVars("salmon")}>
-              <span className="nb-cards-num" aria-hidden="true">
-                <Icon name="review" size={30} tone="salmon" />
-              </span>
-              <span className="nb-cards-row-text">
+              <span className="nb-cards-row-top">
+                <span className="nb-cards-num" aria-hidden="true">
+                  <Icon name="review" size={30} tone="salmon" />
+                </span>
                 <span className="nb-cards-row-tags">
                   <Tag palette="salmon">{t("cards.reviewTag")}</Tag>
-                  <span className="nb-muted">{t("cards.count", { n: bank.length })}</span>
                 </span>
-                <span className="nb-cards-row-title">{t("cards.reviewTitle")}</span>
               </span>
-              <Icon name="next" size={26} tone="lavender" className="nb-dir-flip" />
+              <span className="nb-cards-row-title">{t("cards.reviewTitle")}</span>
+              <span className="nb-cards-row-foot">
+                <span>{t("cards.count", { n: bank.length })}</span>
+                <Icon name="next" size={24} tone="lavender" className="nb-dir-flip" />
+              </span>
             </Link>
           </li>
         </ol>
@@ -98,27 +101,39 @@ export function CardsHome() {
                       }}
                       data-done={done ? "" : undefined}
                     >
-                      <span className="nb-cards-num" aria-hidden="true">
-                        {done ? <Icon name="check" size={30} tone="lime" /> : t.num(p.bookPage)}
-                      </span>
-                      <span className="nb-cards-row-text">
+                      <span className="nb-cards-row-top">
+                        <span className="nb-cards-num" aria-hidden="true">
+                          {done ? <Icon name="check" size={30} tone="lime" /> : t.num(p.bookPage)}
+                        </span>
                         <span className="nb-cards-row-tags">
-                          <Tag palette={pal}>{t("lesson.pageTag", { page: p.bookPage })}</Tag>
-                          <span className="nb-muted">{t("cards.count", { n: p.drillable })}</span>
-                        </span>
-                        <span className="nb-cards-row-title" lang="ar">
-                          {p.title}
-                          {p.subtitle && <span className="nb-cards-row-sub"> {p.subtitle}</span>}
+                          {withRules.has(p.bookPage) && (
+                            <Tag palette="peach">
+                              <Icon name="book" size={16} /> {t("cards.rulesTag")}
+                            </Tag>
+                          )}
+                          {record && record.stars > 0 && (
+                            <span className="nb-cards-row-stars" aria-label={t("cards.stars", { n: record.stars })}>
+                              {[0, 1, 2].map((i) => (
+                                <Icon key={i} name="star" size={18} tone={i < record.stars ? undefined : "gray"} />
+                              ))}
+                            </span>
+                          )}
                         </span>
                       </span>
-                      {record && record.stars > 0 && (
-                        <span className="nb-cards-row-stars" aria-label={t("cards.stars", { n: record.stars })}>
-                          {[0, 1, 2].map((i) => (
-                            <Icon key={i} name="star" size={18} tone={i < record.stars ? undefined : "gray"} />
-                          ))}
+                      <span className="nb-cards-row-title" lang="ar">
+                        {p.title}
+                      </span>
+                      {p.subtitle && (
+                        <span className="nb-cards-row-sub" lang="ar">
+                          {p.subtitle}
                         </span>
                       )}
-                      <Icon name="next" size={26} tone="lavender" className="nb-dir-flip" />
+                      <span className="nb-cards-row-foot">
+                        <span>
+                          {t("lesson.pageTag", { page: p.bookPage })} · {t("cards.count", { n: p.drillable })}
+                        </span>
+                        <Icon name="next" size={24} tone="lavender" className="nb-dir-flip" />
+                      </span>
                     </Link>
                   </li>
                 );

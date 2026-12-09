@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CardsLesson } from "@/components/screens/cards-lesson";
 import { getDb } from "@/db/client";
 import { pageParam } from "@/lib/api";
+import { ruleSlides } from "@/modules/content/rules";
 import { getLesson, listLessons } from "@/modules/content/service";
 
 /** One page in the cards view: its menu, rules and challenge. Neighbours are the pages that have cards. */
@@ -19,6 +20,7 @@ export default async function Page(props: PageProps<"/[locale]/cards/[page]">) {
     <CardsLesson
       key={lesson.bookPage}
       lesson={lesson}
+      slides={ruleSlides(lesson.bookPage, locale)}
       prev={at > 0 ? pages[at - 1] : null}
       next={at >= 0 ? (pages[at + 1] ?? null) : null}
     />
