@@ -49,7 +49,7 @@ export function SectionView({ section, palette }: { section: Section; palette: s
               fontFamily: it.script === "uthmani" ? "var(--nb-font-quran)" : "var(--nb-font-naskh)",
             }}
           >
-            <Word segments={it.segments} marks={cfg.markColor} tint={it.tint ?? undefined} />
+            <Word segments={it.segments} marks={cfg.markColor} tint={it.tint ?? undefined} card={it.card} kind={kind} />
           </p>
         ))}
       </div>
@@ -70,6 +70,8 @@ export function SectionView({ section, palette }: { section: Section; palette: s
             }))}
             palette={paletteOf(section, it, i, palette)}
             script={it.script}
+            card={it.card}
+            kind={kind}
             marks={cfg.markColor}
             tint={it.tint ?? undefined}
             className={variant === "tiles" ? "nb-pill-tile" : variant === "lines" ? "nb-pill-line" : ""}

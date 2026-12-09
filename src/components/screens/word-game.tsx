@@ -12,6 +12,8 @@ import { earnedBadges, gameRead, openMistakes, active, scriptOfMistake } from "@
 import { updateProfile, useDevice } from "@/modules/progress/store";
 import { pointsFor } from "@/modules/scoring/engine";
 
+import type { NurCard } from "@/modules/content/service";
+
 import { useLesson } from "./use-lesson";
 
 /** A word the games can show: the lesson's own drillable items, or banked mistakes. */
@@ -21,6 +23,9 @@ export type Word = {
   segments: { text: string; role: string }[];
   script: "naskh" | "uthmani";
   cardType: string;
+  /** The dataset's card and its section kind, drawn as the book prints it (lesson words only, not banked ones). */
+  card?: NurCard | null;
+  kind?: string;
 };
 
 /** A shuffle that stays the same for one round (seeded by the round number). */
@@ -62,6 +67,8 @@ export function useGameWords(from: string): { words: Word[]; ready: boolean } {
             segments: i.segments,
             script: i.script,
             cardType: i.cardType,
+            card: i.card,
+            kind: s.kind,
           })),
       ),
     };
@@ -83,7 +90,14 @@ export function useGradeWord() {
       const next = gameRead(
         p,
         rules,
-        { itemId: word.id, bookPage: word.bookPage, segments: word.segments, script: word.script, result },
+        {
+          itemId: word.id,
+          bookPage: word.bookPage,
+          segments: word.segments,
+          script: word.script,
+          card: word.card?.id,
+          result,
+        },
         points,
       );
       return { ...next, badges: [...new Set([...p.badges, ...earnedBadges(next, catalog.badges)])] };

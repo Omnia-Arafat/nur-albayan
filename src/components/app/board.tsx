@@ -18,7 +18,13 @@ export type BoardState = {
   student: string;
   n: number;
   total: number;
-  card: { segments: { text: string; role: string }[]; script: "naskh" | "uthmani"; palette: string } | null;
+  card: {
+    segments: { text: string; role: string }[];
+    script: "naskh" | "uthmani";
+    palette: string;
+    /** The nur-albayan-dataset card id, drawn as the book prints it. */
+    nur?: string | null;
+  } | null;
   accuracy: number | null;
 };
 
@@ -66,7 +72,7 @@ export function Board() {
             fontFamily: s.card.script === "uthmani" ? "var(--nb-font-quran)" : undefined,
           }}
         >
-          <Word segments={s.card.segments} />
+          <Word segments={s.card.segments} card={s.card.nur} />
         </div>
       ) : (
         <div className="nb-board-done nb-anim-pop">

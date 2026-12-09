@@ -126,7 +126,7 @@ export function Result({
         {missed.length ? (
           <div className="nb-grid" style={{ "--min": "150px" } as React.CSSProperties}>
             {missed.map((m) => (
-              <Pill key={m.itemId} segments={m.segments} script={scriptOfMistake(m)} palette="pink" size={28} />
+              <Pill key={m.itemId} segments={m.segments} script={scriptOfMistake(m)} card={m.card} palette="pink" size={28} />
             ))}
           </div>
         ) : (

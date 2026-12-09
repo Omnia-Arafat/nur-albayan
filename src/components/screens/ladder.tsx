@@ -95,6 +95,8 @@ export function Ladder({ from }: { from: string }) {
                     <Pill
                       segments={w.segments}
                       script={w.script}
+                      card={w.card}
+                      kind={w.kind}
                       palette={state === "done" ? "lime" : state === "here" ? "yellow" : "gray"}
                       size={state === "here" ? 30 : 26}
                     />

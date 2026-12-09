@@ -28,6 +28,8 @@ export type Overview = {
     itemId: string;
     script: "naskh" | "uthmani";
     segments: { text: string; role: string }[];
+    /** The word's nur-albayan-dataset card id, or null. */
+    card: string | null;
     students: number;
   }[];
 };
@@ -160,7 +162,7 @@ export async function classroomOverview(db: Db, classroomId: string, days = 7): 
     };
     const scripts = wrong.length
       ? await db
-          .select({ id: s.items.id, script: s.items.script })
+          .select({ id: s.items.id, script: s.items.script, card: s.items.card })
           .from(s.items)
           .where(
             inArray(
@@ -184,6 +186,7 @@ export async function classroomOverview(db: Db, classroomId: string, days = 7): 
     hardest = wrong.map((w) => ({
       itemId: w.itemId,
       script: scripts.find((x) => x.id === w.itemId)?.script ?? "naskh",
+      card: (scripts.find((x) => x.id === w.itemId)?.card as { id?: string } | null)?.id ?? null,
       students: Number(w.n),
       segments: segs.filter((g) => g.itemId === w.itemId).map((g) => ({ text: g.text, role: g.roleKey })),
     }));

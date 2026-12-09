@@ -59,7 +59,7 @@ export function Home({ initialPage }: { initialPage?: number }) {
                       className="nb-word"
                       style={{ fontFamily: w.script === "uthmani" ? "var(--nb-font-quran)" : undefined }}
                     >
-                      <Word segments={w.segments} />
+                      <Word segments={w.segments} card={w.card} />
                     </span>
                   ))}
                 </div>

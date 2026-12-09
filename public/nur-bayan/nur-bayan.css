@@ -1,0 +1,95 @@
+/* Nur al-Bayan cards as the book prints them: the card, its drawn words,
+   titles, notes and rows. Page chrome (bars, menus) belongs to the host page. */
+:host {
+  display: block;
+  background: var(--paper);
+  color: var(--ink);
+  --paper: #fefbda;
+  --ink: #1e1b1a;
+  /* The book's Naskh (Nur Book when the package carries it, or installed),
+     else the open Noto Naskh Arabic. */
+  --card-font: "Nur Book", "Simplified Arabic", "Nur Naskh", serif;
+}
+:host(.free-font) { --card-font: "Nur Naskh", serif; }
+.sr-only, .nb-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.nb-title { font-family: "Nur Heading", var(--card-font); font-weight: 400; color: #ed425b; text-align: center; font-size: 40px; margin: 8px 0 16px; }
+.nb-subtitle { font-family: "Nur Heading", var(--card-font); font-weight: 400; color: #4c1889; text-align: center; font-size: 28px; margin: -8px 0 14px; }
+.nb-note { font-family: var(--card-font); font-weight: 700; color: #4c1889; font-size: 20px; line-height: 1.9; margin: 18px 0 0; }
+.nb-label { font-family: "Nur Heading", var(--card-font); font-weight: 400; color: #4c1889; text-align: center; font-size: 26px; margin: 18px 0 8px; }
+.nb-grid { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.nb-grid > li { flex: 0 0 calc((100% - (var(--cols) - 1) * 14px) / var(--cols)); box-sizing: border-box; }
+.nb-frame-oval > li { border-radius: 50%; }
+/* The book frames these tiles; seed/book gives no frame colour, so a neutral one. */
+.nb-frame-oval > li.nb-plain { border-color: #8c8c8c; background: #fff; }
+.nb-grid > li { min-width: 0; }
+.nb-oneline { white-space: nowrap; }
+.nb-oneline .nb-text { display: inline-block; }
+.nb-cols-4 .nb-sentences { font-size: 40px; }
+.nb-cols-5 .nb-sentences, .nb-cols-6 .nb-sentences { font-size: 34px; }
+
+.nb-card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 1.9em; padding: 10px 14px 18px; border-radius: 18px; background: #fff;
+  border: 2px solid var(--line, #8c8c8c); box-shadow: inset 0 0 14px var(--fill, #f4f4f2);
+  font-family: var(--card-font); font-weight: 700; font-size: 44px; line-height: 1.8; text-align: center; }
+/* Every card's words are SVGs drawn by render.js (HarfBuzz glyph paths); the
+   spaces between them take the drawing font's width (Nur Hafs Space for the
+   Mushaf font, set inline for the card Naskh). */
+.nb-quran { font-family: "Nur Hafs Space", var(--card-font); }
+.nb-qw { display: inline-block; overflow: visible; }
+/* The book sets its Qur'anic example sentences to fill the card: text about 0.81
+   of the card width on p43 against 0.46 here at the Naskh size (measured
+   2026-12-08), hence 1.75; fitRows then shrinks any row that overflows. */
+.nb-sentences .nb-quran { font-size: 1.75em; }
+.nb-card.nb-plain { border-color: transparent; box-shadow: none; background: transparent; }
+.nb-letter_tiles { font-size: 58px; }
+.nb-word_rows, .nb-segmented_rows, .nb-picture_grid { font-size: 50px; }
+/* The book sets example phrases as large as its words; fitRows shrinks a row that overflows. */
+.nb-sentences { font-size: 48px; }
+/* Qur'anic sentences keep the size measured against p43 (34px x 1.75). */
+.nb-grid .nb-sentences.nb-uthmani { font-size: 34px; }
+.nb-cols-4 .nb-sentences.nb-uthmani { font-size: 30px; }
+.nb-cols-5 .nb-sentences.nb-uthmani, .nb-cols-6 .nb-sentences.nb-uthmani { font-size: 26px; }
+.nb-rule_table { font-size: 34px; }
+/* The book justifies its stories. */
+.nb-story { font-size: 30px; text-align: justify; line-height: 2.1; align-items: stretch; }
+.nb-rule_definition { font-size: 22px; text-align: start; align-items: stretch; line-height: 1.9; }
+
+/* Inline, never flex: a flex parent turns every drawn word and text run into
+   its own box, and lines would stop breaking between words. */
+.nb-text { display: inline; }
+.nb-story .nb-text, .nb-rule_definition .nb-text { display: block; }
+.nb-cell { display: inline-block; padding: 0 0.3em; }
+.nb-cell + .nb-cell { border-inline-start: 2px solid #3d68ca; }
+.nb-picture { font-family: system-ui, sans-serif; font-size: 14px; font-weight: 400; color: #5a5550; }
+.nb-id { display: none; position: absolute; inset-block-end: 2px; inset-inline-end: 10px; font: 12px/1 ui-monospace, monospace; color: #5a5550; }
+.nb-rule_table .nb-text { white-space: pre-line; }
+.nb-rule_table .nb-cell { display: block; padding: 0.1em 0; }
+.nb-rule_table .nb-cell + .nb-cell { border-inline-start: 0; border-top: 2px solid #9a7bc4; }
+
+/* Phones: printed rows wrap onto a new line rather than shrinking their text
+   below reading size; the book's cards per row hold on wider screens.
+   min() caps each row's columns. */
+@media (max-width: 640px) {
+  .nb-title { font-size: 30px; margin: 4px 0 10px; }
+  .nb-subtitle { font-size: 22px; }
+  .nb-label { font-size: 21px; }
+  .nb-note { font-size: 17px; }
+  .nb-grid { gap: 10px; margin-bottom: 10px; }
+  .nb-grid > li { flex-basis: calc((100% - (min(var(--cols), 2) - 1) * 10px) / min(var(--cols), 2)); }
+  .nb-grid > li.nb-letter_tiles { flex-basis: calc((100% - (min(var(--cols), 3) - 1) * 10px) / min(var(--cols), 3)); }
+  .nb-grid > li.nb-sentences, .nb-grid > li.nb-rule_table { flex-basis: 100%; }
+  .nb-card { padding: 8px 10px 14px; font-size: 32px; }
+  .nb-letter_tiles { font-size: 40px; }
+  .nb-word_rows, .nb-segmented_rows, .nb-picture_grid { font-size: 34px; }
+  .nb-grid[class] .nb-sentences { font-size: 26px; }
+  .nb-rule_table { font-size: 26px; }
+  .nb-story { font-size: 24px; }
+  .nb-rule_definition { font-size: 18px; }
+}
+
+/* Card numbers when the host carries class show-ids. */
+:host(.show-ids) .nb-id { display: block; }
+/* word() draws inline, in the host text's size, on no paper. */
+:host(span) { display: inline-block; background: none; }
+span.nb-viewer { display: inline; }

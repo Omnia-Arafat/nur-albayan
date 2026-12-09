@@ -19,8 +19,20 @@
       "config": {
         "columns": 2,
         "rowColors": [
+          "sky",
+          "sky",
           "sky"
         ],
+        "nur": {
+          "kind": "sentences",
+          "options": {
+            "cols": "2",
+            "colors": "sky",
+            "label": "عُمَرُ",
+            "frame": "pink",
+            "recolour": "green:cyan"
+          }
+        },
         "label": "عُمَرُ",
         "frame": "pink"
       },
@@ -32,26 +44,126 @@
           "searchText": "خرج عمر ودخل",
           "segments": [
             {
-              "text": "خَرَجَ",
+              "text": "خَرَجَ ",
               "role": "target"
             },
             {
-              "text": " ",
-              "role": "base"
-            },
-            {
-              "text": "عُمَرُ",
+              "text": "عُمَرُ وَدَخَلَ",
               "role": "secondary"
-            },
-            {
-              "text": " ",
-              "role": "base"
-            },
-            {
-              "text": "وَدَخَلَ",
-              "role": "rule"
             }
-          ]
+          ],
+          "card": {
+            "id": "p023-r01-i1",
+            "section": 1,
+            "type": "D",
+            "item": 1,
+            "row": 1,
+            "script": "imlaei",
+            "text": "خَرَجَ عُمَرُ وَدَخَلَ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "purple"
+              ],
+              [
+                8,
+                "mark",
+                "purple"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                14,
+                "base",
+                "cyan"
+              ],
+              [
+                15,
+                "mark",
+                "cyan"
+              ],
+              [
+                16,
+                "base",
+                "cyan"
+              ],
+              [
+                17,
+                "mark",
+                "cyan"
+              ],
+              [
+                18,
+                "base",
+                "cyan"
+              ],
+              [
+                19,
+                "mark",
+                "cyan"
+              ],
+              [
+                20,
+                "base",
+                "cyan"
+              ],
+              [
+                21,
+                "mark",
+                "cyan"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -60,26 +172,146 @@
           "searchText": "وبسط فرشه فقعد",
           "segments": [
             {
-              "text": "وَبَسَطَ",
+              "text": "وَبَسَطَ ",
               "role": "target"
             },
             {
-              "text": " ",
-              "role": "base"
-            },
-            {
-              "text": "فُرُشَهُ",
+              "text": "فُرُشَهُ فَقَعَدَ",
               "role": "secondary"
-            },
-            {
-              "text": " ",
-              "role": "base"
-            },
-            {
-              "text": "فَقَعَدَ",
-              "role": "rule"
             }
-          ]
+          ],
+          "card": {
+            "id": "p023-r01-i2",
+            "section": 1,
+            "type": "D",
+            "item": 2,
+            "row": 1,
+            "script": "imlaei",
+            "text": "وَبَسَطَ فُرُشَهُ فَقَعَدَ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "red"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "purple"
+              ],
+              [
+                15,
+                "base",
+                "purple"
+              ],
+              [
+                16,
+                "mark",
+                "purple"
+              ],
+              [
+                18,
+                "base",
+                "cyan"
+              ],
+              [
+                19,
+                "mark",
+                "cyan"
+              ],
+              [
+                20,
+                "base",
+                "cyan"
+              ],
+              [
+                21,
+                "mark",
+                "cyan"
+              ],
+              [
+                22,
+                "base",
+                "cyan"
+              ],
+              [
+                23,
+                "mark",
+                "cyan"
+              ],
+              [
+                24,
+                "base",
+                "cyan"
+              ],
+              [
+                25,
+                "mark",
+                "cyan"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -88,26 +320,136 @@
           "searchText": "شرب فذهب ظمؤه",
           "segments": [
             {
-              "text": "شَرِبَ",
+              "text": "شَرِبَ ",
               "role": "target"
             },
             {
-              "text": " ",
-              "role": "base"
-            },
-            {
-              "text": "فَذَهَبَ",
+              "text": "فَذَهَبَ ظَمَؤُهُ",
               "role": "secondary"
-            },
-            {
-              "text": " ",
-              "role": "base"
-            },
-            {
-              "text": "ظَمَؤُهُ",
-              "role": "rule"
             }
-          ]
+          ],
+          "card": {
+            "id": "p023-r02-i1",
+            "section": 1,
+            "type": "D",
+            "item": 1,
+            "row": 2,
+            "script": "imlaei",
+            "text": "شَرِبَ فَذَهَبَ ظَمَؤُهُ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "purple"
+              ],
+              [
+                8,
+                "mark",
+                "purple"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "purple"
+              ],
+              [
+                16,
+                "base",
+                "cyan"
+              ],
+              [
+                17,
+                "mark",
+                "cyan"
+              ],
+              [
+                18,
+                "base",
+                "cyan"
+              ],
+              [
+                19,
+                "mark",
+                "cyan"
+              ],
+              [
+                20,
+                "base",
+                "cyan"
+              ],
+              [
+                21,
+                "mark",
+                "cyan"
+              ],
+              [
+                22,
+                "base",
+                "cyan"
+              ],
+              [
+                23,
+                "mark",
+                "cyan"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -116,26 +458,146 @@
           "searchText": "نصب سرره بغرفه",
           "segments": [
             {
-              "text": "نَصَبَ",
+              "text": "نَصَبَ ",
               "role": "target"
             },
             {
-              "text": " ",
-              "role": "base"
-            },
-            {
-              "text": "سُرُرَهُ",
+              "text": "سُرُرَهُ بِغُرَفِهِ",
               "role": "secondary"
-            },
-            {
-              "text": " ",
-              "role": "base"
-            },
-            {
-              "text": "بِغُرَفِهِ",
-              "role": "rule"
             }
-          ]
+          ],
+          "card": {
+            "id": "p023-r02-i2",
+            "section": 1,
+            "type": "D",
+            "item": 2,
+            "row": 2,
+            "script": "imlaei",
+            "text": "نَصَبَ سُرُرَهُ بِغُرَفِهِ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "purple"
+              ],
+              [
+                8,
+                "mark",
+                "purple"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "purple"
+              ],
+              [
+                16,
+                "base",
+                "cyan"
+              ],
+              [
+                17,
+                "mark",
+                "cyan"
+              ],
+              [
+                18,
+                "base",
+                "cyan"
+              ],
+              [
+                19,
+                "mark",
+                "cyan"
+              ],
+              [
+                20,
+                "base",
+                "cyan"
+              ],
+              [
+                21,
+                "mark",
+                "cyan"
+              ],
+              [
+                22,
+                "base",
+                "cyan"
+              ],
+              [
+                23,
+                "mark",
+                "cyan"
+              ],
+              [
+                24,
+                "base",
+                "cyan"
+              ],
+              [
+                25,
+                "mark",
+                "cyan"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -144,26 +606,136 @@
           "searchText": "مرض فضعف بدنه",
           "segments": [
             {
-              "text": "مَرِضَ",
+              "text": "مَرِضَ ",
               "role": "target"
             },
             {
-              "text": " ",
-              "role": "base"
-            },
-            {
-              "text": "فَضَعُفَ",
+              "text": "فَضَعُفَ بَدَنُهُ",
               "role": "secondary"
-            },
-            {
-              "text": " ",
-              "role": "base"
-            },
-            {
-              "text": "بَدَنُهُ",
-              "role": "rule"
             }
-          ]
+          ],
+          "card": {
+            "id": "p023-r03-i1",
+            "section": 1,
+            "type": "D",
+            "item": 1,
+            "row": 3,
+            "script": "imlaei",
+            "text": "مَرِضَ فَضَعُفَ بَدَنُهُ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "purple"
+              ],
+              [
+                8,
+                "mark",
+                "purple"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "purple"
+              ],
+              [
+                16,
+                "base",
+                "cyan"
+              ],
+              [
+                17,
+                "mark",
+                "cyan"
+              ],
+              [
+                18,
+                "base",
+                "cyan"
+              ],
+              [
+                19,
+                "mark",
+                "cyan"
+              ],
+              [
+                20,
+                "base",
+                "cyan"
+              ],
+              [
+                21,
+                "mark",
+                "cyan"
+              ],
+              [
+                22,
+                "base",
+                "cyan"
+              ],
+              [
+                23,
+                "mark",
+                "cyan"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -172,30 +744,180 @@
           "searchText": "ركب جمله ليصل رحمه",
           "segments": [
             {
-              "text": "رَكِبَ",
+              "text": "رَكِبَ ",
               "role": "target"
             },
             {
-              "text": " ",
-              "role": "base"
-            },
-            {
-              "text": "جَمَلَهُ",
+              "text": "جَمَلَهُ لِيَصِلَ ",
               "role": "secondary"
             },
             {
-              "text": " ",
-              "role": "base"
-            },
-            {
-              "text": "لِيَصِلَ",
-              "role": "rule"
-            },
-            {
-              "text": " رَحِمَهُ",
+              "text": "رَحِمَهُ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p023-r03-i2",
+            "section": 1,
+            "type": "D",
+            "item": 2,
+            "row": 3,
+            "script": "imlaei",
+            "text": "رَكِبَ جَمَلَهُ لِيَصِلَ رَحِمَهُ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "purple"
+              ],
+              [
+                8,
+                "mark",
+                "purple"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "purple"
+              ],
+              [
+                16,
+                "base",
+                "cyan"
+              ],
+              [
+                17,
+                "mark",
+                "cyan"
+              ],
+              [
+                18,
+                "base",
+                "cyan"
+              ],
+              [
+                19,
+                "mark",
+                "cyan"
+              ],
+              [
+                20,
+                "base",
+                "cyan"
+              ],
+              [
+                21,
+                "mark",
+                "cyan"
+              ],
+              [
+                22,
+                "base",
+                "cyan"
+              ],
+              [
+                23,
+                "mark",
+                "cyan"
+              ],
+              [
+                25,
+                "base",
+                "ink"
+              ],
+              [
+                26,
+                "mark",
+                "ink"
+              ],
+              [
+                27,
+                "base",
+                "ink"
+              ],
+              [
+                28,
+                "mark",
+                "ink"
+              ],
+              [
+                29,
+                "base",
+                "ink"
+              ],
+              [
+                30,
+                "mark",
+                "ink"
+              ],
+              [
+                31,
+                "base",
+                "ink"
+              ],
+              [
+                32,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         }
       ]
     },
@@ -204,8 +926,20 @@
       "config": {
         "columns": 2,
         "rowColors": [
+          "pink",
+          "pink",
           "pink"
         ],
+        "nur": {
+          "kind": "sentences",
+          "options": {
+            "cols": "2",
+            "colors": "pink",
+            "label": "كَرَمُ",
+            "frame": "mint",
+            "recolour": "green:cyan"
+          }
+        },
         "label": "كَرَمُ",
         "frame": "mint"
       },
@@ -217,22 +951,150 @@
           "searchText": "كتب ورقه بقلمه",
           "segments": [
             {
-              "text": "كَتَبَ",
+              "text": "كَتَبَ ",
               "role": "target"
             },
             {
-              "text": " ",
-              "role": "base"
+              "text": "وَرَقَهُ ",
+              "role": "secondary"
             },
             {
-              "text": "وَرَقَهُ",
-              "role": "rule"
-            },
-            {
-              "text": " بِقَلَمِهِ",
+              "text": "بِقَلَمِهِ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p023-r04-i1",
+            "section": 2,
+            "type": "D",
+            "item": 1,
+            "row": 4,
+            "script": "imlaei",
+            "text": "كَتَبَ وَرَقَهُ بِقَلَمِهِ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "cyan"
+              ],
+              [
+                8,
+                "mark",
+                "cyan"
+              ],
+              [
+                9,
+                "base",
+                "cyan"
+              ],
+              [
+                10,
+                "mark",
+                "cyan"
+              ],
+              [
+                11,
+                "base",
+                "cyan"
+              ],
+              [
+                12,
+                "mark",
+                "cyan"
+              ],
+              [
+                13,
+                "base",
+                "cyan"
+              ],
+              [
+                14,
+                "mark",
+                "cyan"
+              ],
+              [
+                16,
+                "base",
+                "ink"
+              ],
+              [
+                17,
+                "mark",
+                "ink"
+              ],
+              [
+                18,
+                "base",
+                "ink"
+              ],
+              [
+                19,
+                "mark",
+                "ink"
+              ],
+              [
+                20,
+                "base",
+                "ink"
+              ],
+              [
+                21,
+                "mark",
+                "ink"
+              ],
+              [
+                22,
+                "base",
+                "ink"
+              ],
+              [
+                23,
+                "mark",
+                "ink"
+              ],
+              [
+                24,
+                "base",
+                "ink"
+              ],
+              [
+                25,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -241,26 +1103,146 @@
           "searchText": "وقرأ كتبه فعلم",
           "segments": [
             {
-              "text": "وَقَرَأَ",
+              "text": "وَقَرَأَ ",
               "role": "target"
             },
             {
-              "text": " ",
-              "role": "base"
-            },
-            {
-              "text": "كُتُبَهُ",
+              "text": "كُتُبَهُ فَعَلِمَ",
               "role": "secondary"
-            },
-            {
-              "text": " ",
-              "role": "base"
-            },
-            {
-              "text": "فَعَلِمَ",
-              "role": "rule"
             }
-          ]
+          ],
+          "card": {
+            "id": "p023-r04-i2",
+            "section": 2,
+            "type": "D",
+            "item": 2,
+            "row": 4,
+            "script": "imlaei",
+            "text": "وَقَرَأَ كُتُبَهُ فَعَلِمَ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "red"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "purple"
+              ],
+              [
+                15,
+                "base",
+                "purple"
+              ],
+              [
+                16,
+                "mark",
+                "purple"
+              ],
+              [
+                18,
+                "base",
+                "cyan"
+              ],
+              [
+                19,
+                "mark",
+                "cyan"
+              ],
+              [
+                20,
+                "base",
+                "cyan"
+              ],
+              [
+                21,
+                "mark",
+                "cyan"
+              ],
+              [
+                22,
+                "base",
+                "cyan"
+              ],
+              [
+                23,
+                "mark",
+                "cyan"
+              ],
+              [
+                24,
+                "base",
+                "cyan"
+              ],
+              [
+                25,
+                "mark",
+                "cyan"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -269,30 +1251,180 @@
           "searchText": "وسلك طرق سلفه فهدى",
           "segments": [
             {
-              "text": "وَسَلَكَ",
+              "text": "وَسَلَكَ ",
               "role": "target"
             },
             {
-              "text": " ",
-              "role": "base"
-            },
-            {
-              "text": "طُرُقَ",
+              "text": "طُرُقَ سَلَفِهِ ",
               "role": "secondary"
             },
             {
-              "text": " ",
-              "role": "base"
-            },
-            {
-              "text": "سَلَفِهِ",
-              "role": "rule"
-            },
-            {
-              "text": " فَهُدِىَ",
+              "text": "فَهُدِىَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p023-r05-i1",
+            "section": 2,
+            "type": "D",
+            "item": 1,
+            "row": 5,
+            "script": "imlaei",
+            "text": "وَسَلَكَ طُرُقَ سَلَفِهِ فَهُدِىَ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "red"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "purple"
+              ],
+              [
+                16,
+                "base",
+                "cyan"
+              ],
+              [
+                17,
+                "mark",
+                "cyan"
+              ],
+              [
+                18,
+                "base",
+                "cyan"
+              ],
+              [
+                19,
+                "mark",
+                "cyan"
+              ],
+              [
+                20,
+                "base",
+                "cyan"
+              ],
+              [
+                21,
+                "mark",
+                "cyan"
+              ],
+              [
+                22,
+                "base",
+                "cyan"
+              ],
+              [
+                23,
+                "mark",
+                "cyan"
+              ],
+              [
+                25,
+                "base",
+                "ink"
+              ],
+              [
+                26,
+                "mark",
+                "ink"
+              ],
+              [
+                27,
+                "base",
+                "ink"
+              ],
+              [
+                28,
+                "mark",
+                "ink"
+              ],
+              [
+                29,
+                "base",
+                "ink"
+              ],
+              [
+                30,
+                "mark",
+                "ink"
+              ],
+              [
+                31,
+                "base",
+                "ink"
+              ],
+              [
+                32,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -301,26 +1433,146 @@
           "searchText": "ونجح ولده ففرح",
           "segments": [
             {
-              "text": "وَنَجَحَ",
+              "text": "وَنَجَحَ ",
               "role": "target"
             },
             {
-              "text": " ",
-              "role": "base"
-            },
-            {
-              "text": "وَلَدُهُ",
+              "text": "وَلَدُهُ فَفَرِحَ",
               "role": "secondary"
-            },
-            {
-              "text": " ",
-              "role": "base"
-            },
-            {
-              "text": "فَفَرِحَ",
-              "role": "rule"
             }
-          ]
+          ],
+          "card": {
+            "id": "p023-r05-i2",
+            "section": 2,
+            "type": "D",
+            "item": 2,
+            "row": 5,
+            "script": "imlaei",
+            "text": "وَنَجَحَ وَلَدُهُ فَفَرِحَ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "red"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "purple"
+              ],
+              [
+                15,
+                "base",
+                "purple"
+              ],
+              [
+                16,
+                "mark",
+                "purple"
+              ],
+              [
+                18,
+                "base",
+                "cyan"
+              ],
+              [
+                19,
+                "mark",
+                "cyan"
+              ],
+              [
+                20,
+                "base",
+                "cyan"
+              ],
+              [
+                21,
+                "mark",
+                "cyan"
+              ],
+              [
+                22,
+                "base",
+                "cyan"
+              ],
+              [
+                23,
+                "mark",
+                "cyan"
+              ],
+              [
+                24,
+                "base",
+                "cyan"
+              ],
+              [
+                25,
+                "mark",
+                "cyan"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -329,26 +1581,136 @@
           "searchText": "ظلم فصبر فنصر",
           "segments": [
             {
-              "text": "ظُلِمَ",
+              "text": "ظُلِمَ ",
               "role": "target"
             },
             {
-              "text": " ",
-              "role": "base"
-            },
-            {
-              "text": "فَصَبَرَ",
+              "text": "فَصَبَرَ فَنُصِرَ",
               "role": "secondary"
-            },
-            {
-              "text": " ",
-              "role": "base"
-            },
-            {
-              "text": "فَنُصِرَ",
-              "role": "rule"
             }
-          ]
+          ],
+          "card": {
+            "id": "p023-r06-i1",
+            "section": 2,
+            "type": "D",
+            "item": 1,
+            "row": 6,
+            "script": "imlaei",
+            "text": "ظُلِمَ فَصَبَرَ فَنُصِرَ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "purple"
+              ],
+              [
+                8,
+                "mark",
+                "purple"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "purple"
+              ],
+              [
+                16,
+                "base",
+                "cyan"
+              ],
+              [
+                17,
+                "mark",
+                "cyan"
+              ],
+              [
+                18,
+                "base",
+                "cyan"
+              ],
+              [
+                19,
+                "mark",
+                "cyan"
+              ],
+              [
+                20,
+                "base",
+                "cyan"
+              ],
+              [
+                21,
+                "mark",
+                "cyan"
+              ],
+              [
+                22,
+                "base",
+                "cyan"
+              ],
+              [
+                23,
+                "mark",
+                "cyan"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -357,35 +1719,197 @@
           "searchText": "كمل أدبه فحسن خلقه",
           "segments": [
             {
-              "text": "كَمُلَ",
+              "text": "كَمُلَ ",
               "role": "target"
             },
             {
-              "text": " ",
-              "role": "base"
-            },
-            {
-              "text": "أَدَبُهُ",
+              "text": "أَدَبُهُ فَحَسُنَ ",
               "role": "secondary"
             },
             {
-              "text": " ",
-              "role": "base"
-            },
-            {
-              "text": "فَحَسُنَ",
-              "role": "rule"
-            },
-            {
-              "text": " خُلُقُهُ",
+              "text": "خُلُقُهُ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p023-r06-i2",
+            "section": 2,
+            "type": "D",
+            "item": 2,
+            "row": 6,
+            "script": "imlaei",
+            "text": "كَمُلَ أَدَبُهُ فَحَسُنَ خُلُقُهُ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "purple"
+              ],
+              [
+                8,
+                "mark",
+                "purple"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "mark",
+                "purple"
+              ],
+              [
+                11,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "mark",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "purple"
+              ],
+              [
+                16,
+                "base",
+                "cyan"
+              ],
+              [
+                17,
+                "mark",
+                "cyan"
+              ],
+              [
+                18,
+                "base",
+                "cyan"
+              ],
+              [
+                19,
+                "mark",
+                "cyan"
+              ],
+              [
+                20,
+                "base",
+                "cyan"
+              ],
+              [
+                21,
+                "mark",
+                "cyan"
+              ],
+              [
+                22,
+                "base",
+                "cyan"
+              ],
+              [
+                23,
+                "mark",
+                "cyan"
+              ],
+              [
+                25,
+                "base",
+                "ink"
+              ],
+              [
+                26,
+                "mark",
+                "ink"
+              ],
+              [
+                27,
+                "base",
+                "ink"
+              ],
+              [
+                28,
+                "mark",
+                "ink"
+              ],
+              [
+                29,
+                "base",
+                "ink"
+              ],
+              [
+                30,
+                "mark",
+                "ink"
+              ],
+              [
+                31,
+                "base",
+                "ink"
+              ],
+              [
+                32,
+                "mark",
+                "ink"
+              ]
+            ]
+          }
         }
       ]
     }
   ],
   "rules": [],
   "games": {},
-  "source": "book page 23"
+  "source": "book page 23",
+  "nur": {
+    "page": 23,
+    "script": "imlaei",
+    "check": "manual",
+    "header": {
+      "lesson": "الدرس الثانى",
+      "observe": "اقرأ ولاحظ",
+      "title": "مراجعة على الحركات",
+      "subtitle": "تدريب ( ٢)",
+      "note": "[للمعلم والآباء:] يقرأ المعلم أولاً ويقرأ المتعلمون خلفه ثم يقرأ كل متعلم على إنفراد."
+    }
+  }
 }

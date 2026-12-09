@@ -64,6 +64,7 @@ const itemValues = async (tx: Tx, item: Item) => ({
   tintTokenKey: item.tint ? `color.${item.tint}` : null,
   imageAssetId: item.image ? await imageAsset(tx, item.image, item.searchText) : null,
   searchText: item.searchText,
+  card: item.card ?? null,
 });
 
 async function writeSegments(tx: Tx, itemId: string, item: Item) {
@@ -108,6 +109,11 @@ async function syncLesson(tx: Tx, lesson: ContentLesson): Promise<string[]> {
     changes.push(`i18n.${locale}`);
     if (prev) await tx.update(s.lessonsI18n).set(values).where(key);
     else await tx.insert(s.lessonsI18n).values({ entityId: row.id, locale, ...values });
+  }
+
+  if (!same(row.nur ?? null, lesson.nur ?? null)) {
+    await tx.update(s.lessons).set({ nur: lesson.nur ?? null }).where(eq(s.lessons.id, row.id));
+    changes.push("page header (nur)");
   }
 
   const sections = await tx
@@ -168,7 +174,9 @@ async function syncLesson(tx: Tx, lesson: ContentLesson): Promise<string[]> {
       const curSegs = segs
         .filter((g) => g.itemId === cur.id)
         .map((g) => ({ text: g.text, role: g.roleKey, cellBreakAfter: g.cellBreakAfter }));
-      const fieldsDiffer = (Object.keys(values) as (keyof typeof values)[]).some((k) => cur[k] !== values[k]);
+      const fieldsDiffer = (Object.keys(values) as (keyof typeof values)[]).some((k) =>
+        k === "card" ? !same(cur.card ?? null, values.card) : cur[k] !== values[k],
+      );
       const segsDiffer = segKey(curSegs) !== segKey(item.segments);
       if (!fieldsDiffer && !segsDiffer) continue;
       if (fieldsDiffer) await tx.update(s.items).set({ ...values, updatedAt: new Date() }).where(eq(s.items.id, cur.id));

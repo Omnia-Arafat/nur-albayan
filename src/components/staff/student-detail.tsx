@@ -215,7 +215,7 @@ export function StudentDetail({ report }: { report: StudentReport }) {
                 <ul className="nb-plain nb-report-bank">
                   {report.bank.map((w) => (
                     <li key={w.itemId}>
-                      <Pill segments={w.segments} script={w.script} palette="pink" size={24} />
+                      <Pill segments={w.segments} script={w.script} card={w.card} palette="pink" size={24} />
                       <span className="nb-muted nb-small">
                         {t("lesson.pageTag", { page: w.bookPage })} · {t("report.missN", { n: w.missCount })}
                       </span>

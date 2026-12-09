@@ -111,6 +111,8 @@ export const lessons = pgTable(
     /** Optional per-lesson scoring profile; null = platform default. */
     scoringProfileId: uuid("scoring_profile_id"),
     publishedAt: timestamp("published_at", { withTimezone: true }),
+    /** The printed page's header as nur-albayan-dataset records it (title, subtitle, note), drawn by public/nur. */
+    nur: jsonb("nur"),
     ...timestamps(),
   },
   (t) => [unique().on(t.unitId, t.position), index().on(t.bookPage)],
@@ -186,6 +188,8 @@ export const items = pgTable(
     audioAssetId: uuid("audio_asset_id").references(() => assets.id, { onDelete: "set null" }),
     /** Plain text without tashkeel, for search and the mistake-bank list. */
     searchText: text("search_text").notNull(),
+    /** The card as nur-albayan-dataset records it (text, colour of every letter and mark), drawn by public/nur. */
+    card: jsonb("card"),
     ...timestamps(),
   },
   (t) => [unique().on(t.sectionId, t.position)],

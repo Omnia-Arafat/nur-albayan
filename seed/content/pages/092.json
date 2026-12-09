@@ -17,29 +17,452 @@
     {
       "kind": "rule_definition",
       "config": {
-        "columns": 1
+        "columns": 1,
+        "rowColors": [
+          "gray"
+        ],
+        "nur": {
+          "kind": "rule_definition",
+          "options": {
+            "cols": "1",
+            "drill": "no"
+          }
+        }
       },
       "items": [
         {
           "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
-          "drillable": false,
-          "searchText": "٣ تكتب الهمزه وسط الكلمة فى الرسم الإملائى على الألف إذا كانت مفتوحة وقبلها ساكن أو ساكنة وقبلها فتح",
+          "searchText": "تكتب الهمزه وسط الكلمة فى الرسم الإملائى على الألف إذا كانت مفتوحة وقبلها ساكن أو ساكنة وقبلها فتح",
           "segments": [
             {
-              "text": "٣ـ",
-              "role": "target"
-            },
-            {
-              "text": " تكتب الهمزه وسط الكلمة فى الرسم الإملائى على الألف إذا كانت مفتوحة وقبلها ساكن ",
+              "text": "تكتب الهمزه وسط الكلمة فى الرسم الإملائى على الألف إذا كانت مفتوحة وقبلها ساكن ",
               "role": "base"
             },
             {
               "text": "أو ساكنة وقبلها فتح",
               "role": "target"
             }
-          ]
+          ],
+          "card": {
+            "id": "p092-r01-i1",
+            "section": 1,
+            "type": "D",
+            "item": 1,
+            "row": 1,
+            "script": "imlaei",
+            "text": "تكتب الهمزه وسط الكلمة فى الرسم الإملائى على الألف إذا كانت مفتوحة وقبلها ساكن أو ساكنة وقبلها فتح",
+            "number": "٣",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "base",
+                "ink"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "base",
+                "ink"
+              ],
+              [
+                8,
+                "base",
+                "ink"
+              ],
+              [
+                9,
+                "base",
+                "ink"
+              ],
+              [
+                10,
+                "base",
+                "ink"
+              ],
+              [
+                12,
+                "base",
+                "ink"
+              ],
+              [
+                13,
+                "base",
+                "ink"
+              ],
+              [
+                14,
+                "base",
+                "ink"
+              ],
+              [
+                16,
+                "base",
+                "ink"
+              ],
+              [
+                17,
+                "base",
+                "ink"
+              ],
+              [
+                18,
+                "base",
+                "ink"
+              ],
+              [
+                19,
+                "base",
+                "ink"
+              ],
+              [
+                20,
+                "base",
+                "ink"
+              ],
+              [
+                21,
+                "base",
+                "ink"
+              ],
+              [
+                23,
+                "base",
+                "ink"
+              ],
+              [
+                24,
+                "base",
+                "ink"
+              ],
+              [
+                26,
+                "base",
+                "ink"
+              ],
+              [
+                27,
+                "base",
+                "ink"
+              ],
+              [
+                28,
+                "base",
+                "ink"
+              ],
+              [
+                29,
+                "base",
+                "ink"
+              ],
+              [
+                30,
+                "base",
+                "ink"
+              ],
+              [
+                32,
+                "base",
+                "ink"
+              ],
+              [
+                33,
+                "base",
+                "ink"
+              ],
+              [
+                34,
+                "base",
+                "ink"
+              ],
+              [
+                35,
+                "base",
+                "ink"
+              ],
+              [
+                36,
+                "base",
+                "ink"
+              ],
+              [
+                37,
+                "base",
+                "ink"
+              ],
+              [
+                38,
+                "base",
+                "ink"
+              ],
+              [
+                39,
+                "base",
+                "ink"
+              ],
+              [
+                41,
+                "base",
+                "ink"
+              ],
+              [
+                42,
+                "base",
+                "ink"
+              ],
+              [
+                43,
+                "base",
+                "ink"
+              ],
+              [
+                45,
+                "base",
+                "ink"
+              ],
+              [
+                46,
+                "base",
+                "ink"
+              ],
+              [
+                47,
+                "base",
+                "ink"
+              ],
+              [
+                48,
+                "base",
+                "ink"
+              ],
+              [
+                49,
+                "base",
+                "ink"
+              ],
+              [
+                51,
+                "base",
+                "ink"
+              ],
+              [
+                52,
+                "base",
+                "ink"
+              ],
+              [
+                53,
+                "base",
+                "ink"
+              ],
+              [
+                55,
+                "base",
+                "ink"
+              ],
+              [
+                56,
+                "base",
+                "ink"
+              ],
+              [
+                57,
+                "base",
+                "ink"
+              ],
+              [
+                58,
+                "base",
+                "ink"
+              ],
+              [
+                60,
+                "base",
+                "ink"
+              ],
+              [
+                61,
+                "base",
+                "ink"
+              ],
+              [
+                62,
+                "base",
+                "ink"
+              ],
+              [
+                63,
+                "base",
+                "ink"
+              ],
+              [
+                64,
+                "base",
+                "ink"
+              ],
+              [
+                65,
+                "base",
+                "ink"
+              ],
+              [
+                67,
+                "base",
+                "ink"
+              ],
+              [
+                68,
+                "base",
+                "ink"
+              ],
+              [
+                69,
+                "base",
+                "ink"
+              ],
+              [
+                70,
+                "base",
+                "ink"
+              ],
+              [
+                71,
+                "base",
+                "ink"
+              ],
+              [
+                72,
+                "base",
+                "ink"
+              ],
+              [
+                74,
+                "base",
+                "ink"
+              ],
+              [
+                75,
+                "base",
+                "ink"
+              ],
+              [
+                76,
+                "base",
+                "ink"
+              ],
+              [
+                77,
+                "base",
+                "ink"
+              ],
+              [
+                79,
+                "base",
+                "red"
+              ],
+              [
+                80,
+                "base",
+                "red"
+              ],
+              [
+                82,
+                "base",
+                "red"
+              ],
+              [
+                83,
+                "base",
+                "red"
+              ],
+              [
+                84,
+                "base",
+                "red"
+              ],
+              [
+                85,
+                "base",
+                "red"
+              ],
+              [
+                86,
+                "base",
+                "red"
+              ],
+              [
+                88,
+                "base",
+                "red"
+              ],
+              [
+                89,
+                "base",
+                "red"
+              ],
+              [
+                90,
+                "base",
+                "red"
+              ],
+              [
+                91,
+                "base",
+                "red"
+              ],
+              [
+                92,
+                "base",
+                "red"
+              ],
+              [
+                93,
+                "base",
+                "red"
+              ],
+              [
+                95,
+                "base",
+                "red"
+              ],
+              [
+                96,
+                "base",
+                "red"
+              ],
+              [
+                97,
+                "base",
+                "red"
+              ]
+            ]
+          },
+          "drillable": false
         }
       ]
     },
@@ -49,7 +472,15 @@
         "columns": 2,
         "rowColors": [
           "pink"
-        ]
+        ],
+        "nur": {
+          "kind": "rule_table",
+          "options": {
+            "cols": "2",
+            "colors": "pink",
+            "inkmarks": "red"
+          }
+        }
       },
       "items": [
         {
@@ -63,14 +494,186 @@
               "role": "base"
             },
             {
-              "text": "جُزْأَيْنِ",
+              "text": "جُزْأَيْنِ ",
               "role": "target"
             },
             {
-              "text": " مِنَ الْقُرْآنِ",
+              "text": "مِنَ الْقُرْآنِ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p092-r02-i1",
+            "section": 2,
+            "type": "D",
+            "item": 1,
+            "row": 2,
+            "script": "imlaei",
+            "text": "حَفِظْتُ جُزْأَيْنِ مِنَ الْقُرْآنِ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "red"
+              ],
+              [
+                10,
+                "mark",
+                "red"
+              ],
+              [
+                11,
+                "base",
+                "red"
+              ],
+              [
+                12,
+                "mark",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "red"
+              ],
+              [
+                14,
+                "mark",
+                "red"
+              ],
+              [
+                15,
+                "base",
+                "red"
+              ],
+              [
+                16,
+                "mark",
+                "red"
+              ],
+              [
+                17,
+                "base",
+                "red"
+              ],
+              [
+                18,
+                "mark",
+                "red"
+              ],
+              [
+                20,
+                "base",
+                "ink"
+              ],
+              [
+                21,
+                "mark",
+                "red"
+              ],
+              [
+                22,
+                "base",
+                "ink"
+              ],
+              [
+                23,
+                "mark",
+                "red"
+              ],
+              [
+                25,
+                "base",
+                "ink"
+              ],
+              [
+                26,
+                "base",
+                "ink"
+              ],
+              [
+                27,
+                "mark",
+                "red"
+              ],
+              [
+                28,
+                "base",
+                "ink"
+              ],
+              [
+                29,
+                "mark",
+                "red"
+              ],
+              [
+                30,
+                "base",
+                "ink"
+              ],
+              [
+                31,
+                "mark",
+                "red"
+              ],
+              [
+                32,
+                "base",
+                "ink"
+              ],
+              [
+                33,
+                "base",
+                "ink"
+              ],
+              [
+                34,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -79,43 +682,513 @@
           "searchText": "تأثير الأم على أبنائها كبير",
           "segments": [
             {
-              "text": "تَأْثِيرُ",
+              "text": "تَأْثِيرُ ",
               "role": "target"
             },
             {
-              "text": " الْأُمِّ عَلَى أَبْنَائِهَا كَبِيرٌ",
+              "text": "الْأُمِّ عَلَى أَبْنَائِهَا كَبِيرٌ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p092-r02-i2",
+            "section": 2,
+            "type": "D",
+            "item": 2,
+            "row": 2,
+            "script": "imlaei",
+            "text": "تَأْثِيرُ الْأُمِّ عَلَى أَبْنَائِهَا كَبِيرٌ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "red"
+              ],
+              [
+                8,
+                "mark",
+                "red"
+              ],
+              [
+                10,
+                "base",
+                "ink"
+              ],
+              [
+                11,
+                "base",
+                "ink"
+              ],
+              [
+                12,
+                "mark",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "ink"
+              ],
+              [
+                14,
+                "mark",
+                "red"
+              ],
+              [
+                15,
+                "base",
+                "ink"
+              ],
+              [
+                16,
+                "mark",
+                "red"
+              ],
+              [
+                17,
+                "mark",
+                "red"
+              ],
+              [
+                19,
+                "base",
+                "ink"
+              ],
+              [
+                20,
+                "mark",
+                "red"
+              ],
+              [
+                21,
+                "base",
+                "ink"
+              ],
+              [
+                22,
+                "mark",
+                "red"
+              ],
+              [
+                23,
+                "base",
+                "ink"
+              ],
+              [
+                25,
+                "base",
+                "ink"
+              ],
+              [
+                26,
+                "mark",
+                "red"
+              ],
+              [
+                27,
+                "base",
+                "ink"
+              ],
+              [
+                28,
+                "mark",
+                "red"
+              ],
+              [
+                29,
+                "base",
+                "ink"
+              ],
+              [
+                30,
+                "mark",
+                "red"
+              ],
+              [
+                31,
+                "base",
+                "ink"
+              ],
+              [
+                32,
+                "base",
+                "ink"
+              ],
+              [
+                33,
+                "mark",
+                "red"
+              ],
+              [
+                34,
+                "base",
+                "ink"
+              ],
+              [
+                35,
+                "mark",
+                "red"
+              ],
+              [
+                36,
+                "base",
+                "ink"
+              ],
+              [
+                38,
+                "base",
+                "ink"
+              ],
+              [
+                39,
+                "mark",
+                "red"
+              ],
+              [
+                40,
+                "base",
+                "ink"
+              ],
+              [
+                41,
+                "mark",
+                "red"
+              ],
+              [
+                42,
+                "base",
+                "ink"
+              ],
+              [
+                43,
+                "base",
+                "ink"
+              ],
+              [
+                44,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         }
       ]
     },
     {
       "kind": "rule_definition",
       "config": {
-        "columns": 1
+        "columns": 1,
+        "rowColors": [
+          "gray"
+        ],
+        "nur": {
+          "kind": "rule_definition",
+          "options": {
+            "cols": "1",
+            "drill": "no"
+          }
+        }
       },
       "items": [
         {
           "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
-          "drillable": false,
-          "searchText": "٤ تكتب الهمزة على السطر إذا جاء قبلها حرف مد أو حرف ساكن",
+          "searchText": "تكتب الهمزة على السطر إذا جاء قبلها حرف مد أو حرف ساكن",
           "segments": [
             {
-              "text": "٤ـ",
-              "role": "target"
-            },
-            {
-              "text": " تكتب الهمزة على السطر إذا جاء قبلها حرف مَدٍّ ",
+              "text": "تكتب الهمزة على السطر إذا جاء قبلها حرف مَدٍّ ",
               "role": "base"
             },
             {
               "text": "أو حرفُ ساكن",
               "role": "target"
             }
-          ]
+          ],
+          "card": {
+            "id": "p092-r03-i1",
+            "section": 3,
+            "type": "D",
+            "item": 1,
+            "row": 3,
+            "script": "imlaei",
+            "text": "تكتب الهمزة على السطر إذا جاء قبلها حرف مَدٍّ أو حرفُ ساكن",
+            "number": "٤",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "base",
+                "ink"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "base",
+                "ink"
+              ],
+              [
+                8,
+                "base",
+                "ink"
+              ],
+              [
+                9,
+                "base",
+                "ink"
+              ],
+              [
+                10,
+                "base",
+                "ink"
+              ],
+              [
+                12,
+                "base",
+                "ink"
+              ],
+              [
+                13,
+                "base",
+                "ink"
+              ],
+              [
+                14,
+                "base",
+                "ink"
+              ],
+              [
+                16,
+                "base",
+                "ink"
+              ],
+              [
+                17,
+                "base",
+                "ink"
+              ],
+              [
+                18,
+                "base",
+                "ink"
+              ],
+              [
+                19,
+                "base",
+                "ink"
+              ],
+              [
+                20,
+                "base",
+                "ink"
+              ],
+              [
+                22,
+                "base",
+                "ink"
+              ],
+              [
+                23,
+                "base",
+                "ink"
+              ],
+              [
+                24,
+                "base",
+                "ink"
+              ],
+              [
+                26,
+                "base",
+                "ink"
+              ],
+              [
+                27,
+                "base",
+                "ink"
+              ],
+              [
+                28,
+                "base",
+                "ink"
+              ],
+              [
+                30,
+                "base",
+                "ink"
+              ],
+              [
+                31,
+                "base",
+                "ink"
+              ],
+              [
+                32,
+                "base",
+                "ink"
+              ],
+              [
+                33,
+                "base",
+                "ink"
+              ],
+              [
+                34,
+                "base",
+                "ink"
+              ],
+              [
+                36,
+                "base",
+                "ink"
+              ],
+              [
+                37,
+                "base",
+                "ink"
+              ],
+              [
+                38,
+                "base",
+                "ink"
+              ],
+              [
+                40,
+                "base",
+                "ink"
+              ],
+              [
+                41,
+                "mark",
+                "ink"
+              ],
+              [
+                42,
+                "base",
+                "ink"
+              ],
+              [
+                43,
+                "mark",
+                "ink"
+              ],
+              [
+                44,
+                "mark",
+                "ink"
+              ],
+              [
+                46,
+                "base",
+                "red"
+              ],
+              [
+                47,
+                "base",
+                "red"
+              ],
+              [
+                49,
+                "base",
+                "red"
+              ],
+              [
+                50,
+                "base",
+                "red"
+              ],
+              [
+                51,
+                "base",
+                "red"
+              ],
+              [
+                52,
+                "mark",
+                "red"
+              ],
+              [
+                54,
+                "base",
+                "red"
+              ],
+              [
+                55,
+                "base",
+                "red"
+              ],
+              [
+                56,
+                "base",
+                "red"
+              ],
+              [
+                57,
+                "base",
+                "red"
+              ]
+            ]
+          },
+          "drillable": false
         }
       ]
     },
@@ -125,7 +1198,15 @@
         "columns": 2,
         "rowColors": [
           "pink"
-        ]
+        ],
+        "nur": {
+          "kind": "rule_table",
+          "options": {
+            "cols": "2",
+            "colors": "pink",
+            "inkmarks": "red"
+          }
+        }
       },
       "items": [
         {
@@ -139,14 +1220,166 @@
               "role": "base"
             },
             {
-              "text": "نِدَاءَهُ",
+              "text": "نِدَاءَهُ ",
               "role": "target"
             },
             {
-              "text": " مِنْ بَعِيدٍ",
+              "text": "مِنْ بَعِيدٍ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p092-r04-i1",
+            "section": 4,
+            "type": "D",
+            "item": 1,
+            "row": 4,
+            "script": "imlaei",
+            "text": "سَمِعْتُ نِدَاءَهُ مِنْ بَعِيدٍ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "red"
+              ],
+              [
+                10,
+                "mark",
+                "red"
+              ],
+              [
+                11,
+                "base",
+                "red"
+              ],
+              [
+                12,
+                "mark",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "red"
+              ],
+              [
+                14,
+                "base",
+                "red"
+              ],
+              [
+                15,
+                "mark",
+                "red"
+              ],
+              [
+                16,
+                "base",
+                "red"
+              ],
+              [
+                17,
+                "mark",
+                "red"
+              ],
+              [
+                19,
+                "base",
+                "ink"
+              ],
+              [
+                20,
+                "mark",
+                "red"
+              ],
+              [
+                21,
+                "base",
+                "ink"
+              ],
+              [
+                22,
+                "mark",
+                "red"
+              ],
+              [
+                24,
+                "base",
+                "ink"
+              ],
+              [
+                25,
+                "mark",
+                "red"
+              ],
+              [
+                26,
+                "base",
+                "ink"
+              ],
+              [
+                27,
+                "mark",
+                "red"
+              ],
+              [
+                28,
+                "base",
+                "ink"
+              ],
+              [
+                29,
+                "base",
+                "ink"
+              ],
+              [
+                30,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -159,80 +1392,915 @@
               "role": "base"
             },
             {
-              "text": "ضَوْءَهُ",
+              "text": "ضَوْءَهُ ",
               "role": "target"
             },
             {
-              "text": " شَدِيدٌ",
+              "text": "شَدِيدٌ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p092-r04-i2",
+            "section": 4,
+            "type": "D",
+            "item": 2,
+            "row": 4,
+            "script": "imlaei",
+            "text": "إِنَّ ضَوْءَهُ شَدِيدٌ",
+            "pill": "pink",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "red"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                8,
+                "base",
+                "red"
+              ],
+              [
+                9,
+                "mark",
+                "red"
+              ],
+              [
+                10,
+                "base",
+                "red"
+              ],
+              [
+                11,
+                "mark",
+                "red"
+              ],
+              [
+                12,
+                "base",
+                "red"
+              ],
+              [
+                13,
+                "mark",
+                "red"
+              ],
+              [
+                15,
+                "base",
+                "ink"
+              ],
+              [
+                16,
+                "mark",
+                "red"
+              ],
+              [
+                17,
+                "base",
+                "ink"
+              ],
+              [
+                18,
+                "mark",
+                "red"
+              ],
+              [
+                19,
+                "base",
+                "ink"
+              ],
+              [
+                20,
+                "base",
+                "ink"
+              ],
+              [
+                21,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         }
       ]
     },
     {
       "kind": "rule_definition",
       "config": {
-        "columns": 1
+        "columns": 1,
+        "rowColors": [
+          "gray"
+        ],
+        "nur": {
+          "kind": "rule_definition",
+          "options": {
+            "cols": "1",
+            "drill": "no"
+          }
+        }
       },
       "items": [
         {
           "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
-          "drillable": false,
-          "searchText": "٤ الهمزة آخر الكلمة",
+          "searchText": "الهمزة آخر الكلمة",
           "segments": [
             {
-              "text": "٤ـ الهمزة آخر الكلمة",
-              "role": "rule"
+              "text": "الهمزة آخر الكلمة",
+              "role": "secondary"
             }
-          ]
+          ],
+          "card": {
+            "id": "p092-r05-i1",
+            "section": 5,
+            "type": "D",
+            "item": 1,
+            "row": 5,
+            "script": "imlaei",
+            "text": "الهمزة آخر الكلمة",
+            "number": "٤",
+            "colours": [
+              [
+                0,
+                "base",
+                "green"
+              ],
+              [
+                1,
+                "base",
+                "green"
+              ],
+              [
+                2,
+                "base",
+                "green"
+              ],
+              [
+                3,
+                "base",
+                "green"
+              ],
+              [
+                4,
+                "base",
+                "green"
+              ],
+              [
+                5,
+                "base",
+                "green"
+              ],
+              [
+                7,
+                "base",
+                "green"
+              ],
+              [
+                8,
+                "base",
+                "green"
+              ],
+              [
+                9,
+                "base",
+                "green"
+              ],
+              [
+                11,
+                "base",
+                "green"
+              ],
+              [
+                12,
+                "base",
+                "green"
+              ],
+              [
+                13,
+                "base",
+                "green"
+              ],
+              [
+                14,
+                "base",
+                "green"
+              ],
+              [
+                15,
+                "base",
+                "green"
+              ],
+              [
+                16,
+                "base",
+                "green"
+              ]
+            ]
+          },
+          "drillable": false
         }
       ]
     },
     {
       "kind": "rule_definition",
       "config": {
-        "columns": 1
+        "columns": 1,
+        "rowColors": [
+          "gray"
+        ],
+        "nur": {
+          "kind": "rule_definition",
+          "options": {
+            "cols": "1",
+            "drill": "no"
+          }
+        }
       },
       "items": [
         {
           "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
-          "drillable": false,
           "searchText": "الهمزة آخر الكلمة: تكتب حسب حركة الحرف قبلها ، فإن كان قبلها كسر تكتب على الياء ( ئ ) وإن كان قبلها فتح تكتب على الألف ( أ ) ولو قبلها ضم تكتب على الواو ( ؤ )",
           "segments": [
             {
-              "text": "الهمزة آخر الكلمة:",
+              "text": "الهمزة آخر الكلمة: ",
               "role": "target"
             },
             {
-              "text": " تكتب حسب حركة الحرف قبلها ، فإن كان قبلها كسر تكتب على الياء ",
+              "text": "تكتب حسب حركة الحرف قبلها ، فإن كان قبلها كسر تكتب على الياء ",
               "role": "base"
             },
             {
-              "text": "( ئ )",
+              "text": "( ئ ) ",
               "role": "target"
             },
             {
-              "text": " وإن كان قبلها فتح تكتب على الألف ",
+              "text": "وإن كان قبلها فتح تكتب على الألف ",
               "role": "base"
             },
             {
-              "text": "( أ )",
+              "text": "( أ ) ",
               "role": "target"
             },
             {
-              "text": " ولو قبلها ضم تكتب على الواو ",
+              "text": "ولو قبلها ضم تكتب على الواو ",
               "role": "base"
             },
             {
               "text": "( ؤ )",
               "role": "target"
             }
-          ]
+          ],
+          "card": {
+            "id": "p092-r06-i1",
+            "section": 6,
+            "type": "D",
+            "item": 1,
+            "row": 6,
+            "script": "imlaei",
+            "text": "الهمزة آخر الكلمة: تكتب حسب حركة الحرف قبلها ، فإن كان قبلها كسر تكتب على الياء ( ئ ) وإن كان قبلها فتح تكتب على الألف ( أ ) ولو قبلها ضم تكتب على الواو ( ؤ )",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "base",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "base",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "base",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "red"
+              ],
+              [
+                8,
+                "base",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "red"
+              ],
+              [
+                11,
+                "base",
+                "red"
+              ],
+              [
+                12,
+                "base",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "red"
+              ],
+              [
+                14,
+                "base",
+                "red"
+              ],
+              [
+                15,
+                "base",
+                "red"
+              ],
+              [
+                16,
+                "base",
+                "red"
+              ],
+              [
+                17,
+                "base",
+                "red"
+              ],
+              [
+                19,
+                "base",
+                "ink"
+              ],
+              [
+                20,
+                "base",
+                "ink"
+              ],
+              [
+                21,
+                "base",
+                "ink"
+              ],
+              [
+                22,
+                "base",
+                "ink"
+              ],
+              [
+                24,
+                "base",
+                "ink"
+              ],
+              [
+                25,
+                "base",
+                "ink"
+              ],
+              [
+                26,
+                "base",
+                "ink"
+              ],
+              [
+                28,
+                "base",
+                "ink"
+              ],
+              [
+                29,
+                "base",
+                "ink"
+              ],
+              [
+                30,
+                "base",
+                "ink"
+              ],
+              [
+                31,
+                "base",
+                "ink"
+              ],
+              [
+                33,
+                "base",
+                "ink"
+              ],
+              [
+                34,
+                "base",
+                "ink"
+              ],
+              [
+                35,
+                "base",
+                "ink"
+              ],
+              [
+                36,
+                "base",
+                "ink"
+              ],
+              [
+                37,
+                "base",
+                "ink"
+              ],
+              [
+                39,
+                "base",
+                "ink"
+              ],
+              [
+                40,
+                "base",
+                "ink"
+              ],
+              [
+                41,
+                "base",
+                "ink"
+              ],
+              [
+                42,
+                "base",
+                "ink"
+              ],
+              [
+                43,
+                "base",
+                "ink"
+              ],
+              [
+                45,
+                "base",
+                "ink"
+              ],
+              [
+                47,
+                "base",
+                "ink"
+              ],
+              [
+                48,
+                "base",
+                "ink"
+              ],
+              [
+                49,
+                "base",
+                "ink"
+              ],
+              [
+                51,
+                "base",
+                "ink"
+              ],
+              [
+                52,
+                "base",
+                "ink"
+              ],
+              [
+                53,
+                "base",
+                "ink"
+              ],
+              [
+                55,
+                "base",
+                "ink"
+              ],
+              [
+                56,
+                "base",
+                "ink"
+              ],
+              [
+                57,
+                "base",
+                "ink"
+              ],
+              [
+                58,
+                "base",
+                "ink"
+              ],
+              [
+                59,
+                "base",
+                "ink"
+              ],
+              [
+                61,
+                "base",
+                "ink"
+              ],
+              [
+                62,
+                "base",
+                "ink"
+              ],
+              [
+                63,
+                "base",
+                "ink"
+              ],
+              [
+                65,
+                "base",
+                "ink"
+              ],
+              [
+                66,
+                "base",
+                "ink"
+              ],
+              [
+                67,
+                "base",
+                "ink"
+              ],
+              [
+                68,
+                "base",
+                "ink"
+              ],
+              [
+                70,
+                "base",
+                "ink"
+              ],
+              [
+                71,
+                "base",
+                "ink"
+              ],
+              [
+                72,
+                "base",
+                "ink"
+              ],
+              [
+                74,
+                "base",
+                "ink"
+              ],
+              [
+                75,
+                "base",
+                "ink"
+              ],
+              [
+                76,
+                "base",
+                "ink"
+              ],
+              [
+                77,
+                "base",
+                "ink"
+              ],
+              [
+                78,
+                "base",
+                "ink"
+              ],
+              [
+                80,
+                "base",
+                "red"
+              ],
+              [
+                82,
+                "base",
+                "red"
+              ],
+              [
+                84,
+                "base",
+                "red"
+              ],
+              [
+                86,
+                "base",
+                "ink"
+              ],
+              [
+                87,
+                "base",
+                "ink"
+              ],
+              [
+                88,
+                "base",
+                "ink"
+              ],
+              [
+                90,
+                "base",
+                "ink"
+              ],
+              [
+                91,
+                "base",
+                "ink"
+              ],
+              [
+                92,
+                "base",
+                "ink"
+              ],
+              [
+                94,
+                "base",
+                "ink"
+              ],
+              [
+                95,
+                "base",
+                "ink"
+              ],
+              [
+                96,
+                "base",
+                "ink"
+              ],
+              [
+                97,
+                "base",
+                "ink"
+              ],
+              [
+                98,
+                "base",
+                "ink"
+              ],
+              [
+                100,
+                "base",
+                "ink"
+              ],
+              [
+                101,
+                "base",
+                "ink"
+              ],
+              [
+                102,
+                "base",
+                "ink"
+              ],
+              [
+                104,
+                "base",
+                "ink"
+              ],
+              [
+                105,
+                "base",
+                "ink"
+              ],
+              [
+                106,
+                "base",
+                "ink"
+              ],
+              [
+                107,
+                "base",
+                "ink"
+              ],
+              [
+                109,
+                "base",
+                "ink"
+              ],
+              [
+                110,
+                "base",
+                "ink"
+              ],
+              [
+                111,
+                "base",
+                "ink"
+              ],
+              [
+                113,
+                "base",
+                "ink"
+              ],
+              [
+                114,
+                "base",
+                "ink"
+              ],
+              [
+                115,
+                "base",
+                "ink"
+              ],
+              [
+                116,
+                "base",
+                "ink"
+              ],
+              [
+                117,
+                "base",
+                "ink"
+              ],
+              [
+                119,
+                "base",
+                "red"
+              ],
+              [
+                121,
+                "base",
+                "red"
+              ],
+              [
+                123,
+                "base",
+                "red"
+              ],
+              [
+                125,
+                "base",
+                "ink"
+              ],
+              [
+                126,
+                "base",
+                "ink"
+              ],
+              [
+                127,
+                "base",
+                "ink"
+              ],
+              [
+                129,
+                "base",
+                "ink"
+              ],
+              [
+                130,
+                "base",
+                "ink"
+              ],
+              [
+                131,
+                "base",
+                "ink"
+              ],
+              [
+                132,
+                "base",
+                "ink"
+              ],
+              [
+                133,
+                "base",
+                "ink"
+              ],
+              [
+                135,
+                "base",
+                "ink"
+              ],
+              [
+                136,
+                "base",
+                "ink"
+              ],
+              [
+                138,
+                "base",
+                "ink"
+              ],
+              [
+                139,
+                "base",
+                "ink"
+              ],
+              [
+                140,
+                "base",
+                "ink"
+              ],
+              [
+                141,
+                "base",
+                "ink"
+              ],
+              [
+                143,
+                "base",
+                "ink"
+              ],
+              [
+                144,
+                "base",
+                "ink"
+              ],
+              [
+                145,
+                "base",
+                "ink"
+              ],
+              [
+                147,
+                "base",
+                "ink"
+              ],
+              [
+                148,
+                "base",
+                "ink"
+              ],
+              [
+                149,
+                "base",
+                "ink"
+              ],
+              [
+                150,
+                "base",
+                "ink"
+              ],
+              [
+                151,
+                "base",
+                "ink"
+              ],
+              [
+                153,
+                "base",
+                "red"
+              ],
+              [
+                155,
+                "base",
+                "red"
+              ],
+              [
+                157,
+                "base",
+                "red"
+              ]
+            ]
+          },
+          "drillable": false
         }
       ]
     },
@@ -243,7 +2311,16 @@
         "rowColors": [
           "sky",
           "sky"
-        ]
+        ],
+        "nur": {
+          "kind": "rule_table",
+          "options": {
+            "cols": "2",
+            "colors": "sky,sky",
+            "inkmarks": "red",
+            "inkitem": "3:purple"
+          }
+        }
       },
       "items": [
         {
@@ -253,18 +2330,183 @@
           "searchText": "إنه هو يبدئ ويعيد",
           "segments": [
             {
-              "text": "إِنَّهُۥ هُوَ ",
+              "text": "إِنَّهُ",
               "role": "base"
             },
             {
-              "text": "يُبۡدِئُ",
+              "text": "ۥ ",
               "role": "target"
             },
             {
-              "text": " وَيُعِيدُ",
+              "text": "هُوَ ",
+              "role": "base"
+            },
+            {
+              "text": "يُبۡدِئُ ",
+              "role": "target"
+            },
+            {
+              "text": "وَيُعِيدُ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p092-r07-i1",
+            "section": 7,
+            "type": "A",
+            "item": 1,
+            "row": 7,
+            "script": "uthmani",
+            "text": "إِنَّهُۥ هُوَ يُبۡدِئُ وَيُعِيدُ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "mark",
+                "red"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "ink"
+              ],
+              [
+                10,
+                "mark",
+                "red"
+              ],
+              [
+                11,
+                "base",
+                "ink"
+              ],
+              [
+                12,
+                "mark",
+                "red"
+              ],
+              [
+                14,
+                "base",
+                "red"
+              ],
+              [
+                15,
+                "mark",
+                "red"
+              ],
+              [
+                16,
+                "base",
+                "red"
+              ],
+              [
+                17,
+                "mark",
+                "red"
+              ],
+              [
+                18,
+                "base",
+                "red"
+              ],
+              [
+                19,
+                "mark",
+                "red"
+              ],
+              [
+                20,
+                "base",
+                "red"
+              ],
+              [
+                21,
+                "mark",
+                "red"
+              ],
+              [
+                23,
+                "base",
+                "ink"
+              ],
+              [
+                24,
+                "mark",
+                "red"
+              ],
+              [
+                25,
+                "base",
+                "ink"
+              ],
+              [
+                26,
+                "mark",
+                "red"
+              ],
+              [
+                27,
+                "base",
+                "ink"
+              ],
+              [
+                28,
+                "mark",
+                "red"
+              ],
+              [
+                29,
+                "base",
+                "ink"
+              ],
+              [
+                30,
+                "base",
+                "ink"
+              ],
+              [
+                31,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -276,7 +2518,164 @@
               "text": "تكتب الهمزة على الياء لكسر ما قبلها",
               "role": "target"
             }
-          ]
+          ],
+          "card": {
+            "id": "p092-r07-i2",
+            "section": 7,
+            "type": "D",
+            "item": 2,
+            "row": 7,
+            "script": "imlaei",
+            "text": "تكتب الهمزة على الياء لكسر ما قبلها",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "base",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "base",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "red"
+              ],
+              [
+                8,
+                "base",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "red"
+              ],
+              [
+                10,
+                "base",
+                "red"
+              ],
+              [
+                12,
+                "base",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "red"
+              ],
+              [
+                14,
+                "base",
+                "red"
+              ],
+              [
+                16,
+                "base",
+                "red"
+              ],
+              [
+                17,
+                "base",
+                "red"
+              ],
+              [
+                18,
+                "base",
+                "red"
+              ],
+              [
+                19,
+                "base",
+                "red"
+              ],
+              [
+                20,
+                "base",
+                "red"
+              ],
+              [
+                22,
+                "base",
+                "red"
+              ],
+              [
+                23,
+                "base",
+                "red"
+              ],
+              [
+                24,
+                "base",
+                "red"
+              ],
+              [
+                25,
+                "base",
+                "red"
+              ],
+              [
+                27,
+                "base",
+                "red"
+              ],
+              [
+                28,
+                "base",
+                "red"
+              ],
+              [
+                30,
+                "base",
+                "red"
+              ],
+              [
+                31,
+                "base",
+                "red"
+              ],
+              [
+                32,
+                "base",
+                "red"
+              ],
+              [
+                33,
+                "base",
+                "red"
+              ],
+              [
+                34,
+                "base",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -286,17 +2685,194 @@
           "segments": [
             {
               "text": "سَمِعْتُ ",
-              "role": "base"
+              "role": "secondary"
             },
             {
-              "text": "الْقَارِئَ",
+              "text": "الْقَارِئَ ",
               "role": "target"
             },
             {
-              "text": " فِي الْمِذْيَاعِ",
-              "role": "base"
+              "text": "فِي الْمِذْيَاعِ",
+              "role": "secondary"
             }
-          ]
+          ],
+          "card": {
+            "id": "p092-r08-i1",
+            "section": 7,
+            "type": "D",
+            "item": 1,
+            "row": 8,
+            "script": "imlaei",
+            "text": "سَمِعْتُ الْقَارِئَ فِي الْمِذْيَاعِ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "purple"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "purple"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "purple"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "purple"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "red"
+              ],
+              [
+                10,
+                "base",
+                "red"
+              ],
+              [
+                11,
+                "mark",
+                "red"
+              ],
+              [
+                12,
+                "base",
+                "red"
+              ],
+              [
+                13,
+                "mark",
+                "red"
+              ],
+              [
+                14,
+                "base",
+                "red"
+              ],
+              [
+                15,
+                "base",
+                "red"
+              ],
+              [
+                16,
+                "mark",
+                "red"
+              ],
+              [
+                17,
+                "base",
+                "red"
+              ],
+              [
+                18,
+                "mark",
+                "red"
+              ],
+              [
+                20,
+                "base",
+                "purple"
+              ],
+              [
+                21,
+                "mark",
+                "red"
+              ],
+              [
+                22,
+                "base",
+                "purple"
+              ],
+              [
+                24,
+                "base",
+                "purple"
+              ],
+              [
+                25,
+                "base",
+                "purple"
+              ],
+              [
+                26,
+                "mark",
+                "red"
+              ],
+              [
+                27,
+                "base",
+                "purple"
+              ],
+              [
+                28,
+                "mark",
+                "red"
+              ],
+              [
+                29,
+                "base",
+                "purple"
+              ],
+              [
+                30,
+                "mark",
+                "red"
+              ],
+              [
+                31,
+                "base",
+                "purple"
+              ],
+              [
+                32,
+                "mark",
+                "red"
+              ],
+              [
+                33,
+                "base",
+                "purple"
+              ],
+              [
+                34,
+                "base",
+                "purple"
+              ],
+              [
+                35,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         }
       ]
     },
@@ -307,7 +2883,15 @@
         "rowColors": [
           "sky",
           "sky"
-        ]
+        ],
+        "nur": {
+          "kind": "rule_table",
+          "options": {
+            "cols": "2",
+            "colors": "sky,sky",
+            "inkmarks": "red"
+          }
+        }
       },
       "items": [
         {
@@ -321,14 +2905,201 @@
               "role": "base"
             },
             {
-              "text": "نَبَأَ",
+              "text": "نَبَأَ ",
               "role": "target"
             },
             {
-              "text": " إِبۡرَٰهِيمَ",
+              "text": "إِبۡرَٰهِيمَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p092-r09-i1",
+            "section": 8,
+            "type": "A",
+            "item": 1,
+            "row": 9,
+            "script": "uthmani",
+            "text": "وَٱتۡلُ عَلَيۡهِمۡ نَبَأَ إِبۡرَٰهِيمَ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "base",
+                "ink"
+              ],
+              [
+                4,
+                "mark",
+                "red"
+              ],
+              [
+                5,
+                "base",
+                "ink"
+              ],
+              [
+                6,
+                "mark",
+                "red"
+              ],
+              [
+                8,
+                "base",
+                "ink"
+              ],
+              [
+                9,
+                "mark",
+                "red"
+              ],
+              [
+                10,
+                "base",
+                "ink"
+              ],
+              [
+                11,
+                "mark",
+                "red"
+              ],
+              [
+                12,
+                "base",
+                "ink"
+              ],
+              [
+                13,
+                "mark",
+                "red"
+              ],
+              [
+                14,
+                "base",
+                "ink"
+              ],
+              [
+                15,
+                "mark",
+                "red"
+              ],
+              [
+                16,
+                "base",
+                "ink"
+              ],
+              [
+                17,
+                "mark",
+                "red"
+              ],
+              [
+                19,
+                "base",
+                "red"
+              ],
+              [
+                20,
+                "mark",
+                "red"
+              ],
+              [
+                21,
+                "base",
+                "red"
+              ],
+              [
+                22,
+                "mark",
+                "red"
+              ],
+              [
+                23,
+                "base",
+                "red"
+              ],
+              [
+                24,
+                "mark",
+                "red"
+              ],
+              [
+                26,
+                "base",
+                "ink"
+              ],
+              [
+                27,
+                "mark",
+                "red"
+              ],
+              [
+                28,
+                "base",
+                "ink"
+              ],
+              [
+                29,
+                "mark",
+                "red"
+              ],
+              [
+                30,
+                "base",
+                "ink"
+              ],
+              [
+                31,
+                "mark",
+                "red"
+              ],
+              [
+                32,
+                "mark",
+                "red"
+              ],
+              [
+                33,
+                "base",
+                "ink"
+              ],
+              [
+                34,
+                "mark",
+                "red"
+              ],
+              [
+                35,
+                "base",
+                "ink"
+              ],
+              [
+                36,
+                "base",
+                "ink"
+              ],
+              [
+                37,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -340,7 +3111,164 @@
               "text": "تكتب الهمزة على الألف لفتح ما قبلها",
               "role": "secondary"
             }
-          ]
+          ],
+          "card": {
+            "id": "p092-r09-i2",
+            "section": 8,
+            "type": "D",
+            "item": 2,
+            "row": 9,
+            "script": "imlaei",
+            "text": "تكتب الهمزة على الألف لفتح ما قبلها",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "purple"
+              ],
+              [
+                1,
+                "base",
+                "purple"
+              ],
+              [
+                2,
+                "base",
+                "purple"
+              ],
+              [
+                3,
+                "base",
+                "purple"
+              ],
+              [
+                5,
+                "base",
+                "purple"
+              ],
+              [
+                6,
+                "base",
+                "purple"
+              ],
+              [
+                7,
+                "base",
+                "purple"
+              ],
+              [
+                8,
+                "base",
+                "purple"
+              ],
+              [
+                9,
+                "base",
+                "purple"
+              ],
+              [
+                10,
+                "base",
+                "purple"
+              ],
+              [
+                12,
+                "base",
+                "purple"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "base",
+                "purple"
+              ],
+              [
+                16,
+                "base",
+                "purple"
+              ],
+              [
+                17,
+                "base",
+                "purple"
+              ],
+              [
+                18,
+                "base",
+                "purple"
+              ],
+              [
+                19,
+                "base",
+                "purple"
+              ],
+              [
+                20,
+                "base",
+                "purple"
+              ],
+              [
+                22,
+                "base",
+                "purple"
+              ],
+              [
+                23,
+                "base",
+                "purple"
+              ],
+              [
+                24,
+                "base",
+                "purple"
+              ],
+              [
+                25,
+                "base",
+                "purple"
+              ],
+              [
+                27,
+                "base",
+                "purple"
+              ],
+              [
+                28,
+                "base",
+                "purple"
+              ],
+              [
+                30,
+                "base",
+                "purple"
+              ],
+              [
+                31,
+                "base",
+                "purple"
+              ],
+              [
+                32,
+                "base",
+                "purple"
+              ],
+              [
+                33,
+                "base",
+                "purple"
+              ],
+              [
+                34,
+                "base",
+                "purple"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -349,14 +3277,151 @@
           "searchText": "قرأ محمد الكتاب",
           "segments": [
             {
-              "text": "قَرَأَ",
+              "text": "قَرَأَ ",
               "role": "target"
             },
             {
-              "text": " مُحَمَّدٌ الْكِتَابَ",
+              "text": "مُحَمَّدٌ الْكِتَابَ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p092-r10-i1",
+            "section": 8,
+            "type": "D",
+            "item": 1,
+            "row": 10,
+            "script": "imlaei",
+            "text": "قَرَأَ مُحَمَّدٌ الْكِتَابَ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "red"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "ink"
+              ],
+              [
+                8,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "ink"
+              ],
+              [
+                10,
+                "mark",
+                "red"
+              ],
+              [
+                11,
+                "base",
+                "ink"
+              ],
+              [
+                12,
+                "mark",
+                "red"
+              ],
+              [
+                13,
+                "mark",
+                "red"
+              ],
+              [
+                14,
+                "base",
+                "ink"
+              ],
+              [
+                15,
+                "mark",
+                "red"
+              ],
+              [
+                17,
+                "base",
+                "ink"
+              ],
+              [
+                18,
+                "base",
+                "ink"
+              ],
+              [
+                19,
+                "mark",
+                "red"
+              ],
+              [
+                20,
+                "base",
+                "ink"
+              ],
+              [
+                21,
+                "mark",
+                "red"
+              ],
+              [
+                22,
+                "base",
+                "ink"
+              ],
+              [
+                23,
+                "mark",
+                "red"
+              ],
+              [
+                24,
+                "base",
+                "ink"
+              ],
+              [
+                25,
+                "base",
+                "ink"
+              ],
+              [
+                26,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         }
       ]
     },
@@ -367,7 +3432,16 @@
         "rowColors": [
           "sky",
           "sky"
-        ]
+        ],
+        "nur": {
+          "kind": "rule_table",
+          "options": {
+            "cols": "2",
+            "colors": "sky,sky",
+            "inkmarks": "red",
+            "inkitem": "3:purple"
+          }
+        }
       },
       "items": [
         {
@@ -381,14 +3455,236 @@
               "role": "base"
             },
             {
-              "text": "ٱللُّؤۡلُؤُ",
+              "text": "ٱللُّؤۡلُؤُ ",
               "role": "target"
             },
             {
-              "text": " وَٱلۡمَرۡجَانُ",
+              "text": "وَٱلۡمَرۡجَانُ",
               "role": "base"
             }
-          ]
+          ],
+          "card": {
+            "id": "p092-r11-i1",
+            "section": 9,
+            "type": "A",
+            "item": 1,
+            "row": 11,
+            "script": "uthmani",
+            "text": "يَخۡرُجُ مِنۡهُمَا ٱللُّؤۡلُؤُ وَٱلۡمَرۡجَانُ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "base",
+                "ink"
+              ],
+              [
+                5,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "ink"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                9,
+                "base",
+                "ink"
+              ],
+              [
+                10,
+                "mark",
+                "red"
+              ],
+              [
+                11,
+                "base",
+                "ink"
+              ],
+              [
+                12,
+                "mark",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "ink"
+              ],
+              [
+                14,
+                "mark",
+                "red"
+              ],
+              [
+                15,
+                "base",
+                "ink"
+              ],
+              [
+                16,
+                "mark",
+                "red"
+              ],
+              [
+                17,
+                "base",
+                "ink"
+              ],
+              [
+                19,
+                "base",
+                "red"
+              ],
+              [
+                20,
+                "base",
+                "red"
+              ],
+              [
+                21,
+                "base",
+                "red"
+              ],
+              [
+                22,
+                "mark",
+                "red"
+              ],
+              [
+                23,
+                "mark",
+                "red"
+              ],
+              [
+                24,
+                "base",
+                "red"
+              ],
+              [
+                25,
+                "mark",
+                "red"
+              ],
+              [
+                26,
+                "base",
+                "red"
+              ],
+              [
+                27,
+                "mark",
+                "red"
+              ],
+              [
+                28,
+                "base",
+                "red"
+              ],
+              [
+                29,
+                "mark",
+                "red"
+              ],
+              [
+                31,
+                "base",
+                "ink"
+              ],
+              [
+                32,
+                "mark",
+                "red"
+              ],
+              [
+                33,
+                "base",
+                "ink"
+              ],
+              [
+                34,
+                "base",
+                "ink"
+              ],
+              [
+                35,
+                "mark",
+                "red"
+              ],
+              [
+                36,
+                "base",
+                "ink"
+              ],
+              [
+                37,
+                "mark",
+                "red"
+              ],
+              [
+                38,
+                "base",
+                "ink"
+              ],
+              [
+                39,
+                "mark",
+                "red"
+              ],
+              [
+                40,
+                "base",
+                "ink"
+              ],
+              [
+                41,
+                "mark",
+                "red"
+              ],
+              [
+                42,
+                "base",
+                "ink"
+              ],
+              [
+                43,
+                "base",
+                "ink"
+              ],
+              [
+                44,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -398,9 +3694,161 @@
           "segments": [
             {
               "text": "تكتب الهمزة على الضمه لضم ما قبلها",
-              "role": "rule"
+              "role": "secondary"
             }
-          ]
+          ],
+          "card": {
+            "id": "p092-r11-i2",
+            "section": 9,
+            "type": "D",
+            "item": 2,
+            "row": 11,
+            "script": "imlaei",
+            "text": "تكتب الهمزة على الضمه لضم ما قبلها",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "green"
+              ],
+              [
+                1,
+                "base",
+                "green"
+              ],
+              [
+                2,
+                "base",
+                "green"
+              ],
+              [
+                3,
+                "base",
+                "green"
+              ],
+              [
+                5,
+                "base",
+                "green"
+              ],
+              [
+                6,
+                "base",
+                "green"
+              ],
+              [
+                7,
+                "base",
+                "green"
+              ],
+              [
+                8,
+                "base",
+                "green"
+              ],
+              [
+                9,
+                "base",
+                "green"
+              ],
+              [
+                10,
+                "base",
+                "green"
+              ],
+              [
+                12,
+                "base",
+                "green"
+              ],
+              [
+                13,
+                "base",
+                "green"
+              ],
+              [
+                14,
+                "base",
+                "green"
+              ],
+              [
+                16,
+                "base",
+                "green"
+              ],
+              [
+                17,
+                "base",
+                "green"
+              ],
+              [
+                18,
+                "base",
+                "green"
+              ],
+              [
+                19,
+                "base",
+                "green"
+              ],
+              [
+                20,
+                "base",
+                "green"
+              ],
+              [
+                22,
+                "base",
+                "green"
+              ],
+              [
+                23,
+                "base",
+                "green"
+              ],
+              [
+                24,
+                "base",
+                "green"
+              ],
+              [
+                26,
+                "base",
+                "green"
+              ],
+              [
+                27,
+                "base",
+                "green"
+              ],
+              [
+                29,
+                "base",
+                "green"
+              ],
+              [
+                30,
+                "base",
+                "green"
+              ],
+              [
+                31,
+                "base",
+                "green"
+              ],
+              [
+                32,
+                "base",
+                "green"
+              ],
+              [
+                33,
+                "base",
+                "green"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -409,14 +3857,211 @@
           "searchText": "التباطؤ في العمل من الكسل",
           "segments": [
             {
-              "text": "التَّبَاطُؤُ",
+              "text": "التَّبَاطُؤُ ",
               "role": "target"
             },
             {
-              "text": " فِي الْعَمَلِ مِنَ الْكَسَلِ",
-              "role": "base"
+              "text": "فِي الْعَمَلِ مِنَ الْكَسَلِ",
+              "role": "secondary"
             }
-          ]
+          ],
+          "card": {
+            "id": "p092-r12-i1",
+            "section": 9,
+            "type": "D",
+            "item": 1,
+            "row": 12,
+            "script": "imlaei",
+            "text": "التَّبَاطُؤُ فِي الْعَمَلِ مِنَ الْكَسَلِ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "red"
+              ],
+              [
+                1,
+                "base",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "red"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "mark",
+                "red"
+              ],
+              [
+                5,
+                "base",
+                "red"
+              ],
+              [
+                6,
+                "mark",
+                "red"
+              ],
+              [
+                7,
+                "base",
+                "red"
+              ],
+              [
+                8,
+                "base",
+                "red"
+              ],
+              [
+                9,
+                "mark",
+                "red"
+              ],
+              [
+                10,
+                "base",
+                "red"
+              ],
+              [
+                11,
+                "mark",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "red"
+              ],
+              [
+                15,
+                "base",
+                "purple"
+              ],
+              [
+                17,
+                "base",
+                "purple"
+              ],
+              [
+                18,
+                "base",
+                "purple"
+              ],
+              [
+                19,
+                "mark",
+                "red"
+              ],
+              [
+                20,
+                "base",
+                "purple"
+              ],
+              [
+                21,
+                "mark",
+                "red"
+              ],
+              [
+                22,
+                "base",
+                "purple"
+              ],
+              [
+                23,
+                "mark",
+                "red"
+              ],
+              [
+                24,
+                "base",
+                "purple"
+              ],
+              [
+                25,
+                "mark",
+                "red"
+              ],
+              [
+                27,
+                "base",
+                "purple"
+              ],
+              [
+                28,
+                "mark",
+                "red"
+              ],
+              [
+                29,
+                "base",
+                "purple"
+              ],
+              [
+                30,
+                "mark",
+                "red"
+              ],
+              [
+                32,
+                "base",
+                "purple"
+              ],
+              [
+                33,
+                "base",
+                "purple"
+              ],
+              [
+                34,
+                "mark",
+                "red"
+              ],
+              [
+                35,
+                "base",
+                "purple"
+              ],
+              [
+                36,
+                "mark",
+                "red"
+              ],
+              [
+                37,
+                "base",
+                "purple"
+              ],
+              [
+                38,
+                "mark",
+                "red"
+              ],
+              [
+                39,
+                "base",
+                "purple"
+              ],
+              [
+                40,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         }
       ]
     },
@@ -427,7 +4072,17 @@
         "rowColors": [
           "sky",
           "sky"
-        ]
+        ],
+        "nur": {
+          "kind": "rule_table",
+          "options": {
+            "cols": "2",
+            "colors": "sky,sky",
+            "inkmarks": "red",
+            "inkitem": "3:purple",
+            "recolour": "green:orange"
+          }
+        }
       },
       "items": [
         {
@@ -441,14 +4096,195 @@
               "role": "base"
             },
             {
-              "text": "شَىۡءٍ",
+              "text": "شَىۡءٍ ",
               "role": "target"
             },
             {
-              "text": " هَالِكٌ إِلَّا وَجۡهَهُۥ",
+              "text": "هَالِكٌ إِلَّا وَجۡهَهُ",
               "role": "base"
+            },
+            {
+              "text": "ۥ",
+              "role": "target"
             }
-          ]
+          ],
+          "card": {
+            "id": "p092-r13-i1",
+            "section": 10,
+            "type": "A",
+            "item": 1,
+            "row": 13,
+            "script": "uthmani",
+            "text": "كُلُّ شَىۡءٍ هَالِكٌ إِلَّا وَجۡهَهُۥ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "ink"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "ink"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "red"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                8,
+                "base",
+                "red"
+              ],
+              [
+                9,
+                "mark",
+                "red"
+              ],
+              [
+                10,
+                "base",
+                "red"
+              ],
+              [
+                11,
+                "mark",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "ink"
+              ],
+              [
+                14,
+                "mark",
+                "red"
+              ],
+              [
+                15,
+                "base",
+                "ink"
+              ],
+              [
+                16,
+                "base",
+                "ink"
+              ],
+              [
+                17,
+                "mark",
+                "red"
+              ],
+              [
+                18,
+                "base",
+                "ink"
+              ],
+              [
+                19,
+                "mark",
+                "red"
+              ],
+              [
+                21,
+                "base",
+                "ink"
+              ],
+              [
+                22,
+                "mark",
+                "red"
+              ],
+              [
+                23,
+                "base",
+                "ink"
+              ],
+              [
+                24,
+                "mark",
+                "red"
+              ],
+              [
+                25,
+                "mark",
+                "red"
+              ],
+              [
+                26,
+                "base",
+                "ink"
+              ],
+              [
+                28,
+                "base",
+                "ink"
+              ],
+              [
+                29,
+                "mark",
+                "red"
+              ],
+              [
+                30,
+                "base",
+                "ink"
+              ],
+              [
+                31,
+                "mark",
+                "red"
+              ],
+              [
+                32,
+                "base",
+                "ink"
+              ],
+              [
+                33,
+                "mark",
+                "red"
+              ],
+              [
+                34,
+                "base",
+                "ink"
+              ],
+              [
+                35,
+                "mark",
+                "red"
+              ],
+              [
+                36,
+                "base",
+                "red"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -458,9 +4294,221 @@
           "segments": [
             {
               "text": "تكتب الهمزة على السطر إذا جاء قبلها ساكن أو حرف مد",
-              "role": "rule"
+              "role": "secondary"
             }
-          ]
+          ],
+          "card": {
+            "id": "p092-r13-i2",
+            "section": 10,
+            "type": "D",
+            "item": 2,
+            "row": 13,
+            "script": "imlaei",
+            "text": "تكتب الهمزة على السطر إذا جاء قبلها ساكن أو حرف مد",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "orange"
+              ],
+              [
+                1,
+                "base",
+                "orange"
+              ],
+              [
+                2,
+                "base",
+                "orange"
+              ],
+              [
+                3,
+                "base",
+                "orange"
+              ],
+              [
+                5,
+                "base",
+                "orange"
+              ],
+              [
+                6,
+                "base",
+                "orange"
+              ],
+              [
+                7,
+                "base",
+                "orange"
+              ],
+              [
+                8,
+                "base",
+                "orange"
+              ],
+              [
+                9,
+                "base",
+                "orange"
+              ],
+              [
+                10,
+                "base",
+                "orange"
+              ],
+              [
+                12,
+                "base",
+                "orange"
+              ],
+              [
+                13,
+                "base",
+                "orange"
+              ],
+              [
+                14,
+                "base",
+                "orange"
+              ],
+              [
+                16,
+                "base",
+                "orange"
+              ],
+              [
+                17,
+                "base",
+                "orange"
+              ],
+              [
+                18,
+                "base",
+                "orange"
+              ],
+              [
+                19,
+                "base",
+                "orange"
+              ],
+              [
+                20,
+                "base",
+                "orange"
+              ],
+              [
+                22,
+                "base",
+                "orange"
+              ],
+              [
+                23,
+                "base",
+                "orange"
+              ],
+              [
+                24,
+                "base",
+                "orange"
+              ],
+              [
+                26,
+                "base",
+                "orange"
+              ],
+              [
+                27,
+                "base",
+                "orange"
+              ],
+              [
+                28,
+                "base",
+                "orange"
+              ],
+              [
+                30,
+                "base",
+                "orange"
+              ],
+              [
+                31,
+                "base",
+                "orange"
+              ],
+              [
+                32,
+                "base",
+                "orange"
+              ],
+              [
+                33,
+                "base",
+                "orange"
+              ],
+              [
+                34,
+                "base",
+                "orange"
+              ],
+              [
+                36,
+                "base",
+                "orange"
+              ],
+              [
+                37,
+                "base",
+                "orange"
+              ],
+              [
+                38,
+                "base",
+                "orange"
+              ],
+              [
+                39,
+                "base",
+                "orange"
+              ],
+              [
+                41,
+                "base",
+                "orange"
+              ],
+              [
+                42,
+                "base",
+                "orange"
+              ],
+              [
+                44,
+                "base",
+                "orange"
+              ],
+              [
+                45,
+                "base",
+                "orange"
+              ],
+              [
+                46,
+                "base",
+                "orange"
+              ],
+              [
+                48,
+                "base",
+                "orange"
+              ],
+              [
+                49,
+                "base",
+                "orange"
+              ]
+            ]
+          }
         },
         {
           "cardType": "normal",
@@ -470,22 +4518,189 @@
           "segments": [
             {
               "text": "كُلُّ ",
-              "role": "base"
+              "role": "secondary"
             },
             {
-              "text": "شَيْءٍ",
+              "text": "شَيْءٍ ",
               "role": "target"
             },
             {
-              "text": " بِقَضَاءٍ وَقَدَرٍ",
-              "role": "base"
+              "text": "بِقَضَاءٍ وَقَدَرٍ",
+              "role": "secondary"
             }
-          ]
+          ],
+          "card": {
+            "id": "p092-r14-i1",
+            "section": 10,
+            "type": "D",
+            "item": 1,
+            "row": 14,
+            "script": "imlaei",
+            "text": "كُلُّ شَيْءٍ بِقَضَاءٍ وَقَدَرٍ",
+            "pill": "sky",
+            "colours": [
+              [
+                0,
+                "base",
+                "purple"
+              ],
+              [
+                1,
+                "mark",
+                "red"
+              ],
+              [
+                2,
+                "base",
+                "purple"
+              ],
+              [
+                3,
+                "mark",
+                "red"
+              ],
+              [
+                4,
+                "mark",
+                "red"
+              ],
+              [
+                6,
+                "base",
+                "red"
+              ],
+              [
+                7,
+                "mark",
+                "red"
+              ],
+              [
+                8,
+                "base",
+                "red"
+              ],
+              [
+                9,
+                "mark",
+                "red"
+              ],
+              [
+                10,
+                "base",
+                "red"
+              ],
+              [
+                11,
+                "mark",
+                "red"
+              ],
+              [
+                13,
+                "base",
+                "purple"
+              ],
+              [
+                14,
+                "mark",
+                "red"
+              ],
+              [
+                15,
+                "base",
+                "purple"
+              ],
+              [
+                16,
+                "mark",
+                "red"
+              ],
+              [
+                17,
+                "base",
+                "purple"
+              ],
+              [
+                18,
+                "mark",
+                "red"
+              ],
+              [
+                19,
+                "base",
+                "purple"
+              ],
+              [
+                20,
+                "base",
+                "purple"
+              ],
+              [
+                21,
+                "mark",
+                "red"
+              ],
+              [
+                23,
+                "base",
+                "purple"
+              ],
+              [
+                24,
+                "mark",
+                "red"
+              ],
+              [
+                25,
+                "base",
+                "purple"
+              ],
+              [
+                26,
+                "mark",
+                "red"
+              ],
+              [
+                27,
+                "base",
+                "purple"
+              ],
+              [
+                28,
+                "mark",
+                "red"
+              ],
+              [
+                29,
+                "base",
+                "purple"
+              ],
+              [
+                30,
+                "mark",
+                "red"
+              ]
+            ]
+          }
         }
       ]
     }
   ],
   "rules": [],
   "games": {},
-  "source": "book page 92"
+  "source": "book page 92",
+  "nur": {
+    "page": 92,
+    "script": "imlaei",
+    "check": "mixed",
+    "header": {
+      "lesson": "الدرس الرابع",
+      "observe": "اقرأ ولاحظ",
+      "title": "الرسم القرآنى والرسم الإملائى",
+      "subtitle": {
+        "text": "الهمزة فى وسط الكلمة",
+        "number": "٣"
+      },
+      "note": "[للمعلم والآباء:] يتم تطبيق القاعدة من خلال الكلمات باللون الأحمر ، [ويعرف المتعلم] أن رسم الهمزة فى آخر الكلمة فى الرسم القرآنى يوافق الرسم الإملائى فى بعض المواضع ويختلف عنه فى مواضع أخرى [فهو لا يخضع لقواعد الرسم الإملائى.]"
+    }
+  }
 }
