@@ -1019,3 +1019,9 @@ html[data-offline] .nb-app{padding-bottom:110px}
 .nb-cards-intro .nb-dua{font-size:13px;padding-block:2px}
 .nb-cards-intro .nb-view-switch{display:none}
 }
+
+/* nb-anim-turn: the next card comes in from the side the reading goes to (from the left in Arabic), the previous one from the other side. */
+.nb-anim-turn{--nb-turn:1}
+.nb-anim-turn[data-back]{--nb-turn:-1}
+html[dir="rtl"] .nb-anim-turn{--nb-turn:-1}
+html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}

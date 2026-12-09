@@ -70,6 +70,38 @@
       }
     },
     {
+      "key": "turn",
+      "use": "The next card or slide sliding in from the side the reading goes to (back: from the other side), so a child sees that something changed. --nb-turn picks the side.",
+      "duration": "motion.normal",
+      "easing": "easing.standard",
+      "iterations": "1",
+      "fill": "backwards",
+      "frames": {
+        "0%": "transform:translateX(calc(var(--nb-turn, 1) * 48px)) scale(.97);opacity:0",
+        "100%": "transform:translateX(0) scale(1);opacity:1"
+      },
+      "reduced": {
+        "0%": "opacity:0",
+        "100%": "opacity:1"
+      }
+    },
+    {
+      "key": "page",
+      "use": "A whole screen arriving after moving to another page",
+      "duration": "motion.normal",
+      "easing": "easing.standard",
+      "iterations": "1",
+      "fill": "backwards",
+      "frames": {
+        "0%": "transform:translateY(10px);opacity:0",
+        "100%": "transform:translateY(0);opacity:1"
+      },
+      "reduced": {
+        "0%": "opacity:0",
+        "100%": "opacity:1"
+      }
+    },
+    {
       "key": "select",
       "use": "A tab, chip or answer becoming the chosen one",
       "duration": "motion.normal",

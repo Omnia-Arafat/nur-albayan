@@ -16,6 +16,7 @@ import { Icon } from "@/components/book/icon";
 import { Meter, Ribbon, Tag } from "@/components/book/parts";
 import { RuleSlideView } from "@/components/book/rule-slide";
 import { ViewSwitch } from "@/components/book/view-switch";
+import { useTurnBack } from "@/components/book/turn";
 import { BigWord, pillVars } from "@/components/book/word";
 import type { RuleSlide } from "@/modules/content/rules";
 import type { Lesson } from "@/modules/content/service";
@@ -70,6 +71,8 @@ export function CardsLesson({
   ];
   const [rule, setRule] = useState(0);
   const step = rules[rule];
+  const ruleBack = useTurnBack(rule);
+  const cardBack = useTurnBack(i);
 
   // Like the original pages, the lesson is its own screen: the site header steps aside for the lesson bar.
   useEffect(() => {
@@ -375,11 +378,22 @@ export function CardsLesson({
             ))}
           </div>
           {step.kind === "slide" ? (
-            <div key={step.key} className="nb-card nb-cards-rule nb-anim-pop" style={pillVars("peach")}>
+            <div
+              key={step.key}
+              className="nb-card nb-cards-rule nb-anim-turn"
+              data-back={ruleBack ? "" : undefined}
+              style={pillVars("peach")}
+            >
               <RuleSlideView slide={step.slide} />
             </div>
           ) : (
-            <div key={step.key} className="nb-card nb-cards-rule nb-anim-pop" dir="rtl" lang="ar">
+            <div
+              key={step.key}
+              className="nb-card nb-cards-rule nb-anim-turn"
+              data-back={ruleBack ? "" : undefined}
+              dir="rtl"
+              lang="ar"
+            >
               <SectionView section={step.section} palette={catalog.palette} />
             </div>
           )}
@@ -435,7 +449,8 @@ export function CardsLesson({
         >
           <div
             key={card.it.id}
-            className="nb-bigcard nb-anim-pop"
+            className="nb-bigcard nb-anim-turn"
+            data-back={cardBack ? "" : undefined}
             style={{
               ...pillVars(card.palette),
               fontFamily: card.it.script === "uthmani" ? "var(--nb-font-quran)" : undefined,
