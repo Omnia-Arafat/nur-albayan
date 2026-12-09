@@ -271,9 +271,6 @@ export function CardsLesson({
               {lesson.unitTag && <Ribbon colour="color.purple.deep">{lesson.unitTag}</Ribbon>}
               {lesson.lessonTag && <Ribbon colour="color.tag.lesson">{lesson.lessonTag}</Ribbon>}
             </div>
-            <span className="nb-cards-intro-num" aria-hidden="true">
-              {t.num(lesson.bookPage)}
-            </span>
             <h1 id="nb-cards-title" className="nb-h1 nb-m0" lang="ar">
               {lesson.title}
             </h1>
@@ -283,7 +280,6 @@ export function CardsLesson({
               </p>
             )}
             <div className="nb-row nb-cards-intro-tags">
-              <Tag palette="lavender">{t("lesson.pageTag", { page: lesson.bookPage })}</Tag>
               <Tag palette="sky">{t("cards.count", { n: cards.length })}</Tag>
               {rules.length > 0 && <Tag palette="peach">{t("cards.ruleCount", { n: rules.length })}</Tag>}
             </div>
@@ -316,7 +312,7 @@ export function CardsLesson({
             {rules.length > 0 && (
               <button
                 type="button"
-                className="nb-cards-tile nb-tr-press"
+                className="nb-cards-tile nb-cards-tile-rules nb-tr-press"
                 style={pillVars("peach")}
                 onClick={() => {
                   setRule(0);
@@ -335,7 +331,7 @@ export function CardsLesson({
             {cards.length > 0 && (
               <Link
                 href={t.href(`/games?page=${lesson.bookPage}`)}
-                className="nb-cards-tile nb-tr-press"
+                className="nb-cards-tile nb-cards-tile-games nb-tr-press"
                 style={pillVars("yellow")}
               >
                 <span className="nb-cards-tile-icon">

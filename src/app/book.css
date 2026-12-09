@@ -1004,3 +1004,18 @@ html[data-offline] .nb-app{padding-bottom:110px}
 .nb-hd-lang{height:38px;min-width:38px;padding-inline:8px}
 }
 .nb-cards-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+/* Page menu: the page card stays light (the bar has the page number); the tiles fill their column evenly,
+   and a lone rules or games tile takes the whole row. */
+.nb-cards-menu{align-items:stretch}
+.nb-cards-intro{gap:10px;padding:22px 24px}
+.nb-cards-intro .nb-h1{font-size:clamp(30px,3.4vw,44px);line-height:1.3}
+.nb-cards-intro .nb-dua{margin-block-start:auto}
+.nb-cards-intro .nb-view-switch a{padding:4px 14px;font-size:14px}
+.nb-cards-tiles{align-content:stretch}
+.nb-cards-tiles:not(:has(.nb-cards-tile-rules)) .nb-cards-tile-games,.nb-cards-tiles:not(:has(.nb-cards-tile-games)) .nb-cards-tile-rules{grid-column:1/-1}
+@container nb (max-width: 640px){
+.nb-cards-intro{padding:14px 16px;gap:8px}
+.nb-cards-intro .nb-h1{font-size:28px}
+.nb-cards-intro .nb-dua{font-size:13px;padding-block:2px}
+.nb-cards-intro .nb-view-switch{display:none}
+}
