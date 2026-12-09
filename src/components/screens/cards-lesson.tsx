@@ -9,6 +9,7 @@ import { Avatar } from "@/components/app/header";
 import { useDir, useShortcuts } from "@/components/app/keys";
 import { Celebrate } from "@/components/book/celebrate";
 import { Dropdown, Seg, Switch } from "@/components/book/controls";
+import { NumberNav } from "@/components/book/number-nav";
 import { PraiseBar } from "@/components/book/praise";
 import { Dua } from "@/components/book/dua";
 import { Icon } from "@/components/book/icon";
@@ -45,7 +46,7 @@ export function CardsLesson({
   prev: number | null;
   next: number | null;
 }) {
-  const { catalog } = useApp();
+  const { catalog, lessons } = useApp();
   const t = useT();
   const router = useRouter();
   const dir = useDir();
@@ -89,6 +90,13 @@ export function CardsLesson({
       deck.current?.focus({ preventScroll: true });
   }, [stage, i]);
 
+  const pages = lessons.filter((l) => l.drillable > 0);
+  // A typed page with no cards opens the nearest one that has them.
+  const openPage = (n: number) => {
+    if (!pages.length) return;
+    const near = pages.reduce((a, b) => (Math.abs(b.bookPage - n) < Math.abs(a.bookPage - n) ? b : a)).bookPage;
+    if (near !== lesson.bookPage) router.push(t.href(`/cards/${near}`));
+  };
   const start = () => {
     session.restart();
     setStage("deck");
@@ -179,67 +187,58 @@ export function CardsLesson({
           <Link href={t.href("/cards")} className="nb-cards-icon-btn nb-tr-press" aria-label={t("cards.home")}>
             <Icon name="grid-3" size={22} tone="lavender" />
           </Link>
-          <div className="nb-cards-pager">
-            <button
-              type="button"
-              className="nb-cards-icon-btn nb-tr-press"
-              aria-label={t("lesson.prev")}
-              disabled={prev === null}
-              onClick={() => prev !== null && router.push(t.href(`/cards/${prev}`))}
-            >
-              <Icon name="next" size={20} tone="lavender" className="nb-flip nb-dir-flip" />
-            </button>
-            <Dropdown
-              label={t("cards.section")}
-              className="nb-cards-page-menu"
-              trigger={
-                <>
-                  <b>{t("lesson.pageTag", { page: lesson.bookPage })}</b>
-                  <small>
-                    {here.label}
-                    {inDeck && ` · ${t.num(i + 1)}/${t.num(cards.length)}`}
-                  </small>
-                </>
-              }
-              groups={[
-                {
-                  title: t("cards.section"),
-                  items: sections.map((x) => ({
-                    key: x.value,
-                    label: x.label,
-                    hint: x.hint,
-                    icon: <Icon name={x.icon} size={22} />,
-                    current: x.value === section,
-                    onSelect: () => goSection(x.value),
-                  })),
-                },
-                {
-                  title: t("lesson.navCard"),
-                  items: inDeck
-                    ? cards.map((c, k) => ({
-                        key: `card-${k}`,
-                        label: c.it.segments.map((g) => g.text).join(""),
-                        hint: t("cards.cardOnly", { n: t.num(k + 1) }),
-                        current: k === i,
-                        onSelect: () => toCard(k),
-                      }))
-                    : [],
-                },
-              ]}
-            />
-            <button
-              type="button"
-              className="nb-cards-icon-btn nb-tr-press"
-              aria-label={t("lesson.next")}
-              disabled={next === null}
-              onClick={() => next !== null && router.push(t.href(`/cards/${next}`))}
-            >
-              <Icon name="next" size={20} tone="lavender" className="nb-dir-flip" />
-            </button>
-          </div>
+          <NumberNav
+            id="nb-cards-page"
+            label={t("lesson.navPage")}
+            value={lesson.bookPage}
+            total={t("lesson.navOf", { total: pages.at(-1)?.bookPage ?? lesson.bookPage })}
+            onGo={openPage}
+            onPrev={prev !== null ? () => router.push(t.href(`/cards/${prev}`)) : null}
+            onNext={next !== null ? () => router.push(t.href(`/cards/${next}`)) : null}
+            prevLabel={t("lesson.prev")}
+            nextLabel={t("lesson.next")}
+            list={pages.map((l) => ({ value: l.bookPage, hint: l.title }))}
+            listLabel={t("cards.pageList")}
+          />
+          <Dropdown
+            label={t("cards.section")}
+            className="nb-cards-section-menu"
+            trigger={
+              <>
+                <b>{here.label}</b>
+                {inDeck && <small>{t("lesson.cardOf", { n: t.num(i + 1), total: t.num(cards.length) })}</small>}
+              </>
+            }
+            groups={[
+              {
+                title: t("cards.section"),
+                items: sections.map((x) => ({
+                  key: x.value,
+                  label: x.label,
+                  hint: x.hint,
+                  icon: <Icon name={x.icon} size={22} />,
+                  current: x.value === section,
+                  onSelect: () => goSection(x.value),
+                })),
+              },
+              {
+                title: t("lesson.navCard"),
+                items: inDeck
+                  ? cards.map((c, k) => ({
+                      key: `card-${k}`,
+                      label: c.it.segments.map((g) => g.text).join(""),
+                      hint: t("cards.cardOnly", { n: t.num(k + 1) }),
+                      current: k === i,
+                      onSelect: () => toCard(k),
+                    }))
+                  : [],
+              },
+            ]}
+          />
           <div className="nb-cards-tools">
             <span className="nb-cards-score" role="status" aria-live="polite">
-              <span>{t("cards.score")}</span>
+              <Icon name="star" size={18} />
+              <span className="nb-cards-score-label">{t("cards.score")}</span>
               <b>{t.num(session.points)}</b>
             </span>
             <PraiseBar />

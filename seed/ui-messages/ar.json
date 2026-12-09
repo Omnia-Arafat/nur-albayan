@@ -1198,6 +1198,7 @@
     "cards.ruleCount": "شرائح القاعدة: {n}",
     "cards.gamesHint": "العب بكلمات هذه الصفحة",
     "cards.rulesTag": "قاعدة",
-    "cards.cardOnly": "البطاقة {n}"
+    "cards.cardOnly": "البطاقة {n}",
+    "cards.pageList": "كل الصفحات"
   }
 }

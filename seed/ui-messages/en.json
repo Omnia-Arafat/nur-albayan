@@ -1198,6 +1198,7 @@
     "cards.ruleCount": "{n} rule slides",
     "cards.gamesHint": "Play with this page's words",
     "cards.rulesTag": "Rule",
-    "cards.cardOnly": "Card {n}"
+    "cards.cardOnly": "Card {n}",
+    "cards.pageList": "All pages"
   }
 }

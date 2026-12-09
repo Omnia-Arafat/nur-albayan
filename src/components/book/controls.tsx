@@ -249,11 +249,15 @@ export function Dropdown({
       window.removeEventListener("resize", follow);
     };
   }, [open]);
+  // Once the menu has its place (and so its height), focus the current item and scroll it into the middle.
+  const placed = place.top !== undefined || place.bottom !== undefined;
   useEffect(() => {
-    if (!open) return;
+    if (!open || !placed) return;
     const all = [...(panel.current?.querySelectorAll<HTMLElement>("[role=menuitemradio]") ?? [])];
-    (all.find((b) => b.getAttribute("aria-checked") === "true") ?? all[0])?.focus();
-  }, [open]);
+    const at = all.find((b) => b.getAttribute("aria-checked") === "true") ?? all[0];
+    at?.focus({ preventScroll: true });
+    at?.scrollIntoView({ block: "center" });
+  }, [open, placed]);
 
   const keys = (e: React.KeyboardEvent) => {
     if (e.key === "Escape" && open) {

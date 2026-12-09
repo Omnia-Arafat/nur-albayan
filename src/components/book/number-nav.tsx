@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { useT } from "@/components/app/app-data";
+import { Dropdown } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
 
 /** Digits typed in any of the locale scripts (Arabic-Indic, Persian, Latin) as a number: each of those
@@ -17,7 +18,8 @@ const REFOCUS = "nb-numnav-refocus";
 
 /**
  * One box to move through numbered things (the book's pages, a deck's cards): an arrow either side and the
- * number in the middle, which you can type over and confirm with Enter.
+ * number in the middle, which you can type over and confirm with Enter, step with Up and Down, or (given a
+ * list) pick from a menu of every number with its title.
  */
 export function NumberNav({
   id,
@@ -31,6 +33,8 @@ export function NumberNav({
   nextLabel,
   prevKeys,
   nextKeys,
+  list,
+  listLabel,
 }: {
   id: string;
   /** What is counted, before the number: "page", "card". */
@@ -45,6 +49,10 @@ export function NumberNav({
   nextLabel: string;
   prevKeys?: string;
   nextKeys?: string;
+  /** Every number to pick from, with a line under it (the page's title); adds a menu button to the box. */
+  list?: { value: number; hint?: string }[];
+  /** The menu's name for screen readers. */
+  listLabel?: string;
 }) {
   const t = useT();
   const [typed, setTyped] = useState<string | null>(null);
@@ -109,6 +117,24 @@ export function NumberNav({
         />
         <span>{total}</span>
       </label>
+      {list && list.length > 1 && (
+        <Dropdown
+          label={listLabel ?? label}
+          className="nb-numnav-list"
+          trigger={null}
+          groups={[
+            {
+              items: list.map((o) => ({
+                key: String(o.value),
+                label: `${label} ${t.num(o.value)}`,
+                hint: o.hint,
+                current: o.value === value,
+                onSelect: () => o.value !== value && onGo(o.value),
+              })),
+            },
+          ]}
+        />
+      )}
       <button
         type="button"
         className="nb-numnav-arrow nb-tr-press"
