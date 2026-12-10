@@ -145,6 +145,8 @@ At request time the theme is compiled to a `:root{--nb-...}` stylesheet, cached 
 
 ## 5. Book content pipeline
 
+> Settled (2026-12-10): the content is final, pages 8 to 95 come from nur-albayan-dataset and are drawn by its nur-bayan package, and the admin page editor was removed. The plan below is kept for its history.
+
 The PDF is a scan (no text layer), and OCR on fully voweled Arabic is not reliable enough to trust for tashkeel. So:
 
 1. **Import what already exists.** `nur-albayan-pages` has pages 6 to 95 as structured cards (`{w, theme, t}`) with color spans (`c-red`, `c-blue`, `c-black`) and `rules/*.json`. A one-time importer parses each span into `item_segments` (`c-red → target`, `c-blue → contrast`, `c-black → base`, `c-purple → secondary`), `theme → row_band`, `t → card_type`. This covers about 1,900 cards.
@@ -243,8 +245,9 @@ nur-albayan/
   db/schema/*.ts       Drizzle schema
   db/migrations/
   seed/                tokens, scoring profile, games, messages, avatars, badges (JSON)
-  seed/book/          the printed book, page by page (source of all content)
-  scripts/book/       book:build (seed/book -> seed/content)
+  seed/content/       the book, page by page (pages 8-95 from nur-albayan-dataset)
+  seed/images/        picture-word photos
+  scripts/book/       book:import-dataset (a new dataset release), book:sync (content -> an existing database)
   tests/
 ```
 

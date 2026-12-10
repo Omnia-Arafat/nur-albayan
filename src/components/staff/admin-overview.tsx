@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 
 import { useT } from "@/components/app/app-data";
 import { Icon } from "@/components/book/icon";
@@ -49,12 +48,7 @@ export function AdminOverview({ data }: { data: PlatformOverview }) {
         {tiles(people)}
       </section>
       <section className="nb-card nb-anim-rise">
-        <div className="nb-spread">
-          <h2 className="nb-h2">{t("adminHome.book")}</h2>
-          <Link href={t.href("/admin")} className="nb-btn nb-btn-soft nb-w-auto">
-            {t("staff.pages")}
-          </Link>
-        </div>
+        <h2 className="nb-h2">{t("adminHome.book")}</h2>
         <p className="nb-m0">
           {t("adminHome.published", { n: t.num(data.pages.published), total: t.num(data.pages.total) })}
         </p>

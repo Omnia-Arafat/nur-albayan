@@ -11,7 +11,7 @@
 import { cpSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { stripTashkeel } from "../../src/modules/book/item-dsl";
+import { stripTashkeel } from "../../src/modules/book/text";
 
 type Colour = [number, "base" | "mark", string];
 type Card = {

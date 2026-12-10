@@ -13,7 +13,7 @@ import { runSeed } from "@/db/seed/run";
 vi.mock("server-only", () => ({}));
 
 const { recordSession } = await import("@/modules/progress/server");
-const { pageForEdit, savePage } = await import("@/modules/content/editor");
+const { getLesson } = await import("@/modules/content/service");
 const { setSetting, settingsAt } = await import("@/modules/settings/service");
 const { addStudent, classroomOverview } = await import("@/modules/classroom/service");
 const { claimDeviceProgress } = await import("@/modules/progress/claim");
@@ -24,7 +24,7 @@ let db: Db;
 let teacherId: string;
 let classroomId: string;
 let studentId: string;
-let lesson: NonNullable<Awaited<ReturnType<typeof pageForEdit>>>;
+let lesson: NonNullable<Awaited<ReturnType<typeof getLesson>>> & { lessonId: string };
 
 beforeAll(async () => {
   db = drizzle(new PGlite(), { schema: s }) as unknown as Db;
@@ -38,7 +38,8 @@ beforeAll(async () => {
     .values({ ownerTeacherId: teacherId, name: "C", joinCode: "TEST01" })
     .returning();
   ({ id: studentId } = await addStudent(db, { classroomId, teacherId, displayName: "S", username: "s1", pin: "1234" }));
-  lesson = (await pageForEdit(db, 41, "ar"))!;
+  const [row] = await db.select({ id: s.lessons.id }).from(s.lessons).where(eq(s.lessons.bookPage, 41));
+  lesson = { ...(await getLesson(db, 41, "ar"))!, lessonId: row.id };
 }, 120_000);
 
 const drillable = () => lesson.sections.flatMap((x) => x.items.filter((i) => i.isDrillable));
@@ -71,28 +72,6 @@ describe("teacher grading on the server", () => {
     const ov = (await classroomOverview(db, classroomId))!;
     expect(ov.students[0].bankCount).toBe(1);
     expect(ov.hardest[0].itemId).toBe(items[0].id);
-  });
-});
-
-describe("content editor", () => {
-  it("rejects an item that does not parse and changes nothing", async () => {
-    const id = drillable()[1].id;
-    const out = await savePage(db, lesson.lessonId, teacherId, { items: [{ id, source: "[open" }] });
-    expect(out.ok).toBe(false);
-    expect((await pageForEdit(db, 41, "ar"))!.version).toBe(lesson.version);
-  });
-
-  it("rewrites an item's segments in place, bumps the version and keeps a revision", async () => {
-    const item = drillable()[1];
-    const out = await savePage(db, lesson.lessonId, teacherId, { items: [{ id: item.id, source: "[بَ]{تَ}" }] });
-    expect(out).toMatchObject({ ok: true, changed: true, version: lesson.version + 1 });
-    const segs = await db.select().from(s.itemSegments).where(eq(s.itemSegments.itemId, item.id));
-    expect(segs.map((g) => [g.text, g.roleKey])).toEqual([
-      ["بَ", "target"],
-      ["تَ", "contrast"],
-    ]);
-    const revs = await db.select().from(s.contentRevisions).where(eq(s.contentRevisions.entityId, lesson.lessonId));
-    expect(revs).toHaveLength(1);
   });
 });
 

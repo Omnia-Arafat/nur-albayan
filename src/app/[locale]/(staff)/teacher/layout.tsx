@@ -12,7 +12,7 @@ const NAV: NavEntry[] = [
 export default async function TeacherLayout({ children, params }: LayoutProps<"/[locale]/teacher">) {
   const { viewer, roleLabel } = await requireStaff((await params).locale, "classrooms.manage");
   const nav = viewer.permissions.includes("content.edit")
-    ? [...NAV, { group: "staff.groupContent" }, { path: "/admin", label: "staff.pages", icon: "book" }]
+    ? [...NAV, { group: "staff.groupPlatform" }, { path: "/admin/overview", label: "staff.admin", icon: "book" }]
     : NAV;
   return (
     <StaffShell title="staff.teacher" viewer={{ displayName: viewer.displayName, roleLabel }} nav={nav}>

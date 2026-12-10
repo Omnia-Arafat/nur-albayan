@@ -5,7 +5,6 @@ const NAV: NavEntry[] = [
   { group: "staff.groupPlatform" },
   { path: "/admin/overview", label: "staff.overview", icon: "journey" },
   { group: "staff.groupContent" },
-  { path: "/admin", label: "staff.pages", icon: "book" },
   { path: "/admin/texts", label: "staff.texts", icon: "cards" },
   { path: "/admin/rewards", label: "staff.rewards", icon: "trophy" },
   { path: "/admin/design", label: "staff.design", icon: "star" },

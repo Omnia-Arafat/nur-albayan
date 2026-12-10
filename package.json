@@ -14,8 +14,6 @@
     "db:seed": "tsx --conditions react-server scripts/seed.ts",
     "check:hardcoded": "tsx scripts/check-hardcoded.ts",
     "db:seed:content": "tsx --conditions react-server scripts/seed.ts --content",
-    "book:build": "tsx scripts/book/build.ts",
-    "book:dump": "tsx scripts/book/dump-import.ts",
     "book:sync": "tsx --conditions react-server scripts/book/sync.ts",
     "book:import-dataset": "tsx scripts/book/import-dataset.ts",
     "db:local": "tsx --conditions react-server scripts/db-local.ts"

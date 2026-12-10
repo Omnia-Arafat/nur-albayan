@@ -11,7 +11,7 @@ import { loadSeed } from "@/db/seed/files";
 import { runSeed } from "@/db/seed/run";
 
 const seed = loadSeed();
-// Book content is built from seed/book/ by `pnpm book:build`.
+// Book content lives in seed/content/ (pages 8-95 from nur-albayan-dataset, via `pnpm book:import-dataset`).
 const hasContent = existsSync("seed/content/book.json");
 const tokenKeys = new Set(seed.theme.tokens.map((t) => t.key));
 const localeCodes = seed.locales.map((l) => l.code);

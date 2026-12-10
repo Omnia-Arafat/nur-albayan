@@ -14,7 +14,7 @@ import {
   type SessionSummary,
   summarize,
 } from "@/modules/scoring/engine";
-import { scriptOf } from "@/modules/book/item-dsl";
+import { scriptOf } from "@/modules/book/text";
 import type { ScoringRules } from "@/modules/scoring/profile";
 
 const record = z.object({

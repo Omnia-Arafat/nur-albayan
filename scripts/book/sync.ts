@@ -1,5 +1,5 @@
 /**
- * Bring book pages already in the database in line with seed/content (after a proofreading pass on seed/book).
+ * Bring book pages already in the database in line with seed/content (after `pnpm book:import-dataset` brings in a new dataset release).
  * The content seed skips pages that exist, so corrections to the source never reach a live database without this.
  *   pnpm book:sync            show what would change
  *   pnpm book:sync --apply    write it

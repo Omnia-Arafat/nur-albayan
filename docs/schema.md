@@ -50,13 +50,16 @@ The seed is idempotent and never overwrites values an admin has changed. Run it 
 
 ## Book content
 
-The printed book is the only source of content. Each page is transcribed by hand into
-`seed/book/NNN.txt` (the page DSL documented at the top of `scripts/book/dsl.ts`), and the book's
-units and numbered topics live in `seed/book/curriculum.json`.
+Book content is settled and lives in `seed/content/`: one JSON file per page plus `book.json` with the
+stages and topics. Pages 8 to 95 come from nur-albayan-dataset
+(https://github.com/kamalyaser31/nur-albayan-dataset): each item keeps the dataset card in `card`, and
+nur-bayan, the dataset's drawing package in `public/nur-bayan`, draws it. Pages 1 to 7 are not in the
+dataset and are drawn by the site itself. Picture-word photos are in `seed/images/`.
 
-`pnpm book:build` turns those into `seed/content/`: one JSON file per page plus `book.json` with the
-stages and topics. Coloured runs become role-tagged segments, the pill palette of each row becomes a
-row band, and every page is built as `review` so it is checked against the scan before publishing.
+When the dataset publishes a new release, `NUR_DATASET_DIR=<dataset folder> pnpm book:import-dataset`
+refreshes `seed/content` and `public/nur-bayan`, and `pnpm book:sync --apply` brings an existing
+database in line. Card kinds (speed, golden, danger) are drawn at random in each card session, not stored
+per word.
 
 `pnpm db:seed:content` loads it. Each topic is seeded as a unit, each picture as an asset row, and a
-lesson whose slug already exists is skipped, so editors' changes are kept.
+lesson whose slug already exists is skipped.
