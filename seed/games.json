@@ -129,6 +129,36 @@
     }
   },
   {
+    "key": "mancala",
+    "kind": "break",
+    "position": 5,
+    "iconKey": "ellipse",
+    "fillTokenKey": "color.pill.peach.fill",
+    "enabled": true,
+    "defaultConfig": {
+      "modes": [
+        "computer",
+        "teacher"
+      ],
+      "difficulties": [
+        "easy",
+        "smart"
+      ],
+      "sizes": [
+        3,
+        4
+      ]
+    },
+    "i18n": {
+      "ar": {
+        "name": "المنقلة"
+      },
+      "en": {
+        "name": "Mancala"
+      }
+    }
+  },
+  {
     "key": "boxes",
     "kind": "wordwall",
     "position": 10,

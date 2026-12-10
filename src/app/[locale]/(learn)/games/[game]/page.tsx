@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 
 import { ConnectFour, MemoryMatch, TicTacToe } from "@/components/screens/break-games";
 import { DotsAndBoxes } from "@/components/screens/dots-game";
+import { MancalaGame } from "@/components/screens/mancala-game";
 import { WordSearch } from "@/components/screens/wordsearch-game";
 import { Ladder } from "@/components/screens/ladder";
 import { WordWall } from "@/components/screens/word-wall";
@@ -26,6 +27,7 @@ const SCREENS: Record<string, (p: { from: string }) => React.ReactNode> = {
   memory: MemoryMatch,
   dots: DotsAndBoxes,
   wordsearch: WordSearch,
+  mancala: MancalaGame,
   ...Object.fromEntries(WALL_GAMES.map((g) => [g, ({ from }: { from: string }) => <WordWall game={g} from={from} />])),
 };
 
