@@ -32,6 +32,8 @@ import { GameShell, NoWords, shuffled, useGameWords } from "./word-game";
  * rounds played; the memory game keeps the best number of tries.
  */
 type Mode = "computer" | "teacher";
+type Starter = "me" | "them" | "alternate";
+const STARTERS: Starter[] = ["alternate", "me", "them"];
 type BreakConfig = {
   modes?: Mode[];
   difficulties?: Difficulty[];
@@ -88,7 +90,29 @@ function useBreak(key: string, sizesOf: (cfg: BreakConfig) => string[] = () => [
   const [level, setLevel] = useState<Difficulty>(levels[0]);
   const [picked, setSize] = useState(sizes[0] ?? "");
   const size = sizes.includes(picked) ? picked : (sizes[0] ?? "");
-  return { cfg, modes, levels, mode, setMode, level, setLevel, sizes, size, setSize };
+  const [starter, setStarter] = useState<Starter>("alternate");
+  // The board games open on their start screen; the game shows once an opponent is picked.
+  const [started, setStarted] = useState(false);
+  /** Who moves first in round `game` (0, 1, ...): the child, the other side, or each in turn. */
+  const first = (game: number): Player =>
+    starter === "me" ? "x" : starter === "them" ? "o" : game % 2 === 0 ? "x" : "o";
+  return {
+    cfg,
+    modes,
+    levels,
+    mode,
+    setMode,
+    level,
+    setLevel,
+    sizes,
+    size,
+    setSize,
+    starter,
+    setStarter,
+    started,
+    setStarted,
+    first,
+  };
 }
 type Break = ReturnType<typeof useBreak>;
 
@@ -124,6 +148,83 @@ function BreakTools({ b, sizeLabel, vs = true }: { b: Break; sizeLabel?: (v: str
   );
 }
 
+/**
+ * The start screen of a board game: the rule in one line, a big button for each opponent (the most common choice
+ * is one press away), and the settings folded under one button, with what they are now in a line above it.
+ */
+function Setup({ b, goal, sizeLabel }: { b: Break; goal: number; sizeLabel: (v: string) => string }) {
+  const t = useT();
+  const [open, setOpen] = useState(false);
+  const summary = [
+    b.modes.includes("computer") && t("break.summary.level", { v: t(`break.level.${b.level}`) }),
+    b.sizes.length > 1 && t("break.summary.size", { v: sizeLabel(b.size) }),
+    t("break.summary.starter", { v: t(`break.starter.${b.starter}`) }),
+  ].filter(Boolean);
+  return (
+    <section className="nb-card nb-anim-rise nb-break-card nb-break-setup">
+      <p className="nb-m0 nb-center nb-break-text">
+        <b>{t("break.goal", { k: t.num(goal) })}</b>
+      </p>
+      <div className="nb-break-choices">
+        {b.modes.map((m) => (
+          <button
+            key={m}
+            type="button"
+            className={`nb-btn nb-btn-big nb-break-choice ${m === b.modes[0] ? "nb-btn-ok" : "nb-btn-soft"}`}
+            onClick={() => {
+              b.setMode(m);
+              b.setStarted(true);
+            }}
+          >
+            <Icon name="play" /> {t(`break.start.${m}`)}
+          </button>
+        ))}
+      </div>
+      <p className="nb-m0 nb-center nb-muted">{summary.join(t("a11y.sep"))}</p>
+      <button
+        type="button"
+        className="nb-btn nb-btn-quiet nb-self-center"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
+        <Icon name="tools" /> {t("break.settings")}
+      </button>
+      {open && (
+        <div className="nb-row nb-center nb-wrap nb-break-settings">
+          {b.modes.includes("computer") && (
+            <Seg
+              label={t("break.level")}
+              value={b.level}
+              onChange={b.setLevel}
+              options={b.levels.map((l) => ({ value: l, label: t(`break.level.${l}`) }))}
+            />
+          )}
+          {b.sizes.length > 1 && (
+            <Seg
+              label={t("break.size")}
+              value={b.size}
+              onChange={b.setSize}
+              options={b.sizes.map((v) => ({ value: v, label: sizeLabel(v) }))}
+            />
+          )}
+          <Seg
+            label={t("break.starter")}
+            value={b.starter}
+            onChange={b.setStarter}
+            options={STARTERS.map((v) => ({ value: v, label: t(`break.starter.${v}`) }))}
+          />
+        </div>
+      )}
+    </section>
+  );
+}
+
+/** Back to the start screen (the reader lands on its first button). */
+function toSetup(b: Break) {
+  b.setStarted(false);
+  requestAnimationFrame(() => document.querySelector<HTMLElement>(".nb-break-choice")?.focus());
+}
+
 type Result = { winner: Player } | "draw" | null;
 type Tally = { scope: string; game: number; x: number; o: number; draw: number };
 
@@ -150,6 +251,7 @@ function Status({
   mode,
   mark,
   onAgain,
+  onSetup,
   line,
   tally,
   goal,
@@ -159,6 +261,7 @@ function Status({
   mode: Mode;
   mark: (p: Player) => React.ReactNode;
   onAgain: () => void;
+  onSetup: () => void;
   /** The winning line in words (row and column of each cell), read after "you win". */
   line?: string;
   tally: Tally;
@@ -185,14 +288,24 @@ function Status({
   return (
     <div className="nb-break-status">
       <p className="nb-sr-only">{t("break.versus", { a: name("x"), b: name("o") })}</p>
-      <div className="nb-row nb-center" aria-hidden="true">
+      {/* The two sides face each other with the score between them; the side to move is lit. */}
+      <div className="nb-versus" aria-hidden="true">
         {(["x", "o"] as const).map((p) => (
-          <span key={p} className={`nb-break-side${!result && turn === p ? " on" : ""}`} style={pillVars(SIDE[p])}>
-            {mark(p)} {name(p)} <b className="nb-break-score">{t.num(tally[p])}</b>
+          <span
+            key={p}
+            className={`nb-break-side${!result && turn === p ? " on" : ""}`}
+            style={{ ...pillVars(SIDE[p]), order: p === "x" ? 0 : 2 }}
+          >
+            {mark(p)} {name(p)}
           </span>
         ))}
-        {tally.draw > 0 && <span className="nb-muted">{t("break.draws", { n: t.num(tally.draw) })}</span>}
+        <b className="nb-versus-score">
+          <span>{t.num(tally.x)}</span>
+          <span className="nb-muted">:</span>
+          <span>{t.num(tally.o)}</span>
+        </b>
       </div>
+      {tally.draw > 0 && <p className="nb-m0 nb-center nb-muted">{t("break.draws", { n: t.num(tally.draw) })}</p>}
       {goal && <p className="nb-m0 nb-center nb-muted">{t("break.goal", { k: t.num(goal) })}</p>}
       <p className={`nb-m0 nb-center nb-break-text${result ? " nb-anim-pop" : ""}`} role="status">
         {result && result !== "draw" && result.winner === "x" && <Icon name="crown" size={28} />} <b>{text}</b>
@@ -211,11 +324,26 @@ function Status({
         )}
       </p>
       {result && (
-        <button type="button" className="nb-btn nb-btn-ok nb-btn-big nb-self-center" onClick={onAgain}>
-          {t("break.again")}
-        </button>
+        <div className="nb-row nb-center nb-wrap">
+          <button type="button" className="nb-btn nb-btn-ok nb-btn-big" onClick={onAgain}>
+            {t("break.again")}
+          </button>
+          <button type="button" className="nb-btn nb-btn-soft nb-btn-big" onClick={onSetup}>
+            <Icon name="tools" /> {t("break.settings")}
+          </button>
+        </div>
       )}
     </div>
+  );
+}
+
+/** Under the board while a round is on: leave it for the start screen. */
+function StopButton({ onSetup }: { onSetup: () => void }) {
+  const t = useT();
+  return (
+    <button type="button" className="nb-btn nb-btn-soft nb-self-center" onClick={onSetup}>
+      <Icon name="stop" /> {t("break.stop")}
+    </button>
   );
 }
 
@@ -225,14 +353,14 @@ const XoMark = ({ p }: { p: Player }) => <span className={`nb-xo-mark ${p}`} ari
 export function TicTacToe({ from, embedded }: { from: string; embedded?: boolean }) {
   const t = useT();
   const b = useBreak("xo", (cfg) => (cfg.sizes ?? [3, 5]).map(String));
+  const label = (v: string) => t("break.size.square", { n: t.num(Number(v)) });
   return (
-    <Frame
-      embedded={embedded}
-      gameKey="xo"
-      from={from}
-      tools={<BreakTools b={b} sizeLabel={(v) => t("break.size.square", { n: t.num(Number(v)) })} />}
-    >
-      <XoBoard key={b.size} b={b} />
+    <Frame embedded={embedded} gameKey="xo" from={from}>
+      {b.started ? (
+        <XoBoard key={b.size} b={b} />
+      ) : (
+        <Setup b={b} goal={Number(b.size) === 3 ? 3 : 4} sizeLabel={label} />
+      )}
     </Frame>
   );
 }
@@ -246,7 +374,7 @@ function XoBoard({ b }: { b: Break }) {
   const k = size === 3 ? 3 : 4;
   const n = size * size;
   const [board, setBoard] = useState<Cell[]>(() => Array(n).fill(null));
-  const [turn, setTurn] = useState<Player>("x");
+  const [turn, setTurn] = useState<Player>(() => b.first(0));
   const [game, setGame] = useState(0);
   // The cell that takes Tab (the board is one stop; the arrows move inside it).
   const [at, setAt] = useState(0);
@@ -284,12 +412,14 @@ function XoBoard({ b }: { b: Break }) {
   };
   const again = () => {
     setBoard(Array(n).fill(null));
-    setTurn("x");
+    setTurn(b.first(game + 1));
     setGame(game + 1);
     setAt(0);
     // The button that started the new game is gone: the reader goes back to the board.
     requestAnimationFrame(() => cells.current[0]?.focus());
   };
+  // The start button is gone once the game shows: the reader goes to the board.
+  useEffect(() => cells.current[0]?.focus(), []);
   /** Arrow keys move between the cells, as in any grid (left and right follow the reading direction). */
   const move = (e: React.KeyboardEvent, i: number) => {
     const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
@@ -319,6 +449,7 @@ function XoBoard({ b }: { b: Break }) {
         mode={b.mode}
         mark={(p) => <XoMark p={p} />}
         onAgain={again}
+        onSetup={() => toSetup(b)}
         tally={tally}
         goal={k}
         line={line.length ? t("break.winLine", { cells: line.map(where).join(t("a11y.sep")) }) : undefined}
@@ -370,6 +501,7 @@ function XoBoard({ b }: { b: Break }) {
           </div>
         ))}
       </div>
+      {!result && <StopButton onSetup={() => toSetup(b)} />}
     </section>
   );
 }
@@ -384,8 +516,8 @@ export function ConnectFour({ from, embedded }: { from: string; embedded?: boole
     return t("break.size.grid", { c: t.num(c), r: t.num(r) });
   };
   return (
-    <Frame embedded={embedded} gameKey="connect4" from={from} tools={<BreakTools b={b} sizeLabel={label} />}>
-      <C4Board key={b.size} b={b} />
+    <Frame embedded={embedded} gameKey="connect4" from={from}>
+      {b.started ? <C4Board key={b.size} b={b} /> : <Setup b={b} goal={4} sizeLabel={label} />}
     </Frame>
   );
 }
@@ -397,7 +529,7 @@ function C4Board({ b }: { b: Break }) {
   const [rows, colCount] = b.size.split("x").map(Number);
   const fresh = () => emptyGrid(rows || 6, colCount || 7);
   const [grid, setGrid] = useState<Grid>(fresh);
-  const [turn, setTurn] = useState<Player>("x");
+  const [turn, setTurn] = useState<Player>(() => b.first(0));
   const [last, setLast] = useState(-1);
   const [game, setGame] = useState(0);
   const cols = useRef<(HTMLButtonElement | null)[]>([]);
@@ -432,6 +564,8 @@ function C4Board({ b }: { b: Break }) {
     setTurn(who === "x" ? "o" : "x");
     announce(t("break.moved", { name: sideName(who), at: where(i) }));
   };
+  // The start button is gone once the game shows: the reader goes to the middle column.
+  useEffect(() => cols.current[Math.floor((colCount || 7) / 2)]?.focus(), [colCount]);
   const answer = useEffectEvent(() => put(c4Move(grid, "o", b.level), "o"));
 
   useEffect(() => {
@@ -446,7 +580,7 @@ function C4Board({ b }: { b: Break }) {
   };
   const again = () => {
     setGrid(fresh());
-    setTurn("x");
+    setTurn(b.first(game + 1));
     setLast(-1);
     setGame(game + 1);
     requestAnimationFrame(() => cols.current[Math.floor(grid.cols / 2)]?.focus());
@@ -460,6 +594,7 @@ function C4Board({ b }: { b: Break }) {
         mode={b.mode}
         mark={(p) => <Disc p={p} />}
         onAgain={again}
+        onSetup={() => toSetup(b)}
         tally={tally}
         goal={4}
         line={line.length ? t("break.winLine", { cells: line.map(where).join(t("a11y.sep")) }) : undefined}
@@ -504,6 +639,7 @@ function C4Board({ b }: { b: Break }) {
           </button>
         ))}
       </div>
+      {!result && <StopButton onSetup={() => toSetup(b)} />}
     </section>
   );
 }
