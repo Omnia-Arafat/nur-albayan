@@ -6,6 +6,7 @@ import { useMemo } from "react";
 
 import { useSound } from "@/components/app/sound";
 import { useApp, useT } from "@/components/app/app-data";
+import { Companion } from "@/components/app/farida";
 import { useGames } from "@/components/app/games";
 import { ensureProfile } from "@/components/app/profiles";
 import { Icon } from "@/components/book/icon";
@@ -229,6 +230,7 @@ export function GameShell({
       )}
       {hidden ? (
         <section className="nb-card nb-anim-rise nb-empty">
+          <Companion size={96} className="nb-self-center" />
           <p className="nb-muted nb-center nb-m0">{t("games.hiddenByTeacher")}</p>
         </section>
       ) : (
@@ -247,9 +249,7 @@ export function NoWords({ from, loading }: { from: string; loading?: boolean }) 
         <p className="nb-muted nb-center nb-m0">{t("games.loading")}</p>
       ) : (
         <>
-          <span className="nb-empty-mark" aria-hidden="true">
-            <Icon name="book" size={44} tone="lavender" />
-          </span>
+          <Companion size={96} className="nb-self-center" />
           <h2 className="nb-h2 nb-center">{t(from === "bank" ? "games.noBankWords" : "games.noWords")}</h2>
           <p className="nb-muted nb-center nb-m0">
             {t(from === "bank" ? "games.noBankWordsText" : "games.noWordsText")}

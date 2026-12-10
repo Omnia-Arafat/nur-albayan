@@ -6,15 +6,17 @@ import { AccountCard } from "@/components/app/account";
 import { DeviceBackupCard } from "@/components/app/backup";
 import { SaveBook } from "@/components/app/offline";
 import { useApp, useT, xpRates } from "@/components/app/app-data";
+import { useCompanion } from "@/components/app/farida";
 import { Avatar } from "@/components/app/header";
 import { useSetting } from "@/components/app/sound";
 import { addProfile } from "@/components/app/profiles";
 import { Seg, Switch } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
-import { tokenVar } from "@/components/book/word";
+import { pillVars, tokenVar } from "@/components/book/word";
 import { levelOf, type LocalProfile, xpOf } from "@/modules/progress/local";
 import { updateProfile, useDevice, writeDevice } from "@/modules/progress/store";
 import { playCue, sounds } from "@/modules/sound/cues";
+import { CHARACTERS, characterImage, COMPANION_SETTING } from "@/modules/characters";
 
 /** Device settings a learner can switch; read by DeviceSettings. Defaults are on unless listed here. */
 export const SETTINGS = [
@@ -39,6 +41,7 @@ export function Profile() {
   );
   const edit = (fn: (p: LocalProfile) => LocalProfile) => me && updateProfile(me.id, fn);
   const set = (key: string, value: unknown) => edit((p) => ({ ...p, settings: { ...p.settings, [key]: value } }));
+  const friend = useCompanion();
   const soundOn = useSetting<boolean>("sound.enabled", true) !== false;
   const volume = Number(useSetting("sound.volume", 80));
   const themeMode = useSetting<"light" | "dark" | "system">("display.themeMode", "light");
@@ -150,6 +153,27 @@ export function Profile() {
                     style={{ "--c": tokenVar(c) } as React.CSSProperties}
                     onClick={() => edit((p) => ({ ...p, colorTokenKey: c }))}
                   />
+                ))}
+              </div>
+            </div>
+            <div className="nb-field" role="radiogroup" aria-label={t("profile.companion")}>
+              <span className="nb-label">{t("profile.companion")}</span>
+              <span className="nb-muted nb-small">{t("profile.companionIntro")}</span>
+              <div className="nb-friends">
+                {CHARACTERS.map((c) => (
+                  <button
+                    key={c.key}
+                    type="button"
+                    role="radio"
+                    className="nb-friend nb-tr-state"
+                    aria-checked={friend.key === c.key}
+                    style={pillVars(c.palette)}
+                    onClick={() => set(COMPANION_SETTING, c.key)}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element -- a small local SVG */}
+                    <img src={characterImage(c.key)} alt="" width={64} height={64} />
+                    <span>{t(`companion.name.${c.key}`)}</span>
+                  </button>
                 ))}
               </div>
             </div>

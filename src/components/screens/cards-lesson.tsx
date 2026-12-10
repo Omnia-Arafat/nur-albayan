@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { useApp, useT } from "@/components/app/app-data";
+import { Companion } from "@/components/app/farida";
 import { Avatar } from "@/components/app/header";
 import { useDir, useShortcuts } from "@/components/app/keys";
 import { Celebrate } from "@/components/book/celebrate";
@@ -509,6 +510,7 @@ export function CardsLesson({
           style={pillVars("lime")}
         >
           {celebrate && <Celebrate burst={reads.length + 1000} big />}
+          <Companion size={88} />
           <span className="nb-break-stars" role="img" aria-label={t("result.stars", { n: t.num(breakStars) })}>
             {Array.from({ length: 5 }, (_, k) => (
               <Icon key={k} name="star" size={30} tone={k < breakStars ? undefined : "gray"} />

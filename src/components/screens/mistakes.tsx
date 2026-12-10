@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { useApp, useT } from "@/components/app/app-data";
+import { Companion } from "@/components/app/farida";
 import { useDir, useShortcuts } from "@/components/app/keys";
 import { Icon } from "@/components/book/icon";
 import { Dots, Meter } from "@/components/book/parts";
@@ -174,7 +175,8 @@ export function Mistakes() {
             </div>
           )}
           {open.length === 0 && (
-            <section className="nb-card">
+            <section className="nb-card nb-friend-note">
+              <Companion size={56} />
               <p className="nb-muted nb-m0">{t("mistakes.empty")}</p>
             </section>
           )}

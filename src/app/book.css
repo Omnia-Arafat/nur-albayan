@@ -509,7 +509,6 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 /* ---------- games: shared empty state ---------- */
 .nb-self-center{align-self:center}
 .nb-empty{align-items:center;padding-block:36px}
-.nb-empty-mark{width:84px;height:84px;border-radius:24px;background:var(--nb-color-pill-lavender-fill);border:2px solid var(--nb-color-pill-lavender-line);display:flex;align-items:center;justify-content:center}
 /* ---------- word wall: boxes, curtain, tiles, honeycomb ---------- */
 .nb-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
 .nb-wall-cell{position:relative;overflow:hidden;font:inherit;min-height:96px;box-sizing:border-box;padding:10px;border-radius:20px;border:2px solid var(--line);background:var(--fill);color:var(--nb-color-ink);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 5px 0 var(--line)}
@@ -1132,9 +1131,16 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 .nb-game-switches{margin-top:8px}
 /* Farida, the cheering friend: a card at the bottom corner, above everything, that closes on a tap. */
 .nb-farida{position:fixed;inset-inline-start:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:80;display:flex;align-items:flex-end;gap:10px;max-width:min(420px,calc(100vw - 32px));padding:0;background:none;border:0;font:inherit;color:var(--nb-color-ink);cursor:pointer;text-align:start}
-.nb-farida-face{flex:none;width:88px;height:88px;border-radius:50%;background:var(--nb-color-pill-lavender-fill);border:3px solid var(--nb-color-pill-lavender-line);padding:6px;object-fit:contain}
+.nb-farida-face{width:88px;height:88px}
 .nb-farida-bubble{display:flex;flex-direction:column;gap:2px;margin-bottom:18px;padding:10px 14px;border-radius:18px;border-end-start-radius:4px;background:var(--nb-color-surface);border:2px solid var(--nb-color-pill-lavender-line);box-shadow:0 6px 0 var(--nb-color-border);font-weight:800;font-size:16px;line-height:1.5}
 .nb-farida-bubble b{color:var(--nb-color-purple-deep);font-size:14px}
 /* On a phone the grading buttons sit at the bottom, so Farida comes in at the top instead. */
 @media (max-width:640px){.nb-farida{bottom:auto;top:calc(12px + env(safe-area-inset-top));align-items:flex-start}.nb-farida-face{width:64px;height:64px}.nb-farida-bubble{font-size:15px;margin:10px 0 0;border-end-start-radius:18px;border-start-start-radius:4px}}
 @media print{.nb-farida{display:none}}
+/* Reading friends: the picture in a round frame of the friend's colour, and the picker on the profile. */
+.nb-companion{flex:none;border-radius:50%;background:var(--fill);border:3px solid var(--line);object-fit:contain;box-sizing:border-box}
+.nb-friends{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
+.nb-friend{font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:18px;border:2px solid var(--nb-color-border);background:var(--nb-color-surface);color:var(--nb-color-ink);font-weight:800;font-size:15px;cursor:pointer}
+.nb-friend img{width:64px;height:64px;border-radius:50%;background:var(--fill);border:2px solid var(--line)}
+.nb-friend[aria-checked="true"]{background:var(--fill);border-color:var(--line);box-shadow:0 4px 0 var(--line)}
+.nb-friend-note{display:flex;align-items:center;gap:12px}

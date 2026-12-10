@@ -3,6 +3,7 @@
 import Link from "next/link";
 
 import { useApp, useT } from "@/components/app/app-data";
+import { Companion } from "@/components/app/farida";
 import { Icon } from "@/components/book/icon";
 import { pillVars } from "@/components/book/word";
 import { active, openMistakes } from "@/modules/progress/local";
@@ -26,7 +27,12 @@ export function Review() {
       <section className="nb-card nb-anim-rise">
         <h1 className="nb-h1">{t("review.title")}</h1>
         <p className="nb-sub">{t("review.intro")}</p>
-        {!read.length && <p className="nb-muted nb-m0">{t("review.empty")}</p>}
+        {!read.length && (
+          <div className="nb-friend-note">
+            <Companion size={56} />
+            <p className="nb-muted nb-m0">{t("review.empty")}</p>
+          </div>
+        )}
         {allTop && <p className="nb-muted nb-m0">{t("review.allStars")}</p>}
         <ul className="nb-plain nb-review-list">
           {read.map(({ l, r }) => (

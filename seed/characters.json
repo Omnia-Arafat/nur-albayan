@@ -1,0 +1,11 @@
+{
+  "note": "The reading friends a learner picks on their profile. Each picture is public/characters/<key>.svg (original drawings made for this site, in one style). gender picks the friend's lines: companion.<gender>.<moment>.<n> in the UI texts; the name is companion.name.<key>.",
+  "default": "farida",
+  "characters": [
+    { "key": "farida", "gender": "f", "palette": "lavender" },
+    { "key": "maryam", "gender": "f", "palette": "sky" },
+    { "key": "sara", "gender": "f", "palette": "pink" },
+    { "key": "yusuf", "gender": "m", "palette": "lime" },
+    { "key": "omar", "gender": "m", "palette": "peach" }
+  ]
+}
