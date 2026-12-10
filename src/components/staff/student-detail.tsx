@@ -11,6 +11,8 @@ import { Meter, Tag } from "@/components/book/parts";
 import { Pill, pillVars } from "@/components/book/word";
 import type { StudentReport } from "@/modules/classroom/report";
 
+import { NotesRecord } from "./note-box";
+
 /** Accuracy at or above this reads as on track (the same display threshold as the overview). */
 const ON_TRACK = 0.8;
 
@@ -201,6 +203,11 @@ export function StudentDetail({ report }: { report: StudentReport }) {
             ) : (
               <p className="nb-muted nb-m0">{t("report.noLessons")}</p>
             )}
+          </section>
+
+          <section className="nb-card nb-anim-rise nb-overflow-visible">
+            <h2 className="nb-h2">{t("notes.record")}</h2>
+            <NotesRecord classroomId={classroom.id} studentId={student.id} />
           </section>
         </div>
 

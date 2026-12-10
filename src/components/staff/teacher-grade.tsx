@@ -13,6 +13,7 @@ import { paletteOf } from "@/components/screens/page-view";
 import { useLesson } from "@/components/screens/use-lesson";
 
 import { ClassPicker } from "./class-picker";
+import { NoteBox } from "./note-box";
 
 type Read = { itemId: string; result: "correct" | "wrong" };
 
@@ -193,6 +194,15 @@ export function TeacherGrade({
               <button type="button" className="nb-btn nb-btn-soft" onClick={restart} disabled={state === "saving"}>
                 {t("grade.again")}
               </button>
+            </div>
+            <div className="nb-full nb-stack">
+              <h2 className="nb-h2 nb-m0">{t("notes.title")}</h2>
+              <NoteBox
+                key={`${studentId}:${page}`}
+                classroomId={current}
+                studentId={studentId}
+                bookPage={Number(page)}
+              />
             </div>
           </>
         ) : card ? (

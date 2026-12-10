@@ -1144,3 +1144,24 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 .nb-friend img{width:64px;height:64px;border-radius:50%;background:var(--fill);border:2px solid var(--line)}
 .nb-friend[aria-checked="true"]{background:var(--fill);border-color:var(--line);box-shadow:0 4px 0 var(--line)}
 .nb-friend-note{display:flex;align-items:center;gap:12px}
+/* Teacher's notes: five stars, the text and a save button; a record lists them page by page. */
+.nb-note-box{display:flex;flex-direction:column;gap:10px}
+.nb-note-stars{display:flex;gap:2px}
+.nb-note-star{font:inherit;display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;border:0;border-radius:12px;background:transparent;cursor:pointer}
+.nb-note-star:focus-visible{outline:3px solid var(--nb-color-purple-deep)}
+.nb-note-entry{display:flex;flex-direction:column;gap:6px;padding-block:10px;border-top:2px dashed var(--nb-color-border)}
+.nb-note-entry:first-child{border-top:0;padding-top:0}
+.nb-page-note{margin-top:16px}
+/* The pen: a toolbar above the page and a drawing layer over it that only takes touches while writing. */
+.nb-pen{display:flex;flex-direction:column;gap:8px}
+.nb-pen-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.nb-pen-toggle[aria-pressed="true"]{background:var(--nb-color-pill-yellow-fill);border-color:var(--nb-color-pill-yellow-line)}
+.nb-pen-inks{display:flex;gap:6px}
+.nb-pen-ink{width:36px;height:36px;border-radius:50%;border:3px solid var(--nb-color-surface);background:var(--c);box-shadow:0 0 0 2px var(--nb-color-border);cursor:pointer;padding:0}
+.nb-pen-ink[aria-checked="true"]{box-shadow:0 0 0 3px var(--c)}
+.nb-pen-tool{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:2px solid var(--nb-color-border);background:var(--nb-color-surface);cursor:pointer;padding:0}
+.nb-pen-tool[aria-pressed="true"]{background:var(--nb-color-pill-pink-fill);border-color:var(--nb-color-pill-pink-line)}
+.nb-pen-area{position:relative}
+.nb-pen-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.nb-pen-area[data-pen="on"] .nb-pen-canvas{pointer-events:auto;touch-action:none;cursor:crosshair}
+.nb-pen-area[data-pen="on"]{outline:2px dashed var(--nb-color-pill-yellow-line);outline-offset:4px;border-radius:12px}

@@ -11,10 +11,11 @@ import {
   smallint,
   text,
   timestamp,
+  unique,
   uuid,
 } from "drizzle-orm/pg-core";
 
-import { id } from "./_columns";
+import { id, timestamps } from "./_columns";
 import { translationsForKey } from "./_i18n";
 import { items, lessons } from "./content";
 import { scoringProfiles } from "./games";
@@ -114,7 +115,15 @@ export const mistakeBank = pgTable(
   (t) => [primaryKey({ columns: [t.studentId, t.itemId] })],
 ).enableRLS();
 
-export const xpSource = pgEnum("xp_source", ["lesson", "game", "review", "remediation", "badge", "streak", "daily_goal"]);
+export const xpSource = pgEnum("xp_source", [
+  "lesson",
+  "game",
+  "review",
+  "remediation",
+  "badge",
+  "streak",
+  "daily_goal",
+]);
 
 export const xpLedger = pgTable(
   "xp_ledger",
@@ -179,3 +188,25 @@ export const streaks = pgTable("streaks", {
   longest: integer("longest").notNull().default(0),
   lastActiveDay: date("last_active_day"),
 }).enableRLS();
+
+/**
+ * A teacher's note on one student's work on one book page: a rating out of five and free text. One per
+ * student and page, edited in place; together they are the student's own record (teacher only).
+ */
+export const teacherNotes = pgTable(
+  "teacher_notes",
+  {
+    id: id(),
+    studentId: uuid("student_id")
+      .notNull()
+      .references(() => students.id, { onDelete: "cascade" }),
+    lessonId: uuid("lesson_id")
+      .notNull()
+      .references(() => lessons.id, { onDelete: "cascade" }),
+    authorId: uuid("author_id").references(() => profiles.id, { onDelete: "set null" }),
+    rating: smallint("rating"),
+    body: text("body").notNull().default(""),
+    ...timestamps(),
+  },
+  (t) => [unique().on(t.studentId, t.lessonId), index().on(t.studentId)],
+).enableRLS();

@@ -19,6 +19,7 @@ const { addStudent, classroomOverview } = await import("@/modules/classroom/serv
 const { classSettingsFor } = await import("@/modules/settings/class");
 const { allGames, setGameEnabled } = await import("@/modules/games/admin");
 const { getCatalog } = await import("@/modules/catalog/service");
+const { saveNote, studentNotes } = await import("@/modules/classroom/notes");
 const { claimDeviceProgress } = await import("@/modules/progress/claim");
 const { newProfile } = await import("@/modules/progress/local");
 
@@ -143,6 +144,19 @@ describe("class games and class settings", () => {
     expect((await getCatalog(db, "ar")).games.some((g) => g.key === "boxes")).toBe(false);
     await setGameEnabled(db, "boxes", true);
     expect((await getCatalog(db, "ar")).games.some((g) => g.key === "boxes")).toBe(true);
+  });
+});
+
+describe("teacher notes", () => {
+  it("keeps one note per student and page, edits it in place, and removes an empty one", async () => {
+    const page = lesson.bookPage;
+    expect(await saveNote(db, { studentId, bookPage: 9999, authorId: teacherId, rating: 3, body: "x" })).toBe(false);
+    const first = await saveNote(db, { studentId, bookPage: page, authorId: teacherId, rating: 4, body: "Good" });
+    expect(first).toMatchObject({ bookPage: page, rating: 4, body: "Good" });
+    await saveNote(db, { studentId, bookPage: page, authorId: teacherId, rating: 5, body: "Better" });
+    expect(await studentNotes(db, studentId)).toEqual([expect.objectContaining({ rating: 5, body: "Better" })]);
+    expect(await saveNote(db, { studentId, bookPage: page, authorId: teacherId, rating: null, body: "  " })).toBeNull();
+    expect(await studentNotes(db, studentId)).toEqual([]);
   });
 });
 

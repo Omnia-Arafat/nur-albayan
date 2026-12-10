@@ -10,6 +10,8 @@ import { ariaKeys } from "@/modules/keyboard/keys";
 import { Celebrate } from "@/components/book/celebrate";
 import { Seg } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
+import { PageNote } from "@/components/staff/note-box";
+import { PenArea } from "@/components/book/pen";
 import { Dua } from "@/components/book/dua";
 import { NumberNav } from "@/components/book/number-nav";
 import { PageNumber, ShareButton } from "@/components/book/page-number";
@@ -190,63 +192,72 @@ export function LessonPlayer({
           {BreakGame && <BreakGame key={breakGame} from={String(lesson.bookPage)} embedded />}
         </section>
       ) : mode === "page" ? (
-        <section className="nb-card nb-anim-rise" aria-label={t("lesson.pageTag", { page: lesson.bookPage })}>
-          <Dua />
-          <div className="nb-spread">
-            <PageNumber page={lesson.bookPage} />
-            <ShareButton page={lesson.bookPage} />
-          </div>
-          {/* The printed page reads right to left whatever the app's language. */}
-          <div className="nb-book" dir="rtl" lang="ar">
-            {lesson.nurPage ? (
-              // The page as the book prints it, drawn by the dataset viewer's own code (its title is an h2).
-              <>
-                <h1 className="sr-only">{lesson.title}</h1>
-                <NurPageView page={lesson.nurPage}>{printed}</NurPageView>
-              </>
-            ) : (
-              <>
-                <h1 className="nb-h1">{lesson.title}</h1>
-                {printed}
-              </>
-            )}
-          </div>
-          <div className="nb-row nb-row-btns">
-            {cards.length > 0 && (
-              <button type="button" className="nb-btn nb-btn-ok nb-anim-shine nb-cta" onClick={() => setMode("cards")}>
-                {t("lesson.startCards")} <Icon name="next" size={22} className="nb-dir-flip" />
-              </button>
-            )}
-            {cards.length > 0 && (
-              <Link href={t.href(`/games?page=${lesson.bookPage}`)} className="nb-btn nb-btn-soft">
-                <Icon name="cards" size={26} />
-                {t("lesson.wordGames")}
-              </Link>
-            )}
-          </div>
-          <nav className="nb-spread nb-pager" aria-label={t("lesson.pageTag", { page: lesson.bookPage })}>
-            {prev !== null ? (
-              <Link
-                href={t.href(`/lesson/${prev}`)}
-                className="nb-btn nb-btn-quiet"
-                aria-keyshortcuts={ariaKeys("book.prev", dir)}
-              >
-                <Icon name="next" size={20} tone="lavender" className="nb-flip nb-dir-flip" /> {t("lesson.prev")}
-              </Link>
-            ) : (
-              <span />
-            )}
-            {next !== null && (
-              <Link
-                href={t.href(`/lesson/${next}`)}
-                className="nb-btn nb-btn-quiet"
-                aria-keyshortcuts={ariaKeys("book.next", dir)}
-              >
-                {t("lesson.next")} <Icon name="next" size={20} tone="lavender" className="nb-dir-flip" />
-              </Link>
-            )}
-          </nav>
-        </section>
+        <>
+          <section className="nb-card nb-anim-rise" aria-label={t("lesson.pageTag", { page: lesson.bookPage })}>
+            <Dua />
+            <div className="nb-spread">
+              <PageNumber page={lesson.bookPage} />
+              <ShareButton page={lesson.bookPage} />
+            </div>
+            {/* The printed page reads right to left whatever the app's language. */}
+            <PenArea key={lesson.bookPage} page={String(lesson.bookPage)}>
+              <div className="nb-book" dir="rtl" lang="ar">
+                {lesson.nurPage ? (
+                  // The page as the book prints it, drawn by the dataset viewer's own code (its title is an h2).
+                  <>
+                    <h1 className="sr-only">{lesson.title}</h1>
+                    <NurPageView page={lesson.nurPage}>{printed}</NurPageView>
+                  </>
+                ) : (
+                  <>
+                    <h1 className="nb-h1">{lesson.title}</h1>
+                    {printed}
+                  </>
+                )}
+              </div>
+            </PenArea>
+            <div className="nb-row nb-row-btns">
+              {cards.length > 0 && (
+                <button
+                  type="button"
+                  className="nb-btn nb-btn-ok nb-anim-shine nb-cta"
+                  onClick={() => setMode("cards")}
+                >
+                  {t("lesson.startCards")} <Icon name="next" size={22} className="nb-dir-flip" />
+                </button>
+              )}
+              {cards.length > 0 && (
+                <Link href={t.href(`/games?page=${lesson.bookPage}`)} className="nb-btn nb-btn-soft">
+                  <Icon name="cards" size={26} />
+                  {t("lesson.wordGames")}
+                </Link>
+              )}
+            </div>
+            <nav className="nb-spread nb-pager" aria-label={t("lesson.pageTag", { page: lesson.bookPage })}>
+              {prev !== null ? (
+                <Link
+                  href={t.href(`/lesson/${prev}`)}
+                  className="nb-btn nb-btn-quiet"
+                  aria-keyshortcuts={ariaKeys("book.prev", dir)}
+                >
+                  <Icon name="next" size={20} tone="lavender" className="nb-flip nb-dir-flip" /> {t("lesson.prev")}
+                </Link>
+              ) : (
+                <span />
+              )}
+              {next !== null && (
+                <Link
+                  href={t.href(`/lesson/${next}`)}
+                  className="nb-btn nb-btn-quiet"
+                  aria-keyshortcuts={ariaKeys("book.next", dir)}
+                >
+                  {t("lesson.next")} <Icon name="next" size={20} tone="lavender" className="nb-dir-flip" />
+                </Link>
+              )}
+            </nav>
+          </section>
+          <PageNote bookPage={lesson.bookPage} />
+        </>
       ) : (
         card && (
           <section
