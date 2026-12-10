@@ -31,7 +31,7 @@ import { GameShell, NoWords, shuffled, useGameWords } from "./word-game";
  * against the teacher on the same screen, on a board size the player picks, and keep the score of the
  * rounds played; the memory game keeps the best number of tries.
  */
-type Mode = "computer" | "teacher";
+type Mode = "computer" | "teacher" | "solo";
 type Starter = "me" | "them" | "alternate";
 const STARTERS: Starter[] = ["alternate", "me", "them"];
 type BreakConfig = {
@@ -116,43 +116,11 @@ function useBreak(key: string, sizesOf: (cfg: BreakConfig) => string[] = () => [
 }
 type Break = ReturnType<typeof useBreak>;
 
-function BreakTools({ b, sizeLabel, vs = true }: { b: Break; sizeLabel?: (v: string) => string; vs?: boolean }) {
-  const t = useT();
-  return (
-    <>
-      {vs && (
-        <Seg
-          label={t("break.mode")}
-          value={b.mode}
-          onChange={b.setMode}
-          options={b.modes.map((m) => ({ value: m, label: t(`break.vs.${m}`) }))}
-        />
-      )}
-      {vs && b.mode === "computer" && (
-        <Seg
-          label={t("break.level")}
-          value={b.level}
-          onChange={b.setLevel}
-          options={b.levels.map((l) => ({ value: l, label: t(`break.level.${l}`) }))}
-        />
-      )}
-      {sizeLabel && b.sizes.length > 1 && (
-        <Seg
-          label={t("break.size")}
-          value={b.size}
-          onChange={b.setSize}
-          options={b.sizes.map((v) => ({ value: v, label: sizeLabel(v) }))}
-        />
-      )}
-    </>
-  );
-}
-
 /**
  * The start screen of a board game: the rule in one line, a big button for each opponent (the most common choice
  * is one press away), and the settings folded under one button, with what they are now in a line above it.
  */
-function Setup({ b, goal, sizeLabel }: { b: Break; goal: number; sizeLabel: (v: string) => string }) {
+function Setup({ b, rule, sizeLabel }: { b: Break; rule: string; sizeLabel: (v: string) => string }) {
   const t = useT();
   const [open, setOpen] = useState(false);
   const summary = [
@@ -163,7 +131,7 @@ function Setup({ b, goal, sizeLabel }: { b: Break; goal: number; sizeLabel: (v: 
   return (
     <section className="nb-card nb-anim-rise nb-break-card nb-break-setup">
       <p className="nb-m0 nb-center nb-break-text">
-        <b>{t("break.goal", { k: t.num(goal) })}</b>
+        <b>{rule}</b>
       </p>
       <div className="nb-break-choices">
         {b.modes.map((m) => (
@@ -359,7 +327,7 @@ export function TicTacToe({ from, embedded }: { from: string; embedded?: boolean
       {b.started ? (
         <XoBoard key={b.size} b={b} />
       ) : (
-        <Setup b={b} goal={Number(b.size) === 3 ? 3 : 4} sizeLabel={label} />
+        <Setup b={b} rule={t("break.goal", { k: t.num(Number(b.size) === 3 ? 3 : 4) })} sizeLabel={label} />
       )}
     </Frame>
   );
@@ -517,7 +485,11 @@ export function ConnectFour({ from, embedded }: { from: string; embedded?: boole
   };
   return (
     <Frame embedded={embedded} gameKey="connect4" from={from}>
-      {b.started ? <C4Board key={b.size} b={b} /> : <Setup b={b} goal={4} sizeLabel={label} />}
+      {b.started ? (
+        <C4Board key={b.size} b={b} />
+      ) : (
+        <Setup b={b} rule={t("break.goal", { k: t.num(4) })} sizeLabel={label} />
+      )}
     </Frame>
   );
 }
@@ -644,18 +616,52 @@ function C4Board({ b }: { b: Break }) {
   );
 }
 
-/** Pairs of the page's own words, face down; find the two of each. */
+/**
+ * Pairs of the page's own words, face down; find the two of each. Alone (the tries are counted, and the fewest kept),
+ * or against the teacher in turns: a pair found plays again, a miss passes the turn.
+ */
 export function MemoryMatch({ from, embedded }: { from: string; embedded?: boolean }) {
   const t = useT();
-  const sound = useSound();
   const { words, ready } = useGameWords(from);
   // The sizes offered, no larger than the page's words allow (the smallest stays, however few the words).
   const b = useBreak("memory", (cfg) =>
     (cfg.pairsOptions ?? [cfg.pairs ?? 6, 8, 10]).filter((n, i) => i === 0 || n <= words.length).map(String),
   );
-  const [round, setRound] = useState(1);
+  const modes: Mode[] = ["solo", "teacher"];
+  const mb = { ...b, modes };
   // The fewest tries a game of each size took this time.
   const [best, setBest] = useState<Record<string, number>>({});
+  const label = (v: string) => t("break.size.pairs", { n: t.num(Number(v)) });
+  return (
+    <Frame embedded={embedded} gameKey="memory" from={from}>
+      {!ready || !words.length ? (
+        <NoWords from={from} loading={!ready} />
+      ) : mb.started ? (
+        <MemoryBoard key={`${mb.size}:${mb.mode}`} b={mb} words={words} best={best} setBest={setBest} />
+      ) : (
+        <Setup b={mb} rule={t("break.memory.goal")} sizeLabel={label} />
+      )}
+    </Frame>
+  );
+}
+
+type GameWord = ReturnType<typeof useGameWords>["words"][number];
+
+function MemoryBoard({
+  b,
+  words,
+  best,
+  setBest,
+}: {
+  b: Break;
+  words: GameWord[];
+  best: Record<string, number>;
+  setBest: React.Dispatch<React.SetStateAction<Record<string, number>>>;
+}) {
+  const t = useT();
+  const sound = useSound();
+  const duel = b.mode === "teacher";
+  const [round, setRound] = useState(1);
   const chosen = shuffled(words, round).slice(0, Number(b.size) || 6);
   const deck = shuffled(
     chosen.flatMap((w) => [
@@ -665,26 +671,47 @@ export function MemoryMatch({ from, embedded }: { from: string; embedded?: boole
     round + 1,
   );
   const key = `${round}:${deck.map((d) => d.k).join(",")}`;
-  const fresh = () => ({ key, up: [] as string[], found: [] as string[], moves: 0 });
+  const fresh = () => ({
+    key,
+    up: [] as string[],
+    found: [] as string[],
+    /** Who found each pair, by word id (against the teacher). */
+    by: {} as Record<string, Player>,
+    moves: 0,
+    turn: b.first(round - 1) as Player,
+  });
   const [run, setRun] = useState(fresh);
   if (run.key !== key) setRun(fresh());
   const r = run.key === key ? run : fresh();
+  const cards = useRef<(HTMLButtonElement | null)[]>([]);
 
-  // Two cards that don't match turn back over after a moment.
+  // The start button is gone once the game shows: the reader goes to the first card.
+  useEffect(() => cards.current[0]?.focus(), []);
+  // Two cards that don't match turn back over after a moment (and the turn passes, against the teacher).
   useEffect(() => {
     if (r.up.length < 2) return;
-    const id = setTimeout(() => setRun((cur) => ({ ...cur, up: [] })), THINK_MS * 2);
-    return () => clearTimeout(id);
-  }, [r.up]);
-
-  if (!ready || !words.length)
-    return (
-      <Frame embedded={embedded} gameKey="memory" from={from}>
-        <NoWords from={from} loading={!ready} />
-      </Frame>
+    const id = setTimeout(
+      () => setRun((cur) => ({ ...cur, up: [], turn: duel ? (cur.turn === "x" ? "o" : "x") : cur.turn })),
+      THINK_MS * 2,
     );
+    return () => clearTimeout(id);
+  }, [r.up, duel]);
 
-  const wordOf = (w: (typeof chosen)[number]) => spoken(w.segments);
+  const name = (p: Player) => (p === "x" ? t("break.you") : t("break.side.teacher"));
+  const pairsOf = (p: Player) => Object.values(r.by).filter((q) => q === p).length;
+  const won = chosen.length > 0 && r.found.length === chosen.length;
+  /** How a round against the teacher ended, in words. */
+  const duelEnd = (by: Record<string, Player>) => {
+    const x = Object.values(by).filter((q) => q === "x").length;
+    const o = Object.values(by).filter((q) => q === "o").length;
+    return x === o
+      ? { text: t("break.memory.tie", { n: t.num(x) }), cue: "draw" as const }
+      : x > o
+        ? { text: t("break.memory.youMore", { n: t.num(x) }), cue: "win" as const }
+        : { text: t("break.memory.theyMore", { name: name("o"), n: t.num(o) }), cue: "again" as const };
+  };
+
+  const wordOf = (w: GameWord) => spoken(w.segments);
   const flip = (card: (typeof deck)[number]) => {
     if (r.up.length >= 2 || r.up.includes(card.k) || r.found.includes(card.w.id)) return;
     const up = [...r.up, card.k];
@@ -692,101 +719,134 @@ export function MemoryMatch({ from, embedded }: { from: string; embedded?: boole
     // The second card turns back after a moment: a reader hears both words and whether they matched.
     const word = wordOf(card.w);
     const found = r.found.length + (pair ? 1 : 0);
-    if (pair && found === chosen.length)
-      setBest((cur) => ({ ...cur, [b.size]: Math.min(cur[b.size] ?? Infinity, r.moves + 1) }));
-    // A tap for the first card, a chime for a pair, the win for the last; a miss stays quiet.
-    if (up.length < 2 || pair) sound(up.length < 2 ? "tap" : found === chosen.length ? "win" : "correct");
+    const by = pair ? { ...r.by, [card.w.id]: r.turn } : r.by;
+    const last = pair && found === chosen.length;
+    if (last && !duel) setBest((cur) => ({ ...cur, [b.size]: Math.min(cur[b.size] ?? Infinity, r.moves + 1) }));
+    // A tap for the first card, a chime for a pair, the round's own sound for the last; a miss stays quiet.
+    if (up.length < 2 || pair) sound(up.length < 2 ? "tap" : !last ? "correct" : duel ? duelEnd(by).cue : "win");
     announce(
       up.length < 2
         ? word
         : pair
-          ? found === chosen.length
-            ? t("break.flip.won", { word, n: t.num(r.moves + 1) })
+          ? last
+            ? duel
+              ? `${word}. ${duelEnd(by).text}`
+              : t("break.flip.won", { word, n: t.num(r.moves + 1) })
             : t("break.flip.pair", { word, n: t.num(found), total: t.num(chosen.length) })
-          : t("break.flip.miss", { word }),
+          : t("break.flip.miss", { word }) +
+            (duel ? ` ${t("break.turnOf", { name: name(r.turn === "x" ? "o" : "x") })}` : ""),
     );
     setRun({
       ...r,
       up: pair ? [] : up,
       found: pair ? [...r.found, card.w.id] : r.found,
+      by,
       moves: r.moves + (up.length === 2 ? 1 : 0),
     });
   };
-  const won = chosen.length > 0 && r.found.length === chosen.length;
-  const pairsLabel = (v: string) => t("break.size.pairs", { n: t.num(Number(v)) });
+  const again = () => {
+    setRound(round + 2);
+    requestAnimationFrame(() => cards.current[0]?.focus());
+  };
   return (
-    <Frame
-      embedded={embedded}
-      gameKey="memory"
-      from={from}
-      tools={<BreakTools b={b} vs={false} sizeLabel={pairsLabel} />}
-    >
-      <section className="nb-card nb-anim-rise nb-break-card">
-        <div className="nb-spread">
-          <span className="nb-muted">
+    <section className="nb-card nb-anim-rise nb-break-card">
+      {duel ? (
+        <>
+          <p className="nb-sr-only">{t("break.versus", { a: name("x"), b: name("o") })}</p>
+          {/* The two sides face each other with the pairs each has found; the side to play is lit. */}
+          <div className="nb-versus" aria-hidden="true">
+            {(["x", "o"] as const).map((p) => (
+              <span
+                key={p}
+                className={`nb-break-side${!won && r.turn === p ? " on" : ""}`}
+                style={{ ...pillVars(SIDE[p]), order: p === "x" ? 0 : 2 }}
+              >
+                {name(p)}
+              </span>
+            ))}
+            <b className="nb-versus-score">
+              <span>{t.num(pairsOf("x"))}</span>
+              <span className="nb-muted">:</span>
+              <span>{t.num(pairsOf("o"))}</span>
+            </b>
+          </div>
+          {!won && (
+            <p className="nb-m0 nb-center nb-break-text">
+              <b>{r.turn === "x" ? t("break.yourTurn") : t("break.turnOf", { name: name("o") })}</b>
+            </p>
+          )}
+        </>
+      ) : (
+        <div className="nb-versus nb-memory-stats">
+          <span className="nb-break-side">
             {t("break.pairs", { n: t.num(r.found.length), total: t.num(chosen.length) })}
           </span>
-          <span className="nb-muted">{t("break.moves", { n: t.num(r.moves) })}</span>
+          <span className="nb-break-side">{t("break.moves", { n: t.num(r.moves) })}</span>
           {best[b.size] !== undefined && (
-            <span className="nb-muted">{t("break.best", { n: t.num(best[b.size]) })}</span>
+            <span className="nb-break-side">{t("break.best", { n: t.num(best[b.size]) })}</span>
           )}
         </div>
-        <div className="nb-memory" role="group" aria-label={t("break.board")}>
-          {deck.map((card, i) => {
-            const done = r.found.includes(card.w.id);
-            const shown = r.up.includes(card.k) || done;
-            return (
-              <button
-                key={card.k}
-                type="button"
-                className={`nb-memory-card nb-tr-press${shown ? " up" : ""}${done ? " found" : ""}`}
-                aria-label={
-                  done
-                    ? t("break.card.found", { word: wordOf(card.w) })
-                    : shown
-                      ? t("break.card.up", { word: wordOf(card.w) })
-                      : t("break.card.down", { n: t.num(i + 1) })
-                }
-                aria-disabled={done || undefined}
-                onClick={() => flip(card)}
-              >
-                {shown ? (
-                  <span className="nb-anim-flip nb-flex">
-                    <Pill
-                      segments={card.w.segments}
-                      script={card.w.script}
-                      card={card.w.card}
-                      kind={card.w.kind}
-                      palette={r.found.includes(card.w.id) ? "lime" : "yellow"}
-                      size={22}
-                    />
-                  </span>
-                ) : (
-                  <Icon name="star" size={26} tone="lavender" />
-                )}
-              </button>
-            );
-          })}
-        </div>
-        {won && (
-          <div className="nb-break-status">
-            {/* Said by announce() with the last pair; here it is only shown. */}
-            <p className="nb-m0 nb-center nb-break-text nb-anim-pop">
-              <Icon name="crown" size={28} /> <b>{t("break.memoryWin", { n: t.num(r.moves) })}</b>
-            </p>
+      )}
+      <div className="nb-memory" role="group" aria-label={t("break.board")}>
+        {deck.map((card, i) => {
+          const done = r.found.includes(card.w.id);
+          const shown = r.up.includes(card.k) || done;
+          return (
             <button
-              type="button"
-              className="nb-btn nb-btn-ok nb-btn-big nb-self-center"
-              onClick={() => {
-                setRound(round + 2);
-                requestAnimationFrame(() => document.querySelector<HTMLElement>(".nb-memory-card")?.focus());
+              key={card.k}
+              ref={(el) => {
+                cards.current[i] = el;
               }}
+              type="button"
+              className={`nb-memory-card nb-tr-press${shown ? " up" : ""}${done ? " found" : ""}`}
+              style={duel && done ? pillVars(SIDE[r.by[card.w.id]]) : undefined}
+              aria-label={
+                done
+                  ? t("break.card.found", { word: wordOf(card.w) })
+                  : shown
+                    ? t("break.card.up", { word: wordOf(card.w) })
+                    : t("break.card.down", { n: t.num(i + 1) })
+              }
+              aria-disabled={done || undefined}
+              onClick={() => flip(card)}
             >
+              {shown ? (
+                <span className="nb-anim-flip nb-flex">
+                  <Pill
+                    segments={card.w.segments}
+                    script={card.w.script}
+                    card={card.w.card}
+                    kind={card.w.kind}
+                    palette={done ? (duel ? SIDE[r.by[card.w.id]] : "lime") : "yellow"}
+                    size={22}
+                  />
+                </span>
+              ) : (
+                <Icon name="star" size={26} tone="lavender" />
+              )}
+            </button>
+          );
+        })}
+      </div>
+      {won ? (
+        <div className="nb-break-status">
+          {/* Said by announce() with the last pair; here it is only shown. */}
+          <p className="nb-m0 nb-center nb-break-text nb-anim-pop">
+            {(!duel || duelEnd(r.by).cue === "win") && <Icon name="crown" size={28} />}{" "}
+            <b>{duel ? duelEnd(r.by).text : t("break.memoryWin", { n: t.num(r.moves) })}</b>
+          </p>
+          <div className="nb-row nb-center nb-wrap">
+            <button type="button" className="nb-btn nb-btn-ok nb-btn-big" onClick={again}>
               {t("break.again")}
             </button>
+            <button type="button" className="nb-btn nb-btn-soft nb-btn-big" onClick={() => toSetup(b)}>
+              <Icon name="tools" /> {t("break.settings")}
+            </button>
           </div>
-        )}
-      </section>
-    </Frame>
+        </div>
+      ) : (
+        <StopButton onSetup={() => toSetup(b)} />
+      )}
+    </section>
   );
 }

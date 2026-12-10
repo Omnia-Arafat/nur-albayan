@@ -590,6 +590,7 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-memory-card.up{background:var(--nb-color-surface)}
 .nb-memory-card.found{background:var(--nb-color-pill-lime-fill);border-color:var(--nb-color-pill-lime-line);box-shadow:0 4px 0 var(--nb-color-pill-lime-line);cursor:default}
 .nb-memory-card .nb-pill{max-width:100%;white-space:normal}
+.nb-memory-card.found[style]{background:var(--fill);border-color:var(--line);box-shadow:0 4px 0 var(--line)}
 @container nb (max-width: 640px){
 .nb-wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .nb-wall-cell{min-height:84px}
