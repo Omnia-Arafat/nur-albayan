@@ -47,6 +47,27 @@ describe("syllables", () => {
     ).toBe(false);
     // Nor are forms set in a row with dashes (page 39).
     expect(spellable([{ text: "بَ - بِ - بُ", role: "x" }])).toBe(false);
+    // Nor a pair to compare, a worked-out shadda, a strip of a letter's forms, or lone letters.
+    expect(spellable([{ text: "قَمَ ← قَامَ", role: "x" }])).toBe(false);
+    expect(spellable([{ text: "بَدْدَ = بَدَّ", role: "x" }])).toBe(false);
+    expect(
+      spellable([
+        { text: "بَـ", role: "base", cellBreakAfter: true },
+        { text: "ـبَـ", role: "base", cellBreakAfter: true },
+        { text: "ـبَ", role: "base", cellBreakAfter: true },
+        { text: "بَـ", role: "target" },
+        { text: "يت", role: "base" },
+      ]),
+    ).toBe(false);
+    expect(spellable([{ text: "زَ زِ زُ", role: "x" }])).toBe(false);
+    // A word cut into its letters (page 8) is still spelled.
+    expect(
+      spellable([
+        { text: "أَ", role: "x", cellBreakAfter: true },
+        { text: "مَ", role: "x", cellBreakAfter: true },
+        { text: "رَ", role: "x" },
+      ]),
+    ).toBe(true);
     expect(spellable([{ text: "تكتب الهمزة على السطر", role: "x" }])).toBe(false);
     expect(spellable([{ text: "قَالَ رَسُولُ اللَّهِ صَلَّىٰ اللَّهُ عَلَيْهِ وَسَلَّمَ", role: "x" }])).toBe(false);
   });

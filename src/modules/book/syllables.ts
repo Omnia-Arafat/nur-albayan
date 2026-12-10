@@ -5,7 +5,7 @@
  * colour role from the book, so the syllables are drawn as the book colours them.
  */
 
-export type Run = { text: string; role: string };
+export type Run = { text: string; role: string; cellBreakAfter?: boolean };
 
 /** Marks that ride on a letter: harakat, tanween, shadda, sukun, dagger alif and the Qur'anic small marks. */
 const MARK = /[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u08d3-\u08ff]/;
@@ -87,12 +87,17 @@ export function spellable(runs: Run[]) {
   // Two letters set side by side to compare (page 7's "بَـ - ـنَ") are not a word to spell.
   if (runs.some((r) => r.role === "separator")) return false;
   const text = runs.map((r) => r.text).join("");
-  // The same goes for a row of forms written with dashes between them (page 39's "بَ - بِ - بُ").
-  if (/\s-\s/.test(text)) return false;
+  // The same goes for a row of forms written with dashes between them (page 39's "بَ - بِ - بُ"), a word set
+  // beside another to compare (page 24's "قَمَ ← قَامَ") or worked out (page 62's "بَدْدَ = بَدَّ").
+  if (/\s-\s|[←→=]/.test(text)) return false;
+  // A letter's forms in a strip with its picture word (pages 2-5's "بَـ ـبَـ ـبَ بَـيت").
+  if (runs.some((r) => r.cellBreakAfter && /^\u0640|\u0640$/.test(r.text.trim()))) return false;
   const words = text
     .trim()
     .split(/\s+/)
     .filter((w) => LETTER.test(w));
+  // Lone letters with their vowels (page 18's "زَ زِ زُ", page 3's "ـبَـ") are not words either.
+  if (words.every((w) => [...w].filter((c) => c !== "\u0640" && LETTER.test(c)).length === 1)) return false;
   return VOWEL.test(text) && words.length <= 4 && syllables(runs).length > 1;
 }
 
