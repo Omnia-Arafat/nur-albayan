@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 
 import { Announcer } from "@/components/app/announce";
 import { AppDataProvider } from "@/components/app/app-data";
+import { SiteFooter } from "@/components/app/report-issue";
 import { BookFontNotice } from "@/components/app/book-font";
 import { DeviceSettings } from "@/components/app/device-settings";
 import { FaridaHost } from "@/components/app/farida";
@@ -86,6 +87,7 @@ export default async function LocaleLayout(props: LayoutProps<"/[locale]">) {
             <FitText />
             <Announcer />
             {props.children}
+            <SiteFooter />
           </div>
         </AppDataProvider>
       </body>

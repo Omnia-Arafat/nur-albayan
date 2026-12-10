@@ -1425,3 +1425,22 @@ ol.nb-ladder{list-style:none;margin-block:0}
 .nb-mancala-seeds{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:44px}
 .nb-mancala-seeds i{width:7px;height:7px;border-radius:50%;background:var(--nb-color-purple-deep)}
 @media (max-width:640px){.nb-mancala{gap:3px;padding:6px}.nb-mancala-seeds i{width:5px;height:5px}.nb-mancala-pit b,.nb-mancala-store b{font-size:15px}.nb-mancala-store{min-height:120px}}
+.nb-site-foot{display:flex;justify-content:center;padding:24px 16px 32px;border-top:1px solid var(--nb-color-divider);margin-top:32px}
+.nb-report-btn{font-size:15px}
+.nb-report-form{display:flex;flex-direction:column;gap:14px;text-align:start}
+.nb-report-kinds{display:flex;flex-wrap:wrap;gap:8px}
+.nb-report-kinds .nb-label{flex-basis:100%}
+.nb-report-kinds .nb-btn{flex:1 1 140px;min-height:48px}
+.nb-report-kinds .nb-btn[aria-pressed="true"]{background:var(--nb-color-pill-lavender-fill);border-color:var(--nb-color-purple-deep);box-shadow:inset 0 0 0 2px var(--nb-color-purple-deep)}
+.nb-issue-filters{gap:12px}
+.nb-report-shot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nb-report-shot img{max-width:160px;max-height:120px;border-radius:10px;border:2px solid var(--nb-color-border)}
+.nb-report-thanks{font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;gap:8px}
+.nb-report-thanks:focus{outline:none}
+.nb-honey{position:absolute;inset-inline-start:-10000px;width:1px;height:1px;overflow:hidden}
+.nb-issue{display:flex;flex-direction:column;gap:10px}
+.nb-issue-text{white-space:pre-wrap;font-size:17px}
+.nb-issue-facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;margin:0}
+.nb-issue-facts dt{font-weight:800;color:var(--nb-color-ink-muted)}
+.nb-issue-facts dd{margin:0;overflow-wrap:anywhere}
+.nb-issue-shot img{max-width:min(360px,100%);border-radius:12px;border:2px solid var(--nb-color-border)}

@@ -38,7 +38,11 @@ export function Dialog({
       onClose();
     }
     if (e.key !== "Tab" || !box.current) return;
-    const all = [...box.current.querySelectorAll<HTMLElement>("button:not(:disabled), a[href]")];
+    const all = [
+      ...box.current.querySelectorAll<HTMLElement>(
+        "button:not(:disabled), a[href], input:not([tabindex='-1']), textarea, select",
+      ),
+    ];
     const first = all[0];
     const last = all.at(-1);
     if (e.shiftKey && document.activeElement === first) {

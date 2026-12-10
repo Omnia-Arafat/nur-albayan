@@ -158,6 +158,17 @@
           "description": "Save and sync own progress"
         }
       }
+    },
+    {
+      "key": "issues.manage",
+      "i18n": {
+        "ar": {
+          "description": "مراجعة بلاغات المشكلات"
+        },
+        "en": {
+          "description": "Review problem reports"
+        }
+      }
     }
   ],
   "rolePermissions": {
@@ -172,7 +183,8 @@
       "classrooms.manage",
       "students.grade",
       "reports.view",
-      "progress.own"
+      "progress.own",
+      "issues.manage"
     ],
     "teacher": [
       "content.read",

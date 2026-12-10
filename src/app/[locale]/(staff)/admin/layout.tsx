@@ -4,6 +4,7 @@ import { type NavEntry, StaffShell } from "@/components/staff/shell";
 const NAV: NavEntry[] = [
   { group: "staff.groupPlatform" },
   { path: "/admin/overview", label: "staff.overview", icon: "journey" },
+  { path: "/admin/issues", label: "staff.issues", icon: "flag" },
   { group: "staff.groupContent" },
   { path: "/admin/texts", label: "staff.texts", icon: "cards" },
   { path: "/admin/rewards", label: "staff.rewards", icon: "trophy" },
