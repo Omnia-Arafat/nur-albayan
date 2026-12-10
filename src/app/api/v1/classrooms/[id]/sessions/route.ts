@@ -5,6 +5,7 @@ import * as s from "@/db/schema";
 import { body, guard, privateJson, problem } from "@/lib/api";
 import { isMember, ownsClassroom } from "@/modules/classroom/service";
 import { recordSession } from "@/modules/progress/server";
+import { classSetting } from "@/modules/settings/service";
 
 const graded = z.object({
   studentId: z.uuid(),
@@ -34,6 +35,7 @@ export async function POST(req: Request, ctx: RouteContext<"/api/v1/classrooms/[
     gradedBy: "teacher",
     graderProfileId: g.viewer.profileId,
     clientSessionId: b.data.clientSessionId,
+    masteryCount: Number(await classSetting(g.db, id, "lesson.masteryCount")) || undefined,
   });
   return privateJson(out, out.duplicate ? 200 : 201);
 }

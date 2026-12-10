@@ -8,6 +8,7 @@ import * as s from "@/db/schema";
 import shipped from "../../../seed/settings.json";
 import { TIMER_MAX, TIMER_PRESETS } from "../teach/timer";
 import { TEACH_HIDDEN, TEACH_TOOLS } from "../teach/tools";
+import { LOCKABLE, LOCKED_KEY, TEXT_MAX } from "./shared";
 
 export type Scope = (typeof s.settingScope.enumValues)[number];
 export type Definition = typeof s.settingDefinitions.$inferSelect;
@@ -76,6 +77,10 @@ export function validate(def: Definition, value: unknown): { ok: true; value: un
       if (def.max != null && value > def.max) return { ok: false, error: `at most ${def.max}` };
       return { ok: true, value };
     }
+    case "string":
+      return typeof value === "string" && value.trim().length <= TEXT_MAX
+        ? { ok: true, value: value.trim() }
+        : { ok: false, error: `expected a text of at most ${TEXT_MAX} characters` };
     case "enum":
       return typeof value === "string" && (def.options ?? []).includes(value)
         ? { ok: true, value }
@@ -92,12 +97,44 @@ export function validate(def: Definition, value: unknown): { ok: true; value: un
         return Array.isArray(value) && value.every((x) => (TEACH_TOOLS as readonly unknown[]).includes(x))
           ? { ok: true, value: [...new Set(value)] }
           : { ok: false, error: "expected a list of teaching tools" };
+      if (def.key === LOCKED_KEY)
+        return Array.isArray(value) && value.every((x) => (LOCKABLE as readonly unknown[]).includes(x))
+          ? { ok: true, value: [...new Set(value)] }
+          : { ok: false, error: "expected a list of settings a class may lock" };
       if (def.key === "games.hidden")
         return Array.isArray(value) && value.every((x) => typeof x === "string")
           ? { ok: true, value: [...new Set(value)] }
           : { ok: false, error: "expected a list of game keys" };
       return value === undefined ? { ok: false, error: "missing value" } : { ok: true, value };
   }
+}
+
+/** One platform-wide setting: the administrator's value, else the definition's default. */
+export async function platformSetting(db: Db, key: string): Promise<unknown> {
+  const [row] = await db
+    .select({ value: s.settings.value })
+    .from(s.settings)
+    .where(and(eq(s.settings.scope, "platform"), isNull(s.settings.scopeId), eq(s.settings.key, key)));
+  return row ? row.value : (await definitions(db)).find((d) => d.key === key)?.defaultValue;
+}
+
+/**
+ * One setting as a class's students get it: the class's value, else its teacher's, else the platform's, else
+ * the definition's default (what classSettingsFor and the catalog give a device, for one class).
+ */
+export async function classSetting(db: Db, classroomId: string, key: string): Promise<unknown> {
+  const [room] = await db
+    .select({ teacher: s.classrooms.ownerTeacherId })
+    .from(s.classrooms)
+    .where(eq(s.classrooms.id, classroomId));
+  const rows = await db.select().from(s.settings).where(eq(s.settings.key, key));
+  const at = (scope: Scope, id: string | null) => rows.find((r) => r.scope === scope && r.scopeId === id)?.value;
+  return (
+    at("classroom", classroomId) ??
+    (room ? at("teacher", room.teacher) : undefined) ??
+    at("platform", null) ??
+    (await definitions(db)).find((d) => d.key === key)?.defaultValue
+  );
 }
 
 export async function setSetting(db: Db, scope: Scope, scopeId: string | null, key: string, value: unknown) {

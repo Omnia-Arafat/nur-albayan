@@ -5,6 +5,7 @@ import { EffortLog } from "@/components/app/effort";
 import { MyLeaderboards } from "@/components/app/leaderboard";
 import { useApp, useT } from "@/components/app/app-data";
 import { useSkillLevel } from "@/components/app/skill-level";
+import { useHideScores } from "@/components/app/sound";
 import { Icon } from "@/components/book/icon";
 import { Meter, Tag } from "@/components/book/parts";
 import { pillVars } from "@/components/book/word";
@@ -19,6 +20,7 @@ export function Badges() {
   const { levels, current, next, left } = useSkillLevel(me);
   const earned = new Set(me?.badges ?? []);
   const got = catalog.badges.filter((b) => earned.has(b.key)).length;
+  const hideScores = useHideScores();
 
   return (
     <main className="nb-page">
@@ -88,7 +90,7 @@ export function Badges() {
           })}
         </ul>
       </section>
-      <MyLeaderboards />
+      {!hideScores && <MyLeaderboards />}
     </main>
   );
 }

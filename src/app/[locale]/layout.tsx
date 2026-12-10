@@ -8,6 +8,7 @@ import { Announcer } from "@/components/app/announce";
 import { AppDataProvider } from "@/components/app/app-data";
 import { SiteFooter } from "@/components/app/report-issue";
 import { BookFontNotice } from "@/components/app/book-font";
+import { SiteAnnouncement } from "@/components/app/announcement";
 import { DeviceSettings } from "@/components/app/device-settings";
 import { FaridaHost } from "@/components/app/farida";
 import { OfflineSupport } from "@/components/app/offline";
@@ -86,6 +87,7 @@ export default async function LocaleLayout(props: LayoutProps<"/[locale]">) {
             <FaridaHost />
             <FitText />
             <Announcer />
+            <SiteAnnouncement />
             {props.children}
             <SiteFooter />
           </div>

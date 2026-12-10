@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
 import { ensureProfile } from "@/components/app/profiles";
+import { useScoring } from "@/components/app/sound";
 import { Seg } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
 import { Meter } from "@/components/book/parts";
@@ -31,7 +32,7 @@ export function Ladder({ from }: { from: string }) {
   const [run, setRun] = useState(fresh);
   if (run.key !== key) setRun(fresh());
   const { queue, climbed, points, tries } = run.key === key ? run : fresh();
-  const rules = catalog.scoring;
+  const rules = useScoring();
   const atPeak = words.length > 0 && climbed.length === words.length;
   const pal = game?.fillTokenKey.split(".")[2] ?? "peach";
 

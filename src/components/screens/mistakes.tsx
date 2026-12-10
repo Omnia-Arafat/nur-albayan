@@ -6,7 +6,7 @@ import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
 import { Companion } from "@/components/app/farida";
 import { useDir, useShortcuts } from "@/components/app/keys";
-import { useSetting } from "@/components/app/sound";
+import { useScoring, useSetting } from "@/components/app/sound";
 import { Icon } from "@/components/book/icon";
 import { Dots, Meter } from "@/components/book/parts";
 import { Spell } from "@/components/book/spell";
@@ -35,7 +35,7 @@ export function Mistakes() {
   const { catalog, lessons } = useApp();
   const t = useT();
   const me = active(useDevice());
-  const rules = catalog.scoring;
+  const rules = useScoring();
   const need = rules?.mastery.consecutiveCorrect ?? 3;
   // The learner's own choice in their settings, else their class's, else the platform's.
   const chosen = useSetting<Mode>("lesson.remediationDrillMode", "loop");

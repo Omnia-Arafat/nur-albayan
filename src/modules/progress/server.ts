@@ -4,7 +4,7 @@ import { and, desc, eq, inArray, sql } from "drizzle-orm";
 
 import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
-import { applySession, masteryStep, pointsFor, summarize } from "@/modules/scoring/engine";
+import { applySession, masteryStep, pointsFor, summarize, withMastery } from "@/modules/scoring/engine";
 import { type ScoringRules, scoringRules } from "@/modules/scoring/profile";
 
 import { dayKey } from "./local";
@@ -38,11 +38,15 @@ export async function recordSession(
     graderProfileId: string | null;
     clientSessionId: string;
     settings?: Record<string, unknown>;
+    /** Right reads in a row that master a word for this student's class (lesson.masteryCount), if set. */
+    masteryCount?: number;
     at?: Date;
   },
 ) {
   const at = input.at ?? new Date();
-  const { id: scoringProfileId, rules } = await defaultScoring(db);
+  const scoring = await defaultScoring(db);
+  const scoringProfileId = scoring.id;
+  const rules = input.masteryCount ? withMastery(scoring.rules, input.masteryCount) : scoring.rules;
   return db.transaction(async (tx) => {
     const [dupe] = await tx
       .select({ id: s.sessions.id })

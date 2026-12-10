@@ -9,6 +9,7 @@ import { fill, type Locale, type Messages } from "@/modules/i18n/service";
 import { active } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
 import { useClassSettings } from "@/modules/settings/class-store";
+import { LOCKED_KEY } from "@/modules/settings/shared";
 
 export type AppData = {
   locale: Locale;
@@ -47,7 +48,9 @@ export function useNumbering() {
   const { locale, catalog } = useApp();
   const mine = active(useDevice())?.settings ?? {};
   const cls = useClassSettings();
-  const pick = mine["display.numerals"] ?? cls["display.numerals"] ?? catalog.settings["display.numerals"];
+  const locked = Array.isArray(cls[LOCKED_KEY]) && (cls[LOCKED_KEY] as unknown[]).includes("display.numerals");
+  const pick =
+    (locked ? undefined : mine["display.numerals"]) ?? cls["display.numerals"] ?? catalog.settings["display.numerals"];
   return pick === "arab" || pick === "latn" ? pick : locale.numberingSystem;
 }
 

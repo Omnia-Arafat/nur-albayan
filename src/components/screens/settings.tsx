@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { useT } from "@/components/app/app-data";
-import { useSetting } from "@/components/app/sound";
+import { useLockedSettings, useSetting } from "@/components/app/sound";
 import { Seg, Switch } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
 import { active, type LocalProfile } from "@/modules/progress/local";
@@ -27,19 +27,26 @@ export const LEARNER_SETTINGS = [
   "display.themeMode",
   "display.fontScale",
   "display.numerals",
+  "display.spacing",
+  "display.highContrast",
   "display.colourCues",
   "lesson.speedTimer",
   "lesson.speedTimerSeconds",
+  "lesson.sessionLength",
   "games.breaksEnabled",
   "lesson.remediationDrillMode",
+  "gamification.hideScores",
   "sound.enabled",
   "sound.volume",
 ] as const;
+
+type Option = { value: string; label: string };
 
 /** The learner's settings page: display and reading, the lesson and review, and sound, for the active reader. */
 export function LearnerSettings() {
   const t = useT();
   const me = active(useDevice());
+  const locked = useLockedSettings();
   const [confirm, setConfirm] = useState(false);
   const [done, setDone] = useState(false);
   const resetBtn = useRef<HTMLButtonElement>(null);
@@ -69,17 +76,50 @@ export function LearnerSettings() {
 
   const colours = me?.settings.colours !== false;
   const lessMotion = me?.settings.lessMotion === true;
-  const themeMode = useSetting<"light" | "dark" | "system">("display.themeMode", "light");
-  const fontScale = useSetting<"normal" | "large" | "xlarge">("display.fontScale", "normal");
-  const numerals = useSetting<"locale" | "arab" | "latn">("display.numerals", "locale");
+  const themeMode = useSetting<string>("display.themeMode", "light");
+  const fontScale = useSetting<string>("display.fontScale", "normal");
+  const numerals = useSetting<string>("display.numerals", "locale");
+  const spacing = useSetting<string>("display.spacing", "normal");
+  const highContrast = useSetting<boolean>("display.highContrast", false) === true;
   const colourCues = useSetting<boolean>("display.colourCues", false) === true;
   // The speed challenge's countdown; off for a child who needs more time (a screen reader user, say).
   const speedOn = useSetting<boolean>("lesson.speedTimer", true) !== false;
   const speedSeconds = Number(useSetting("lesson.speedTimerSeconds", 10));
+  const sessionLength = String(useSetting("lesson.sessionLength", "all"));
   const breaksOn = useSetting<boolean>("games.breaksEnabled", true) !== false;
-  const review = useSetting<"loop" | "single_pass" | "instant_repeat">("lesson.remediationDrillMode", "loop");
+  const review = useSetting<string>("lesson.remediationDrillMode", "loop");
+  const hideScores = useSetting<boolean>("gamification.hideScores", false) === true;
   const soundOn = useSetting<boolean>("sound.enabled", true) !== false;
   const volume = Number(useSetting("sound.volume", 80));
+
+  /** A setting the teacher locked for the class: its value, said as set by the teacher, with no control. */
+  const lockedRow = (label: string, value: string) => (
+    <p className="nb-setting-locked nb-m0">
+      <span className="nb-label">{label}</span>
+      <span>
+        <Icon name="lock" size={18} tone="gray" /> {value} · {t("settings.lockedByTeacher")}
+      </span>
+    </p>
+  );
+  const choice = (
+    key: string,
+    label: string,
+    value: string,
+    options: Option[],
+    onChange = (v: string) => set(key, v),
+  ) =>
+    locked.includes(key) ? (
+      lockedRow(label, options.find((o) => o.value === value)?.label ?? value)
+    ) : (
+      <Seg showLabel wide label={label} value={value} onChange={onChange} options={options} />
+    );
+  const toggle = (key: string, label: string, checked: boolean, onChange = (v: boolean) => set(key, v)) =>
+    locked.includes(key) ? (
+      lockedRow(label, t(checked ? "settings.on" : "settings.off"))
+    ) : (
+      <Switch label={label} checked={checked} onChange={onChange} />
+    );
+  const opts = (values: string[]) => values.map((v) => ({ value: v, label: t(`option.${v}`) }));
 
   if (!me)
     return (
@@ -95,93 +135,63 @@ export function LearnerSettings() {
     );
 
   const seconds = [...new Set([...SPEED_SECONDS, speedSeconds])].sort((a, b) => a - b);
+  const volumes = [...new Set([...VOLUMES, volume])].sort((a, b) => a - b);
   return (
     <main className="nb-page">
       <section className="nb-card nb-anim-rise">
         <h1 className="nb-h1">{t("settings.title", { name: me.name })}</h1>
         <p className="nb-muted nb-m0">{t("settings.intro")}</p>
+        {locked.length > 0 && <p className="nb-muted nb-m0">{t("settings.someLocked")}</p>}
       </section>
       <div className="nb-settings-grid">
         <section className="nb-card nb-anim-rise" aria-labelledby="nb-set-display">
           <h2 className="nb-h2" id="nb-set-display">
             {t("settings.groupDisplay")}
           </h2>
-          <Seg
-            showLabel
-            wide
-            label={t("profile.theme")}
-            value={themeMode}
-            onChange={(v) => set("display.themeMode", v)}
-            options={[
-              { value: "light", label: t("profile.themeLight") },
-              { value: "dark", label: t("profile.themeDark") },
-              { value: "system", label: t("profile.themeSystem") },
-            ]}
-          />
-          <Seg
-            showLabel
-            wide
-            label={t("setting.display.fontScale")}
-            value={fontScale}
-            onChange={(v) => set("display.fontScale", v)}
-            options={(["normal", "large", "xlarge"] as const).map((v) => ({ value: v, label: t(`option.${v}`) }))}
-          />
-          <Seg
-            showLabel
-            wide
-            label={t("setting.display.numerals")}
-            value={numerals}
-            onChange={(v) => set("display.numerals", v)}
-            options={(["locale", "arab", "latn"] as const).map((v) => ({ value: v, label: t(`option.${v}`) }))}
-          />
-          <Switch label={t("profile.colours")} checked={colours} onChange={(v) => set("colours", v)} />
-          <Switch label={t("profile.colourCues")} checked={colourCues} onChange={(v) => set("display.colourCues", v)} />
-          <Switch label={t("profile.lessMotion")} checked={lessMotion} onChange={(v) => set("lessMotion", v)} />
+          {choice("display.themeMode", t("profile.theme"), themeMode, [
+            { value: "light", label: t("profile.themeLight") },
+            { value: "dark", label: t("profile.themeDark") },
+            { value: "system", label: t("profile.themeSystem") },
+          ])}
+          {choice("display.fontScale", t("setting.display.fontScale"), fontScale, opts(["normal", "large", "xlarge"]))}
+          {choice("display.spacing", t("setting.display.spacing"), spacing, opts(["normal", "wide"]))}
+          {choice("display.numerals", t("setting.display.numerals"), numerals, opts(["locale", "arab", "latn"]))}
+          {toggle("display.highContrast", t("setting.display.highContrast"), highContrast)}
+          {toggle("colours", t("profile.colours"), colours)}
+          {toggle("display.colourCues", t("profile.colourCues"), colourCues)}
+          {toggle("lessMotion", t("profile.lessMotion"), lessMotion)}
         </section>
         <section className="nb-card nb-anim-rise" aria-labelledby="nb-set-lesson">
           <h2 className="nb-h2" id="nb-set-lesson">
             {t("settings.groupLesson")}
           </h2>
-          <Switch label={t("profile.speedTimer")} checked={speedOn} onChange={(v) => set("lesson.speedTimer", v)} />
-          {speedOn && (
-            <Seg
-              showLabel
-              wide
-              label={t("settings.speedSeconds")}
-              value={String(speedSeconds)}
-              onChange={(v) => set("lesson.speedTimerSeconds", Number(v))}
-              options={seconds.map((n) => ({ value: String(n), label: t("settings.secondsN", { n: t.num(n) }) }))}
-            />
+          {choice("lesson.sessionLength", t("setting.lesson.sessionLength"), sessionLength, opts(["all", "10", "20"]))}
+          {toggle("lesson.speedTimer", t("profile.speedTimer"), speedOn)}
+          {speedOn &&
+            choice(
+              "lesson.speedTimerSeconds",
+              t("settings.speedSeconds"),
+              String(speedSeconds),
+              seconds.map((n) => ({ value: String(n), label: t("settings.secondsN", { n: t.num(n) }) })),
+              (v) => set("lesson.speedTimerSeconds", Number(v)),
+            )}
+          {toggle("games.breaksEnabled", t("setting.games.breaksEnabled"), breaksOn)}
+          {choice(
+            "lesson.remediationDrillMode",
+            t("setting.lesson.remediationDrillMode"),
+            review,
+            opts(["loop", "single_pass", "instant_repeat"]),
           )}
-          <Switch
-            label={t("setting.games.breaksEnabled")}
-            checked={breaksOn}
-            onChange={(v) => set("games.breaksEnabled", v)}
-          />
-          <Seg
-            showLabel
-            wide
-            label={t("setting.lesson.remediationDrillMode")}
-            value={review}
-            onChange={(v) => set("lesson.remediationDrillMode", v)}
-            options={(["loop", "single_pass", "instant_repeat"] as const).map((v) => ({
-              value: v,
-              label: t(`option.${v}`),
-            }))}
-          />
+          {toggle("gamification.hideScores", t("setting.gamification.hideScores"), hideScores)}
         </section>
         <section className="nb-card nb-anim-rise" aria-labelledby="nb-set-sound">
           <h2 className="nb-h2" id="nb-set-sound">
             {t("settings.groupSound")}
           </h2>
-          <Switch
-            label={t("profile.sound")}
-            checked={soundOn}
-            onChange={(v) => {
-              set("sound.enabled", v);
-              if (v) playCue(sounds, "tap", volume);
-            }}
-          />
+          {toggle("sound.enabled", t("profile.sound"), soundOn, (v) => {
+            set("sound.enabled", v);
+            if (v) playCue(sounds, "tap", volume);
+          })}
           {soundOn && (
             <Seg
               showLabel
@@ -192,9 +202,7 @@ export function LearnerSettings() {
                 set("sound.volume", Number(v));
                 playCue(sounds, "correct", Number(v));
               }}
-              options={[...new Set([...VOLUMES, volume])]
-                .sort((a, b) => a - b)
-                .map((n) => ({ value: String(n), label: t.pct(n / 100) }))}
+              options={volumes.map((n) => ({ value: String(n), label: t.pct(n / 100) }))}
             />
           )}
         </section>

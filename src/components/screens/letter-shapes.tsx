@@ -7,7 +7,7 @@ import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
 import { ensureProfile } from "@/components/app/profiles";
 import { useGames } from "@/components/app/games";
-import { useSetting, useSound } from "@/components/app/sound";
+import { useScoring, useSetting, useSound } from "@/components/app/sound";
 import { Celebrate } from "@/components/book/celebrate";
 import { Dropdown, Seg } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
@@ -170,7 +170,7 @@ function Quiz({
   const device = useDevice();
   const play = useSound();
   const games = useGames();
-  const rules = catalog.scoring;
+  const rules = useScoring();
   const noPenalty = useSetting<boolean>("lesson.noPenalty", false) === true;
   const speedOn = useSetting<boolean>("lesson.speedTimer", true) !== false;
   const speedSeconds = useSetting<number>("lesson.speedTimerSeconds", 10);

@@ -13,6 +13,7 @@ import { useApp, useT } from "./app-data";
 import { useStickyHeader } from "./sticky-header";
 import { SkipLink } from "@/components/app/skip-link";
 import { useSkillLevel } from "@/components/app/skill-level";
+import { useHideScores } from "@/components/app/sound";
 
 /** Sections in the header's tab strip: route, label key and icon. The profile is the avatar at the end. */
 const TABS = [
@@ -43,6 +44,7 @@ export function Header() {
   const stars = me ? totalStars(me) : 0;
   const days = me ? streakOf(me) : 0;
   const others = locales.filter((l) => l.code !== locale.code);
+  const hideScores = useHideScores();
 
   useEffect(() => {
     strip.current
@@ -76,20 +78,22 @@ export function Header() {
         })}
       </nav>
       <div className="nb-hd-end">
-        <Link
-          href={t.href("/badges")}
-          className="nb-hd-score nb-tr-press"
-          aria-label={`${t.num(stars)} ${t("stats.stars")}, ${t.num(days)} ${t("stats.days")}`}
-        >
-          <span>
-            <Icon name="star" size={18} />
-            <b className={stars > 0 ? undefined : "nb-sr-only"}>{t.num(stars)}</b>
-          </span>
-          <span>
-            <Icon name="candle" size={18} />
-            <b className={days > 0 ? undefined : "nb-sr-only"}>{t.num(days)}</b>
-          </span>
-        </Link>
+        {!hideScores && (
+          <Link
+            href={t.href("/badges")}
+            className="nb-hd-score nb-tr-press"
+            aria-label={`${t.num(stars)} ${t("stats.stars")}, ${t.num(days)} ${t("stats.days")}`}
+          >
+            <span>
+              <Icon name="star" size={18} />
+              <b className={stars > 0 ? undefined : "nb-sr-only"}>{t.num(stars)}</b>
+            </span>
+            <span>
+              <Icon name="candle" size={18} />
+              <b className={days > 0 ? undefined : "nb-sr-only"}>{t.num(days)}</b>
+            </span>
+          </Link>
+        )}
         <Link
           href={t.href("/guide")}
           className="nb-hd-lang nb-hd-help nb-tr-press"

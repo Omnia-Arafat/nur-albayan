@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 
-import { useSound } from "@/components/app/sound";
+import { useScoring, useSound } from "@/components/app/sound";
 import { useApp, useT } from "@/components/app/app-data";
 import { Companion } from "@/components/app/farida";
 import { useGames } from "@/components/app/games";
@@ -115,9 +115,10 @@ export function useGradeWord() {
   const t = useT();
   const device = useDevice();
   const play = useSound();
+  const scoring = useScoring();
   return (word: Word, result: "correct" | "wrong") => {
     play(result === "correct" ? "correct" : "again");
-    const rules = catalog.scoring;
+    const rules = scoring;
     if (!rules) return 0;
     const points = pointsFor(rules, { surface: "wordwall", cardTypeKey: word.cardType, result });
     updateProfile(ensureProfile(device, catalog, t("profile.defaultName")).id, (p) => {

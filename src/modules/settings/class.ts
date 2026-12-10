@@ -7,7 +7,7 @@ import * as s from "@/db/schema";
 import type { Viewer } from "@/modules/auth/viewer";
 
 /** Settings that add up across classes instead of the first class winning. */
-const UNION = new Set(["games.hidden"]);
+const UNION = new Set(["games.hidden", "class.locked"]);
 
 /**
  * What a signed-in person's teachers and classes set, to apply on their device: for a student, the

@@ -86,11 +86,11 @@ The achievements page: the current level and what is left for the next, the effo
 The **profile** opens from the reader badge in the top bar. It is where you pick the active reader or add a new one, change the letter, colour and companion, take the placement test, use an account, save the book for offline use, and make backups.
 
 **Settings** open from their button in the top bar or from the profile. They belong to the active reader on this device, in three parts:
-- **Display and reading:** the day or night look, the text size, the digits, colouring the syllables, a mark under colours, and less motion.
-- **Lesson and review:** the speed challenge countdown and its seconds, game breaks, and how mistakes are reviewed.
+- **Display and reading:** the day or night look, the text size, wider space between words and lines, the digits, higher contrast, colouring the syllables, a mark under colours, and less motion.
+- **Lesson and review:** the card session length (the whole page, or 10 or 20 cards, each session going on from where the last stopped), the speed challenge countdown and its seconds, game breaks, how mistakes are reviewed, and hiding points and rankings for a child who finds competing hard.
 - **Sound:** the cheering sounds and their volume.
 
-**“Back to the original settings”** returns them all to what the teacher or administrator chose.
+**“Back to the original settings”** returns them all to what the teacher or administrator chose. A setting the teacher locked for the reader’s class says “set by your teacher” and cannot be changed here.
 
 ---
 
@@ -274,7 +274,8 @@ The teacher dashboard has what a teacher needs to run classes:
 
 ### Teacher settings
 The **Settings** page in the teacher’s menu:
-- **The chosen class’s settings:** grouped into the lesson (the speed countdown and its seconds, shuffling, no penalty, how mistakes are reviewed, the “Spell” button), display, sound, games (game breaks and the games shown to the class), and points and levels (the leaderboard).
+- **The chosen class’s settings:** grouped into the lesson (the speed countdown and its seconds, session length, shuffling, no penalty, how mistakes are reviewed, the “Spell” button, and how many right reads in a row take a word out of the mistake bank), display, sound, games (game breaks and the games shown to the class), and points and levels (the leaderboard and hiding points).
+- **Locked settings:** the teacher locks any of the reader’s settings, and every learner in the class gets it as set, without changing it for themselves.
 - **Teaching tools and the class timer:** the teacher’s own, following them into every class.
 
 ### Grading session
@@ -313,7 +314,7 @@ A countdown for the whole activity, in the cards and the games, on the teacher�
 For whoever runs the platform:
 - **Platform overview:** learners, teachers and classes, lessons read, reading accuracy and badges earned.
 - **People and roles:** switch accounts on and set their roles.
-- **Platform settings:** the defaults for every teacher and class, the games shown on the site, the teaching tools and the class timer.
+- **Platform settings:** the defaults for every teacher and class, the games shown on the site, the teaching tools and the class timer; with a short announcement at the top of the site, the language for a new visitor (the default, or their device’s), and the “Report a problem” button (on or off, reports per hour, and whether screenshots are accepted).
 - **Badges and levels:** badge names and conditions.
 - **Interface texts:** every word in the app, in every language, edited here (the level names among them).
 - **Book colours:** the app’s colours for day and night, with a preview.

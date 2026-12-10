@@ -118,6 +118,13 @@ export function effectiveScore(policy: ScoringRules["repeatPolicy"], record: Les
   }
 }
 
+/** The rules with another mastery count (right reads in a row), when one between 1 and 10 is given. */
+export function withMastery(rules: ScoringRules, n: number): ScoringRules {
+  return Number.isInteger(n) && n >= 1 && n <= 10 && n !== rules.mastery.consecutiveCorrect
+    ? { ...rules, mastery: { ...rules.mastery, consecutiveCorrect: n } }
+    : rules;
+}
+
 export type MistakeEntry = { missCount: number; correctStreak: number; mastered: boolean };
 
 /** Update a mistake-bank entry after one read of that word. A miss resets the streak. */

@@ -17,8 +17,9 @@ import { useDevice } from "@/modules/progress/store";
  */
 export function SiteFooter() {
   const path = usePathname();
-  // The projector board fills the screen and has no foot.
-  if (/\/board(\/|$)/.test(path)) return null;
+  const { catalog } = useApp();
+  // The projector board fills the screen and has no foot; the administrator may switch reports off.
+  if (/\/board(\/|$)/.test(path) || catalog.settings["issues.enabled"] === false) return null;
   return (
     <footer className="nb-site-foot">
       <ReportButton />

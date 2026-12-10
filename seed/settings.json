@@ -329,5 +329,153 @@
       "teacher"
     ],
     "position": 2
+  },
+  {
+    "key": "display.spacing",
+    "type": "enum",
+    "defaultValue": "normal",
+    "group": "display",
+    "allowedScopes": [
+      "platform",
+      "teacher",
+      "classroom",
+      "student",
+      "device"
+    ],
+    "position": 4,
+    "options": [
+      "normal",
+      "wide"
+    ]
+  },
+  {
+    "key": "display.highContrast",
+    "type": "boolean",
+    "defaultValue": false,
+    "group": "display",
+    "allowedScopes": [
+      "platform",
+      "teacher",
+      "classroom",
+      "student",
+      "device"
+    ],
+    "position": 5
+  },
+  {
+    "key": "lesson.sessionLength",
+    "type": "enum",
+    "defaultValue": "all",
+    "group": "lesson",
+    "allowedScopes": [
+      "platform",
+      "teacher",
+      "classroom",
+      "student",
+      "device"
+    ],
+    "position": 7,
+    "options": [
+      "all",
+      "10",
+      "20"
+    ]
+  },
+  {
+    "key": "lesson.masteryCount",
+    "type": "integer",
+    "defaultValue": 3,
+    "group": "lesson",
+    "allowedScopes": [
+      "platform",
+      "teacher",
+      "classroom"
+    ],
+    "position": 8,
+    "min": 1,
+    "max": 10,
+    "step": 1
+  },
+  {
+    "key": "gamification.hideScores",
+    "type": "boolean",
+    "defaultValue": false,
+    "group": "gamification",
+    "allowedScopes": [
+      "platform",
+      "teacher",
+      "classroom",
+      "student",
+      "device"
+    ],
+    "position": 4
+  },
+  {
+    "key": "class.locked",
+    "type": "json",
+    "defaultValue": [],
+    "group": "lock",
+    "allowedScopes": [
+      "teacher",
+      "classroom"
+    ],
+    "position": 0
+  },
+  {
+    "key": "site.announcement",
+    "type": "string",
+    "defaultValue": "",
+    "group": "site",
+    "allowedScopes": [
+      "platform"
+    ],
+    "position": 0
+  },
+  {
+    "key": "site.localeMode",
+    "type": "enum",
+    "defaultValue": "default",
+    "group": "site",
+    "allowedScopes": [
+      "platform"
+    ],
+    "position": 1,
+    "options": [
+      "default",
+      "device"
+    ]
+  },
+  {
+    "key": "issues.enabled",
+    "type": "boolean",
+    "defaultValue": true,
+    "group": "issues",
+    "allowedScopes": [
+      "platform"
+    ],
+    "position": 0
+  },
+  {
+    "key": "issues.perHour",
+    "type": "integer",
+    "defaultValue": 5,
+    "group": "issues",
+    "allowedScopes": [
+      "platform"
+    ],
+    "position": 1,
+    "min": 1,
+    "max": 50,
+    "step": 1
+  },
+  {
+    "key": "issues.screenshots",
+    "type": "boolean",
+    "defaultValue": true,
+    "group": "issues",
+    "allowedScopes": [
+      "platform"
+    ],
+    "position": 2
   }
 ]

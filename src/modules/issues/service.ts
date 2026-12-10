@@ -16,12 +16,19 @@ export const senderKey = (ip: string, agent: string) =>
 
 export type Created = { ok: true; number: number } | { ok: false; error: "busy" | "image" };
 
-export async function createIssue(db: Db, input: IssueInput, viewer: Viewer | null, sender: string): Promise<Created> {
+export async function createIssue(
+  db: Db,
+  input: IssueInput,
+  viewer: Viewer | null,
+  sender: string,
+  /** Reports one sender may send in an hour (issues.perHour). */
+  perHour = REPORTS_PER_HOUR,
+): Promise<Created> {
   const [{ n }] = await db
     .select({ n: count() })
     .from(s.issueReports)
     .where(and(eq(s.issueReports.senderKey, sender), gt(s.issueReports.createdAt, new Date(Date.now() - 3600_000))));
-  if (n >= REPORTS_PER_HOUR) return { ok: false, error: "busy" };
+  if (n >= perHour) return { ok: false, error: "busy" };
 
   let bytes: Uint8Array | null = null;
   if (input.image) {

@@ -7,6 +7,7 @@ import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
 import { cheerFarida } from "@/components/app/farida";
 import { useSkillLevel } from "@/components/app/skill-level";
+import { useHideScores } from "@/components/app/sound";
 import { Icon } from "@/components/book/icon";
 import { Meter, Ribbon, Ring, Tag } from "@/components/book/parts";
 import { Pill, pillVars } from "@/components/book/word";
@@ -46,12 +47,13 @@ export function Result({
     current.unit?.pages.includes(lesson.bookPage) === true &&
     profile.records[String(lesson.bookPage)]?.completedCount === 1;
   const badge = catalog.badges.find((b) => data.newBadges.includes(b.key));
+  const hideScores = useHideScores();
 
   // The lesson is over: focus goes to the title (read first), then the result is said once, as one line.
   const title = useRef<HTMLHeadingElement>(null);
   const sayResult = useEffectEvent(() => {
     title.current?.focus();
-    const said = t("result.say", {
+    const said = t(hideScores ? "result.sayCalm" : "result.say", {
       stars: t("result.stars", { n: summary.stars }),
       points: t.num(summary.score),
       correct: t.num(summary.correct),
@@ -93,11 +95,13 @@ export function Result({
         <div className="nb-summary-stats">
           <Ring value={summary.accuracy} size={140} label={t("result.accuracy")} text={t.pct(summary.accuracy)} />
           <div className="nb-summary-grid">
-            <div className="nb-stat-box" style={pillVars("yellow")}>
-              <Icon name="star" size={30} />
-              <b>+{t.num(summary.score)}</b>
-              <span>{t("result.points")}</span>
-            </div>
+            {!hideScores && (
+              <div className="nb-stat-box" style={pillVars("yellow")}>
+                <Icon name="star" size={30} />
+                <b>+{t.num(summary.score)}</b>
+                <span>{t("result.points")}</span>
+              </div>
+            )}
             <div className="nb-stat-box" style={pillVars("lime")}>
               <Icon name="check" size={30} tone="lime" />
               <b>

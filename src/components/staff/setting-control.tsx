@@ -1,12 +1,13 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 
 import { useApp, useT } from "@/components/app/app-data";
 import { Select, Stepper, Switch } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
 import { PLAYABLE } from "@/modules/games/screens";
 import { TIMER_MAX, TIMER_PRESETS } from "@/modules/teach/timer";
+import { LOCKABLE, LOCKED_KEY, TEXT_MAX } from "@/modules/settings/shared";
 import { TEACH_HIDDEN, TEACH_TOOLS } from "@/modules/teach/tools";
 
 export type SettingView = {
@@ -21,7 +22,18 @@ export type SettingView = {
 };
 
 /** The order setting groups appear in, on the admin's and the teacher's settings pages alike. */
-export const GROUP_ORDER = ["lesson", "display", "sound", "games", "gamification", "teach", "timer"];
+export const GROUP_ORDER = [
+  "lesson",
+  "display",
+  "sound",
+  "games",
+  "gamification",
+  "lock",
+  "teach",
+  "timer",
+  "site",
+  "issues",
+];
 
 /** Settings split into their groups, in GROUP_ORDER (a group not listed there comes last). */
 export function byGroup<T extends { group: string }>(settings: T[]) {
@@ -52,7 +64,117 @@ export function SettingControl({
   if (setting.key === "games.hidden") return <HiddenGames setting={setting} endpoint={endpoint} nested={nested} />;
   if (setting.key === TIMER_PRESETS) return <TimerPresets setting={setting} endpoint={endpoint} />;
   if (setting.key === TEACH_HIDDEN) return <HiddenTools setting={setting} endpoint={endpoint} locked={lockedTools} />;
+  if (setting.key === LOCKED_KEY) return <LockedSettings setting={setting} endpoint={endpoint} />;
+  if (setting.type === "string") return <TextSetting setting={setting} endpoint={endpoint} />;
   return <ValueControl setting={setting} endpoint={endpoint} />;
+}
+
+/** A short text (the site's announcement): typed, then saved with its own button so nothing goes out half written. */
+function TextSetting({ setting, endpoint }: { setting: SettingView; endpoint: string }) {
+  const t = useT();
+  const id = useId();
+  const [text, setText] = useState(typeof setting.value === "string" ? setting.value : "");
+  const [saved, setSaved] = useState(text);
+  const [status, setStatus] = useState<{ ok: boolean; msg: string } | null>(null);
+  const save = async (value: string) => {
+    setStatus(null);
+    const r = await fetch(endpoint, {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ key: setting.key, value }),
+    }).catch(() => null);
+    if (r?.ok) {
+      setSaved(value);
+      setText(value);
+      setStatus({ ok: true, msg: t(value ? "setting.textSaved" : "setting.textCleared") });
+    } else
+      setStatus({
+        ok: false,
+        msg: t("admin.saveFailed", { error: ((await r?.json().catch(() => ({}))) as { title?: string })?.title ?? "" }),
+      });
+  };
+  return (
+    <div className="nb-setting nb-stack">
+      <label className="nb-field" htmlFor={id}>
+        <span className="nb-label">{t(`setting.${setting.key}`)}</span>
+        <span className="nb-muted nb-small">{t(`setting.${setting.key}Intro`)}</span>
+      </label>
+      <textarea
+        id={id}
+        className="nb-input"
+        rows={3}
+        maxLength={TEXT_MAX}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+      />
+      <div className="nb-row nb-row-btns">
+        <button
+          type="button"
+          className="nb-btn nb-btn-ok nb-w-auto"
+          disabled={text.trim() === saved}
+          onClick={() => save(text.trim())}
+        >
+          {t("setting.textSave")}
+        </button>
+        {saved && (
+          <button type="button" className="nb-btn nb-btn-quiet nb-w-auto" onClick={() => save("")}>
+            {t("setting.textClear")}
+          </button>
+        )}
+      </div>
+      <p className={status && !status.ok ? "nb-error nb-m0" : "nb-muted nb-m0"} role="status">
+        {status?.msg ?? ""}
+      </p>
+    </div>
+  );
+}
+
+/**
+ * The settings a teacher fixes for a class, one switch each (on = locked): a learner in the class then sees it
+ * set by their teacher and cannot change it for themselves.
+ */
+function LockedSettings({ setting, endpoint }: { setting: SettingView; endpoint: string }) {
+  const t = useT();
+  const [locked, setLocked] = useState<string[]>(
+    Array.isArray(setting.value) ? setting.value.filter((x): x is string => typeof x === "string") : [],
+  );
+  const sent = useRef(locked);
+  const [error, setError] = useState<string | null>(null);
+  const flip = async (key: string, on: boolean) => {
+    const apply = (list: string[], lock: boolean) =>
+      lock ? [...new Set([...list, key])] : list.filter((k) => k !== key);
+    sent.current = apply(sent.current, on);
+    setLocked(sent.current);
+    setError(null);
+    const r = await fetch(endpoint, {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ key: setting.key, value: sent.current }),
+    }).catch(() => null);
+    if (!r?.ok) {
+      sent.current = apply(sent.current, !on);
+      setLocked(sent.current);
+      setError(t("admin.saveFailed", { error: key }));
+    }
+  };
+  return (
+    <div className="nb-setting nb-stack">
+      <p className="nb-muted nb-small nb-m0">{t("setting.class.lockedIntro")}</p>
+      {LOCKABLE.map((key) => (
+        <Switch
+          key={key}
+          label={t("setting.lockN", { name: t(`setting.${key}`) })}
+          checked={locked.includes(key)}
+          onChange={(v) => flip(key, v)}
+        />
+      ))}
+      {error && (
+        <p className="nb-error nb-m0" role="alert">
+          {error}
+        </p>
+      )}
+    </div>
+  );
 }
 
 function ValueControl({ setting, endpoint }: { setting: SettingView; endpoint: string }) {

@@ -6,10 +6,10 @@ import { useApp, useT } from "@/components/app/app-data";
 import { cheerFarida } from "@/components/app/farida";
 import { ensureProfile } from "@/components/app/profiles";
 import { useGames } from "@/components/app/games";
-import { useSettings, useSound } from "@/components/app/sound";
+import { useScoring, useSettings, useSound } from "@/components/app/sound";
 import type { Lesson } from "@/modules/content/service";
 import { PLAYABLE } from "@/modules/games/screens";
-import { type CardRead, earnedBadges, finishLesson } from "@/modules/progress/local";
+import { active, type CardRead, earnedBadges, finishLesson } from "@/modules/progress/local";
 import { skillLevelOf, unitsOf } from "@/modules/progress/skill";
 import { updateProfile, useDevice } from "@/modules/progress/store";
 import { summarize } from "@/modules/scoring/engine";
@@ -82,7 +82,7 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
   const play = useSound();
   const setting = useLessonSetting();
   const games = useGames();
-  const rules = catalog.scoring;
+  const rules = useScoring();
   // The teacher or a parent always grades the cards (the user's call, 2026-12-03).
   const grader = "teacher" as const;
   const shuffle = setting<boolean>("lesson.shuffleCards", false) === true;
@@ -90,6 +90,9 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
   const speedSeconds = setting("lesson.speedTimerSeconds", 10);
   // With the speed timer off (a child who needs more time, a screen reader), speed cards are dealt as plain cards.
   const speedOn = setting<boolean>("lesson.speedTimer", true) !== false;
+  // A short session deals this many cards of the page ("all": the whole page). Each finished session moves on
+  // to the next cards, so a page is covered over a few sessions.
+  const perSession = Number(setting<string>("lesson.sessionLength", "all")) || 0;
 
   const [round, setRound] = useState(1);
   const [i, setI] = useState(0);
@@ -98,6 +101,11 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
   const [burst, setBurst] = useState(0);
   const [breakGame, setBreakGame] = useState<string | null>(null);
   const [onBreak, setOnBreak] = useState(false);
+  // Sessions finished on this page, taken while no card has been read yet (the device loads after the first paint),
+  // so finishing this session does not change its cards under the result screen.
+  const doneNow = active(device)?.records[String(lesson.bookPage)]?.completedCount ?? 0;
+  const [doneAtStart, setDoneAtStart] = useState(doneNow);
+  if (reads.length === 0 && !result && doneAtStart !== doneNow) setDoneAtStart(doneNow);
 
   // A random draw of card kinds, made in the browser (the server page has none); each round and each visit draws again.
   const drawn = useSyncExternalStore(noSubscribe, readDraw, noDraw);
@@ -114,14 +122,18 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
         }))
         .filter(({ it }) => it.isDrillable && s.kind !== "rule_definition"),
     );
-    const deck = shuffle ? shuffled(all, round) : all;
+    const part =
+      perSession > 0 && all.length > perSession
+        ? Array.from({ length: perSession }, (_, n) => all[(doneAtStart * perSession + n) % all.length])
+        : all;
+    const deck = shuffle ? shuffled(part, round) : part;
     // Each card's kind is drawn at random for this session; the kind stored with the word is not used.
     if (seed === null) return deck;
     return deck.map((c, n) => {
       const drawn = randomKind(seed, n);
       return { ...c, it: { ...c.it, cardType: drawn === "speed" && !speedOn ? "normal" : drawn } };
     });
-  }, [lesson, catalog.palette, shuffle, round, seed, speedOn]);
+  }, [lesson, catalog.palette, shuffle, round, seed, speedOn, perSession, doneAtStart]);
   const card = cards[i];
 
   // Breaks fall inside the deck (the one at the end is offered on the result screen).

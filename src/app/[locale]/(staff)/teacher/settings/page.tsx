@@ -3,6 +3,7 @@ import { TeacherSettings } from "@/components/staff/teacher-settings";
 import { listClassrooms } from "@/modules/classroom/service";
 import { titled } from "@/modules/i18n/title";
 import { settingsAt } from "@/modules/settings/service";
+import { LOCKED_KEY } from "@/modules/settings/shared";
 import { teachToolsFor, timerFor } from "@/modules/teach/service";
 
 export const generateMetadata = titled("staff.settings");
@@ -21,8 +22,8 @@ export default async function Page({ params, searchParams }: PageProps<"/[locale
     <TeacherSettings
       classes={classes.map((c) => ({ id: c.id, name: c.name, students: Number(c.students) }))}
       current={current ? { id: current.id, name: current.name } : null}
-      // JSON settings have no control here, except the class's games.
-      settings={settings.filter((s) => s.type !== "json" || s.key === "games.hidden")}
+      // JSON settings have no control here, except the class's games and its locked settings.
+      settings={settings.filter((s) => s.type !== "json" || s.key === "games.hidden" || s.key === LOCKED_KEY)}
       tools={tools}
       timer={timer}
     />
