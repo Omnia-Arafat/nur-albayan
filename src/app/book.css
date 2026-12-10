@@ -1407,3 +1407,11 @@ ol.nb-ladder{list-style:none;margin-block:0}
 .nb-praise-bar{align-items:center}
 .nb-praise-label{padding-inline:8px 4px;font-weight:900;font-size:14px;color:var(--nb-color-purple-deep);white-space:nowrap}
 @container nb (max-width: 640px){.nb-cards-nav{grid-template-areas:"home page score me" "menu menu menu menu" "praise praise praise praise"}.nb-cards-tools .nb-praise-bar{justify-self:center}}
+.nb-ws{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;width:min(460px,100%);margin-inline:auto}
+.nb-ws-cell{font:inherit;font-size:clamp(20px,5vw,30px);font-weight:700;aspect-ratio:1;min-width:0;padding:0;border-radius:10px;border:2px solid var(--nb-color-border);background:var(--nb-color-surface);color:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.nb-ws-cell:hover{border-color:var(--nb-color-pill-lavender-line)}
+.nb-ws-cell.on{background:var(--fill);border-color:var(--line)}
+.nb-ws-cell.sel{outline:3px dashed var(--nb-color-gold);outline-offset:-2px;background:var(--nb-color-pill-yellow-fill)}
+.nb-ws-words{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.nb-ws-words li{display:inline-flex;align-items:center;gap:4px}
+.nb-ws-words li.found .nb-pill{text-decoration:line-through;text-decoration-thickness:2px}

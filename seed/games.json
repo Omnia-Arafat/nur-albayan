@@ -104,6 +104,31 @@
     }
   },
   {
+    "key": "wordsearch",
+    "kind": "break",
+    "position": 4,
+    "iconKey": "text",
+    "fillTokenKey": "color.pill.sky.fill",
+    "enabled": true,
+    "defaultConfig": {
+      "modes": [
+        "solo"
+      ],
+      "sizes": [
+        6,
+        8
+      ]
+    },
+    "i18n": {
+      "ar": {
+        "name": "البحث عن الكلمات"
+      },
+      "en": {
+        "name": "Word Search"
+      }
+    }
+  },
+  {
     "key": "boxes",
     "kind": "wordwall",
     "position": 10,
