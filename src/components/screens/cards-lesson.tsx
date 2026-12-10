@@ -24,7 +24,7 @@ import { PageNote } from "@/components/staff/note-box";
 import { Dialog } from "@/components/book/dialog";
 import { useTurnBack } from "@/components/book/turn";
 import { Spell } from "@/components/book/spell";
-import { BigWord, pillVars, spoken } from "@/components/book/word";
+import { BigWord, pillVars, spoken, wordName } from "@/components/book/word";
 import type { RuleSlide } from "@/modules/content/rules";
 import type { Lesson } from "@/modules/content/service";
 import { ariaKeys } from "@/modules/keyboard/keys";
@@ -44,8 +44,8 @@ type Stage = "menu" | "page" | "rules" | "deck";
  * learner, the page and the card. Grading, breaks and the summary are the book view's own (useCardSession).
  */
 /** A card's name in the card list: its text, or the first words of a long passage. */
-const cardName = (segments: { text: string; cellBreakAfter?: boolean }[]) => {
-  const words = spoken(segments).split(/\s+/);
+const cardName = (segments: { text: string; cellBreakAfter?: boolean }[], kind?: string) => {
+  const words = wordName(segments, kind).split(/\s+/);
   return words.length > 5 ? `${words.slice(0, 4).join(" ")} …` : words.join(" ");
 };
 
@@ -387,7 +387,7 @@ export function CardsLesson({
                       k
                         ? [
                             <bdi key={k} dir="rtl" lang="ar">
-                              {card ? cardName(card.it.segments) : ""}
+                              {card ? cardName(card.it.segments, card.kind) : ""}
                             </bdi>,
                             part,
                           ]
@@ -414,7 +414,7 @@ export function CardsLesson({
                 {
                   items: cards.map((c, k) => ({
                     key: `card-${k}`,
-                    label: cardName(c.it.segments),
+                    label: cardName(c.it.segments, c.kind),
                     hint: t("cards.cardOnly", { n: t.num(k + 1) }),
                     current: !drill && k === i,
                     onSelect: () => {

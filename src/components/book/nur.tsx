@@ -21,7 +21,40 @@ type NurBayan = {
 type Nur = { api: NurBayan; style: unknown; css: string };
 
 const BASE = "/nur-bayan/";
+
+/**
+ * The site's design for the package's cards, added after its stylesheet in each shadow root. The dataset leaves
+ * the card's frame to each site. A card split into cells (the letters of a word, pp. 8-20; the syllables, pp. 18 and
+ * 32) shows each cell as a box of its own, as the old site did: the package's divider sat on the kashida that shows
+ * a letter's joining form and hid it. The rule table keeps its stacked cells.
+ */
+const SITE_CSS = `
+:not(.nb-rule_table) > .nb-text > .nb-cell{padding:0 .22em;margin:.06em .1em;border:2px solid var(--line,currentColor);border-radius:.28em;background:var(--fill,transparent)}
+.nb-card:not(.nb-rule_table):has(.nb-cell + .nb-cell){background:transparent;border-color:transparent;box-shadow:none}
+`;
 let loading: Promise<Nur | null> | null = null;
+
+/**
+ * A letter cut out of its word (the cells of pp. 8-20) shows its joining form by a kashida, which the package
+ * draws back from the card's `forms`, one per side. In the book that stroke is long enough to see; one tatweel of
+ * the font is a nub. The package adds one tatweel per form entry, so a cell card gets each entry twice. Display
+ * only: the dataset's text and forms are not changed on disk, and cards that are not cut into cells keep one.
+ */
+const longKashida = new WeakSet<object>();
+function lengthenKashida(card: NurCard): NurCard {
+  const cells = card.cells as unknown[] | undefined;
+  const forms = card.forms as unknown[] | undefined;
+  if (!cells || cells.length < 2 || !forms?.length || longKashida.has(card)) return card;
+  card.forms = [...forms, ...forms];
+  longKashida.add(card);
+  return card;
+}
+/** The package keeps each loaded page and draws page() from it, so lengthening its cards here reaches page(). */
+async function loadPage(nur: Nur, n: number) {
+  const page = await nur.api.load(n);
+  for (const sec of page.sections) sec.cards.forEach(lengthenKashida);
+  return page;
+}
 
 /** Loads nur-bayan.js, its fonts and its stylesheet once for the whole app. */
 export function loadNur(): Promise<Nur | null> {
@@ -78,7 +111,7 @@ export function NurText({
       if (!found || !el || !live) return;
       const root = el.shadowRoot ?? el.attachShadow({ mode: "open" });
       const sheet = document.createElement("style");
-      sheet.textContent = nur.css;
+      sheet.textContent = nur.css + SITE_CSS;
       const box = document.createElement("span");
       box.className = "nb-viewer";
       box.append(nur.api.spokenText(found.card), nur.api.cardText(found.card, nur.style, found.kind));
@@ -96,9 +129,9 @@ export function NurText({
 }
 
 async function cardOf(nur: Nur, card: NurCard | string, kind = "word_rows") {
-  if (typeof card !== "string") return { card, kind };
+  if (typeof card !== "string") return { card: lengthenKashida({ ...card }), kind };
   try {
-    const page = await nur.api.load(parseInt(card.slice(1, 4), 10));
+    const page = await loadPage(nur, parseInt(card.slice(1, 4), 10));
     for (const sec of page.sections) {
       const found = sec.cards.find((c) => c.id === card);
       if (found) return { card: found, kind: sec.kind };
@@ -120,8 +153,12 @@ export function NurPageView({ page, children }: { page: NurPage; children?: Reac
     loadNur().then(async (nur) => {
       const el = slot.current;
       if (!nur || !el || !live) return;
+      await loadPage(nur, page.page);
       const drawing = await nur.api.page(page.page);
       if (!live) return;
+      const site = document.createElement("style");
+      site.textContent = SITE_CSS;
+      drawing.shadowRoot?.append(site);
       el.replaceChildren(drawing);
       setDrawn(page.page);
     });

@@ -17,6 +17,18 @@ export const spoken = (segments: { text: string; cellBreakAfter?: boolean }[]) =
     .join("")
     .trim();
 
+/**
+ * A word cut into its letters or syllables (the word rows of pp. 8-20 and 42) named as one word: "أَمَرَ", not
+ * "أ مَ رَ". Only for word rows: in letter tiles the cells are separate syllables ("زَ زِ زُ") and keep their gaps.
+ */
+export const wordName = (segments: { text: string; cellBreakAfter?: boolean }[], kind?: string) =>
+  kind === "word_rows"
+    ? segments
+        .map((s, i) => (s.cellBreakAfter && i < segments.length - 1 ? s.text.trimEnd() : s.text))
+        .join("")
+        .trim()
+    : spoken(segments);
+
 /** Harakat, tanween, shadda, sukun and the Qur'anic small marks: everything drawn over or under a letter. */
 const MARKS = /([\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E4\u06E7\u06E8\u06EA-\u06ED\u08D3-\u08FF]+)/;
 
