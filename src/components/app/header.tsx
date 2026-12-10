@@ -6,12 +6,13 @@ import { useEffect, useRef } from "react";
 
 import { Icon } from "@/components/book/icon";
 import { tokenVar } from "@/components/book/word";
-import { active, levelOf, streakOf, totalStars, xpOf } from "@/modules/progress/local";
+import { active, streakOf, totalStars } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
 
-import { useApp, useT, xpRates } from "./app-data";
+import { useApp, useT } from "./app-data";
 import { useStickyHeader } from "./sticky-header";
 import { SkipLink } from "@/components/app/skip-link";
+import { useSkillLevel } from "@/components/app/skill-level";
 
 /** Sections in the header's tab strip: route, label key and icon. The profile is the avatar at the end. */
 const TABS = [
@@ -29,7 +30,7 @@ const TABS = [
  * On narrow screens the sections drop to a second row that scrolls sideways.
  */
 export function Header() {
-  const { locale, locales, catalog } = useApp();
+  const { locale, locales } = useApp();
   const t = useT();
   const path = usePathname();
   const rest = path.replace(new RegExp(`^/${locale.code}`), "");
@@ -38,8 +39,7 @@ export function Header() {
   const bar = useStickyHeader<HTMLElement>();
   const device = useDevice();
   const me = active(device);
-  const rules = catalog.scoring;
-  const level = me && rules ? levelOf(catalog.levels, xpOf(me, rules, xpRates(catalog))).current : catalog.levels[0];
+  const level = useSkillLevel(me).current;
   const stars = me ? totalStars(me) : 0;
   const days = me ? streakOf(me) : 0;
   const others = locales.filter((l) => l.code !== locale.code);
@@ -105,10 +105,10 @@ export function Header() {
         <Link
           href={t.href("/profile")}
           className="nb-hd-me nb-tr-press"
-          aria-label={t("profile.aria", { name: me?.name ?? t("profile.chip") })}
-          title={me?.name ?? t("profile.chip")}
+          aria-label={t("profile.ariaLevel", { name: me?.name ?? t("profile.chip"), level: t(level.key) })}
+          title={`${me?.name ?? t("profile.chip")} · ${t(level.key)}`}
         >
-          <Avatar profile={me} level={level?.position ?? 1} />
+          <Avatar profile={me} level={level.position} />
         </Link>
       </div>
     </header>

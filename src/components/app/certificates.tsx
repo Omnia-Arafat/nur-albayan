@@ -7,40 +7,15 @@ import { useApp, useT } from "@/components/app/app-data";
 import { Icon } from "@/components/book/icon";
 import { Meter } from "@/components/book/parts";
 import { pillVars } from "@/components/book/word";
-import type { LessonListItem } from "@/modules/content/service";
 import type { LocalProfile } from "@/modules/progress/local";
+import { type Unit, unitDone, unitsOf } from "@/modules/progress/skill";
 
-export type Stage = {
-  position: number;
-  title: string;
-  /** The stage's pages that have cards to read; a certificate needs every one of them finished. */
-  pages: number[];
-  done: number;
-  stars: number;
-};
+export type Stage = Unit;
 
-/** The book's stages with the learner's progress through each (stages with no cards to read are left out). */
-export function stagesOf(lessons: LessonListItem[], me: LocalProfile | null): Stage[] {
-  const by = new Map<number, Stage>();
-  for (const l of lessons) {
-    if (l.drillable === 0) continue;
-    const st = by.get(l.stagePosition) ?? {
-      position: l.stagePosition,
-      title: l.stageTitle ?? "",
-      pages: [],
-      done: 0,
-      stars: 0,
-    };
-    const r = me?.records[String(l.bookPage)];
-    st.pages.push(l.bookPage);
-    if (r && r.completedCount > 0) st.done++;
-    st.stars += r?.stars ?? 0;
-    by.set(l.stagePosition, st);
-  }
-  return [...by.values()].sort((a, b) => a.position - b.position);
-}
+/** The book's stages with the learner's progress through each (the same count as the skill levels). */
+export const stagesOf = unitsOf;
 
-const earned = (s: Stage) => s.pages.length > 0 && s.done === s.pages.length;
+const earned = unitDone;
 
 /** The certificates on the achievements page: one per stage, open once all its pages are read. */
 export function Certificates({ me }: { me: LocalProfile }) {

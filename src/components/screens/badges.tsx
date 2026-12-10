@@ -3,21 +3,20 @@
 import { Certificates } from "@/components/app/certificates";
 import { EffortLog } from "@/components/app/effort";
 import { MyLeaderboards } from "@/components/app/leaderboard";
-import { useApp, useT, xpRates } from "@/components/app/app-data";
+import { useApp, useT } from "@/components/app/app-data";
+import { useSkillLevel } from "@/components/app/skill-level";
 import { Icon } from "@/components/book/icon";
 import { Meter, Tag } from "@/components/book/parts";
 import { pillVars } from "@/components/book/word";
-import { active, levelOf, xpOf } from "@/modules/progress/local";
+import { active } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
 
 export function Badges() {
   const { catalog } = useApp();
   const t = useT();
   const me = active(useDevice());
-  const xp = me && catalog.scoring ? xpOf(me, catalog.scoring, xpRates(catalog)) : 0;
-  const levels = [...catalog.levels].sort((a, b) => a.xpThreshold - b.xpThreshold);
-  const { current, next } = levelOf(levels, xp);
-  const span = next ? next.xpThreshold - current.xpThreshold : 1;
+  // The level is the furthest unit of the book finished (modules/progress/skill); points stay for the score.
+  const { levels, current, next, left } = useSkillLevel(me);
   const earned = new Set(me?.badges ?? []);
   const got = catalog.badges.filter((b) => earned.has(b.key)).length;
 
@@ -26,30 +25,29 @@ export function Badges() {
       <section className="nb-card nb-anim-rise">
         <div className="nb-spread nb-nowrap">
           <div>
-            <h1 className="nb-h1">{t("badges.level", { name: current.name })}</h1>
-            <p className="nb-sub">
-              {next
-                ? t("badges.toNext", { xp: t.num(xp), left: t.num(next.xpThreshold - xp), name: next.name })
-                : t("badges.top", { xp: t.num(xp) })}
-            </p>
+            <h1 className="nb-h1">{t("badges.level", { name: t(current.key) })}</h1>
+            <p className="nb-sub">{next ? t("level.toNext", { n: left, name: t(next.key) }) : t("level.top")}</p>
           </div>
-          <span className="nb-level nb-level-big">{t.num(current.position)}</span>
+          <span className="nb-level nb-level-big" aria-hidden="true">
+            {t.num(current.position)}
+          </span>
         </div>
         <Meter
-          value={next ? (xp - current.xpThreshold) / span : 1}
+          value={next?.unit ? next.unit.done / next.unit.pages.length : 1}
           palette="lime"
-          label={next ? t("badges.meterNext", { name: next.name }) : t("badges.meterTop")}
+          label={next?.unit ? t("level.meter", { unit: next.unit.title }) : t("level.top")}
         />
+        <p className="nb-muted nb-m0">{t("level.how")}</p>
         <ol className="nb-levels">
           {levels.map((l) => {
-            const state = l.key === current.key ? "here" : l.xpThreshold <= xp ? "done" : "next";
+            const state = l.key === current.key ? "here" : l.position < current.position ? "done" : "next";
             return (
               <li key={l.key} className={`nb-lv ${state}`} aria-current={state === "here" ? "step" : undefined}>
-                <span className="nb-lv-no">
+                <span className="nb-lv-no" aria-hidden="true">
                   {state === "done" ? <Icon name="check" size={20} tone="lime" /> : t.num(l.position)}
                 </span>
-                <b>{l.name}</b>
-                <span className="nb-muted">{t("badges.xp", { n: t.num(l.xpThreshold) })}</span>
+                <b>{t(l.key)}</b>
+                <span className="nb-muted">{l.unit ? t("level.by", { unit: l.unit.title }) : t("level.start")}</span>
                 {state === "done" && <span className="nb-sr-only">{t("badges.levelDone")}</span>}
               </li>
             );

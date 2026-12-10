@@ -6,7 +6,7 @@ import { useState } from "react";
 import { AccountCard } from "@/components/app/account";
 import { DeviceBackupCard } from "@/components/app/backup";
 import { SaveBook } from "@/components/app/offline";
-import { useApp, useT, xpRates } from "@/components/app/app-data";
+import { useApp, useT } from "@/components/app/app-data";
 import { useCompanion } from "@/components/app/farida";
 import { Avatar } from "@/components/app/header";
 import { useSetting } from "@/components/app/sound";
@@ -14,7 +14,8 @@ import { addProfile } from "@/components/app/profiles";
 import { Seg, Switch } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
 import { pillVars, tokenVar } from "@/components/book/word";
-import { levelOf, type LocalProfile, xpOf } from "@/modules/progress/local";
+import type { LocalProfile } from "@/modules/progress/local";
+import { skillLevelOf, unitsOf } from "@/modules/progress/skill";
 import { updateProfile, useDevice, writeDevice } from "@/modules/progress/store";
 import { playCue, sounds } from "@/modules/sound/cues";
 import { CHARACTERS, characterImage, COMPANION_SETTING } from "@/modules/characters";
@@ -29,13 +30,12 @@ export const SETTINGS = [
 const VOLUMES = [25, 50, 75, 100];
 
 export function Profile() {
-  const { catalog } = useApp();
+  const { catalog, lessons } = useApp();
   const t = useT();
   const device = useDevice();
   const me = device.profiles.find((p) => p.id === device.activeId) ?? device.profiles[0] ?? null;
   const [confirm, setConfirm] = useState(false);
-  const levelNo = (p: LocalProfile) =>
-    catalog.scoring ? levelOf(catalog.levels, xpOf(p, catalog.scoring, xpRates(catalog))).current.position : 1;
+  const levelNo = (p: LocalProfile) => skillLevelOf(unitsOf(lessons, p)).current.position;
   const letters = catalog.avatars.filter((a) => a.kind === "letter" && a.value);
   const pictures = catalog.avatars.filter(
     (a) => a.kind === "icon" && a.value && (!a.unlockBadgeKey || me?.badges.includes(a.unlockBadgeKey)),

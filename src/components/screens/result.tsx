@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 
-import { useApp, useT, xpRates } from "@/components/app/app-data";
+import { useApp, useT } from "@/components/app/app-data";
 import { cheerFarida } from "@/components/app/farida";
+import { useSkillLevel } from "@/components/app/skill-level";
 import { Icon } from "@/components/book/icon";
-import { Ribbon, Ring, Tag } from "@/components/book/parts";
+import { Meter, Ribbon, Ring, Tag } from "@/components/book/parts";
 import { Pill, pillVars } from "@/components/book/word";
 import type { Lesson } from "@/modules/content/service";
-import { type CardRead, levelOf, type LocalProfile, scriptOfMistake, streakOf, xpOf } from "@/modules/progress/local";
+import { type CardRead, type LocalProfile, scriptOfMistake, streakOf } from "@/modules/progress/local";
 import type { SessionSummary } from "@/modules/scoring/engine";
 
 export type ResultData = {
@@ -37,8 +38,11 @@ export function Result({
   const t = useT();
   const { summary, missed, profile } = data;
   const max = Math.max(...(catalog.scoring?.stars ?? []).map((s) => s.stars), 3);
-  const xp = catalog.scoring ? xpOf(profile, catalog.scoring, xpRates(catalog)) : 0;
-  const { current, next: nextLevel } = levelOf(catalog.levels, xp);
+  // The skill level (the furthest unit finished). This page reached it if it was the unit's last page read.
+  const { current, next: nextLevel, left } = useSkillLevel(profile);
+  const reached =
+    current.unit?.pages.includes(lesson.bookPage) === true &&
+    profile.records[String(lesson.bookPage)]?.completedCount === 1;
   const badge = catalog.badges.find((b) => data.newBadges.includes(b.key));
 
   return (
@@ -93,27 +97,25 @@ export function Result({
             <div className="nb-stat-box" style={pillVars("lavender")}>
               <Icon name="level" size={30} tone="lavender" />
               <b>{t.num(current.position)}</b>
-              <span>{current.name}</span>
+              <span>{t(current.key)}</span>
             </div>
           </div>
         </div>
-        {nextLevel && (
+        {reached && (
+          <p className="nb-band nb-center nb-anim-pop nb-m0" style={pillVars("yellow")}>
+            <Icon name="level" size={28} tone="yellow" /> <b>{t("level.reached", { name: t(current.key) })}</b>
+          </p>
+        )}
+        {nextLevel?.unit && (
           <div className="nb-meter-row">
-            <span className="nb-level">{t.num(current.position)}</span>
-            <div
-              className="nb-meter"
-              style={
-                {
-                  ...pillVars("lime"),
-                  "--v": `${Math.round(((xp - current.xpThreshold) / (nextLevel.xpThreshold - current.xpThreshold)) * 100)}%`,
-                } as React.CSSProperties
-              }
-            >
-              <span />
-            </div>
-            <span className="nb-muted">
-              {t("result.toLevel", { xp, next: nextLevel.xpThreshold, name: nextLevel.name })}
+            <span className="nb-level" aria-hidden="true">
+              {t.num(current.position)}
             </span>
+            <Meter
+              value={nextLevel.unit.done / nextLevel.unit.pages.length}
+              label={t("level.meter", { unit: nextLevel.unit.title })}
+            />
+            <span className="nb-muted">{t("level.toNext", { n: left, name: t(nextLevel.key) })}</span>
           </div>
         )}
       </section>
@@ -130,7 +132,14 @@ export function Result({
         {missed.length ? (
           <div className="nb-grid" style={{ "--min": "150px" } as React.CSSProperties}>
             {missed.map((m) => (
-              <Pill key={m.itemId} segments={m.segments} script={scriptOfMistake(m)} card={m.card} palette="pink" size={28} />
+              <Pill
+                key={m.itemId}
+                segments={m.segments}
+                script={scriptOfMistake(m)}
+                card={m.card}
+                palette="pink"
+                size={28}
+              />
             ))}
           </div>
         ) : (

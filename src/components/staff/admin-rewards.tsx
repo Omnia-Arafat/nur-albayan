@@ -37,7 +37,7 @@ function useSave() {
   return { send, shown };
 }
 
-/** Badges a learner can earn and the levels their points climb, all editable data. */
+/** Badges a learner can earn, all editable data. Levels follow the book's units (modules/progress/skill). */
 export function AdminRewards({
   data,
   locales,
@@ -55,11 +55,6 @@ export function AdminRewards({
       <section className="nb-card nb-anim-rise">
         <h2 className="nb-h2">{t("rewards.levels")}</h2>
         <p className="nb-muted nb-m0">{t("rewards.levelsIntro")}</p>
-        <ul className="nb-plain nb-rewards">
-          {data.levels.map((l, i) => (
-            <LevelRow key={l.key} level={l} first={i === 0} locales={locales} />
-          ))}
-        </ul>
       </section>
       <section className="nb-card nb-anim-rise">
         <h2 className="nb-h2">{t("rewards.badges")}</h2>
@@ -116,60 +111,6 @@ function Names({
         </div>
       ))}
     </div>
-  );
-}
-
-function LevelRow({ level, first, locales }: { level: LevelAdmin; first: boolean; locales: LocaleView[] }) {
-  const t = useT();
-  const { send, shown } = useSave();
-  const start = Object.fromEntries(locales.map((l) => [l.code, { name: level.i18n[l.code] ?? "" }]));
-  const [names, setNames] = useState(start);
-  const [points, setPoints] = useState(String(level.xpThreshold));
-  const dirty =
-    points !== String(level.xpThreshold) || locales.some((l) => names[l.code].name !== (level.i18n[l.code] ?? ""));
-  const save = async () => {
-    const n = Number(points);
-    if (
-      n !== level.xpThreshold &&
-      !(await send(`/api/v1/admin/levels/${level.key}`, { xpThreshold: n }, "rewards.order"))
-    )
-      return;
-    for (const l of locales)
-      if (names[l.code].name.trim() && names[l.code].name !== (level.i18n[l.code] ?? ""))
-        if (!(await send(`/api/v1/admin/levels/${level.key}`, { locale: l.code, name: names[l.code].name.trim() })))
-          return;
-  };
-  return (
-    <li className="nb-reward-row">
-      <span className="nb-reward-mark" aria-hidden="true">
-        <Icon name={level.iconKey} size={28} tone="yellow" />
-        <b>{t.num(level.position)}</b>
-      </span>
-      <div className="nb-stack nb-grow">
-        <Names locales={locales} values={names} onChange={(c, v) => setNames({ ...names, [c]: { name: v.name } })} />
-        <label className="nb-field nb-reward-points">
-          <span className="nb-label">{t("rewards.points")}</span>
-          <input
-            className="nb-input"
-            dir="ltr"
-            inputMode="numeric"
-            disabled={first}
-            value={points}
-            onChange={(e) => setPoints(e.target.value.replace(/\D/g, "").slice(0, 8))}
-          />
-        </label>
-        {(dirty || shown) && (
-          <div className="nb-row nb-center-y">
-            {dirty && (
-              <button type="button" className="nb-btn nb-btn-ok nb-w-auto" onClick={save}>
-                {t("admin.save")}
-              </button>
-            )}
-            {shown}
-          </div>
-        )}
-      </div>
-    </li>
   );
 }
 

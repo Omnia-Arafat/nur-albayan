@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
-import { useApp, useT, xpRates } from "@/components/app/app-data";
+import { useApp, useT } from "@/components/app/app-data";
 import { cheerFarida } from "@/components/app/farida";
 import { ensureProfile } from "@/components/app/profiles";
 import { useGames } from "@/components/app/games";
@@ -10,7 +10,8 @@ import { useSettings, useSound } from "@/components/app/sound";
 import { useSpeak } from "@/components/app/speak";
 import type { Lesson } from "@/modules/content/service";
 import { PLAYABLE } from "@/modules/games/screens";
-import { type CardRead, earnedBadges, finishLesson, levelOf, xpOf } from "@/modules/progress/local";
+import { type CardRead, earnedBadges, finishLesson } from "@/modules/progress/local";
+import { skillLevelOf, unitsOf } from "@/modules/progress/skill";
 import { updateProfile, useDevice } from "@/modules/progress/store";
 import { summarize } from "@/modules/scoring/engine";
 
@@ -70,7 +71,7 @@ export const useLessonSetting = useSettings;
  * `breaksOn` lets a screen switch the in-deck breaks off for this session.
  */
 export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { running: boolean; breaksOn?: boolean }) {
-  const { catalog, feedback } = useApp();
+  const { catalog, feedback, lessons } = useApp();
   const t = useT();
   const device = useDevice();
   const play = useSound();
@@ -219,10 +220,9 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
     };
     updateProfile(me.id, () => profile);
     // A new level, else a page done well (two stars or more, as the result title says), brings Farida.
-    const rates = xpRates(catalog);
-    const level = (p: typeof me) => levelOf(catalog.levels, xpOf(p, rules, rates)).current;
+    const level = (p: typeof me) => skillLevelOf(unitsOf(lessons, p)).current;
     const now = level(profile);
-    if (now.position > level(me).position) cheerFarida("level", { name: now.name });
+    if (now.position > level(me).position) cheerFarida("level", { name: t(now.key) });
     else if (done.summary.stars >= 2) cheerFarida("page", { page: lesson.bookPage });
     setResult({
       summary: done.summary,
