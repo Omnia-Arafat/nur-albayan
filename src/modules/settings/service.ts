@@ -6,6 +6,7 @@ import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
 
 import shipped from "../../../seed/settings.json";
+import { TIMER_MAX, TIMER_PRESETS } from "../teach/timer";
 import { TEACH_HIDDEN, TEACH_TOOLS } from "../teach/tools";
 
 export type Scope = (typeof s.settingScope.enumValues)[number];
@@ -68,6 +69,13 @@ export function validate(def: Definition, value: unknown): { ok: true; value: un
         ? { ok: true, value }
         : { ok: false, error: `one of ${(def.options ?? []).join(", ")}` };
     default:
+      if (def.key === TIMER_PRESETS)
+        return Array.isArray(value) &&
+          value.length >= 1 &&
+          value.length <= 8 &&
+          value.every((x) => Number.isInteger(x) && x >= 5 && x <= TIMER_MAX)
+          ? { ok: true, value: [...new Set(value as number[])].sort((a, b) => a - b) }
+          : { ok: false, error: `expected 1 to 8 times in seconds, from 5 to ${TIMER_MAX}` };
       if (def.key === TEACH_HIDDEN)
         return Array.isArray(value) && value.every((x) => (TEACH_TOOLS as readonly unknown[]).includes(x))
           ? { ok: true, value: [...new Set(value)] }

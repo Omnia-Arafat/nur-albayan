@@ -13,7 +13,7 @@ export const soundSet = z.object({
   peakGain: z.number().positive().max(1),
 });
 export type SoundSet = z.infer<typeof soundSet>;
-export type CueKey = "correct" | "again" | "finish" | "win" | "draw" | "tap";
+export type CueKey = "correct" | "again" | "finish" | "win" | "draw" | "tap" | "timeup";
 
 /** The app's sounds: short tones drawn on the device (no audio files), described in seed/sounds.json. */
 export const sounds = soundSet.parse(soundSeed);

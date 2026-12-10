@@ -1208,6 +1208,63 @@
           "stroke": "line"
         }
       ]
+    },
+    {
+      "key": "pause",
+      "label": {
+        "ar": "إيقاف مؤقت",
+        "en": "Pause"
+      },
+      "defaults": {
+        "fill": "color.pill.sky.fill",
+        "line": "color.pill.sky.line",
+        "accent": "color.red"
+      },
+      "parts": [
+        {
+          "d": "M6.5 5h4v14h-4zM13.5 5h4v14h-4z",
+          "paint": "fill",
+          "stroke": "line"
+        }
+      ]
+    },
+    {
+      "key": "play",
+      "label": {
+        "ar": "تشغيل",
+        "en": "Play"
+      },
+      "defaults": {
+        "fill": "color.pill.lime.fill",
+        "line": "color.pill.lime.line",
+        "accent": "color.red"
+      },
+      "parts": [
+        {
+          "d": "M7 4.8l12 7.2-12 7.2z",
+          "paint": "fill",
+          "stroke": "line"
+        }
+      ]
+    },
+    {
+      "key": "stop",
+      "label": {
+        "ar": "إيقاف",
+        "en": "Stop"
+      },
+      "defaults": {
+        "fill": "color.pill.pink.fill",
+        "line": "color.pill.pink.line",
+        "accent": "color.red"
+      },
+      "parts": [
+        {
+          "d": "M6 6h12v12H6z",
+          "paint": "fill",
+          "stroke": "line"
+        }
+      ]
     }
   ]
 }

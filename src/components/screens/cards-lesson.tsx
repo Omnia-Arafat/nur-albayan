@@ -140,6 +140,27 @@ export function CardsLesson({
     return () => window.removeEventListener("beforeunload", stay);
   }, [busy]);
 
+  // The class timer ran out and the teacher asked for the activity to end: the challenge ends with what was read.
+  const timeUp = useRef<() => void>(() => {});
+  useEffect(() => {
+    timeUp.current = () => {
+      if (stage !== "deck" || result) return;
+      if (reads.length) session.finishEarly();
+      else {
+        session.restart();
+        setStage("menu");
+      }
+    };
+  });
+  useEffect(() => {
+    const on = (e: Event) => {
+      e.preventDefault();
+      timeUp.current();
+    };
+    window.addEventListener("nb-time-up", on);
+    return () => window.removeEventListener("nb-time-up", on);
+  }, []);
+
   // Like the original pages, the lesson is its own screen: the site header steps aside for the lesson bar.
   useEffect(() => {
     const root = document.documentElement;

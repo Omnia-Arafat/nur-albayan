@@ -1,5 +1,6 @@
 import { Header } from "@/components/app/header";
 import { ShortcutsHelp } from "@/components/app/keys";
+import { ClassTimer } from "@/components/app/class-timer";
 import { ProgressSync } from "@/components/app/sync";
 import { TeachTools } from "@/components/app/teach-tools";
 
@@ -14,6 +15,7 @@ export default function LearnLayout({ children }: LayoutProps<"/[locale]">) {
       <ProgressSync />
       <ShortcutsHelp />
       <TeachTools />
+      <ClassTimer />
       {children}
     </>
   );

@@ -335,5 +335,33 @@
       "teacher"
     ],
     "position": 1
+  },
+  {
+    "key": "timer.enabled",
+    "type": "boolean",
+    "defaultValue": true,
+    "group": "timer",
+    "allowedScopes": [
+      "platform",
+      "teacher"
+    ],
+    "position": 0
+  },
+  {
+    "key": "timer.presets",
+    "type": "json",
+    "defaultValue": [
+      30,
+      60,
+      180,
+      300,
+      600
+    ],
+    "group": "timer",
+    "allowedScopes": [
+      "platform",
+      "teacher"
+    ],
+    "position": 1
   }
 ]

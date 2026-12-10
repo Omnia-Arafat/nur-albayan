@@ -4,7 +4,9 @@ import { useRef, useState } from "react";
 
 import { useApp, useT } from "@/components/app/app-data";
 import { Select, Stepper, Switch } from "@/components/book/controls";
+import { Icon } from "@/components/book/icon";
 import { PLAYABLE } from "@/modules/games/screens";
+import { TIMER_MAX, TIMER_PRESETS } from "@/modules/teach/timer";
 import { TEACH_HIDDEN, TEACH_TOOLS } from "@/modules/teach/tools";
 
 export type SettingView = {
@@ -34,6 +36,7 @@ export function SettingControl({
   lockedTools?: string[];
 }) {
   if (setting.key === "games.hidden") return <HiddenGames setting={setting} endpoint={endpoint} />;
+  if (setting.key === TIMER_PRESETS) return <TimerPresets setting={setting} endpoint={endpoint} />;
   if (setting.key === TEACH_HIDDEN) return <HiddenTools setting={setting} endpoint={endpoint} locked={lockedTools} />;
   return <ValueControl setting={setting} endpoint={endpoint} />;
 }
@@ -53,6 +56,7 @@ function ValueControl({ setting, endpoint }: { setting: SettingView; endpoint: s
       body: JSON.stringify({ key: setting.key, value: v }),
     });
     if (r.ok && setting.group === "teach") window.dispatchEvent(new Event("nb-teach-tools"));
+    if (r.ok && setting.group === "timer") window.dispatchEvent(new Event("nb-timer"));
     if (!r.ok) {
       setValue(before);
       setError(
@@ -202,5 +206,89 @@ function HiddenTools({ setting, endpoint, locked }: { setting: SettingView; endp
       isOn={(k) => !hidden.includes(k)}
       save={save}
     />
+  );
+}
+
+/** The timer's ready-made times: each can be taken out, and a new one added from minutes and seconds. */
+function TimerPresets({ setting, endpoint }: { setting: SettingView; endpoint: string }) {
+  const t = useT();
+  const [times, setTimes] = useState<number[]>(
+    Array.isArray(setting.value) ? setting.value.filter((x): x is number => Number.isInteger(x)) : [],
+  );
+  const [mins, setMins] = useState(2);
+  const [secs, setSecs] = useState(0);
+  const [error, setError] = useState<string | null>(null);
+  const shown = (s: number) => `${t.num(Math.floor(s / 60))}:${t.num(s % 60).padStart(2, t.num(0))}`;
+  const save = async (next: number[]) => {
+    setError(null);
+    const r = await fetch(endpoint, {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ key: setting.key, value: next }),
+    }).catch(() => null);
+    if (!r?.ok) {
+      setError(t("admin.saveFailed", { error: r?.status ?? "" }));
+      return;
+    }
+    setTimes(((await r.json()) as { value: number[] }).value);
+    window.dispatchEvent(new Event("nb-timer"));
+  };
+  const add = mins * 60 + secs;
+  return (
+    <div className="nb-setting nb-stack-sm">
+      <h3 className="nb-h3 nb-m0">{t("timer.presets")}</h3>
+      <ul className="nb-plain nb-timer-presets">
+        {times.map((x) => (
+          <li key={x}>
+            <span className="nb-tag nb-timer-chip">
+              <span dir="ltr">{shown(x)}</span>
+              <button
+                type="button"
+                className="nb-timer-chip-x"
+                aria-label={t("timer.removePreset", { time: shown(x) })}
+                disabled={times.length <= 1}
+                onClick={() => save(times.filter((y) => y !== x))}
+              >
+                <Icon name="stop" size={14} />
+              </button>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <Stepper
+        label={t("timer.minutes")}
+        value={mins}
+        min={0}
+        max={99}
+        format={t.num}
+        lessLabel={t("stepper.less")}
+        moreLabel={t("stepper.more")}
+        onChange={setMins}
+      />
+      <Stepper
+        label={t("timer.seconds")}
+        value={secs}
+        min={0}
+        max={55}
+        step={5}
+        format={t.num}
+        lessLabel={t("stepper.less")}
+        moreLabel={t("stepper.more")}
+        onChange={setSecs}
+      />
+      <button
+        type="button"
+        className="nb-btn nb-btn-soft nb-w-auto nb-self-start"
+        disabled={add < 5 || add > TIMER_MAX || times.includes(add) || times.length >= 8}
+        onClick={() => save([...times, add])}
+      >
+        {t("timer.addPreset", { time: shown(add) })}
+      </button>
+      {error && (
+        <p className="nb-error nb-m0" role="alert">
+          {error}
+        </p>
+      )}
+    </div>
   );
 }

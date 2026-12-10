@@ -1,10 +1,11 @@
 import { requireStaff } from "@/components/staff/access";
 import { TeachToolsSettings } from "@/components/staff/teach-tools-settings";
 import { TeacherOverview } from "@/components/staff/teacher-overview";
+import { TimerSettings } from "@/components/staff/timer-settings";
 import { classLeaderboard, leaderboardOn } from "@/modules/classroom/leaderboard";
 import { classroomOverview, listClassrooms } from "@/modules/classroom/service";
 import { settingsAt } from "@/modules/settings/service";
-import { teachToolsFor } from "@/modules/teach/service";
+import { teachToolsFor, timerFor } from "@/modules/teach/service";
 
 export default async function Page({ params, searchParams }: PageProps<"/[locale]/teacher">) {
   const { db, viewer } = await requireStaff((await params).locale, "classrooms.manage");
@@ -18,7 +19,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[locale
         leaderboardOn(db, current.id).then((on) => (on ? classLeaderboard(db, current.id) : null)),
       ])
     : [null, [], null];
-  const tools = await teachToolsFor(db, viewer);
+  const [tools, timer] = await Promise.all([teachToolsFor(db, viewer), timerFor(db, viewer)]);
   return (
     <div className="nb-stack-lg">
       <TeacherOverview
@@ -28,6 +29,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[locale
         leaders={leaders}
       />
       <TeachToolsSettings view={tools} />
+      <TimerSettings view={timer} />
     </div>
   );
 }

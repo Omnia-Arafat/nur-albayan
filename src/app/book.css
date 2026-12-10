@@ -1200,3 +1200,33 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 .nb-teach-toggle{width:44px;height:44px;border-radius:14px}
 .nb-teach-btn{width:38px;height:38px}
 }
+
+/* The class timer: a button by the teaching tools, then a clock at the foot of the screen while it runs. */
+.nb-timer-open{position:fixed;inset-inline-end:70px;bottom:14px;z-index:80;display:flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:16px;background:var(--nb-color-pill-sky-fill);border:3px solid var(--nb-color-pill-sky-line);box-shadow:var(--nb-shadow-soft);cursor:pointer}
+.nb-timer{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 14px;border-radius:999px;background:var(--nb-color-surface);border:3px solid var(--nb-color-pill-sky-line);box-shadow:var(--nb-shadow-soft);font-family:var(--nb-font-ui)}
+.nb-timer-time{font-weight:900;font-size:34px;line-height:1;font-variant-numeric:tabular-nums;color:var(--nb-color-ink);min-width:3.2ch;text-align:center}
+.nb-timer[data-state="paused"] .nb-timer-time{color:var(--nb-color-ink-muted)}
+.nb-timer[data-state="end"],.nb-timer[data-state="up"]{border-color:var(--nb-color-danger)}
+.nb-timer[data-state="end"] .nb-timer-time,.nb-timer[data-state="up"] .nb-timer-time,.nb-timer-up{color:var(--nb-color-danger)}
+.nb-timer[data-state="end"] .nb-timer-time{animation:nb-timer-beat 1s ease-in-out infinite}
+.nb-timer[data-state="up"]{animation:nb-timer-beat .8s ease-in-out 4}
+@keyframes nb-timer-beat{50%{transform:translateX(-50%) scale(1.06)}}
+.nb-timer[data-state="end"] .nb-timer-time{animation-name:nb-timer-pulse}
+@keyframes nb-timer-pulse{50%{opacity:.55}}
+.nb-timer-up{font-size:20px;font-weight:900;white-space:nowrap}
+.nb-timer-btn{display:flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0 8px;border-radius:12px;background:var(--nb-color-pill-sky-fill);border:2px solid var(--nb-color-pill-sky-line);font:inherit;font-weight:900;font-size:14px;color:var(--nb-color-ink);cursor:pointer;white-space:nowrap}
+.nb-timer-cover{position:fixed;inset:0;z-index:85;display:flex;align-items:center;justify-content:center;padding:16px;background:color-mix(in srgb,var(--nb-color-ink) 45%,transparent)}
+.nb-timer-cover-card{display:flex;flex-direction:column;align-items:center;gap:16px;padding:28px 32px;text-align:center}
+.nb-timer-cover-card h2{color:var(--nb-color-danger)}
+.nb-timer-presets{display:flex;flex-wrap:wrap;gap:8px}
+.nb-timer-preset{width:auto;min-width:72px;font-size:18px}
+.nb-timer-preset[aria-pressed="true"]{border-color:var(--nb-color-purple-deep);box-shadow:0 0 0 2px var(--nb-color-purple-deep)}
+.nb-timer-chip{height:36px;font-size:16px}
+.nb-timer-chip-x{display:flex;padding:2px;border:0;background:transparent;cursor:pointer}
+.nb-timer-chip-x:disabled{opacity:.3;cursor:default}
+@media (max-width:640px){
+.nb-timer-open{inset-inline-end:58px;width:44px;height:44px;border-radius:14px}
+.nb-timer{bottom:66px;gap:6px;padding:4px 6px 4px 10px}
+.nb-timer-time{font-size:26px}
+.nb-timer-btn{min-width:34px;height:34px}
+}
