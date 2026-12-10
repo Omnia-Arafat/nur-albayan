@@ -12,15 +12,14 @@ import { useDevice } from "@/modules/progress/store";
 import { bookMap, isDone } from "./journey";
 
 /**
- * The cards view's front page: every page that has words to read, stage by stage, each one a row that opens
- * that page card by card. The same flow as the original interactive pages, drawn with the book's own parts.
+ * The site's front page: every page of the book, stage by stage, each one a row named by its page number that
+ * opens the page (the full page, or card by card).
  */
 export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
   const { lessons, catalog } = useApp();
   const t = useT();
   const me = active(useDevice());
-  const withCards = lessons.filter((l) => l.drillable > 0);
-  const stages = bookMap(withCards);
+  const stages = bookMap(lessons);
   const bank = me ? openMistakes(me) : [];
   const withRules = new Set(rulePages);
 
@@ -29,7 +28,7 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
       <div className="nb-cards-head">
         <h1 className="nb-h2 nb-m0">{t("cards.title")}</h1>
         <Tag palette="lavender">
-          <Icon name="cards" size={18} /> {t("cards.total", { n: withCards.length })}
+          <Icon name="cards" size={18} /> {t("cards.pages", { n: lessons.length })}
         </Tag>
       </div>
 
@@ -87,7 +86,7 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
                     >
                       <span className="nb-cards-row-top">
                         <span className="nb-cards-num" aria-hidden="true">
-                          {done ? <Icon name="check" size={30} tone="lime" /> : t.num(p.bookPage)}
+                          {done ? <Icon name="check" size={30} tone="lime" /> : <Icon name="book" size={28} />}
                         </span>
                         <span className="nb-cards-row-tags">
                           {withRules.has(p.bookPage) && (
@@ -104,18 +103,12 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
                           )}
                         </span>
                       </span>
-                      <span className="nb-cards-row-title" lang="ar">
+                      <span className="nb-cards-row-title">{t("cards.pageName", { page: t.num(p.bookPage) })}</span>
+                      <span className="nb-cards-row-sub" lang="ar">
                         {p.title}
                       </span>
-                      {p.subtitle && (
-                        <span className="nb-cards-row-sub" lang="ar">
-                          {p.subtitle}
-                        </span>
-                      )}
                       <span className="nb-cards-row-foot">
-                        <span>
-                          {t("lesson.pageTag", { page: p.bookPage })} · {t("cards.count", { n: p.drillable })}
-                        </span>
+                        <span>{p.drillable > 0 ? t("cards.count", { n: p.drillable }) : t("cards.fullPage")}</span>
                         <Icon name="next" size={24} tone="lavender" className="nb-dir-flip" />
                       </span>
                     </Link>

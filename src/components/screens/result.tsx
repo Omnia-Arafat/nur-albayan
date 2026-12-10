@@ -24,13 +24,13 @@ export function Result({
   data,
   next,
   onAgain,
-  base = "/lesson",
+  base = "/cards",
 }: {
   lesson: Lesson;
   data: ResultData;
   next: number | null;
   onAgain: () => void;
-  /** Where the next page opens: the book view (/lesson) or the cards view (/cards). */
+  /** Where the next page opens. */
   base?: string;
 }) {
   const { catalog } = useApp();

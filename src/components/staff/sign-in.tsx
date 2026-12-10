@@ -44,7 +44,7 @@ export function SignIn({
   };
   return (
     <main className="nb-page nb-narrow nb-sign-in">
-      <Link href={t.href("")} className="nb-brand nb-self-start" style={{ textDecoration: "none" }}>
+      <Link href={t.href("/cards")} className="nb-brand nb-self-start" style={{ textDecoration: "none" }}>
         <span className="nb-logo">
           <Icon name="book" size={30} />
         </span>
@@ -109,7 +109,7 @@ export function SignIn({
         ) : (
           who === "account" && !methods.email && <p className="nb-muted nb-m0">{t("signIn.soon")}</p>
         )}
-        <Link href={t.href("")} className="nb-btn nb-btn-quiet nb-self-start">
+        <Link href={t.href("/cards")} className="nb-btn nb-btn-quiet nb-self-start">
           {t("staff.toApp")}
         </Link>
       </section>

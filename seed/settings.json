@@ -313,5 +313,27 @@
       "classroom"
     ],
     "position": 3
+  },
+  {
+    "key": "teach.toolsEnabled",
+    "type": "boolean",
+    "defaultValue": true,
+    "group": "teach",
+    "allowedScopes": [
+      "platform",
+      "teacher"
+    ],
+    "position": 0
+  },
+  {
+    "key": "teach.toolsHidden",
+    "type": "json",
+    "defaultValue": [],
+    "group": "teach",
+    "allowedScopes": [
+      "platform",
+      "teacher"
+    ],
+    "position": 1
   }
 ]

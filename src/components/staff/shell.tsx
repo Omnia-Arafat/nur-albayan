@@ -42,14 +42,14 @@ export function StaffShell({
 
   const signOut = async () => {
     await fetch("/api/v1/auth/session", { method: "DELETE" });
-    router.push(t.href(""));
+    router.push(t.href("/cards"));
     router.refresh();
   };
 
   return (
     <>
       <header className="nb-header nb-staff-header" role="banner" ref={bar}>
-        <Link href={t.href("")} className="nb-brand" style={{ textDecoration: "none" }}>
+        <Link href={t.href("/cards")} className="nb-brand" style={{ textDecoration: "none" }}>
           <span className="nb-logo">
             <Icon name="book" size={30} />
           </span>

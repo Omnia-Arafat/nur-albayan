@@ -936,6 +936,278 @@
           "width": 2
         }
       ]
+    },
+    {
+      "key": "bulb",
+      "label": {
+        "ar": "توجيه",
+        "en": "Guidance"
+      },
+      "defaults": {
+        "fill": "color.pill.yellow.fill",
+        "line": "color.pill.yellow.line",
+        "accent": "color.red"
+      },
+      "parts": [
+        {
+          "d": "M12 3.5a5.6 5.6 0 0 0-3.3 10.1c.7.5 1.1 1.3 1.1 2.1v.8h4.4v-.8c0-.8.4-1.6 1.1-2.1A5.6 5.6 0 0 0 12 3.5z",
+          "paint": "fill",
+          "stroke": "line"
+        },
+        {
+          "d": "M9.8 19.2h4.4M10.6 21h2.8",
+          "paint": "none",
+          "stroke": "line"
+        },
+        {
+          "d": "M12 7.4v3.4",
+          "paint": "none",
+          "stroke": "accent",
+          "width": 2
+        }
+      ]
+    },
+    {
+      "key": "highlighter",
+      "label": {
+        "ar": "تظليل",
+        "en": "Highlighter"
+      },
+      "defaults": {
+        "fill": "color.pill.lime.fill",
+        "line": "color.pill.lime.line",
+        "accent": "color.red"
+      },
+      "parts": [
+        {
+          "d": "M8 15.8l-1.6 3.7h4.3l1-1.2z",
+          "paint": "fill",
+          "stroke": "line"
+        },
+        {
+          "d": "M9.2 16.2l8.6-10.6a1.8 1.8 0 0 1 2.6-.2l.4.3a1.8 1.8 0 0 1 .2 2.6l-8.6 10.4z",
+          "paint": "fill",
+          "stroke": "line"
+        },
+        {
+          "d": "M3.5 21h8",
+          "paint": "none",
+          "stroke": "accent",
+          "width": 2
+        }
+      ]
+    },
+    {
+      "key": "arrow",
+      "label": {
+        "ar": "سهم",
+        "en": "Arrow"
+      },
+      "defaults": {
+        "fill": "color.pill.sky.fill",
+        "line": "color.pill.sky.line",
+        "accent": "color.red"
+      },
+      "parts": [
+        {
+          "d": "M5 19L18 6",
+          "paint": "none",
+          "stroke": "line",
+          "width": 2.2
+        },
+        {
+          "d": "M19.5 4.5l-1 7-6-6z",
+          "paint": "fill",
+          "stroke": "line"
+        }
+      ]
+    },
+    {
+      "key": "square",
+      "label": {
+        "ar": "مستطيل",
+        "en": "Rectangle"
+      },
+      "defaults": {
+        "fill": "color.pill.peach.fill",
+        "line": "color.pill.peach.line",
+        "accent": "color.red"
+      },
+      "parts": [
+        {
+          "d": "M4.5 6.5h15v11h-15z",
+          "paint": "fill",
+          "stroke": "line"
+        }
+      ]
+    },
+    {
+      "key": "ellipse",
+      "label": {
+        "ar": "دائرة",
+        "en": "Circle"
+      },
+      "defaults": {
+        "fill": "color.pill.pink.fill",
+        "line": "color.pill.pink.line",
+        "accent": "color.red"
+      },
+      "parts": [
+        {
+          "d": "M12 5.5c4.4 0 8 2.9 8 6.5s-3.6 6.5-8 6.5-8-2.9-8-6.5 3.6-6.5 8-6.5z",
+          "paint": "fill",
+          "stroke": "line"
+        }
+      ]
+    },
+    {
+      "key": "text",
+      "label": {
+        "ar": "نص",
+        "en": "Text"
+      },
+      "defaults": {
+        "fill": "color.pill.lavender.fill",
+        "line": "color.pill.lavender.line",
+        "accent": "color.red"
+      },
+      "parts": [
+        {
+          "d": "M4.5 4.5h15v15h-15z",
+          "paint": "fill",
+          "stroke": "line"
+        },
+        {
+          "d": "M8 8.5h8M12 8.5v7.5",
+          "paint": "none",
+          "stroke": "accent",
+          "width": 2
+        }
+      ]
+    },
+    {
+      "key": "laser",
+      "label": {
+        "ar": "مؤشر ليزر",
+        "en": "Laser pointer"
+      },
+      "defaults": {
+        "fill": "color.pill.pink.fill",
+        "line": "color.pill.pink.line",
+        "accent": "color.red"
+      },
+      "parts": [
+        {
+          "d": "M12 8.2a3.8 3.8 0 1 1 0 7.6 3.8 3.8 0 0 1 0-7.6z",
+          "paint": "fill",
+          "stroke": "line"
+        },
+        {
+          "d": "M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4",
+          "paint": "none",
+          "stroke": "accent",
+          "width": 2
+        }
+      ]
+    },
+    {
+      "key": "undo",
+      "label": {
+        "ar": "تراجع",
+        "en": "Undo"
+      },
+      "defaults": {
+        "fill": "color.pill.sky.fill",
+        "line": "color.pill.sky.line",
+        "accent": "color.red"
+      },
+      "parts": [
+        {
+          "d": "M8.5 8.5H14a5 5 0 0 1 0 10H8",
+          "paint": "none",
+          "stroke": "line",
+          "width": 2
+        },
+        {
+          "d": "M4.5 8.5l4.4-4v8z",
+          "paint": "fill",
+          "stroke": "line"
+        }
+      ]
+    },
+    {
+      "key": "trash",
+      "label": {
+        "ar": "مسح الكل",
+        "en": "Clear all"
+      },
+      "defaults": {
+        "fill": "color.pill.gray.fill",
+        "line": "color.pill.gray.line",
+        "accent": "color.red"
+      },
+      "parts": [
+        {
+          "d": "M6.5 8h11l-1 12h-9z",
+          "paint": "fill",
+          "stroke": "line"
+        },
+        {
+          "d": "M4.5 7.5h15M10 4.5h4",
+          "paint": "none",
+          "stroke": "line"
+        },
+        {
+          "d": "M10.3 11.5v5.5M13.7 11.5v5.5",
+          "paint": "none",
+          "stroke": "accent",
+          "width": 2
+        }
+      ]
+    },
+    {
+      "key": "tools",
+      "label": {
+        "ar": "أدوات الشرح",
+        "en": "Teaching tools"
+      },
+      "defaults": {
+        "fill": "color.pill.lavender.fill",
+        "line": "color.pill.lavender.line",
+        "accent": "color.red"
+      },
+      "parts": [
+        {
+          "d": "M4 4.5h7v7H4zM13 4.5h7v7h-7zM4 13.5h7v7H4z",
+          "paint": "fill",
+          "stroke": "line"
+        },
+        {
+          "d": "M16.5 13.5v7M13 17h7",
+          "paint": "none",
+          "stroke": "accent",
+          "width": 2
+        }
+      ]
+    },
+    {
+      "key": "pointer",
+      "label": {
+        "ar": "مؤشر",
+        "en": "Pointer"
+      },
+      "defaults": {
+        "fill": "color.pill.gray.fill",
+        "line": "color.pill.gray.line",
+        "accent": "color.red"
+      },
+      "parts": [
+        {
+          "d": "M6 3.8l12 7.6-5.4 1.2 3 5.6-2.4 1.3-3-5.6L6 17.6z",
+          "paint": "fill",
+          "stroke": "line"
+        }
+      ]
     }
   ]
 }

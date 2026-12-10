@@ -925,6 +925,16 @@ html[data-offline] .nb-app{padding-bottom:110px}
 .nb-cards-tile-main .nb-cards-tile-icon{background:transparent;border-color:var(--nb-color-surface)}
 .nb-cards-tile-main .nb-cards-tile-text b{font-size:27px}
 .nb-cards-tile-main .nb-cards-tile-text small{color:var(--nb-color-surface)}
+/* The two ways through a page: the full page, or card by card. */
+.nb-cards-tile-page{grid-column:1/-1;min-height:110px}
+.nb-cards-tile-page .nb-cards-tile-text b{font-size:25px}
+/* The guidance from the foot of the book page, for the teacher and the parents. */
+.nb-cards-menu-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.nb-cards-menu-side>.nb-cards-intro{flex:1}
+.nb-cards-guidance{display:flex;flex-direction:column;gap:8px;padding:16px 20px;background:var(--fill);border-color:var(--line)}
+.nb-cards-guidance h2{display:flex;align-items:center;gap:8px}
+.nb-cards-guidance .nb-note{margin:0}
+.nb-cards-page{display:flex;flex-direction:column;gap:16px;width:min(100%,980px);margin-inline:auto}
 .nb-cards-tile-switch{grid-column:1/-1;min-height:64px;padding-block:6px;cursor:default}
 .nb-cards-tile-switch .nb-cards-tile-icon{width:44px;height:44px;border-radius:14px}
 .nb-cards-tile-switch:hover{transform:none;box-shadow:0 6px 0 var(--line)}
@@ -1166,3 +1176,27 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 .nb-pen-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 .nb-pen-area[data-pen="on"] .nb-pen-canvas{pointer-events:auto;touch-action:none;cursor:crosshair}
 .nb-pen-area[data-pen="on"]{outline:2px dashed var(--nb-color-pill-yellow-line);outline-offset:4px;border-radius:12px}
+
+/* Teaching tools: a side bar at the screen's end edge and a drawing layer over the whole screen. */
+.nb-teach-canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:70;pointer-events:none;touch-action:none}
+.nb-teach-canvas:not([data-tool="pointer"]){pointer-events:auto;cursor:crosshair}
+.nb-teach-canvas[data-tool="text"]{cursor:text}
+.nb-teach-canvas[data-tool="laser"]{cursor:none}
+.nb-teach{position:fixed;inset-inline-end:10px;bottom:14px;z-index:80;display:flex;flex-direction:column-reverse;align-items:center;gap:8px;max-height:calc(100svh - 96px);font-family:var(--nb-font-ui)}
+.nb-teach-toggle{flex:none;display:flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:16px;background:var(--nb-color-pill-lavender-fill);border:3px solid var(--nb-color-pill-lavender-line);box-shadow:var(--nb-shadow-soft);cursor:pointer}
+.nb-teach-bar{min-height:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;overflow-y:auto;border-radius:20px;background:var(--nb-color-surface);border:3px solid var(--nb-color-pill-lavender-line);box-shadow:var(--nb-shadow-soft)}
+.nb-teach-btn{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:transparent;border:2px solid transparent;cursor:pointer}
+.nb-teach-btn:hover{background:var(--nb-color-pill-lavender-fill)}
+.nb-teach-btn[aria-pressed="true"]{background:var(--nb-color-pill-lavender-fill);border-color:var(--nb-color-purple-deep)}
+.nb-teach-btn:disabled{opacity:.35;cursor:default}
+.nb-teach-sep{flex:none;width:28px;height:2px;border-radius:2px;background:var(--nb-color-divider)}
+.nb-teach-inks{display:grid;grid-template-columns:repeat(2,18px);gap:6px}
+.nb-teach-ink{width:18px;height:18px;padding:0;border-radius:50%;border:2px solid var(--nb-color-surface);box-shadow:0 0 0 2px var(--nb-color-divider);cursor:pointer}
+.nb-teach-ink[aria-checked="true"]{box-shadow:0 0 0 3px var(--nb-color-ink)}
+.nb-teach-width span{display:block;width:26px;border-radius:9px}
+.nb-teach-type{position:fixed;z-index:75;min-width:160px;padding:2px 6px;font:inherit;font-weight:700;line-height:1.3;background:var(--nb-color-surface);border:2px dashed var(--nb-color-purple-deep);border-radius:8px;resize:both}
+@media (max-width:640px){
+.nb-teach{inset-inline-end:6px}
+.nb-teach-toggle{width:44px;height:44px;border-radius:14px}
+.nb-teach-btn{width:38px;height:38px}
+}

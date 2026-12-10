@@ -6,6 +6,7 @@ import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
 
 import shipped from "../../../seed/settings.json";
+import { TEACH_HIDDEN, TEACH_TOOLS } from "../teach/tools";
 
 export type Scope = (typeof s.settingScope.enumValues)[number];
 export type Definition = typeof s.settingDefinitions.$inferSelect;
@@ -67,6 +68,10 @@ export function validate(def: Definition, value: unknown): { ok: true; value: un
         ? { ok: true, value }
         : { ok: false, error: `one of ${(def.options ?? []).join(", ")}` };
     default:
+      if (def.key === TEACH_HIDDEN)
+        return Array.isArray(value) && value.every((x) => (TEACH_TOOLS as readonly unknown[]).includes(x))
+          ? { ok: true, value: [...new Set(value)] }
+          : { ok: false, error: "expected a list of teaching tools" };
       if (def.key === "games.hidden")
         return Array.isArray(value) && value.every((x) => typeof x === "string")
           ? { ok: true, value: [...new Set(value)] }

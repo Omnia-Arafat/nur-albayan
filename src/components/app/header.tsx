@@ -14,7 +14,6 @@ import { useStickyHeader } from "./sticky-header";
 
 /** Sections in the header's tab strip: route, label key and icon. The profile is the avatar at the end. */
 const TABS = [
-  { path: "", key: "nav.journey", icon: "journey" },
   { path: "/cards", key: "nav.cards", icon: "grid-3" },
   { path: "/games", key: "nav.games", icon: "cards" },
   { path: "/review", key: "nav.review", icon: "review" },
@@ -32,9 +31,7 @@ export function Header() {
   const t = useT();
   const path = usePathname();
   const rest = path.replace(new RegExp(`^/${locale.code}`), "");
-  const current = TABS.filter((x) =>
-    x.path === "" ? rest === "" || rest.startsWith("/lesson") : rest.startsWith(x.path),
-  ).at(-1);
+  const current = TABS.filter((x) => rest.startsWith(x.path)).at(-1);
   const strip = useRef<HTMLElement>(null);
   const bar = useStickyHeader<HTMLElement>();
   const device = useDevice();
@@ -53,7 +50,7 @@ export function Header() {
 
   return (
     <header className="nb-header nb-hd" role="banner" ref={bar}>
-      <Link href={t.href("")} className="nb-hd-brand" aria-label={t("brand.name")}>
+      <Link href={t.href("/cards")} className="nb-hd-brand" aria-label={t("brand.name")}>
         <span className="nb-hd-logo">
           <Icon name="book" size={26} />
         </span>

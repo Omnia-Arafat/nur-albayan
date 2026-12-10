@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { useT } from "@/components/app/app-data";
 import type { AdminGame } from "@/modules/games/admin";
+import { TEACH_HIDDEN } from "@/modules/teach/tools";
 
 import { GameSwitches, SettingControl, type SettingView } from "./setting-control";
 
@@ -37,7 +38,7 @@ export function AdminSettings({ settings, games }: { settings: SettingView[]; ga
           />
         </section>
         {groups.map((g) => {
-          const shown = settings.filter((s) => s.group === g && s.type !== "json");
+          const shown = settings.filter((s) => s.group === g && (s.type !== "json" || s.key === TEACH_HIDDEN));
           if (!shown.length) return null;
           return (
             <section key={g} className="nb-card nb-anim-rise nb-overflow-visible">

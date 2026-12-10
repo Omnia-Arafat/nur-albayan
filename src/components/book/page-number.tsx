@@ -19,7 +19,7 @@ export function ShareButton({ page }: { page: number }) {
   const t = useT();
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   const share = async () => {
-    const url = `${window.location.origin}${t.href(`/lesson/${page}`)}`;
+    const url = `${window.location.origin}${t.href(`/cards/${page}?view=page`)}`;
     const text = t("lesson.shareText", { page });
     if (typeof navigator.share === "function") {
       try {

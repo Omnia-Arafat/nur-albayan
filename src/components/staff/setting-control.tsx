@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { useApp, useT } from "@/components/app/app-data";
 import { Select, Stepper, Switch } from "@/components/book/controls";
 import { PLAYABLE } from "@/modules/games/screens";
+import { TEACH_HIDDEN, TEACH_TOOLS } from "@/modules/teach/tools";
 
 export type SettingView = {
   key: string;
@@ -22,8 +23,18 @@ export type SettingView = {
  * rolls back if the server refuses. The class's hidden games show as one switch per game; other JSON
  * settings have no control here yet.
  */
-export function SettingControl({ setting, endpoint }: { setting: SettingView; endpoint: string }) {
+export function SettingControl({
+  setting,
+  endpoint,
+  lockedTools = [],
+}: {
+  setting: SettingView;
+  endpoint: string;
+  /** Teaching tools the site leaves out, which a teacher cannot bring back (not listed). */
+  lockedTools?: string[];
+}) {
   if (setting.key === "games.hidden") return <HiddenGames setting={setting} endpoint={endpoint} />;
+  if (setting.key === TEACH_HIDDEN) return <HiddenTools setting={setting} endpoint={endpoint} locked={lockedTools} />;
   return <ValueControl setting={setting} endpoint={endpoint} />;
 }
 
@@ -41,6 +52,7 @@ function ValueControl({ setting, endpoint }: { setting: SettingView; endpoint: s
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ key: setting.key, value: v }),
     });
+    if (r.ok && setting.group === "teach") window.dispatchEvent(new Event("nb-teach-tools"));
     if (!r.ok) {
       setValue(before);
       setError(
@@ -155,6 +167,38 @@ function HiddenGames({ setting, endpoint }: { setting: SettingView; endpoint: st
       title={t("setting.games.hidden")}
       intro={t("setting.games.hiddenIntro")}
       games={catalog.games.filter((g) => PLAYABLE.has(g.key))}
+      isOn={(k) => !hidden.includes(k)}
+      save={save}
+    />
+  );
+}
+
+/** The teaching tools shown in the side bar (on = shown); tools the site leaves out are not listed. */
+function HiddenTools({ setting, endpoint, locked }: { setting: SettingView; endpoint: string; locked: string[] }) {
+  const t = useT();
+  const [hidden, setHidden] = useState<string[]>(
+    Array.isArray(setting.value) ? setting.value.filter((x): x is string => typeof x === "string") : [],
+  );
+  // The list as last sent, so a second switch flipped before the first save returns keeps both changes.
+  const sent = useRef(hidden);
+  const save = async (key: string, on: boolean) => {
+    const apply = (list: string[], show: boolean) =>
+      show ? list.filter((k) => k !== key) : [...new Set([...list, key])];
+    sent.current = apply(sent.current, on);
+    const r = await fetch(endpoint, {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ key: setting.key, value: sent.current }),
+    }).catch(() => null);
+    if (!r?.ok) sent.current = apply(sent.current, !on);
+    else window.dispatchEvent(new Event("nb-teach-tools"));
+    setHidden(sent.current);
+    return Boolean(r?.ok);
+  };
+  return (
+    <GameSwitches
+      title={t("teach.toolsShown")}
+      games={TEACH_TOOLS.filter((k) => !locked.includes(k)).map((k) => ({ key: k, name: t(`teach.tool.${k}`) }))}
       isOn={(k) => !hidden.includes(k)}
       save={save}
     />

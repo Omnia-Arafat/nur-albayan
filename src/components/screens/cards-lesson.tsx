@@ -16,7 +16,10 @@ import { Dua } from "@/components/book/dua";
 import { Icon } from "@/components/book/icon";
 import { Meter, Ribbon, Tag } from "@/components/book/parts";
 import { RuleSlideView } from "@/components/book/rule-slide";
-import { ViewSwitch } from "@/components/book/view-switch";
+import { PenArea } from "@/components/book/pen";
+import { NurPageView } from "@/components/book/nur";
+import { PageNumber, ShareButton } from "@/components/book/page-number";
+import { PageNote } from "@/components/staff/note-box";
 import { Dialog } from "@/components/book/dialog";
 import { useTurnBack } from "@/components/book/turn";
 import { BigWord, pillVars } from "@/components/book/word";
@@ -27,10 +30,10 @@ import { active } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
 
 import { useCardSession, useLessonSetting } from "./card-session";
-import { SectionView } from "./page-view";
+import { NoteText, SectionView } from "./page-view";
 import { Result } from "./result";
 
-type Stage = "menu" | "rules" | "deck";
+type Stage = "menu" | "page" | "rules" | "deck";
 
 /**
  * One page in the cards view, in the original interactive pages' order: a menu (rules, the challenge, word
@@ -52,8 +55,11 @@ export function CardsLesson({
   slides,
   prev,
   next,
+  startOnPage = false,
 }: {
   lesson: Lesson;
+  /** Open on the full page instead of the menu (a shared page link). */
+  startOnPage?: boolean;
   /** The original book's rule slides for this page (seed/rules), shown before the page's own rule sections. */
   slides: RuleSlide[];
   prev: number | null;
@@ -65,7 +71,12 @@ export function CardsLesson({
   const dir = useDir();
   const me = active(useDevice());
   const setting = useLessonSetting();
-  const [stage, setStage] = useState<Stage>("menu");
+  // A page with no words to read (an introduction) opens on the page itself.
+  const [stage, setStage] = useState<Stage>(() =>
+    !startOnPage && lesson.sections.some((x) => x.kind !== "rule_definition" && x.items.some((it) => it.isDrillable))
+      ? "menu"
+      : "page",
+  );
   const [breaksOn, setBreaksOn] = useState(() => setting<boolean>("games.breaksEnabled", true) !== false);
   const session = useCardSession(lesson, {
     running: stage === "deck",
@@ -149,8 +160,8 @@ export function CardsLesson({
       deck.current?.focus({ preventScroll: true });
   }, [stage, i, leaving]);
 
-  const pages = lessons.filter((l) => l.drillable > 0);
-  // A typed page with no cards opens the nearest one that has them.
+  const pages = lessons;
+  // A typed page opens that page, or the nearest one there is.
   const openPage = (n: number) => {
     if (!pages.length) return;
     const near = pages.reduce((a, b) => (Math.abs(b.bookPage - n) < Math.abs(a.bookPage - n) ? b : a)).bookPage;
@@ -165,10 +176,11 @@ export function CardsLesson({
     setStage("menu");
   };
 
-  type Section = "menu" | "rules" | "deck" | "games";
+  type Section = "menu" | "page" | "rules" | "deck" | "games";
   const section: Section = stage;
   const sections: { value: Section; label: string; icon: string; hint?: string }[] = [
     { value: "menu", label: t("cards.menu"), icon: "grid-3" },
+    { value: "page", label: t("cards.fullPage"), icon: "book", hint: t("cards.fullPageHint") },
     ...(rules.length
       ? [
           {
@@ -198,11 +210,35 @@ export function CardsLesson({
   const goSection = (v: Section) => {
     if (v === "games") router.push(t.href(`/games?page=${lesson.bookPage}`));
     else if (v === "menu") toMenu();
-    else if (v === "rules") {
+    else if (v === "page") {
+      session.restart();
+      setStage("page");
+    } else if (v === "rules") {
       setRule(0);
       setStage("rules");
     } else if (stage !== "deck") start();
   };
+
+  // The page's own parts, shown while the printed page is being drawn (or when it has no drawing).
+  const printed = (
+    <>
+      {lesson.subtitle && <p className="nb-sub">{lesson.subtitle}</p>}
+      {lesson.sections.map((x) => (
+        <SectionView key={x.id} section={x} palette={catalog.palette} />
+      ))}
+    </>
+  );
+  // The guidance printed at the foot of the book page, for the teacher and the parents.
+  const guidance = lesson.teacherNote ? (
+    <aside className="nb-card nb-cards-guidance" style={pillVars("yellow")} aria-label={t("cards.guidance")}>
+      <h2 className="nb-h3 nb-m0">
+        <Icon name="bulb" size={22} /> {t("cards.guidance")}
+      </h2>
+      <div className="nb-note" dir="rtl" lang="ar">
+        <NoteText text={lesson.teacherNote} />
+      </div>
+    </aside>
+  ) : null;
 
   useShortcuts(
     result || session.onBreak
@@ -223,16 +259,22 @@ export function CardsLesson({
               "book.first": () => toCard(0),
               "book.last": () => toCard(cards.length - 1),
             }
-          : stage === "rules"
+          : stage === "page"
             ? {
-                "book.next": () => (rule + 1 < rules.length ? setRule(rule + 1) : start()),
-                "book.prev": () => setRule(Math.max(0, rule - 1)),
                 "cards.back": () => setStage("menu"),
-              }
-            : {
                 "book.next": () => next !== null && router.push(t.href(`/cards/${next}`)),
                 "book.prev": () => prev !== null && router.push(t.href(`/cards/${prev}`)),
-              },
+              }
+            : stage === "rules"
+              ? {
+                  "book.next": () => (rule + 1 < rules.length ? setRule(rule + 1) : start()),
+                  "book.prev": () => setRule(Math.max(0, rule - 1)),
+                  "cards.back": () => setStage("menu"),
+                }
+              : {
+                  "book.next": () => next !== null && router.push(t.href(`/cards/${next}`)),
+                  "book.prev": () => prev !== null && router.push(t.href(`/cards/${prev}`)),
+                },
   );
 
   if (result)
@@ -377,28 +419,44 @@ export function CardsLesson({
 
       {stage === "menu" && (
         <section className="nb-cards-menu nb-anim-rise" aria-labelledby="nb-cards-title">
-          <div className="nb-card nb-cards-intro" style={pillVars("lavender")}>
-            <div className="nb-row nb-cards-menu-tags" dir="rtl" lang="ar">
-              {lesson.unitTag && <Ribbon colour="color.purple.deep">{lesson.unitTag}</Ribbon>}
-              {lesson.lessonTag && <Ribbon colour="color.tag.lesson">{lesson.lessonTag}</Ribbon>}
+          <div className="nb-cards-menu-side">
+            <div className="nb-card nb-cards-intro" style={pillVars("lavender")}>
+              <div className="nb-row nb-cards-menu-tags" dir="rtl" lang="ar">
+                {lesson.unitTag && <Ribbon colour="color.purple.deep">{lesson.unitTag}</Ribbon>}
+                {lesson.lessonTag && <Ribbon colour="color.tag.lesson">{lesson.lessonTag}</Ribbon>}
+              </div>
+              <h1 id="nb-cards-title" className="nb-h1 nb-m0" lang="ar">
+                {lesson.title}
+              </h1>
+              {lesson.subtitle && (
+                <p className="nb-sub nb-m0" lang="ar">
+                  {lesson.subtitle}
+                </p>
+              )}
+              <div className="nb-row nb-cards-intro-tags">
+                <Tag palette="sky">{t("cards.count", { n: cards.length })}</Tag>
+                {rules.length > 0 && <Tag palette="peach">{t("cards.ruleCount", { n: rules.length })}</Tag>}
+              </div>
+              <Dua />
             </div>
-            <h1 id="nb-cards-title" className="nb-h1 nb-m0" lang="ar">
-              {lesson.title}
-            </h1>
-            {lesson.subtitle && (
-              <p className="nb-sub nb-m0" lang="ar">
-                {lesson.subtitle}
-              </p>
-            )}
-            <div className="nb-row nb-cards-intro-tags">
-              <Tag palette="sky">{t("cards.count", { n: cards.length })}</Tag>
-              {rules.length > 0 && <Tag palette="peach">{t("cards.ruleCount", { n: rules.length })}</Tag>}
-            </div>
-            <Dua />
-            <ViewSwitch view="cards" page={lesson.bookPage} />
+            {guidance}
           </div>
 
           <div className="nb-cards-tiles" role="group" aria-label={t("cards.menu")}>
+            <button
+              type="button"
+              className="nb-cards-tile nb-cards-tile-page nb-tr-press"
+              style={pillVars("sky")}
+              onClick={() => setStage("page")}
+            >
+              <span className="nb-cards-tile-icon">
+                <Icon name="book" size={32} />
+              </span>
+              <span className="nb-cards-tile-text">
+                <b>{t("cards.fullPage")}</b>
+                <small>{t("cards.fullPageHint")}</small>
+              </span>
+            </button>
             {cards.length > 0 && (
               <button
                 type="button"
@@ -409,8 +467,8 @@ export function CardsLesson({
                   <Icon name="flag" size={34} colours={{ fill: "color.surface", line: "color.surface" }} />
                 </span>
                 <span className="nb-cards-tile-text">
-                  <b>{t("cards.start")}</b>
-                  <small>{t("cards.count", { n: cards.length })}</small>
+                  <b>{t("cards.byCard")}</b>
+                  <small>{t("cards.byCardHint", { n: cards.length })}</small>
                 </span>
                 <Icon
                   name="next"
@@ -461,6 +519,50 @@ export function CardsLesson({
               <Switch label={t("cards.breaks")} checked={breaksOn} onChange={setBreaksOn} />
             </div>
           </div>
+        </section>
+      )}
+
+      {stage === "page" && (
+        <section className="nb-cards-page nb-anim-rise" aria-label={t("lesson.pageTag", { page: lesson.bookPage })}>
+          <div className="nb-card">
+            <Dua />
+            <div className="nb-spread">
+              <PageNumber page={lesson.bookPage} />
+              <ShareButton page={lesson.bookPage} />
+            </div>
+            {/* The printed page reads right to left whatever the app's language. */}
+            <PenArea key={lesson.bookPage} page={String(lesson.bookPage)}>
+              <div className="nb-book" dir="rtl" lang="ar">
+                {lesson.nurPage ? (
+                  <>
+                    <h1 className="sr-only">{lesson.title}</h1>
+                    <NurPageView page={lesson.nurPage}>{printed}</NurPageView>
+                  </>
+                ) : (
+                  <>
+                    <h1 className="nb-h1">{lesson.title}</h1>
+                    {printed}
+                  </>
+                )}
+              </div>
+            </PenArea>
+            <div className="nb-row nb-row-btns">
+              {cards.length > 0 && (
+                <button type="button" className="nb-btn nb-btn-ok nb-anim-shine nb-cta" onClick={start}>
+                  <Icon name="cards" size={24} colours={{ fill: "color.surface", line: "color.surface" }} />
+                  {t("cards.byCard")}
+                </button>
+              )}
+              {cards.length > 0 && (
+                <Link href={t.href(`/games?page=${lesson.bookPage}`)} className="nb-btn nb-btn-soft">
+                  <Icon name="wheel" size={24} />
+                  {t("lesson.wordGames")}
+                </Link>
+              )}
+            </div>
+          </div>
+          {!lesson.nurPage && guidance}
+          <PageNote bookPage={lesson.bookPage} />
         </section>
       )}
 

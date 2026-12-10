@@ -1,8 +1,10 @@
 import { requireStaff } from "@/components/staff/access";
+import { TeachToolsSettings } from "@/components/staff/teach-tools-settings";
 import { TeacherOverview } from "@/components/staff/teacher-overview";
 import { classLeaderboard, leaderboardOn } from "@/modules/classroom/leaderboard";
 import { classroomOverview, listClassrooms } from "@/modules/classroom/service";
 import { settingsAt } from "@/modules/settings/service";
+import { teachToolsFor } from "@/modules/teach/service";
 
 export default async function Page({ params, searchParams }: PageProps<"/[locale]/teacher">) {
   const { db, viewer } = await requireStaff((await params).locale, "classrooms.manage");
@@ -16,12 +18,16 @@ export default async function Page({ params, searchParams }: PageProps<"/[locale
         leaderboardOn(db, current.id).then((on) => (on ? classLeaderboard(db, current.id) : null)),
       ])
     : [null, [], null];
+  const tools = await teachToolsFor(db, viewer);
   return (
-    <TeacherOverview
-      classes={classes.map((c) => ({ id: c.id, name: c.name, students: Number(c.students) }))}
-      overview={overview}
-      settings={settings.filter((x) => x.type === "boolean" || x.key === "games.hidden")}
-      leaders={leaders}
-    />
+    <div className="nb-stack-lg">
+      <TeacherOverview
+        classes={classes.map((c) => ({ id: c.id, name: c.name, students: Number(c.students) }))}
+        overview={overview}
+        settings={settings.filter((x) => x.type === "boolean" || x.key === "games.hidden")}
+        leaders={leaders}
+      />
+      <TeachToolsSettings view={tools} />
+    </div>
   );
 }

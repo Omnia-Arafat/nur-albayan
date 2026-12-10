@@ -22,6 +22,7 @@ const { getCatalog } = await import("@/modules/catalog/service");
 const { saveNote, studentNotes } = await import("@/modules/classroom/notes");
 const { claimDeviceProgress } = await import("@/modules/progress/claim");
 const { newProfile } = await import("@/modules/progress/local");
+const { teachToolsFor } = await import("@/modules/teach/service");
 
 const seed = loadSeed();
 let db: Db;
@@ -216,5 +217,21 @@ describe("uploading device progress to an account", () => {
     expect(xp.map((x) => x.amount)).toEqual([55]);
     const [streak] = await db.select().from(s.streaks).where(eq(s.streaks.studentId, first.studentId));
     expect(streak).toMatchObject({ current: 2, lastActiveDay: "2026-10-13" });
+  });
+
+  it("teaching tools: the site's choice first, then the teacher's own", async () => {
+    const teacher = { profileId: teacherId, displayName: "T", roleKey: "teacher", permissions: ["reports.view"] };
+    const student = { ...teacher, roleKey: "student", permissions: [] };
+    expect(await teachToolsFor(db, teacher)).toMatchObject({ enabled: true, hidden: [], siteEnabled: true });
+    expect((await teachToolsFor(db, student)).enabled).toBe(false);
+    expect((await setSetting(db, "teacher", teacherId, "teach.toolsHidden", ["laser", "nope"])).ok).toBe(false);
+    expect((await setSetting(db, "teacher", teacherId, "teach.toolsHidden", ["laser", "laser"])).ok).toBe(true);
+    expect((await setSetting(db, "platform", null, "teach.toolsHidden", ["text"])).ok).toBe(true);
+    expect(await teachToolsFor(db, teacher)).toMatchObject({ hidden: ["text", "laser"], siteHidden: ["text"] });
+    await setSetting(db, "platform", null, "teach.toolsEnabled", false);
+    expect(await teachToolsFor(db, teacher)).toMatchObject({ enabled: false, siteEnabled: false });
+    await setSetting(db, "platform", null, "teach.toolsEnabled", true);
+    await setSetting(db, "teacher", teacherId, "teach.toolsEnabled", false);
+    expect((await teachToolsFor(db, teacher)).enabled).toBe(false);
   });
 });

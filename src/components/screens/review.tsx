@@ -37,7 +37,7 @@ export function Review() {
         <ul className="nb-plain nb-review-list">
           {read.map(({ l, r }) => (
             <li key={l.slug}>
-              <Link href={t.href(`/lesson/${l.bookPage}`)} className="nb-review-row nb-tr-press">
+              <Link href={t.href(`/cards/${l.bookPage}`)} className="nb-review-row nb-tr-press">
                 <span className="nb-review-page" style={pillVars(r!.stars >= most ? "lime" : "peach")}>
                   {t.num(l.bookPage)}
                 </span>

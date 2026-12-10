@@ -55,7 +55,7 @@ function bookUrls(locale: string, pages: number[]) {
   return [
     ...tabs.map((p) => `/${locale}${p}`),
     ...[...PLAYABLE].map((g) => `/${locale}/games/${g}`),
-    ...pages.flatMap((p) => [`/${locale}/lesson/${p}`, `/api/v1/lessons/${p}?locale=${locale}`]),
+    ...pages.flatMap((p) => [`/${locale}/cards/${p}`, `/api/v1/lessons/${p}?locale=${locale}`]),
   ];
 }
 
