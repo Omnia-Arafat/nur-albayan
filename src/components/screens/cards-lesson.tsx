@@ -22,6 +22,7 @@ import { PageNumber, ShareButton } from "@/components/book/page-number";
 import { PageNote } from "@/components/staff/note-box";
 import { Dialog } from "@/components/book/dialog";
 import { useTurnBack } from "@/components/book/turn";
+import { Spell } from "@/components/book/spell";
 import { BigWord, pillVars } from "@/components/book/word";
 import type { RuleSlide } from "@/modules/content/rules";
 import type { Lesson } from "@/modules/content/service";
@@ -533,6 +534,21 @@ export function CardsLesson({
                 </span>
               </Link>
             )}
+            {cards.length > 0 && (
+              <Link
+                href={t.href(`/cards/${lesson.bookPage}/worksheet`)}
+                className="nb-cards-tile nb-cards-tile-sheet nb-tr-press"
+                style={pillVars("sky")}
+              >
+                <span className="nb-cards-tile-icon">
+                  <Icon name="sheet" size={32} />
+                </span>
+                <span className="nb-cards-tile-text">
+                  <b>{t("sheet.title")}</b>
+                  <small>{t("sheet.hint")}</small>
+                </span>
+              </Link>
+            )}
             <div className="nb-cards-tile nb-cards-tile-switch" style={pillVars("lime")}>
               <span className="nb-cards-tile-icon">
                 <Icon name="cards" size={32} />
@@ -725,6 +741,7 @@ export function CardsLesson({
               >
                 <BigWord segments={drillCard.it.segments} card={drillCard.it.card} kind={drillCard.kind} />
               </div>
+              <Spell key={`spell:${drillCard.it.id}`} segments={drillCard.it.segments} script={drillCard.it.script} />
               <div className="nb-focus-btns">
                 <button
                   type="button"
@@ -808,6 +825,7 @@ export function CardsLesson({
           >
             <BigWord segments={card.it.segments} card={card.it.card} kind={card.kind} />
           </div>
+          <Spell key={`spell:${card.it.id}`} segments={card.it.segments} script={card.it.script} />
           {timed && left <= 0 && (
             <p className="nb-late-note nb-anim-pop" role="status">
               <Icon name="timer" size={20} tone="salmon" />{" "}

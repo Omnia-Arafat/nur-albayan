@@ -1,0 +1,43 @@
+import { describe, expect, it } from "vitest";
+
+import { spellable, syllables, textOf } from "./syllables";
+
+const split = (w: string) => syllables([{ text: w, role: "x" }]).map(textOf);
+
+describe("syllables", () => {
+  it("opens a syllable on each short vowel", () => {
+    expect(split("كَتَبَ")).toEqual(["كَ", "تَ", "بَ"]);
+  });
+  it("closes a syllable with sukun and with a long vowel", () => {
+    expect(split("كَتَبْتُ")).toEqual(["كَ", "تَبْ", "تُ"]);
+    expect(split("قَالُوا")).toEqual(["قَا", "لُوا"]);
+    expect(split("نُورٌ")).toEqual(["نُو", "رٌ"]);
+  });
+  it("splits at spaces and keeps the book's colour roles", () => {
+    expect(split("رَكَعَ وَسَجَدَ")).toEqual(["رَ", "كَ", "عَ", "وَ", "سَ", "جَ", "دَ"]);
+    const s = syllables([
+      { text: "مِ", role: "a" },
+      { text: "نْ", role: "b" },
+    ]);
+    expect(s).toEqual([
+      [
+        { text: "مِ", role: "a" },
+        { text: "نْ", role: "b" },
+      ],
+    ]);
+  });
+  it("keeps a shadda letter with its vowel as one syllable start", () => {
+    expect(split("رَبِّ")).toEqual(["رَ", "بِّ"]);
+  });
+  it("keeps the article's silent letters with what comes before", () => {
+    expect(split("ٱلرَّحْمَٰنِ")).toEqual(["ٱل", "رَّحْ", "مَٰ", "نِ"]);
+  });
+  it("leaves punctuation out, and spells only short words written with their vowels", () => {
+    expect(split("شَا - شِى")).toEqual(["شَا", "شِى"]);
+    expect(split("مَلَّكَ ← مُلِّكَ")).toEqual(["مَ", "لَّ", "كَ", "مُ", "لِّ", "كَ"]);
+    expect(spellable([{ text: "كَتَبَ", role: "x" }])).toBe(true);
+    expect(spellable([{ text: "عَ", role: "x" }])).toBe(false);
+    expect(spellable([{ text: "تكتب الهمزة على السطر", role: "x" }])).toBe(false);
+    expect(spellable([{ text: "قَالَ رَسُولُ اللَّهِ صَلَّىٰ اللَّهُ عَلَيْهِ وَسَلَّمَ", role: "x" }])).toBe(false);
+  });
+});

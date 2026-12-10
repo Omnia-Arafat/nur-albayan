@@ -194,6 +194,7 @@ export function TeachTools() {
   const [shapes, setShapes] = useState<Shape[]>([]);
   const [past, setPast] = useState<Shape[][]>([]);
   const [typing, setTyping] = useState<{ x: number; y: number } | null>(null);
+  const [board, setBoard] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
   const live = useRef<Shape | null>(null);
   const laser = useRef<{ x: number; y: number; at: number }[]>([]);
@@ -296,6 +297,23 @@ export function TeachTools() {
     setPast((p) => [...p.slice(-49), shapes]);
     setShapes(next);
   };
+
+  // Board mode: the site's bars step aside and the page or the card fills the screen (full screen where the
+  // browser allows it). Leaving full screen (Esc) leaves board mode too.
+  const boardOn = board && Boolean(view?.enabled && view.board);
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!boardOn) return;
+    root.dataset.board = "";
+    if (!document.fullscreenElement) root.requestFullscreen?.().catch(() => {});
+    const left = () => !document.fullscreenElement && setBoard(false);
+    document.addEventListener("fullscreenchange", left);
+    return () => {
+      delete root.dataset.board;
+      document.removeEventListener("fullscreenchange", left);
+      if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+    };
+  }, [boardOn]);
 
   // Esc puts the pen down (back to the pointer), so the page can be used again.
   useEffect(() => {
@@ -493,6 +511,18 @@ export function TeachTools() {
                 <Icon name={ICON[x]} size={24} />
               </button>
             ))}
+            {view.board && (
+              <button
+                type="button"
+                className="nb-teach-btn"
+                aria-pressed={boardOn}
+                title={boardOn ? t("teach.boardExit") : t("teach.board")}
+                aria-label={boardOn ? t("teach.boardExit") : t("teach.board")}
+                onClick={() => setBoard(!boardOn)}
+              >
+                <Icon name="board" size={24} />
+              </button>
+            )}
             <span className="nb-teach-sep" aria-hidden="true" />
             <div className="nb-teach-inks" role="radiogroup" aria-label={t("teach.colour")}>
               {INKS.map((c) => (

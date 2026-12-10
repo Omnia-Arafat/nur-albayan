@@ -5,7 +5,7 @@ import type { Viewer } from "@/modules/auth/viewer";
 import { settingsAt } from "@/modules/settings/service";
 
 import { TIMER_ENABLED, TIMER_PRESETS, type TimerView } from "./timer";
-import { TEACH_ENABLED, TEACH_HIDDEN, type TeachToolsView } from "./tools";
+import { TEACH_BOARD, TEACH_ENABLED, TEACH_HIDDEN, type TeachToolsView } from "./tools";
 
 const list = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);
 
@@ -28,6 +28,7 @@ export async function teachToolsFor(db: Db, viewer: Viewer): Promise<TeachToolsV
   return {
     enabled: isStaff(viewer) && siteEnabled && mineOn,
     hidden: [...new Set([...siteHidden, ...list(at(own, TEACH_HIDDEN))])],
+    board: at(site, TEACH_BOARD) !== false && at(own, TEACH_BOARD) !== false,
     siteHidden,
     siteEnabled,
     mine: own

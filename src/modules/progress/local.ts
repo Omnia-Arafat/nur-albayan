@@ -61,6 +61,8 @@ export const localProfile = z.object({
   effort: z.record(z.string(), z.object({ seconds: z.number(), words: z.number() })).default({}),
   /** The words album: every word read right, by item id, with its book page and the day it went in. */
   album: z.record(z.string(), z.object({ page: z.number(), at: z.string() })).default({}),
+  /** The last placement test: the page it suggests starting from, and how many of its cards were read right. */
+  placement: z.object({ at: z.string(), start: z.number(), right: z.number(), total: z.number() }).optional(),
   /** Points won in games (word wall, ladder); they count toward the level like lesson points. */
   gamePoints: z.number().default(0),
   settings: z.record(z.string(), z.unknown()).default({}),

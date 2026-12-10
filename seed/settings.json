@@ -363,5 +363,28 @@
       "teacher"
     ],
     "position": 1
+  },
+  {
+    "key": "lesson.spellButton",
+    "type": "boolean",
+    "defaultValue": true,
+    "group": "lesson",
+    "allowedScopes": [
+      "platform",
+      "teacher",
+      "classroom"
+    ],
+    "position": 6
+  },
+  {
+    "key": "teach.boardEnabled",
+    "type": "boolean",
+    "defaultValue": true,
+    "group": "teach",
+    "allowedScopes": [
+      "platform",
+      "teacher"
+    ],
+    "position": 2
   }
 ]

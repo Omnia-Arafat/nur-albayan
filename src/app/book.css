@@ -1264,3 +1264,62 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 }
 .nb-effort-kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 .nb-effort-kpis b{white-space:nowrap}
+/* Guided spelling: the syllables light one by one, then the whole word. */
+.nb-spell-box{display:flex;flex-direction:column;align-items:center;gap:10px}
+.nb-spell{display:flex;flex-direction:column;align-items:center;gap:10px;font-family:var(--nb-font-naskh)}
+.nb-spell-parts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0}
+.nb-spell-part{font-weight:700;font-size:40px;line-height:1.6;padding:2px 14px 0;min-width:56px;text-align:center;border-radius:16px;background:var(--nb-color-surface);border:2px dashed var(--line);opacity:.45;transition:opacity .2s,transform .2s}
+.nb-spell-part[data-state="done"]{opacity:1}
+.nb-spell-part[data-state="now"]{opacity:1;background:var(--fill);border-style:solid;transform:scale(1.12)}
+.nb-spell-whole{font-weight:700;font-size:44px;line-height:1.6;padding:2px 22px 0;border-radius:18px;border:2px solid var(--line);background:var(--nb-color-surface);opacity:.35;transition:opacity .2s}
+.nb-spell-whole[data-state="now"]{opacity:1;background:var(--fill)}
+@media (max-width:560px){.nb-spell-part{font-size:30px}.nb-spell-whole{font-size:34px}}
+@media (prefers-reduced-motion:reduce){.nb-spell-part,.nb-spell-whole{transition:none}.nb-spell-part[data-state="now"]{transform:none}}
+/* Placement test: the invitation on the pages list, the steps, and the result with a dot per card. */
+.nb-placement-band{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;border-radius:20px;background:var(--fill);border:2px solid var(--line);font-weight:700}
+.nb-placement-band>p{flex:1;min-width:200px}
+.nb-placement-intro,.nb-placement-result{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.nb-placement-steps{margin:0;padding-inline-start:20px;text-align:start;display:grid;gap:6px;font-weight:600}
+.nb-placement-result{background:var(--fill);border:2px solid var(--line)}
+.nb-placement-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0;padding:0;max-width:420px}
+.nb-placement-dots li{inline-size:18px;block-size:18px;border-radius:50%;background:var(--nb-color-pill-salmon-fill);border:2px solid var(--nb-color-pill-salmon-line)}
+.nb-placement-dots li[data-right]{background:var(--nb-color-pill-lime-fill);border-color:var(--nb-color-pill-lime-line)}
+/* Board mode (a teacher's projector): the site's bars step aside, the page or the card fills the screen. */
+:root[data-board] .nb-header,:root[data-board] .nb-cards-tools,:root[data-board] .nb-cards-me,:root[data-board] .nb-cards-page .nb-dua,:root[data-board] .nb-cards-page .nb-spread,:root[data-board] .nb-pen-bar,:root[data-board] .nb-cards-page>.nb-card>.nb-row-btns,:root[data-board] .nb-page-note,:root[data-board] .nb-farida,:root[data-board] .nb-cards-guidance,:root[data-board] .nb-late-note{display:none !important}
+:root[data-board] .nb-page{max-width:none;padding:8px 12px 24px;gap:10px}
+:root[data-board] .nb-cards-bar{position:static}
+:root[data-board] .nb-cards-page{width:100%}
+:root[data-board] .nb-cards-page>.nb-card{padding:8px;border:0;box-shadow:none}
+:root[data-board] .nb-cards-focus{min-height:calc(100svh - 90px)}
+:root[data-board] .nb-bigcard{width:min(100%,1400px);min-height:62vh;font-size:calc(clamp(120px,15vw,260px) * var(--nb-text-scale,1))}
+:root[data-board] .nb-spell-part{font-size:64px}
+:root[data-board] .nb-spell-whole{font-size:72px}
+/* Worksheet: a table to grade or cards to cut, made for paper. */
+.nb-sheet-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.nb-sheet{padding:24px;border-radius:20px;background:var(--nb-color-surface);border:2px solid var(--nb-color-border);display:flex;flex-direction:column;gap:16px}
+.nb-sheet-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-bottom:12px;border-bottom:2px solid var(--nb-color-border)}
+.nb-sheet-brand{margin:0;font-weight:900;color:var(--nb-color-purple-deep)}
+.nb-sheet-title{margin:0;font-weight:900;font-size:24px;line-height:1.5}
+.nb-sheet-fields{display:flex;flex-direction:column;gap:6px;font-weight:700}
+.nb-sheet-fields b{display:inline-block;min-inline-size:180px;border-bottom:2px dotted var(--nb-color-ink-muted);padding-inline:6px}
+.nb-sheet-table{width:100%;border-collapse:collapse}
+.nb-sheet-table th,.nb-sheet-table td{border:1.5px solid var(--nb-color-border);padding:6px 8px;text-align:center;vertical-align:middle}
+.nb-sheet-table th{font-size:14px;background:var(--nb-color-pill-sky-fill)}
+.nb-sheet-table td:first-child{inline-size:36px;font-weight:800}
+.nb-sheet-word{text-align:center}
+.nb-sheet-word .nb-pill{max-width:100%}
+.nb-sheet-table td:nth-child(3),.nb-sheet-table td:nth-child(4){inline-size:84px}
+.nb-sheet-box{display:inline-block;inline-size:28px;block-size:28px;border:2px solid var(--nb-color-ink);border-radius:6px}
+.nb-sheet-foot{display:flex;flex-direction:column;gap:8px;font-weight:700}
+.nb-sheet-foot p{margin:0}
+.nb-sheet-lines{display:block;block-size:64px;background:repeating-linear-gradient(to bottom,transparent 0 30px,var(--nb-color-border) 30px 32px)}
+.nb-sheet-cut{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0;margin:0;padding:0}
+.nb-sheet-cut li{display:flex;align-items:center;justify-content:center;min-block-size:140px;padding:12px;border:2px dashed var(--nb-color-ink-muted);margin:-1px 0 0 -1px}
+@media print{
+.nb-sheet-page{max-width:none;padding:0}
+.nb-sheet{border:0;padding:0;border-radius:0}
+.nb-sheet,.nb-sheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nb-sheet-table tr,.nb-sheet-cut li{break-inside:avoid}
+.nb-sheet-cut{grid-template-columns:repeat(3,1fr)}
+}
+.nb-spell-gap{margin-inline-start:18px}

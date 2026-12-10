@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 import { AccountCard } from "@/components/app/account";
@@ -93,6 +94,9 @@ export function Profile() {
             <span className="nb-muted">{t("profile.noAccount")}</span>
           </button>
         </div>
+        <Link href={t.href("/placement")} className="nb-btn nb-btn-quiet nb-w-auto">
+          <Icon name="flag" size={20} /> {t("placement.take")}
+        </Link>
       </section>
       <div className="nb-cols">
         {me && (

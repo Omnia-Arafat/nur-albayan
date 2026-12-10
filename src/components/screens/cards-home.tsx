@@ -22,6 +22,7 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
   const stages = bookMap(lessons);
   const bank = me ? openMistakes(me) : [];
   const withRules = new Set(rulePages);
+  const started = Object.values(me?.records ?? {}).some((r) => r.completedCount > 0);
 
   return (
     <main className="nb-page nb-cards-home">
@@ -31,6 +32,26 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
           <Icon name="cards" size={18} /> {t("cards.pages", { n: lessons.length })}
         </Tag>
       </div>
+
+      {/* A learner who has not read yet is offered the placement test, then its suggested start page. */}
+      {!started && (
+        <section className="nb-placement-band nb-anim-rise" style={pillVars("lavender")}>
+          <Icon name="flag" size={36} />
+          <p className="nb-m0">
+            {me?.placement ? t("placement.yourStart", { page: me.placement.start }) : t("placement.invite")}
+          </p>
+          <span className="nb-row">
+            {me?.placement && (
+              <Link href={t.href(`/cards/${me.placement.start}`)} className="nb-btn nb-btn-ok nb-w-auto">
+                {t("placement.open", { page: me.placement.start })}
+              </Link>
+            )}
+            <Link href={t.href("/placement")} className="nb-btn nb-btn-soft nb-w-auto">
+              {me?.placement ? t("placement.retake") : t("placement.take")}
+            </Link>
+          </span>
+        </section>
+      )}
 
       {/* Like the original pages' page 0: a review of the words this learner still gets wrong. */}
       <section className="nb-cards-stage" aria-labelledby="nb-cards-stage-review">
