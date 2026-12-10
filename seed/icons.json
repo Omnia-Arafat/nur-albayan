@@ -1265,6 +1265,97 @@
           "stroke": "line"
         }
       ]
+    },
+    {
+      "key": "spotlight",
+      "label": {
+        "ar": "بقعة ضوء",
+        "en": "Spotlight"
+      },
+      "defaults": {
+        "fill": "color.pill.yellow.fill",
+        "line": "color.pill.yellow.line",
+        "accent": "color.yellow"
+      },
+      "parts": [
+        {
+          "d": "M3.5 3.5h17v17h-17z",
+          "paint": "none",
+          "stroke": "line"
+        },
+        {
+          "d": "M12 7.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z",
+          "paint": "fill",
+          "stroke": "accent",
+          "width": 2
+        }
+      ]
+    },
+    {
+      "key": "album",
+      "label": {
+        "ar": "ألبوم",
+        "en": "Album"
+      },
+      "defaults": {
+        "fill": "color.pill.sky.fill",
+        "line": "color.pill.sky.line",
+        "accent": "color.blue"
+      },
+      "parts": [
+        {
+          "d": "M5 3.8h12.2a1.8 1.8 0 0 1 1.8 1.8v13.6a1 1 0 0 1-1 1H6.6A1.6 1.6 0 0 1 5 18.6z",
+          "paint": "fill",
+          "stroke": "line"
+        },
+        {
+          "d": "M5 18.6a1.6 1.6 0 0 1 1.6-1.6H19",
+          "paint": "none",
+          "stroke": "line"
+        },
+        {
+          "d": "M8.5 7.5h7M8.5 10.5h7M8.5 13.5h4",
+          "paint": "none",
+          "stroke": "accent",
+          "width": 2
+        }
+      ]
+    },
+    {
+      "key": "certificate",
+      "label": {
+        "ar": "شهادة",
+        "en": "Certificate"
+      },
+      "defaults": {
+        "fill": "color.pill.yellow.fill",
+        "line": "color.pill.yellow.line",
+        "accent": "color.red"
+      },
+      "parts": [
+        {
+          "d": "M3.5 4.5h17v11h-17z",
+          "paint": "fill",
+          "stroke": "line"
+        },
+        {
+          "d": "M7 8h10M7 11h6",
+          "paint": "none",
+          "stroke": "line"
+        },
+        {
+          "d": "M16.5 13.2a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6z",
+          "paint": "fill",
+          "stroke": "accent",
+          "width": 1.8
+        },
+        {
+          "d": "M15.3 17.6l-.8 3 2-1 2 1-.8-3",
+          "paint": "none",
+          "stroke": "accent",
+          "width": 1.6
+        }
+      ]
     }
   ]
 }

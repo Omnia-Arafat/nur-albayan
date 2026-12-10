@@ -231,3 +231,35 @@ export function splitStrip(all: Segment[], hasStrip: boolean): { segments: Segme
   });
   return { strip: all.slice(0, last + 1), segments: all.slice(last + 1) };
 }
+
+export type Word = {
+  id: string;
+  bookPage: number;
+  script: "naskh" | "uthmani";
+  /** The word's nur-albayan-dataset card id, or null. */
+  card: string | null;
+  segments: { text: string; role: string }[];
+};
+
+/** Words by item id, as cards and the album draw them. Unknown ids are left out. */
+export async function wordsByIds(db: Db, ids: string[]): Promise<Word[]> {
+  if (!ids.length) return [];
+  const [rows, segs] = await Promise.all([
+    db
+      .select({ id: s.items.id, script: s.items.script, card: s.items.card, bookPage: s.lessons.bookPage })
+      .from(s.items)
+      .innerJoin(s.lessonSections, eq(s.lessonSections.id, s.items.sectionId))
+      .innerJoin(s.lessons, eq(s.lessons.id, s.lessonSections.lessonId))
+      .where(inArray(s.items.id, ids)),
+    db.select().from(s.itemSegments).where(inArray(s.itemSegments.itemId, ids)).orderBy(asc(s.itemSegments.position)),
+  ]);
+  const byItem = new Map<string, { text: string; role: string }[]>();
+  for (const g of segs) byItem.set(g.itemId, [...(byItem.get(g.itemId) ?? []), { text: g.text, role: g.roleKey }]);
+  return rows.map((r) => ({
+    id: r.id,
+    bookPage: r.bookPage,
+    script: r.script,
+    card: (r.card as { id?: string } | null)?.id ?? null,
+    segments: byItem.get(r.id) ?? [],
+  }));
+}

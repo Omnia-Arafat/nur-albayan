@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { and, desc, eq, isNull } from "drizzle-orm";
 
 import { getDb } from "@/db/client";
 import * as s from "@/db/schema";
@@ -18,6 +18,17 @@ export async function GET() {
         .from(s.students)
         .where(viewer.studentId ? eq(s.students.id, viewer.studentId) : eq(s.students.profileId, viewer.profileId))
     : [];
+  // The teacher of the student's class (the one joined last), named on certificates.
+  const [teacher] = student
+    ? await db
+        .select({ name: s.profiles.displayName })
+        .from(s.classroomMembers)
+        .innerJoin(s.classrooms, eq(s.classrooms.id, s.classroomMembers.classroomId))
+        .innerJoin(s.profiles, eq(s.profiles.id, s.classrooms.ownerTeacherId))
+        .where(and(eq(s.classroomMembers.studentId, student.id), isNull(s.classrooms.archivedAt)))
+        .orderBy(desc(s.classroomMembers.joinedAt))
+        .limit(1)
+    : [];
   return privateJson({
     viewer: viewer && {
       name: viewer.displayName,
@@ -25,6 +36,7 @@ export async function GET() {
       staff: viewer.permissions.includes("reports.view"),
     },
     student: student ?? null,
+    teacher: teacher?.name ?? null,
     methods: {
       email: supabaseConfigured(),
       local: localSignIn(),

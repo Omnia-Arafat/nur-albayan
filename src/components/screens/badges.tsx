@@ -1,5 +1,7 @@
 "use client";
 
+import { Certificates } from "@/components/app/certificates";
+import { EffortLog } from "@/components/app/effort";
 import { MyLeaderboards } from "@/components/app/leaderboard";
 import { useApp, useT, xpRates } from "@/components/app/app-data";
 import { Icon } from "@/components/book/icon";
@@ -49,6 +51,8 @@ export function Badges() {
           })}
         </ol>
       </section>
+      {me && <EffortLog me={me} />}
+      {me && <Certificates me={me} />}
       <section className="nb-card nb-anim-rise">
         <div className="nb-spread">
           <h2 className="nb-h2">{t("badges.title")}</h2>

@@ -57,6 +57,10 @@ export const localProfile = z.object({
   /** Pages finished per day, for the daily goal. */
   pagesByDay: z.record(z.string(), z.number()).default({}),
   peaks: z.number().default(0),
+  /** Effort by day (YYYY-MM-DD): seconds spent reading and words read, for "what I have built". */
+  effort: z.record(z.string(), z.object({ seconds: z.number(), words: z.number() })).default({}),
+  /** The words album: every word read right, by item id, with its book page and the day it went in. */
+  album: z.record(z.string(), z.object({ page: z.number(), at: z.string() })).default({}),
   /** Points won in games (word wall, ladder); they count toward the level like lesson points. */
   gamePoints: z.number().default(0),
   settings: z.record(z.string(), z.unknown()).default({}),
@@ -111,6 +115,37 @@ export function streakOf(p: LocalProfile, today = new Date()): number {
     d.setDate(d.getDate() - 1);
   }
   return n;
+}
+
+/** Adds reading time or words read to today's effort. */
+export function addEffort(p: LocalProfile, add: { seconds?: number; words?: number }, now = new Date()): LocalProfile {
+  const day = dayKey(now);
+  const was = p.effort[day] ?? { seconds: 0, words: 0 };
+  return {
+    ...p,
+    effort: {
+      ...p.effort,
+      [day]: { seconds: was.seconds + (add.seconds ?? 0), words: was.words + (add.words ?? 0) },
+    },
+  };
+}
+
+/** Puts words read right into the album (a word already there keeps its first day). */
+export function addToAlbum(p: LocalProfile, words: { itemId: string; bookPage: number }[], now = new Date()) {
+  const fresh = words.filter((w) => !p.album[w.itemId]);
+  if (!fresh.length) return p;
+  const at = dayKey(now);
+  return { ...p, album: { ...p.album, ...Object.fromEntries(fresh.map((w) => [w.itemId, { page: w.bookPage, at }])) } };
+}
+
+/** All the effort so far: time, words and the days the learner read. */
+export function effortTotals(p: LocalProfile) {
+  const all = Object.values(p.effort);
+  return {
+    seconds: all.reduce((n, e) => n + e.seconds, 0),
+    words: all.reduce((n, e) => n + e.words, 0),
+    days: new Set([...p.days, ...Object.keys(p.effort).filter((d) => p.effort[d].words > 0)]).size,
+  };
 }
 
 export const totalStars = (p: LocalProfile) => Object.values(p.records).reduce((n, r) => n + r.stars, 0);
@@ -185,14 +220,23 @@ export function finishLesson(
   const missed = reads
     .filter((r) => r.result === "wrong")
     .filter((r, i, all) => all.findIndex((x) => x.itemId === r.itemId) === i);
-  return { profile: { ...p, records, mistakes, days, pagesByDay }, summary, missed };
+  const right = reads.filter((r) => r.result === "correct" && !r.timedOut).map((r) => ({ itemId: r.itemId, bookPage }));
+  const profile = addToAlbum(
+    addEffort({ ...p, records, mistakes, days, pagesByDay }, { words: reads.length }, now),
+    right,
+    now,
+  );
+  return { profile, summary, missed };
 }
 
 /** Takes a word out of the bank by hand. `undo` puts it back as it was. */
 export function removeMistake(p: LocalProfile, itemId: string, now = new Date()) {
   const m = p.mistakes[itemId];
   if (!m || m.mastered) return p;
-  return { ...p, mistakes: { ...p.mistakes, [itemId]: { ...m, mastered: true, removed: true, updatedAt: now.toISOString() } } };
+  return {
+    ...p,
+    mistakes: { ...p.mistakes, [itemId]: { ...m, mastered: true, removed: true, updatedAt: now.toISOString() } },
+  };
 }
 
 export function restoreMistake(p: LocalProfile, before: Mistake) {
@@ -210,7 +254,9 @@ export function reviewMistake(
   const m = p.mistakes[itemId];
   if (!m) return p;
   const step = masteryStep(rules, m, result);
-  return { ...p, mistakes: { ...p.mistakes, [itemId]: { ...m, ...step, updatedAt: now.toISOString() } } };
+  const next = { ...p, mistakes: { ...p.mistakes, [itemId]: { ...m, ...step, updatedAt: now.toISOString() } } };
+  const read = addEffort(next, { words: 1 }, now);
+  return result === "correct" ? addToAlbum(read, [{ itemId, bookPage: m.bookPage }], now) : read;
 }
 
 /**
@@ -247,7 +293,8 @@ export function gameRead(
             updatedAt: now.toISOString(),
           },
         };
-  return { ...p, gamePoints: p.gamePoints + points, mistakes };
+  const next = addEffort({ ...p, gamePoints: p.gamePoints + points, mistakes }, { words: 1 }, now);
+  return read.result === "correct" ? addToAlbum(next, [read], now) : next;
 }
 
 /** The script a banked word is drawn in: as stored, or read from its marks for records kept before it was. */
@@ -333,6 +380,13 @@ export function mergeRemote(local: LocalProfile, remote: LocalProfile): LocalPro
   }
   const pagesByDay = { ...remote.pagesByDay };
   for (const [d, n] of Object.entries(local.pagesByDay)) pagesByDay[d] = Math.max(n, pagesByDay[d] ?? 0);
+  const effort = { ...remote.effort };
+  for (const [d, e] of Object.entries(local.effort)) {
+    const r = effort[d];
+    effort[d] = r ? { seconds: Math.max(e.seconds, r.seconds), words: Math.max(e.words, r.words) } : e;
+  }
+  const album = { ...remote.album };
+  for (const [id, w] of Object.entries(local.album)) if (!album[id] || w.at < album[id].at) album[id] = w;
   return {
     ...local,
     records,
@@ -340,6 +394,8 @@ export function mergeRemote(local: LocalProfile, remote: LocalProfile): LocalPro
     badges: [...new Set([...local.badges, ...remote.badges])],
     days: [...new Set([...local.days, ...remote.days])].sort(),
     pagesByDay,
+    effort,
+    album,
     peaks: Math.max(local.peaks, remote.peaks),
     gamePoints: Math.max(local.gamePoints, remote.gamePoints),
   };
@@ -353,7 +409,17 @@ export const linkedTo = (p: LocalProfile, studentId: string, now = new Date()): 
 
 /** A profile's progress without its sync bookkeeping, to tell whether anything new needs saving. */
 export const progressKey = (p: LocalProfile) =>
-  JSON.stringify([p.records, p.mistakes, p.badges, p.days, p.pagesByDay, p.gamePoints]);
+  JSON.stringify([
+    p.records,
+    p.mistakes,
+    p.badges,
+    p.days,
+    p.pagesByDay,
+    p.gamePoints,
+    Object.keys(p.album).length,
+    // Reading time counts by the minute, so it is saved about once a minute while the learner reads.
+    Object.entries(p.effort).map(([d, e]) => [d, Math.floor(e.seconds / 60), e.words]),
+  ]);
 
 /** A device backup file: what "Back up this device" saves, and "Restore" reads. */
 export const deviceBackup = z.object({

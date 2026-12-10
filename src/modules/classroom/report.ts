@@ -13,6 +13,8 @@ export type StudentReport = {
   /** Game points uploaded from the student's devices (lesson points are worked out from `lessons`). */
   gamePoints: number;
   mastered: number;
+  /** Effort so far: minutes read (as seconds), words read and days with any reading. */
+  effort: { seconds: number; words: number; days: number };
   lessons: {
     lessonId: string;
     bookPage: number;
@@ -51,7 +53,7 @@ export async function studentReport(
   const student = (await classroomStudents(db, classroomId)).find((x) => x.id === studentId);
   if (!c || !student) return null;
   const since = new Date(Date.now() - days * 86_400_000);
-  const [records, bankRows, [xp], [mastered], daily] = await Promise.all([
+  const [records, bankRows, [xp], [mastered], daily, [effort]] = await Promise.all([
     db
       .select({ r: s.lessonRecords, bookPage: s.lessons.bookPage })
       .from(s.lessonRecords)
@@ -85,6 +87,14 @@ export async function studentReport(
       .where(and(eq(s.sessions.studentId, studentId), gte(s.attempts.occurredAt, since)))
       .groupBy(sql`1`)
       .orderBy(sql`1 desc`),
+    db
+      .select({
+        seconds: sql<number>`coalesce(sum(${s.effortDays.seconds}), 0)`,
+        words: sql<number>`coalesce(sum(${s.effortDays.words}), 0)`,
+        days: sql<number>`count(*) filter (where ${s.effortDays.words} > 0 or ${s.effortDays.seconds} > 0)`,
+      })
+      .from(s.effortDays)
+      .where(eq(s.effortDays.studentId, studentId)),
   ]);
   const lessonIds = records.map((x) => x.r.lessonId);
   const itemIds = bankRows.map((x) => x.m.itemId);
@@ -108,6 +118,11 @@ export async function studentReport(
     student,
     gamePoints: Number(xp?.n ?? 0),
     mastered: Number(mastered?.n ?? 0),
+    effort: {
+      seconds: Number(effort?.seconds ?? 0),
+      words: Number(effort?.words ?? 0),
+      days: Number(effort?.days ?? 0),
+    },
     lessons: records.map(({ r, bookPage }) => ({
       lessonId: r.lessonId,
       bookPage,

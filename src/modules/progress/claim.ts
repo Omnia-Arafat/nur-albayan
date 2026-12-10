@@ -136,6 +136,47 @@ export async function claimDeviceProgress(
       if (amount > 0) await tx.insert(s.xpLedger).values({ studentId: student.id, source: "game", amount, refId: ref });
     }
 
+    // Effort by day: the larger of each count, so a repeated upload adds nothing.
+    const effort = Object.entries(device.effort)
+      .filter(([day, e]) => /^\d{4}-\d{2}-\d{2}$/.test(day) && (e.seconds > 0 || e.words > 0))
+      .map(([day, e]) => ({
+        studentId: student.id,
+        day,
+        seconds: Math.max(0, Math.round(e.seconds)),
+        words: Math.max(0, Math.round(e.words)),
+      }));
+    if (effort.length)
+      await tx
+        .insert(s.effortDays)
+        .values(effort)
+        .onConflictDoUpdate({
+          target: [s.effortDays.studentId, s.effortDays.day],
+          set: {
+            seconds: sql`greatest(${s.effortDays.seconds}, excluded.seconds)`,
+            words: sql`greatest(${s.effortDays.words}, excluded.words)`,
+          },
+        });
+
+    // The album: words read right, kept with the first day each went in. Ids come from the device, so only
+    // item ids that exist go in.
+    const albumIds = Object.keys(device.album).filter((id) => uuid.test(id));
+    for (let i = 0; i < albumIds.length; i += 500) {
+      const chunk = albumIds.slice(i, i + 500);
+      const exist = await tx.select({ id: s.items.id }).from(s.items).where(inArray(s.items.id, chunk));
+      const rows = exist
+        .map((e) => ({ id: e.id, at: device.album[e.id].at }))
+        .filter((w) => /^\d{4}-\d{2}-\d{2}$/.test(w.at))
+        .map((w) => ({ studentId: student.id, itemId: w.id, addedOn: w.at }));
+      if (rows.length)
+        await tx
+          .insert(s.albumWords)
+          .values(rows)
+          .onConflictDoUpdate({
+            target: [s.albumWords.studentId, s.albumWords.itemId],
+            set: { addedOn: sql`least(${s.albumWords.addedOn}, excluded.added_on)` },
+          });
+    }
+
     const current = streakOf(device, today);
     const last = [...device.days].sort().at(-1) ?? null;
     if (last) {
@@ -160,7 +201,7 @@ export async function claimDeviceProgress(
 export async function progressSnapshot(db: Db, studentId: string, today = new Date()): Promise<LocalProfile | null> {
   const [st] = await db.select().from(s.students).where(eq(s.students.id, studentId));
   if (!st) return null;
-  const [records, words, badges, [games], [streak], readDays] = await Promise.all([
+  const [records, words, badges, [games], [streak], readDays, effort, album] = await Promise.all([
     db
       .select({ r: s.lessonRecords, page: s.lessons.bookPage })
       .from(s.lessonRecords)
@@ -188,6 +229,14 @@ export async function progressSnapshot(db: Db, studentId: string, today = new Da
           gte(s.sessions.finishedAt, new Date(today.getTime() - 400 * 86_400_000)),
         ),
       ),
+    db.select().from(s.effortDays).where(eq(s.effortDays.studentId, studentId)),
+    db
+      .select({ itemId: s.albumWords.itemId, at: s.albumWords.addedOn, page: s.lessons.bookPage })
+      .from(s.albumWords)
+      .innerJoin(s.items, eq(s.items.id, s.albumWords.itemId))
+      .innerJoin(s.lessonSections, eq(s.lessonSections.id, s.items.sectionId))
+      .innerJoin(s.lessons, eq(s.lessons.id, s.lessonSections.lessonId))
+      .where(eq(s.albumWords.studentId, studentId)),
   ]);
   const segs = words.length
     ? await db
@@ -245,5 +294,7 @@ export async function progressSnapshot(db: Db, studentId: string, today = new Da
     badges: badges.map((b) => b.key),
     days: [...days].sort(),
     gamePoints: Number(games?.n ?? 0),
+    effort: Object.fromEntries(effort.map((e) => [e.day, { seconds: e.seconds, words: e.words }])),
+    album: Object.fromEntries(album.map((w) => [w.itemId, { page: w.page, at: w.at }])),
   });
 }

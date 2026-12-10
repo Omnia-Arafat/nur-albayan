@@ -15,6 +15,12 @@ const INKS = ["color.red", "color.blue", "color.green.deep", "color.purple.deep"
 const WIDTHS = [4, 9] as const;
 const HIGHLIGHT = 22;
 const LASER_MS = 900;
+/** The spotlight's radius in CSS pixels, small and big (the thickness button picks one). */
+const SPOT = [110, 190] as const;
+/** How near an edge of a cover (CSS pixels) a grab takes that edge rather than the one facing the drag. */
+const EDGE = 28;
+/** A cover dragged thinner than this is gone: it has been pulled open. */
+const OPEN = 10;
 
 type Tool = TeachTool | "pointer";
 type Line = { t: "pen" | "highlighter"; ink: string; w: number; pts: number[] };
@@ -28,7 +34,10 @@ type Box = {
   y2: number;
 };
 type Text = { t: "text"; ink: string; size: number; x: number; y: number; s: string };
-type Shape = Line | Box | Text;
+/** A curtain: an opaque cover over part of the page, pulled open edge by edge. Kept with l < r and t < b. */
+type Cover = { t: "cover"; l: number; top: number; r: number; b: number };
+type Shape = Line | Box | Text | Cover;
+type Edge = "l" | "top" | "r" | "b";
 
 const ICON: Record<Tool, string> = {
   pointer: "pointer",
@@ -39,12 +48,54 @@ const ICON: Record<Tool, string> = {
   ellipse: "ellipse",
   text: "text",
   laser: "laser",
+  curtain: "curtain",
+  spotlight: "spotlight",
   eraser: "eraser",
 };
 
 const colour = (token: string) => getComputedStyle(document.documentElement).getPropertyValue(cssVar(token)).trim();
 
 function paint(ctx: CanvasRenderingContext2D, s: Shape) {
+  if (s.t === "cover") {
+    const w = s.r - s.l;
+    const h = s.b - s.top;
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = colour("color.pill.lavender.fill");
+    ctx.fillRect(s.l, s.top, w, h);
+    ctx.strokeStyle = colour("color.pill.lavender.line");
+    ctx.lineWidth = 3;
+    ctx.strokeRect(s.l, s.top, w, h);
+    // Folds, like a stage curtain, and grips on the edges to pull it open.
+    ctx.globalAlpha = 0.5;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let x = s.l + 26; x < s.r - 10; x += 26) {
+      ctx.moveTo(x, s.top + 6);
+      ctx.lineTo(x, s.b - 6);
+    }
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = colour("color.purple.deep");
+    ctx.lineWidth = 5;
+    ctx.lineCap = "round";
+    const mx = (s.l + s.r) / 2;
+    const my = (s.top + s.b) / 2;
+    ctx.beginPath();
+    if (w > 60) {
+      ctx.moveTo(mx - 18, s.top + 6);
+      ctx.lineTo(mx + 18, s.top + 6);
+      ctx.moveTo(mx - 18, s.b - 6);
+      ctx.lineTo(mx + 18, s.b - 6);
+    }
+    if (h > 60) {
+      ctx.moveTo(s.l + 6, my - 18);
+      ctx.lineTo(s.l + 6, my + 18);
+      ctx.moveTo(s.r - 6, my - 18);
+      ctx.lineTo(s.r - 6, my + 18);
+    }
+    ctx.stroke();
+    return;
+  }
   ctx.globalAlpha = s.t === "highlighter" ? 0.35 : 1;
   ctx.strokeStyle = ctx.fillStyle = colour(s.ink);
   ctx.lineCap = "round";
@@ -83,6 +134,7 @@ function paint(ctx: CanvasRenderingContext2D, s: Shape) {
 /** True when the point (page coordinates) is on the shape, for the eraser. */
 function hits(s: Shape, x: number, y: number, ctx: CanvasRenderingContext2D) {
   const r = 14;
+  if (s.t === "cover") return x >= s.l && x <= s.r && y >= s.top && y <= s.b;
   if (s.t === "pen" || s.t === "highlighter") {
     for (let i = 0; i < s.pts.length; i += 2) if (Math.hypot(s.pts[i] - x, s.pts[i + 1] - y) < r + s.w / 2) return true;
     return false;
@@ -102,6 +154,27 @@ function hits(s: Shape, x: number, y: number, ctx: CanvasRenderingContext2D) {
     return Math.hypot(x1 + k * dx - x, y1 + k * dy - y) < r;
   }
   return x > l - r && x < rr + r && y > t - r && y < b + r;
+}
+
+/** The topmost cover under a point, if any. */
+const coverAt = (shapes: Shape[], x: number, y: number) => {
+  for (let i = shapes.length - 1; i >= 0; i--) {
+    const s = shapes[i];
+    if (s.t === "cover" && x >= s.l && x <= s.r && y >= s.top && y <= s.b) return i;
+  }
+  return -1;
+};
+
+/** The edge of a cover a grab at (x, y) takes: the nearest one, when the grab is close to it. */
+function edgeAt(c: Cover, x: number, y: number): Edge | null {
+  const d: [Edge, number][] = [
+    ["l", x - c.l],
+    ["r", c.r - x],
+    ["top", y - c.top],
+    ["b", c.b - y],
+  ];
+  const [edge, dist] = d.sort((a, b) => a[1] - b[1])[0];
+  return dist <= EDGE ? edge : null;
 }
 
 /**
@@ -124,6 +197,10 @@ export function TeachTools() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const live = useRef<Shape | null>(null);
   const laser = useRef<{ x: number; y: number; at: number }[]>([]);
+  /** Where the spotlight shines, in screen coordinates. */
+  const spot = useRef<{ x: number; y: number } | null>(null);
+  /** A cover being pulled open: which one, and the edge in hand (or the edge the drag's direction picks). */
+  const pull = useRef<{ i: number; edge: Edge | null; x: number; y: number; from: Cover } | null>(null);
   const frame = useRef(0);
   // The laser's fade asks for the next frame through a ref (a callback cannot name itself while it is made).
   const again = useRef<() => void>(() => {});
@@ -150,6 +227,8 @@ export function TeachTools() {
 
   const tools = TEACH_TOOLS.filter((x) => !view?.hidden.includes(x));
   const active = tool !== "pointer" && !tools.includes(tool as TeachTool) ? "pointer" : tool;
+  const spotOn = active === "spotlight";
+  const spotR = width === WIDTHS[0] ? SPOT[0] : SPOT[1];
 
   const redraw = useCallback(() => {
     const c = canvas.current;
@@ -182,8 +261,21 @@ export function TeachTools() {
       ctx.fill();
     }
     ctx.globalAlpha = 1;
+    // The spotlight: the screen goes dark but for a circle where the pointer is.
+    if (spotOn) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const p = spot.current ?? { x: w / 2, y: h / 2 };
+      ctx.globalAlpha = 0.78;
+      ctx.fillStyle = colour("color.ink");
+      ctx.beginPath();
+      ctx.rect(0, 0, w, h);
+      ctx.moveTo(p.x + spotR, p.y);
+      ctx.arc(p.x, p.y, spotR, 0, Math.PI * 2, true);
+      ctx.fill("evenodd");
+      ctx.globalAlpha = 1;
+    }
     if (laser.current.length) frame.current = requestAnimationFrame(() => again.current());
-  }, [shapes]);
+  }, [shapes, spotOn, spotR]);
   useEffect(() => {
     again.current = redraw;
   }, [redraw]);
@@ -230,6 +322,21 @@ export function TeachTools() {
       return;
     }
     e.currentTarget.setPointerCapture(e.pointerId);
+    if (active === "spotlight") {
+      spot.current = { x: e.clientX, y: e.clientY };
+      return redraw();
+    }
+    if (active === "curtain") {
+      const i = coverAt(shapes, x, y);
+      if (i >= 0) {
+        const c = shapes[i] as Cover;
+        pull.current = { i, edge: edgeAt(c, x, y), x, y, from: c };
+        return;
+      }
+      live.current = { t: "cover", l: x, top: y, r: x, b: y };
+      pull.current = null;
+      return redraw();
+    }
     if (active === "laser") laser.current.push({ x, y, at: e.timeStamp });
     else if (active === "eraser") erase(x, y);
     else if (active === "pen" || active === "highlighter")
@@ -239,6 +346,10 @@ export function TeachTools() {
   };
   const move = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const { x, y } = at(e);
+    if (active === "spotlight") {
+      spot.current = { x: e.clientX, y: e.clientY };
+      return redraw();
+    }
     if (active === "laser") {
       laser.current.push({ x, y, at: e.timeStamp });
       cancelAnimationFrame(frame.current);
@@ -247,15 +358,51 @@ export function TeachTools() {
     }
     if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
     if (active === "eraser") return erase(x, y);
+    const g = pull.current;
+    if (g) {
+      const dx = x - g.x;
+      const dy = y - g.y;
+      // A grab in the middle takes the edge the drag starts towards: down opens the top, and so on.
+      if (!g.edge) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 6) return;
+        g.edge = Math.abs(dy) >= Math.abs(dx) ? (dy > 0 ? "top" : "b") : dx > 0 ? "l" : "r";
+      }
+      const c = { ...g.from };
+      if (g.edge === "top") c.top = Math.min(g.from.b, g.from.top + dy);
+      else if (g.edge === "b") c.b = Math.max(g.from.top, g.from.b + dy);
+      else if (g.edge === "l") c.l = Math.min(g.from.r, g.from.l + dx);
+      else c.r = Math.max(g.from.l, g.from.r + dx);
+      // Pulled outward, the edge grows the cover back.
+      if (c.l > c.r) [c.l, c.r] = [c.r, c.l];
+      if (c.top > c.b) [c.top, c.b] = [c.b, c.top];
+      setShapes((all) => all.map((s, i) => (i === g.i ? c : s)));
+      return;
+    }
     const s = live.current;
     if (!s) return;
     if (s.t === "pen" || s.t === "highlighter") s.pts.push(x, y);
+    else if (s.t === "cover") Object.assign(s, { r: x, b: y });
     else if (s.t !== "text") Object.assign(s, { x2: x, y2: y });
     redraw();
   };
   const up = () => {
-    const s = live.current;
+    const g = pull.current;
+    pull.current = null;
+    if (g) {
+      // One undo step for the whole pull; a cover pulled all but shut is gone.
+      const c = shapes[g.i] as Cover;
+      const before = shapes.map((s, i) => (i === g.i ? g.from : s));
+      setPast((p) => [...p.slice(-49), before]);
+      if (c.r - c.l < OPEN || c.b - c.top < OPEN) setShapes(shapes.filter((_, i) => i !== g.i));
+      return;
+    }
+    let s = live.current;
     live.current = null;
+    if (s?.t === "cover") {
+      const { l, top, r, b } = s;
+      s = { t: "cover", l: Math.min(l, r), top: Math.min(top, b), r: Math.max(l, r), b: Math.max(top, b) };
+      if (s.r - s.l < OPEN * 2 || s.b - s.top < OPEN * 2) return redraw();
+    }
     if (s) commit([...shapes, s]);
   };
   const erase = (x: number, y: number) => {
@@ -339,7 +486,7 @@ export function TeachTools() {
                 type="button"
                 className="nb-teach-btn"
                 aria-pressed={active === x}
-                title={t(`teach.tool.${x}`)}
+                title={t.has(`teach.hint.${x}`) ? t(`teach.hint.${x}`) : t(`teach.tool.${x}`)}
                 aria-label={t(`teach.tool.${x}`)}
                 onClick={() => setTool(x)}
               >

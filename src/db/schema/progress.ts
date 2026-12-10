@@ -210,3 +210,39 @@ export const teacherNotes = pgTable(
   },
   (t) => [unique().on(t.studentId, t.lessonId), index().on(t.studentId)],
 ).enableRLS();
+
+/**
+ * A learner's effort by day: minutes spent reading and words read, so they see what they have built
+ * ("3 hours and 1,200 words in 21 days"). One row per student and day; a device's upload keeps the larger
+ * of each count, as for lesson records.
+ */
+export const effortDays = pgTable(
+  "effort_days",
+  {
+    studentId: uuid("student_id")
+      .notNull()
+      .references(() => students.id, { onDelete: "cascade" }),
+    day: date("day").notNull(),
+    seconds: integer("seconds").notNull().default(0),
+    words: integer("words").notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.studentId, t.day] })],
+).enableRLS();
+
+/**
+ * A learner's words album: every word they have read right, with the day it first went in. It only grows,
+ * so they see their library of words get bigger.
+ */
+export const albumWords = pgTable(
+  "album_words",
+  {
+    studentId: uuid("student_id")
+      .notNull()
+      .references(() => students.id, { onDelete: "cascade" }),
+    itemId: uuid("item_id")
+      .notNull()
+      .references(() => items.id, { onDelete: "cascade" }),
+    addedOn: date("added_on").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.studentId, t.itemId] })],
+).enableRLS();

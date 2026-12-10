@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, desc, eq, inArray } from "drizzle-orm";
+import { and, desc, eq, inArray, sql } from "drizzle-orm";
 
 import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
@@ -128,6 +128,21 @@ export async function recordSession(
     }
 
     const today = dayKey(at);
+    // Words read with a teacher count as effort too (a device that syncs keeps the larger count).
+    if (reads.length)
+      await tx
+        .insert(s.effortDays)
+        .values({ studentId: input.studentId, day: today, words: reads.length })
+        .onConflictDoUpdate({
+          target: [s.effortDays.studentId, s.effortDays.day],
+          set: { words: sql`${s.effortDays.words} + excluded.words` },
+        });
+    const right = [...new Set(reads.filter((r) => r.result === "correct").map((r) => r.itemId))];
+    if (right.length)
+      await tx
+        .insert(s.albumWords)
+        .values(right.map((itemId) => ({ studentId: input.studentId, itemId, addedOn: today })))
+        .onConflictDoNothing();
     const [st] = await tx.select().from(s.streaks).where(eq(s.streaks.studentId, input.studentId));
     const yesterday = dayKey(new Date(at.getTime() - 86_400_000));
     const current = st?.lastActiveDay === today ? st.current : st?.lastActiveDay === yesterday ? st.current + 1 : 1;

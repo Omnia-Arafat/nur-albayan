@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { studentPoints, useApp, useT } from "@/components/app/app-data";
+import { duration } from "@/components/app/effort";
 import { Avatar } from "@/components/app/header";
 import { Icon } from "@/components/book/icon";
 import { Meter, Tag } from "@/components/book/parts";
@@ -79,6 +80,8 @@ export function StudentDetail({ report }: { report: StudentReport }) {
     { icon: "candle", pal: "salmon", value: t.num(student.streak), label: "report.streak" },
     { icon: "box", pal: "pink", value: t.num(report.bank.length), label: "report.bank" },
     { icon: "crown", pal: "lavender", value: t.num(report.mastered), label: "report.mastered" },
+    { icon: "timer", pal: "peach", value: duration(t, report.effort.seconds), label: "report.readingTime" },
+    { icon: "book", pal: "mint", value: t.num(report.effort.words), label: "report.wordsRead" },
   ];
 
   return (

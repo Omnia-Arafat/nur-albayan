@@ -18,6 +18,7 @@ const TABS = [
   { path: "/games", key: "nav.games", icon: "cards" },
   { path: "/review", key: "nav.review", icon: "review" },
   { path: "/mistakes", key: "nav.mistakes", icon: "box" },
+  { path: "/album", key: "nav.album", icon: "album" },
   { path: "/badges", key: "nav.badges", icon: "crown" },
 ];
 

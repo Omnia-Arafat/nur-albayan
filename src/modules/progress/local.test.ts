@@ -4,7 +4,11 @@ import { loadSeed } from "@/db/seed/files";
 import { scoringRules } from "@/modules/scoring/profile";
 
 import {
+  addEffort,
   dayKey,
+  effortTotals,
+  gameRead,
+  mergeRemote,
   earnedBadges,
   finishLesson,
   levelOf,
@@ -75,5 +79,46 @@ describe("device progress", () => {
     const p = finishLesson(fresh, rules, 41, [word("a", "correct")], day).profile;
     expect(earnedBadges(p, seed.badges, day)).toContain("first-lesson");
     expect(earnedBadges(fresh, seed.badges, day)).toEqual([]);
+  });
+
+  it("logs effort and fills the words album with words read right", () => {
+    const reads = [word("a", "correct"), word("b", "wrong"), word("c", "correct")];
+    const { profile } = finishLesson(fresh, rules, 41, reads, day);
+    expect(profile.effort[dayKey(day)]).toEqual({ seconds: 0, words: 3 });
+    expect(Object.keys(profile.album).sort()).toEqual(["a", "c"]);
+    expect(profile.album.a).toEqual({ page: 41, at: dayKey(day) });
+
+    // A banked word read right later joins the album; a game read counts as a word read.
+    const later = new Date(2026, 9, 12);
+    const reviewed = reviewMistake(profile, rules, "b", "correct", later);
+    expect(reviewed.album.b).toEqual({ page: 41, at: dayKey(later) });
+    const played = gameRead(
+      addEffort(reviewed, { seconds: 90 }, later),
+      rules,
+      { itemId: "d", bookPage: 42, segments: [], result: "correct" },
+      5,
+      later,
+    );
+    expect(played.effort[dayKey(later)]).toEqual({ seconds: 90, words: 2 });
+    expect(played.album.d.page).toBe(42);
+    expect(effortTotals(played)).toEqual({ seconds: 90, words: 5, days: 2 });
+  });
+
+  it("merges effort and album from the account without counting twice", () => {
+    const k = dayKey(day);
+    const local = {
+      ...fresh,
+      effort: { [k]: { seconds: 300, words: 10 } },
+      album: { a: { page: 41, at: "2026-10-12" } },
+    };
+    const remote = {
+      ...fresh,
+      effort: { [k]: { seconds: 120, words: 14 }, "2026-10-01": { seconds: 60, words: 2 } },
+      album: { a: { page: 41, at: "2026-10-10" }, z: { page: 50, at: "2026-10-05" } },
+    };
+    const m = mergeRemote(local, remote);
+    expect(m.effort[k]).toEqual({ seconds: 300, words: 14 });
+    expect(m.effort["2026-10-01"]).toEqual({ seconds: 60, words: 2 });
+    expect(m.album).toEqual({ a: { page: 41, at: "2026-10-10" }, z: { page: 50, at: "2026-10-05" } });
   });
 });

@@ -1,5 +1,16 @@
 /** The teaching tools of the side bar, in their order; the admin and each teacher can hide any of them. */
-export const TEACH_TOOLS = ["pen", "highlighter", "arrow", "square", "ellipse", "text", "laser", "eraser"] as const;
+export const TEACH_TOOLS = [
+  "pen",
+  "highlighter",
+  "arrow",
+  "square",
+  "ellipse",
+  "text",
+  "laser",
+  "curtain",
+  "spotlight",
+  "eraser",
+] as const;
 export type TeachTool = (typeof TEACH_TOOLS)[number];
 
 /** The settings behind the side bar: whether it shows at all, and which tools it leaves out. */

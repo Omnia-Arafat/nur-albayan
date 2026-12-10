@@ -43,6 +43,13 @@
       "when": 1796867822973,
       "tag": "0005_english_default",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796890319859,
+      "tag": "0006_effort_and_album",
+      "breakpoints": true
     }
   ]
 }
