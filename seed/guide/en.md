@@ -53,7 +53,7 @@ The main navigation has six sections:
 ### 1. Cards (the book’s pages)
 The home screen when the site opens:
 - **Mistake bank practice:** at the top, to review the words waiting to be mastered.
-- **The book’s pages, by stage:** each page shows its number, title, number of cards, how much has been read, its stars, and “Done” once it is read.
+- **The book’s pages, by stage:** each page shows its number, title, a small picture of it as in the book, number of cards, how much has been read, its stars, and “Done” once it is read.
 - **Placement test invitation:** for a newcomer who does not know where to start.
 
 #### The stages of the book
@@ -98,6 +98,7 @@ The **profile** opens from the reader badge in the top bar. It is where you pick
 
 Opening any page of the book shows its menu:
 - **Full page:** read the page as it is in the book.
+- **The page in the book:** a picture of the page as the printed book shows it, in a window where it can be zoomed in or out (100% to 300%), with an “Open the picture on its own” link to see it on a page of its own.
 - **Card by card:** the reading challenge, with its number of cards.
 - **Word games:** play with this page’s words.
 - **Worksheet:** the page’s words in random order, to print.
@@ -189,8 +190,11 @@ Light breaks that do not change the lesson’s points:
 1. **Tic-Tac-Toe.**
 2. **Connect 4.**
 3. **Memory Match:** find the pairs in as few tries as possible.
+4. **Dots and Boxes:** each player joins two dots in their turn; whoever closes a box owns it and goes again. The board comes in three sizes: 3, 4 or 5 boxes a side. With a screen reader, choose the box, then the side to draw (top, bottom, left or right).
+5. **Word Search:** the page’s words are hidden among the letters, across or down; press the first letter of a word, then its last. The grid has two sizes, 6 or 8 letters a row; it is played alone, with the list of words, and those found, under it.
+6. **Mancala:** choose a pit on your row and its seeds are sown one by one; if the last seed lands in your store you go again, and the bigger store wins. Choose 3 or 4 seeds a pit.
 
-Tic-Tac-Toe and Connect 4 can be played against the computer (“easy” or “smart”) or against the teacher on the same screen. All of them work with a keyboard and a screen reader.
+Tic-Tac-Toe, Connect 4, Dots and Boxes and Mancala can be played against the computer (“easy” or “smart”) or against the teacher on the same screen. All of them work with a keyboard and a screen reader.
 
 A teacher can hide any game from their class, and the administrator can switch a game off for the whole site.
 
@@ -314,6 +318,7 @@ A countdown for the whole activity, in the cards and the games, on the teacher�
 For whoever runs the platform:
 - **Platform overview:** learners, teachers and classes, lessons read, reading accuracy and badges earned.
 - **People and roles:** switch accounts on and set their roles.
+- **Reports:** what visitors sent with the “Report a problem” button, newest first, filtered by status and kind. Each report shows its number, the page it came from, who sent it (or “A visitor without an account”), their email if they gave one, the device and settings details, and the screenshot if one was attached; the administrator sets its status: new, in progress or solved.
 - **Platform settings:** the defaults for every teacher and class, the games shown on the site, the teaching tools and the class timer; with a short announcement at the top of the site, the language for a new visitor (the default, or their device’s), and the “Report a problem” button (on or off, reports per hour, and whether screenshots are accepted).
 - **Badges and levels:** badge names and conditions.
 - **Interface texts:** every word in the app, in every language, edited here (the level names among them).
@@ -347,6 +352,10 @@ From a phone or computer browser, choose “Add to Home Screen” or “Install 
 ### Text size
 Three sizes: normal, large and extra large.
 
+### Spacing and contrast
+- **Wider spacing:** more room between letters, lines and items, for readers who struggle or use a screen magnifier.
+- **Higher contrast:** stronger colours and clearer borders, for low vision.
+
 ### Sounds and cheering
 Sounds on or off, and the volume in four steps (25%, 50%, 75% and 100%); the volume stays with each device.
 
@@ -358,6 +367,18 @@ Choose the character who cheers the reader on: Farida, Maryam, Sara, Yusuf or Om
 - All the games work with a keyboard.
 - **Less motion:** turns off fast visual effects.
 - **Switch off the speed countdown:** for anyone who needs more time.
+
+### The announcement at the top
+When the administrator writes an announcement, it shows in a band at the top of every page and is read to a screen reader once. The “Hide the announcement” button hides it on this device and moves the focus to the content; it comes back only if the announcement’s text changes.
+
+### Report a problem
+At the bottom of every page is a **“Report a problem”** button. It opens a short window:
+1. **Kind of problem:** wrong text or vowel marks, sound, page layout, a game that doesn’t work, screen reader, or something else.
+2. **Describe the problem:** optional, and required only with “something else”.
+3. **Your email if you want a reply:** optional.
+4. **A screenshot:** optional.
+
+The report automatically includes the page you are on, the type of device and browser, and your reading settings. After sending, a thank-you message gives the report’s number. Only a few reports can be sent each hour, and the administrator can switch the button off.
 
 ---
 
