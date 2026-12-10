@@ -37,6 +37,14 @@ describe("syllables", () => {
     expect(split("مَلَّكَ ← مُلِّكَ")).toEqual(["مَ", "لَّ", "كَ", "مُ", "لِّ", "كَ"]);
     expect(spellable([{ text: "كَتَبَ", role: "x" }])).toBe(true);
     expect(spellable([{ text: "عَ", role: "x" }])).toBe(false);
+    // Two letters side by side to compare (page 7) are not a word.
+    expect(
+      spellable([
+        { text: "بَـ", role: "secondary" },
+        { text: " - ", role: "separator" },
+        { text: "ـنَ", role: "target" },
+      ]),
+    ).toBe(false);
     expect(spellable([{ text: "تكتب الهمزة على السطر", role: "x" }])).toBe(false);
     expect(spellable([{ text: "قَالَ رَسُولُ اللَّهِ صَلَّىٰ اللَّهُ عَلَيْهِ وَسَلَّمَ", role: "x" }])).toBe(false);
   });

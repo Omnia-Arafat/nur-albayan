@@ -56,12 +56,16 @@ export function runsCard(
   segments.forEach((s, k) => {
     const role = s.role === "base" && tint ? cssVar(`color.${tint}`) : `--nb-role-${s.role}`;
     for (const ch of s.text) {
-      if (/\S/.test(ch)) {
-        const mark = MARK.test(ch);
-        colours.push([i, mark ? "mark" : "base", mark && marks ? cssVar(`color.${marks}`) : role]);
+      // A kashida shows a letter's joining form (بَـ - ـنَ on page 7); one tatweel of the font is a nub, so it is
+      // drawn twice, as the dataset's cut-up letters are (see lengthenKashida). Display only.
+      for (let k = ch === "\u0640" ? 2 : 1; k > 0; k--) {
+        if (/\S/.test(ch)) {
+          const mark = MARK.test(ch);
+          colours.push([i, mark ? "mark" : "base", mark && marks ? cssVar(`color.${marks}`) : role]);
+        }
+        text += ch;
+        i++;
       }
-      text += ch;
-      i++;
     }
     if (s.cellBreakAfter && k < segments.length - 1) {
       let end = i;

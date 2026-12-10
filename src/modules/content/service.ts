@@ -178,7 +178,12 @@ export async function getLesson(db: Db, bookPage: number, locale: string): Promi
         id: section.id,
         kind: section.kind,
         config: section.config as Record<string, unknown>,
-        label: l?.label ?? null,
+        // A label printed in the book (page 7's "الحروف المتشابهة كتابة") may sit in the section's config only.
+        label:
+          l?.label ??
+          (typeof section.config === "object" && section.config && "label" in section.config
+            ? String((section.config as { label: unknown }).label)
+            : null),
         title: l?.title ?? null,
         paletteFills: pal?.fillTokenKeys ?? [],
         rowsPerColor: pal?.rowsPerColor ?? 1,

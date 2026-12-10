@@ -84,6 +84,8 @@ export function syllableWords(runs: Run[]): Run[][][] {
  * a passage or a rule written without marks).
  */
 export function spellable(runs: Run[]) {
+  // Two letters set side by side to compare (page 7's "بَـ - ـنَ") are not a word to spell.
+  if (runs.some((r) => r.role === "separator")) return false;
   const text = runs.map((r) => r.text).join("");
   const words = text
     .trim()
