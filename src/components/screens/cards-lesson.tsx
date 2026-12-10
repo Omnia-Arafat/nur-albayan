@@ -30,6 +30,7 @@ import type { Lesson } from "@/modules/content/service";
 import { ariaKeys } from "@/modules/keyboard/keys";
 import { active } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
+import { hasShapes } from "@/modules/shapes/shapes";
 
 import { useCardSession, useLessonSetting } from "./card-session";
 import { NoteText, SectionView } from "./page-view";
@@ -571,6 +572,21 @@ export function CardsLesson({
                 <span className="nb-cards-tile-text">
                   <b>{t("sheet.title")}</b>
                   <small>{t("sheet.hint")}</small>
+                </span>
+              </Link>
+            )}
+            {hasShapes(lesson.bookPage) && (
+              <Link
+                href={t.href(`/cards/${lesson.bookPage}/shapes`)}
+                className="nb-cards-tile nb-cards-tile-shapes nb-tr-press"
+                style={pillVars("pink")}
+              >
+                <span className="nb-cards-tile-icon">
+                  <Icon name="text" size={32} />
+                </span>
+                <span className="nb-cards-tile-text">
+                  <b>{t("shapes.title")}</b>
+                  <small>{t("shapes.hint")}</small>
                 </span>
               </Link>
             )}

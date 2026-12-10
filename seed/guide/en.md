@@ -94,6 +94,7 @@ Opening any page of the book shows its menu:
 - **Card by card:** the reading challenge, with its number of cards.
 - **Word games:** play with this page’s words.
 - **Worksheet:** the page’s words in random order, to print.
+- **Letter shapes (page 6 only):** an extra activity showing each letter at the start, middle and end of a word.
 - **Guidance for teachers and parents:** the author’s teaching notes for the page.
 - **Game breaks switch:** turns the breaks on or off for this challenge.
 - **Share with a parent:** copies or shares the page’s link with a ready line (“today’s homework is page …”).
@@ -151,6 +152,14 @@ After the last card, the result appears:
 
 ### Fourth: the printable worksheet
 The page’s words in random order on a sheet to print, in one of two forms: a **grading table** (a “correct” box and a “try again” box for each word, with the total of correct words, teacher notes and a parent’s signature) or **cards to cut out**. The words can be reshuffled before printing.
+
+### Fifth: letter shapes (page 6)
+An extra activity from the old site, not one of the printed book’s pages:
+- Each of the 28 letters is shown in its shapes **at the start, in the middle and at the end of a word**, each with an example word where the letter is coloured (أرنب, فأر, مخبأ).
+- After every five letters comes a **quiz**: a word is shown with a letter missing, and the learner picks its right shape from three.
+- The quiz questions use the same card kinds and points (normal, golden, speed, focus), and its end shows stars and points, added to the learner’s points and effort log.
+- Game breaks come after the quizzes at their usual places.
+- The menu at the top jumps to any letter or quiz.
 
 ---
 

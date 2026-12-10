@@ -1,0 +1,85 @@
+import { z } from "zod";
+
+import seed from "../../../seed/letter-shapes.json";
+
+/**
+ * Letter shapes (seed/letter-shapes.json, from the original site's page 6): each letter at the start, middle
+ * and end of a word, with an example word, then a quiz on the shapes after every group of letters.
+ */
+const position = z.object({
+  shapes: z.array(z.string()).min(1),
+  /** The example word as [before, the letter's shape, after]. */
+  word: z.tuple([z.string(), z.string(), z.string()]),
+  /** The word as the quiz shows it, around the missing shape. */
+  blank: z.tuple([z.string(), z.string()]),
+  options: z.array(z.string()).min(2),
+});
+const letter = z.object({ letter: z.string(), start: position, middle: position, end: position });
+const file = z.object({
+  pages: z.array(z.number().int()),
+  groupSize: z.number().int().min(1),
+  letters: z.array(letter),
+});
+
+export type ShapeLetter = z.infer<typeof letter>;
+export const POSITIONS = ["start", "middle", "end"] as const;
+export type Position = (typeof POSITIONS)[number];
+
+export const shapes = file.parse(seed);
+
+/** True when a book page has the letter-shapes activity. */
+export const hasShapes = (page: number) => shapes.pages.includes(page);
+
+export type Question = {
+  id: string;
+  letter: string;
+  position: Position;
+  word: [string, string, string];
+  blank: [string, string];
+  options: string[];
+  answer: string;
+};
+
+export type Step =
+  | { kind: "letter"; index: number; letter: ShapeLetter }
+  | { kind: "quiz"; group: number; from: string; to: string; questions: Question[] };
+
+/** The activity in order: each letter, and a quiz on a group of letters once the group has been shown. */
+export function stepsOf(letters: ShapeLetter[], groupSize: number): Step[] {
+  const steps: Step[] = [];
+  for (let g = 0; g * groupSize < letters.length; g++) {
+    const group = letters.slice(g * groupSize, (g + 1) * groupSize);
+    group.forEach((l, k) => steps.push({ kind: "letter", index: g * groupSize + k, letter: l }));
+    steps.push({
+      kind: "quiz",
+      group: g,
+      from: group[0].letter,
+      to: group[group.length - 1].letter,
+      questions: group.flatMap((l) =>
+        POSITIONS.map((p) => ({
+          id: `shape:${l.letter}:${p}`,
+          letter: l.letter,
+          position: p,
+          word: l[p].word,
+          blank: l[p].blank,
+          options: l[p].options,
+          answer: l[p].word[1],
+        })),
+      ),
+    });
+  }
+  return steps;
+}
+
+/** The quizzes after which a break is offered, from the break positions (shares of the way through). */
+export function breakQuizzes(quizzes: number, positions: number[]) {
+  return new Set(positions.map((p) => Math.round(p * quizzes) - 1).filter((g) => g >= 0 && g < quizzes));
+}
+
+const TATWEEL = "\u0640";
+/** The example word's three parts as drawn together: one joining stroke where both sides bring one. */
+export function joined([before, shape, after]: [string, string, string]): [string, string, string] {
+  const b = before.endsWith(TATWEEL) && shape.startsWith(TATWEEL) ? before.slice(0, -1) : before;
+  const a = shape.endsWith(TATWEEL) && after.startsWith(TATWEEL) ? after.slice(1) : after;
+  return [b, shape, a];
+}
