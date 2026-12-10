@@ -29,11 +29,14 @@ const BASE = "/nur-bayan/";
  * The site's design for the package's cards, added after its stylesheet in each shadow root. The dataset leaves
  * the card's frame to each site. A card split into cells (the letters of a word, pp. 8-20; the syllables, pp. 18 and
  * 32) shows each cell as a box of its own, as the old site did: the package's divider sat on the kashida that shows
- * a letter's joining form and hid it. The rule table keeps its stacked cells.
+ * a letter's joining form and hid it. The rule table keeps its stacked cells. On a phone the package puts two cards
+ * in a line and sets a printed row in one size, so a card of three words (the drills of p. 24) shrank the whole row
+ * to a small type; such a card takes the line to itself there.
  */
 const SITE_CSS = `
 :not(.nb-rule_table) > .nb-text > .nb-cell{padding:0 .22em;margin:.06em .1em;border:2px solid var(--line,currentColor);border-radius:.28em;background:var(--fill,transparent)}
 .nb-card:not(.nb-rule_table):has(.nb-cell + .nb-cell){background:transparent;border-color:transparent;box-shadow:none}
+@media (max-width:640px){.nb-grid > li.nb-oneline:has(.nb-qw ~ .nb-qw ~ .nb-qw){flex-basis:100%}}
 `;
 let loading: Promise<Nur | null> | null = null;
 

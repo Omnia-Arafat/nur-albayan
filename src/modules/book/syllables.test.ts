@@ -45,6 +45,8 @@ describe("syllables", () => {
         { text: "ـنَ", role: "target" },
       ]),
     ).toBe(false);
+    // Nor are forms set in a row with dashes (page 39).
+    expect(spellable([{ text: "بَ - بِ - بُ", role: "x" }])).toBe(false);
     expect(spellable([{ text: "تكتب الهمزة على السطر", role: "x" }])).toBe(false);
     expect(spellable([{ text: "قَالَ رَسُولُ اللَّهِ صَلَّىٰ اللَّهُ عَلَيْهِ وَسَلَّمَ", role: "x" }])).toBe(false);
   });

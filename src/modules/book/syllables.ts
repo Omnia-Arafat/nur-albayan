@@ -87,6 +87,8 @@ export function spellable(runs: Run[]) {
   // Two letters set side by side to compare (page 7's "بَـ - ـنَ") are not a word to spell.
   if (runs.some((r) => r.role === "separator")) return false;
   const text = runs.map((r) => r.text).join("");
+  // The same goes for a row of forms written with dashes between them (page 39's "بَ - بِ - بُ").
+  if (/\s-\s/.test(text)) return false;
   const words = text
     .trim()
     .split(/\s+/)
