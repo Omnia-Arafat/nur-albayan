@@ -89,18 +89,19 @@ function useTeacher(linked: boolean) {
 }
 
 /** One stage's certificate, made to print (or save as PDF) and give to the family. */
-export function Certificate({ me, position }: { me: LocalProfile; position: number }) {
+export function Certificate({ me, position }: { me: LocalProfile | null; position: number }) {
   const { lessons, locale, catalog } = useApp();
   const t = useT();
-  const teacher = useTeacher(Boolean(me.link));
+  const teacher = useTeacher(Boolean(me?.link));
   const stage = stagesOf(lessons, me).find((s) => s.position === position);
   const maxStars = Math.max(0, ...(catalog.scoring?.stars ?? []).map((s) => s.stars));
   const date = new Intl.DateTimeFormat(`${locale.code}-u-nu-${locale.numberingSystem}`, { dateStyle: "long" });
 
-  if (!stage || !earned(stage))
+  if (!me || !stage || !earned(stage))
     return (
       <section className="nb-card nb-anim-rise nb-center">
         <Icon name="lock" size={56} tone="gray" />
+        <h1 className="nb-h1">{stage ? t("cert.headingOf", { unit: stage.title }) : t("cert.heading")}</h1>
         <p className="nb-sub">{t("cert.locked")}</p>
         <Link href={t.href("/badges")} className="nb-btn nb-btn-soft nb-w-auto">
           {t("cert.back")}

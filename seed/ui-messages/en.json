@@ -1507,6 +1507,8 @@
     "level.meter": "Pages of “{unit}”",
     "level.how": "Each level comes from reading every page of one unit of the book. Points still count for your score, badges and leaderboards.",
     "profile.ariaLevel": "Profile: {name}, level: {level}",
-    "level.reached": "New level! You are now “{name}”"
+    "level.reached": "New level! You are now “{name}”",
+    "result.say": "{stars}. Points: +{points}. Correct words: {correct} of {total}.",
+    "cert.headingOf": "Certificate: {unit}"
   }
 }

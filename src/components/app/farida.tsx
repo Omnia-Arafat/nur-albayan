@@ -85,6 +85,7 @@ export function FaridaHost() {
       <Companion size={88} className="nb-farida-face" />
       <span className="nb-farida-bubble" role="status">
         <b>{name}</b>
+        <span className="nb-sr-only">{t("a11y.sep")}</span>
         <span>{line}</span>
       </span>
     </button>

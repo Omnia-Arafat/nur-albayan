@@ -1328,3 +1328,4 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 .nb-skip:focus{top:12px}
 .nb-contents{display:contents}
 ol.nb-ladder{list-style:none;margin-block:0}
+.nb-cell-gap{white-space:pre}

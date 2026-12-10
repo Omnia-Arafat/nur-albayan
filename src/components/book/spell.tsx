@@ -6,7 +6,7 @@ import { announce } from "@/components/app/announce";
 import { useT } from "@/components/app/app-data";
 import { useSetting } from "@/components/app/sound";
 import { Icon } from "@/components/book/icon";
-import { pillVars, type Run, Word } from "@/components/book/word";
+import { pillVars, type Run, Word, spoken } from "@/components/book/word";
 import { spellable, syllableWords } from "@/modules/book/syllables";
 
 /** The setting that shows the spell button (the admin for the site, a teacher for their class). */
@@ -37,7 +37,7 @@ export function Spell({ segments, script }: { segments: Run[]; script?: "naskh" 
 
   if (!on || !spellable(segments)) return null;
   // The lighting is for the eyes; a reader hears the syllables in order, then the whole word.
-  const textOf = (runs: Run[]) => runs.map((r) => r.text).join("");
+  const textOf = (runs: Run[]) => spoken(runs);
   const sayAll = () =>
     announce(t("spell.say", { parts: parts.map(({ p }) => textOf(p)).join(t("a11y.sep")), word: textOf(segments) }));
   const font = script === "uthmani" ? "var(--nb-font-quran)" : undefined;

@@ -8,7 +8,7 @@ import { useSound } from "@/components/app/sound";
 import { useApp, useT } from "@/components/app/app-data";
 import { Seg } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
-import { Pill, pillVars } from "@/components/book/word";
+import { Pill, pillVars, spoken } from "@/components/book/word";
 import {
   c4Move,
   c4Result,
@@ -422,7 +422,7 @@ export function MemoryMatch({ from, embedded }: { from: string; embedded?: boole
       </Frame>
     );
 
-  const wordOf = (w: (typeof chosen)[number]) => w.segments.map((x) => x.text).join("");
+  const wordOf = (w: (typeof chosen)[number]) => spoken(w.segments);
   const flip = (card: (typeof deck)[number]) => {
     if (r.up.length >= 2 || r.up.includes(card.k) || r.found.includes(card.w.id)) return;
     const up = [...r.up, card.k];

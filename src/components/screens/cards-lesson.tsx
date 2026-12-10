@@ -24,7 +24,7 @@ import { PageNote } from "@/components/staff/note-box";
 import { Dialog } from "@/components/book/dialog";
 import { useTurnBack } from "@/components/book/turn";
 import { Spell } from "@/components/book/spell";
-import { BigWord, pillVars } from "@/components/book/word";
+import { BigWord, pillVars, spoken } from "@/components/book/word";
 import type { RuleSlide } from "@/modules/content/rules";
 import type { Lesson } from "@/modules/content/service";
 import { ariaKeys } from "@/modules/keyboard/keys";
@@ -43,12 +43,8 @@ type Stage = "menu" | "page" | "rules" | "deck";
  * learner, the page and the card. Grading, breaks and the summary are the book view's own (useCardSession).
  */
 /** A card's name in the card list: its text, or the first words of a long passage. */
-const cardName = (segments: { text: string }[]) => {
-  const words = segments
-    .map((g) => g.text)
-    .join("")
-    .trim()
-    .split(/\s+/);
+const cardName = (segments: { text: string; cellBreakAfter?: boolean }[]) => {
+  const words = spoken(segments).split(/\s+/);
   return words.length > 5 ? `${words.slice(0, 4).join(" ")} …` : words.join(" ");
 };
 
@@ -183,29 +179,11 @@ export function CardsLesson({
       deck.current?.focus({ preventScroll: true });
   }, [stage, i, leaving]);
 
-  // Each new card is said: a reader's focus stays on the card's region, which is not read again by itself.
-  const wordOf = (segments: { text: string }[]) => segments.map((x) => x.text).join("");
+  // Each new card says its word, and only its word: the card's number, its kind and the score stay on the page for
+  // whoever looks for them. A reader's focus stays on the card's region, which is not read again by itself.
   const sayCard = useEffectEvent(() => {
-    if (drill) {
-      if (drillCard) announce(wordOf(drillCard.it.segments));
-      return;
-    }
-    if (!card) return;
-    const kindText =
-      kind === "speed"
-        ? t("cards.kind.speed")
-        : kind === "golden"
-          ? t("cards.kind.golden", { n: worth?.correct ?? 0 })
-          : kind === "danger"
-            ? noPenalty
-              ? t("cards.kind.dangerSoft")
-              : t("cards.kind.danger", { n: Math.abs(worth?.wrong ?? 0) })
-            : "";
-    announce(
-      [t("cards.progress", { n: i + 1, total: cards.length }), kindText, wordOf(card.it.segments)]
-        .filter(Boolean)
-        .join(t("a11y.sep")),
-    );
+    const it = drill ? drillCard?.it : card?.it;
+    if (it) announce(spoken(it.segments));
   });
   const cardId = card?.it.id;
   const drillId = drillCard?.it.id;
@@ -459,9 +437,11 @@ export function CardsLesson({
                 <b>{session.left > 0 ? t("cards.seconds", { s: seconds }) : t("lesson.late")}</b>
               </span>
             )}
-            <span className="nb-cards-score" role="status" aria-live="polite">
+            {/* Not a live region: the score would be read after every card. It is said once, on the result. */}
+            <span className="nb-cards-score">
               <Icon name="star" size={18} />
               <span className="nb-cards-score-label">{t("cards.score")}</span>
+              <span className="nb-sr-only">{t("a11y.sep")}</span>
               <b>{t.num(session.points)}</b>
             </span>
             <PraiseBar />

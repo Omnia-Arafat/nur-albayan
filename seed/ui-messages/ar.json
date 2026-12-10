@@ -1507,6 +1507,8 @@
     "level.meter": "صفحات «{unit}»",
     "level.how": "تنال كل مستوى بقراءة كل صفحات وحدة من الكتاب. والنقاط تبقى للنتيجة والأوسمة ولوحة الشرف.",
     "profile.ariaLevel": "الملف الشخصي: {name}، المستوى: {level}",
-    "level.reached": "مستوى جديد! أصبحت «{name}»"
+    "level.reached": "مستوى جديد! أصبحت «{name}»",
+    "result.say": "{stars}. النقاط: +{points}. الكلمات الصحيحة: {correct} من {total}.",
+    "cert.headingOf": "شهادة إتمام: {unit}"
   }
 }

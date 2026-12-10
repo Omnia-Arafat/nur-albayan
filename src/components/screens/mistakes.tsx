@@ -9,7 +9,7 @@ import { useDir, useShortcuts } from "@/components/app/keys";
 import { Icon } from "@/components/book/icon";
 import { Dots, Meter } from "@/components/book/parts";
 import { Spell } from "@/components/book/spell";
-import { BigWord, Pill, pillVars } from "@/components/book/word";
+import { BigWord, Pill, pillVars, spoken } from "@/components/book/word";
 import {
   active,
   type Mistake,
@@ -86,7 +86,7 @@ export function Mistakes() {
   const current = queue?.[0];
   const turn = current ? current.itemId + (miss ?? "") : null;
   const sayWord = useEffectEvent(() => {
-    if (current) announce(current.segments.map((x) => x.text).join(""));
+    if (current) announce(spoken(current.segments));
     else run.current?.querySelector<HTMLElement>("button")?.focus();
   });
   useEffect(() => {
@@ -236,7 +236,7 @@ export function Mistakes() {
                           type="button"
                           className="nb-chip-btn nb-tr-press"
                           aria-label={t("mistakes.removeAria", {
-                            word: m.segments.map((x) => x.text).join(""),
+                            word: spoken(m.segments),
                           })}
                           onClick={() => remove(m)}
                         >

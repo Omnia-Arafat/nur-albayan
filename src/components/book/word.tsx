@@ -7,6 +7,16 @@ import { cssVar } from "@/modules/theme/css";
 
 export type Run = { text: string; role: string; cellBreakAfter?: boolean };
 
+/**
+ * A word as a screen reader should say it: a cell break (the letter, then its name) is a space, so "ب بَاءْ"
+ * is read as two words and not run together as one.
+ */
+export const spoken = (segments: { text: string; cellBreakAfter?: boolean }[]) =>
+  segments
+    .map((s, i) => (s.cellBreakAfter && i < segments.length - 1 ? `${s.text} ` : s.text))
+    .join("")
+    .trim();
+
 /** Harakat, tanween, shadda, sukun and the Qur'anic small marks: everything drawn over or under a letter. */
 const MARKS = /([\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E4\u06E7\u06E8\u06EA-\u06ED\u08D3-\u08FF]+)/;
 
@@ -67,7 +77,7 @@ export function Word({
                 )
               : texts[i]}
           </span>
-          {s.cellBreakAfter && i < segments.length - 1 && <span className="nb-cell-gap" aria-hidden="true" />}
+          {s.cellBreakAfter && i < segments.length - 1 && <span className="nb-cell-gap"> </span>}
         </Fragment>
       ))}
     </span>
@@ -123,7 +133,7 @@ export function Pill({
       {...rest}
       {...(as === "button" ? { type: "button" as const } : {})}
       className={`nb-pill${as === "button" ? " nb-tr-press" : ""}${strip?.length ? " nb-pill-strip" : ""} ${className}`}
-      aria-label={rest["aria-label"] ?? segments.map((s) => s.text).join("")}
+      aria-label={rest["aria-label"] ?? spoken(segments)}
       style={style}
     >
       {strip?.length && !card ? (

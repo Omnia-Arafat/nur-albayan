@@ -8,7 +8,7 @@ import { ensureProfile } from "@/components/app/profiles";
 import { Seg } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
 import { Meter } from "@/components/book/parts";
-import { Pill, pillVars } from "@/components/book/word";
+import { Pill, pillVars, spoken } from "@/components/book/word";
 import { earnedBadges, gameRead } from "@/modules/progress/local";
 import { updateProfile, useDevice } from "@/modules/progress/store";
 import { pointsFor } from "@/modules/scoring/engine";
@@ -42,7 +42,7 @@ export function Ladder({ from }: { from: string }) {
     const [head, ...rest] = queue;
     const nextQueue = result === "wrong" ? [...rest, head] : rest;
     // The rung the child is on and the next word to read, said after each grade (the buttons keep focus).
-    const textOf = (w: Word) => w.segments.map((x) => x.text).join("");
+    const textOf = (w: Word) => spoken(w.segments);
     const at = climbed.length + (result === "correct" ? 1 : 0);
     announce(
       reachedPeak
@@ -102,7 +102,7 @@ export function Ladder({ from }: { from: string }) {
           <ol className="nb-ladder" style={pillVars(pal)} aria-label={t("ladder.rungsLabel")}>
             {[...steps].reverse().map(({ w, k }) => {
               const state = k < climbed.length ? "done" : k === climbed.length ? "here" : "next";
-              const word = w ? w.segments.map((x) => x.text).join("") : "";
+              const word = w ? spoken(w.segments) : "";
               return (
                 <li
                   key={k}

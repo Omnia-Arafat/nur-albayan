@@ -8,7 +8,7 @@ import { useApp, useT } from "@/components/app/app-data";
 import { ensureProfile } from "@/components/app/profiles";
 import { Icon } from "@/components/book/icon";
 import { Meter, Tag } from "@/components/book/parts";
-import { BigWord, pillVars } from "@/components/book/word";
+import { BigWord, pillVars, spoken } from "@/components/book/word";
 import type { Word } from "@/modules/content/service";
 import { addEffort, addToAlbum } from "@/modules/progress/local";
 import { placementStart, type PlacementRead } from "@/modules/progress/placement";
@@ -73,8 +73,7 @@ export function Placement() {
   }, [stage]);
   const sayCard = useEffectEvent(() => {
     if (!w) return;
-    const progress = t("placement.progress", { n: t.num(reads.length + 1), total: t.num(words.length) });
-    announce(`${progress}${t("a11y.sep")}${w.segments.map((x) => x.text).join("")}`);
+    announce(spoken(w.segments));
   });
   const wid = w?.id;
   useEffect(() => {

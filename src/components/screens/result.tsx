@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useEffectEvent, useRef } from "react";
 
+import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
 import { cheerFarida } from "@/components/app/farida";
 import { useSkillLevel } from "@/components/app/skill-level";
@@ -45,6 +47,20 @@ export function Result({
     profile.records[String(lesson.bookPage)]?.completedCount === 1;
   const badge = catalog.badges.find((b) => data.newBadges.includes(b.key));
 
+  // The lesson is over: focus goes to the title (read first), then the result is said once, as one line.
+  const title = useRef<HTMLHeadingElement>(null);
+  const sayResult = useEffectEvent(() => {
+    title.current?.focus();
+    const said = t("result.say", {
+      stars: t("result.stars", { n: summary.stars }),
+      points: t.num(summary.score),
+      correct: t.num(summary.correct),
+      total: t.num(data.total),
+    });
+    announce(reached ? `${said} ${t("level.reached", { name: t(current.key) })}` : said);
+  });
+  useEffect(() => sayResult(), []);
+
   return (
     <main className="nb-page nb-narrow">
       <section className="nb-card nb-anim-rise nb-result">
@@ -68,7 +84,7 @@ export function Result({
             </span>
           ))}
         </div>
-        <h1 className="nb-h1 nb-ok-title">
+        <h1 ref={title} tabIndex={-1} className="nb-h1 nb-ok-title">
           {t(summary.stars >= 2 ? "result.title" : "result.titleLow", { page: lesson.bookPage })}
         </h1>
         <p className="nb-sub" lang="ar">

@@ -7,7 +7,7 @@ import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
 import { Dialog } from "@/components/book/dialog";
 import { Icon } from "@/components/book/icon";
-import { Pill, pillVars } from "@/components/book/word";
+import { Pill, pillVars, spoken } from "@/components/book/word";
 import type { WallGame } from "@/modules/games/screens";
 
 import {
@@ -69,7 +69,7 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
   const review = board.filter((w) => r.marks[w.id] === "review").length;
   const finished = game === "cards" ? r.deck.length === 0 : board.every((w) => r.marks[w.id]);
 
-  const textOf = (w: Word) => w.segments.map((x) => x.text).join("");
+  const textOf = (w: Word) => spoken(w.segments);
   /**
    * Where a reader's focus goes once the grading buttons are gone: back to the board (the same cell if it is
    * still to read, else the next one), the deck or the wheel, or the "play again" button at the end.
