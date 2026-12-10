@@ -1444,3 +1444,4 @@ ol.nb-ladder{list-style:none;margin-block:0}
 .nb-issue-facts dt{font-weight:800;color:var(--nb-color-ink-muted)}
 .nb-issue-facts dd{margin:0;overflow-wrap:anywhere}
 .nb-issue-shot img{max-width:min(360px,100%);border-radius:12px;border:2px solid var(--nb-color-border)}
+@media print{.nb-site-foot{display:none}}
