@@ -37,6 +37,10 @@ export function PraiseBar() {
   return (
     <>
       <div className="nb-praise-bar" role="toolbar" aria-label={t("cards.praise")}>
+        {/* A visible name, so the round buttons read as buttons to tap, not as badges. */}
+        <span className="nb-praise-label" aria-hidden="true">
+          {t("cards.praiseLabel")}
+        </span>
         {PRAISE.map((p, i) => (
           <button
             key={p.icon}

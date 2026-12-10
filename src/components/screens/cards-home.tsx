@@ -23,6 +23,12 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
   const bank = me ? openMistakes(me) : [];
   const withRules = new Set(rulePages);
   const started = Object.values(me?.records ?? {}).some((r) => r.completedCount > 0);
+  // Where to go on: the first page not done after the last one done (else the first page not done at all).
+  const all = stages.flatMap((st) => st.units.flatMap((u) => u.pages));
+  const lastDone = all.findLastIndex((p) => isDone(me, p.bookPage));
+  const next = started
+    ? (all.slice(lastDone + 1).find((p) => !isDone(me, p.bookPage)) ?? all.find((p) => !isDone(me, p.bookPage)))
+    : undefined;
 
   return (
     <main className="nb-page nb-cards-home">
@@ -53,11 +59,30 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
         </section>
       )}
 
+      {next && (
+        <section className="nb-continue-band nb-anim-rise" style={pillVars("lime")} aria-labelledby="nb-continue">
+          <Icon name="book" size={36} />
+          <p className="nb-m0">
+            <b id="nb-continue">{t("cards.continue")}</b>
+            <br />
+            <span>
+              {t("cards.pageName", { page: t.num(next.bookPage) })}
+              {" · "}
+              <span lang="ar">{next.title}</span>
+            </span>
+          </p>
+          <Link href={t.href(`/cards/${next.bookPage}`)} className="nb-btn nb-btn-ok nb-btn-big nb-w-auto">
+            {t("cards.continueOpen", { page: t.num(next.bookPage) })}{" "}
+            <Icon name="next" size={22} className="nb-dir-flip" />
+          </Link>
+        </section>
+      )}
+
       {/* Like the original pages' page 0: a review of the words this learner still gets wrong. */}
       <section className="nb-cards-stage" aria-labelledby="nb-cards-stage-review">
         <div className="nb-row">
           <Ribbon colour="color.danger" aria-hidden="true">
-            {t.num(0)}
+            <Icon name="review" size={18} colours={{ fill: "color.surface", line: "color.surface" }} />
           </Ribbon>
           <h2 id="nb-cards-stage-review" className="nb-stage-title">
             {t("cards.reviewStage")}
@@ -73,7 +98,7 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
               </span>
               <span className="nb-cards-row-title">{t("cards.reviewTitle")}</span>
               <span className="nb-cards-row-foot">
-                <span>{t("cards.count", { n: bank.length })}</span>
+                <span>{bank.length ? t("cards.count", { n: bank.length }) : t("cards.bankEmpty")}</span>
                 <Icon name="next" size={24} tone="lavender" className="nb-dir-flip" />
               </span>
             </Link>

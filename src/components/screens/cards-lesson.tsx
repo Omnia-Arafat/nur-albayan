@@ -443,7 +443,8 @@ export function CardsLesson({
               <Icon name="star" size={18} />
               <span className="nb-cards-score-label">{t("cards.score")}</span>
               <span className="nb-sr-only">{t("a11y.sep")}</span>
-              <b>{t.num(session.points)}</b>
+              {/* A lone Arabic zero looks like a dot: before the first point the star stands alone (read aloud as 0). */}
+              <b className={session.points > 0 ? undefined : "nb-sr-only"}>{t.num(session.points)}</b>
             </span>
             <PraiseBar />
           </div>

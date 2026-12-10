@@ -1536,6 +1536,10 @@
     "shapes.finish": "النتيجة",
     "shapes.done": "أتممت الاختبار {n}",
     "shapes.rightOf": "{n} صحيحة من {total}",
-    "games.breaksAbout": "ألعاب قصيرة تظهر أثناء تحدي البطاقات وفي آخره، ويمكن لعبها هنا متى شئت."
+    "games.breaksAbout": "ألعاب قصيرة تظهر أثناء تحدي البطاقات وفي آخره، ويمكن لعبها هنا متى شئت.",
+    "cards.continue": "تابع من حيث توقفت",
+    "cards.continueOpen": "افتح صفحة {page}",
+    "cards.praiseLabel": "كافئ",
+    "cards.bankEmpty": "لا كلمات بعد"
   }
 }

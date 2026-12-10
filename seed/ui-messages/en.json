@@ -1536,6 +1536,10 @@
     "shapes.finish": "See the result",
     "shapes.done": "Quiz {n} done",
     "shapes.rightOf": "{n} right of {total}",
-    "games.breaksAbout": "Short games that come up during a cards challenge and at its end; play them here whenever you like."
+    "games.breaksAbout": "Short games that come up during a cards challenge and at its end; play them here whenever you like.",
+    "cards.continue": "Carry on where you stopped",
+    "cards.continueOpen": "Open page {page}",
+    "cards.praiseLabel": "Reward",
+    "cards.bankEmpty": "No words yet"
   }
 }
