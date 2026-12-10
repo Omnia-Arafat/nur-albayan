@@ -25,7 +25,7 @@ const record = z.object({
   completedCount: z.number(),
 });
 
-const segment = z.object({ text: z.string(), role: z.string() });
+const segment = z.object({ text: z.string(), role: z.string(), cellBreakAfter: z.boolean().optional() });
 
 const mistake = z.object({
   itemId: z.string(),
@@ -66,6 +66,8 @@ export const localProfile = z.object({
   /** Points won in games (word wall, ladder); they count toward the level like lesson points. */
   gamePoints: z.number().default(0),
   settings: z.record(z.string(), z.unknown()).default({}),
+  /** When the learner last changed their settings, picture or colour: on a sync the newer side wins. */
+  prefsAt: z.string().optional(),
   /**
    * Set once the learner keeps this profile in an account: the student it saves to, and the pages and
    * words the account held at the last sync (so a page a teacher started over goes here too).
@@ -337,6 +339,13 @@ export function earnedBadges(p: LocalProfile, badges: BadgeRule[], today = new D
  * count, the union of days and badges), except where the account dropped something it held at the last
  * sync: a page a teacher started over, or a word they cleared, goes from the device too.
  */
+/** Settings that belong to the device, not the learner: never sent to the account, never taken from it. */
+export const DEVICE_SETTINGS = ["sound.volume"] as const;
+const deviceOnly = (key: string) => (DEVICE_SETTINGS as readonly string[]).includes(key);
+/** A profile's settings without the device's own (what the account keeps). */
+export const learnerSettings = (settings: Record<string, unknown>) =>
+  Object.fromEntries(Object.entries(settings).filter(([k]) => !deviceOnly(k)));
+
 export function mergeRemote(local: LocalProfile, remote: LocalProfile): LocalProfile {
   const was = { pages: new Set(local.link?.pages ?? []), words: new Set(local.link?.words ?? []) };
   const records: LocalProfile["records"] = {};
@@ -389,8 +398,31 @@ export function mergeRemote(local: LocalProfile, remote: LocalProfile): LocalPro
   }
   const album = { ...remote.album };
   for (const [id, w] of Object.entries(local.album)) if (!album[id] || w.at < album[id].at) album[id] = w;
+  // Settings, picture and colour: the side changed last wins; the device keeps its own settings (the volume).
+  const remoteNewer = Boolean(remote.prefsAt) && (!local.prefsAt || remote.prefsAt! > local.prefsAt);
+  const prefs = remoteNewer
+    ? {
+        avatar: remote.avatar,
+        colorTokenKey: remote.colorTokenKey,
+        prefsAt: remote.prefsAt,
+        settings: {
+          ...learnerSettings(remote.settings),
+          ...Object.fromEntries(Object.entries(local.settings).filter(([k]) => deviceOnly(k))),
+        },
+      }
+    : {};
+  const placement =
+    local.placement && remote.placement
+      ? local.placement.at >= remote.placement.at
+        ? local.placement
+        : remote.placement
+      : (local.placement ?? remote.placement);
   return {
     ...local,
+    ...prefs,
+    // The account's name is the learner's name everywhere (a teacher's class, the leaderboard).
+    name: remote.name || local.name,
+    placement,
     records,
     mistakes,
     badges: [...new Set([...local.badges, ...remote.badges])],
@@ -418,6 +450,9 @@ export const progressKey = (p: LocalProfile) =>
     p.days,
     p.pagesByDay,
     p.gamePoints,
+    p.peaks,
+    p.placement?.at,
+    p.prefsAt,
     Object.keys(p.album).length,
     // Reading time counts by the minute, so it is saved about once a minute while the learner reads.
     Object.entries(p.effort).map(([d, e]) => [d, Math.floor(e.seconds / 60), e.words]),

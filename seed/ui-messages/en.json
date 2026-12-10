@@ -1509,6 +1509,7 @@
     "profile.ariaLevel": "Profile: {name}, level: {level}",
     "level.reached": "New level! You are now “{name}”",
     "result.say": "{stars}. Points: +{points}. Correct words: {correct} of {total}.",
-    "cert.headingOf": "Certificate: {unit}"
+    "cert.headingOf": "Certificate: {unit}",
+    "profile.nameFromAccount": "This name is kept in your account; your teacher can change it."
   }
 }

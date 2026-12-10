@@ -40,7 +40,9 @@ export function Profile() {
   const pictures = catalog.avatars.filter(
     (a) => a.kind === "icon" && a.value && (!a.unlockBadgeKey || me?.badges.includes(a.unlockBadgeKey)),
   );
-  const edit = (fn: (p: LocalProfile) => LocalProfile) => me && updateProfile(me.id, fn);
+  // Every change here is the learner's choice: stamped, so the newer of this device and the account wins.
+  const edit = (fn: (p: LocalProfile) => LocalProfile) =>
+    me && updateProfile(me.id, (p) => ({ ...fn(p), prefsAt: new Date().toISOString() }));
   const set = (key: string, value: unknown) => edit((p) => ({ ...p, settings: { ...p.settings, [key]: value } }));
   const friend = useCompanion();
   const soundOn = useSetting<boolean>("sound.enabled", true) !== false;
@@ -106,13 +108,21 @@ export function Profile() {
             <h2 className="nb-h2">{t("profile.edit", { name: me.name })}</h2>
             <label className="nb-field">
               <span className="nb-label">{t("profile.name")}</span>
+              {/* A profile kept in an account takes the account's name (what the teacher and the leaderboard show). */}
               <input
                 className="nb-input"
                 value={me.name}
                 maxLength={24}
+                readOnly={Boolean(me.link)}
+                aria-describedby={me.link ? "nb-name-from-account" : undefined}
                 onChange={(e) => edit((p) => ({ ...p, name: e.target.value }))}
                 onBlur={(e) => !e.target.value.trim() && edit((p) => ({ ...p, name: t("profile.defaultName") }))}
               />
+              {me.link && (
+                <span id="nb-name-from-account" className="nb-muted">
+                  {t("profile.nameFromAccount")}
+                </span>
+              )}
             </label>
             <div className="nb-field" role="radiogroup" aria-label={t("profile.letter")}>
               <span className="nb-label">{t("profile.letter")}</span>

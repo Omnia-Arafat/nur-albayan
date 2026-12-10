@@ -59,3 +59,48 @@ describe("account sync", () => {
     expect(progressKey(linkedTo(base, "s1", day))).toBe(progressKey(base));
   });
 });
+
+describe("account sync of the learner's choices", () => {
+  const at = (h: number) => `2026-10-13T${String(h).padStart(2, "0")}:00:00.000Z`;
+  const local = {
+    ...base,
+    name: "Here",
+    avatar: { kind: "icon" as const, value: "star" },
+    colorTokenKey: "color.red",
+    settings: { "sound.enabled": false, "sound.volume": 30 },
+    prefsAt: at(9),
+  };
+  const remote = {
+    ...base,
+    name: "Account",
+    avatar: { kind: "letter" as const, value: "b" },
+    colorTokenKey: "color.green",
+    settings: { "sound.enabled": true, "display.themeMode": "dark" },
+    prefsAt: at(11),
+  };
+
+  it("takes the newer side's settings, picture and colour, but keeps the device's volume", () => {
+    const m = mergeRemote(local, remote);
+    expect(m.avatar).toEqual({ kind: "letter", value: "b" });
+    expect(m.colorTokenKey).toBe("color.green");
+    expect(m.settings).toEqual({ "sound.enabled": true, "display.themeMode": "dark", "sound.volume": 30 });
+    expect(m.prefsAt).toBe(at(11));
+  });
+
+  it("keeps this device's choices when they are newer", () => {
+    const m = mergeRemote({ ...local, prefsAt: at(12) }, remote);
+    expect(m.avatar.value).toBe("star");
+    expect(m.settings["sound.enabled"]).toBe(false);
+  });
+
+  it("uses the account's name, the latest placement test and the higher ladder climb", () => {
+    const placement = (h: number, start: number) => ({ at: at(h), start, right: 20, total: 30 });
+    const m = mergeRemote(
+      { ...local, placement: placement(8, 12), peaks: 3 },
+      { ...remote, placement: placement(10, 30), peaks: 5 },
+    );
+    expect(m.name).toBe("Account");
+    expect(m.placement?.start).toBe(30);
+    expect(m.peaks).toBe(5);
+  });
+});

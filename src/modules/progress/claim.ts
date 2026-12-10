@@ -5,7 +5,7 @@ import { and, asc, eq, gte, inArray, isNotNull, sql, sum } from "drizzle-orm";
 import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
 
-import { dayKey, type LocalProfile, localProfile, streakOf } from "./local";
+import { dayKey, learnerSettings, type LocalProfile, localProfile, streakOf } from "./local";
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -103,12 +103,14 @@ export async function claimDeviceProgress(
           correctStreak: m.correctStreak,
           lastMissedAt: new Date(m.updatedAt),
           masteredAt: m.mastered ? new Date(m.updatedAt) : null,
+          removedAt: m.removed ? new Date(m.updatedAt) : null,
         })
         .onConflictDoUpdate({
           target: [s.mistakeBank.studentId, s.mistakeBank.itemId],
           set: {
             missCount: sql`greatest(${s.mistakeBank.missCount}, excluded.miss_count)`,
             masteredAt: sql`coalesce(${s.mistakeBank.masteredAt}, excluded.mastered_at)`,
+            removedAt: sql`coalesce(${s.mistakeBank.removedAt}, excluded.removed_at)`,
           },
         });
       words++;
@@ -136,15 +138,17 @@ export async function claimDeviceProgress(
       if (amount > 0) await tx.insert(s.xpLedger).values({ studentId: student.id, source: "game", amount, refId: ref });
     }
 
-    // Effort by day: the larger of each count, so a repeated upload adds nothing.
-    const effort = Object.entries(device.effort)
-      .filter(([day, e]) => /^\d{4}-\d{2}-\d{2}$/.test(day) && (e.seconds > 0 || e.words > 0))
-      .map(([day, e]) => ({
+    // Effort by day (time, words and pages finished): the larger of each count, so a repeated upload adds nothing.
+    const effort = [...new Set([...Object.keys(device.effort), ...Object.keys(device.pagesByDay)])]
+      .filter((day) => /^\d{4}-\d{2}-\d{2}$/.test(day))
+      .map((day) => ({
         studentId: student.id,
         day,
-        seconds: Math.max(0, Math.round(e.seconds)),
-        words: Math.max(0, Math.round(e.words)),
-      }));
+        seconds: Math.max(0, Math.round(device.effort[day]?.seconds ?? 0)),
+        words: Math.max(0, Math.round(device.effort[day]?.words ?? 0)),
+        pages: Math.max(0, Math.round(device.pagesByDay[day] ?? 0)),
+      }))
+      .filter((e) => e.seconds > 0 || e.words > 0 || e.pages > 0);
     if (effort.length)
       await tx
         .insert(s.effortDays)
@@ -154,6 +158,7 @@ export async function claimDeviceProgress(
           set: {
             seconds: sql`greatest(${s.effortDays.seconds}, excluded.seconds)`,
             words: sql`greatest(${s.effortDays.words}, excluded.words)`,
+            pages: sql`greatest(${s.effortDays.pages}, excluded.pages)`,
           },
         });
 
@@ -190,6 +195,40 @@ export async function claimDeviceProgress(
       else await tx.insert(s.streaks).values({ studentId: student.id, ...values });
     }
 
+    // The learner's own choices. Settings, picture and colour follow the side changed last; the name stays the
+    // account's. The placement test keeps its latest run, the ladder its highest climb.
+    const [now] = await tx
+      .select({ prefsAt: s.students.prefsChangedAt, placement: s.students.placement })
+      .from(s.students)
+      .where(eq(s.students.id, student.id));
+    const changed: Partial<typeof s.students.$inferInsert> = {};
+    const at = device.prefsAt ? new Date(device.prefsAt) : null;
+    if (at && !Number.isNaN(at.getTime()) && (!now?.prefsAt || at > now.prefsAt)) {
+      const [avatar] = await tx
+        .select({ id: s.avatars.id })
+        .from(s.avatars)
+        .where(and(eq(s.avatars.kind, device.avatar.kind), eq(s.avatars.value, device.avatar.value)));
+      const [colour] = await tx
+        .select({ id: s.avatarColors.id })
+        .from(s.avatarColors)
+        .where(eq(s.avatarColors.tokenKey, device.colorTokenKey));
+      Object.assign(changed, {
+        settings: learnerSettings(device.settings),
+        prefsChangedAt: at,
+        avatarId: avatar?.id ?? null,
+        avatarColorId: colour?.id ?? null,
+        useFirstLetter: device.avatar.kind === "letter" && !avatar,
+      });
+    }
+    if (device.placement && (!now?.placement || device.placement.at > now.placement.at))
+      changed.placement = device.placement;
+    if (Object.keys(changed).length) await tx.update(s.students).set(changed).where(eq(s.students.id, student.id));
+    if (device.peaks > 0)
+      await tx
+        .update(s.students)
+        .set({ ladderPeaks: sql`greatest(${s.students.ladderPeaks}, ${device.peaks})` })
+        .where(eq(s.students.id, student.id));
+
     return { studentId: student.id, records, words, badges: device.badges.length, day: dayKey(today) };
   });
 }
@@ -201,6 +240,10 @@ export async function claimDeviceProgress(
 export async function progressSnapshot(db: Db, studentId: string, today = new Date()): Promise<LocalProfile | null> {
   const [st] = await db.select().from(s.students).where(eq(s.students.id, studentId));
   if (!st) return null;
+  const [[avatar], [colour]] = await Promise.all([
+    st.avatarId ? db.select().from(s.avatars).where(eq(s.avatars.id, st.avatarId)) : [],
+    st.avatarColorId ? db.select().from(s.avatarColors).where(eq(s.avatarColors.id, st.avatarColorId)) : [],
+  ]);
   const [records, words, badges, [games], [streak], readDays, effort, album] = await Promise.all([
     db
       .select({ r: s.lessonRecords, page: s.lessons.bookPage })
@@ -261,8 +304,16 @@ export async function progressSnapshot(db: Db, studentId: string, today = new Da
   return localProfile.parse({
     id: st.deviceProfileId ?? st.id,
     name: st.displayName,
-    avatar: { kind: "letter", value: Array.from(st.displayName)[0] ?? "" },
-    colorTokenKey: "color.blue",
+    avatar:
+      avatar?.value && avatar.kind !== "asset" && !st.useFirstLetter
+        ? { kind: avatar.kind, value: avatar.value }
+        : { kind: "letter", value: Array.from(st.displayName)[0] ?? "" },
+    colorTokenKey: colour?.tokenKey ?? "color.blue",
+    settings: st.settings,
+    prefsAt: st.prefsChangedAt?.toISOString(),
+    placement: st.placement ?? undefined,
+    peaks: st.ladderPeaks,
+    pagesByDay: Object.fromEntries(effort.filter((e) => e.pages > 0).map((e) => [e.day, e.pages])),
     createdAt: st.createdAt.toISOString(),
     records: Object.fromEntries(
       records.map(({ r, page }) => [
@@ -282,11 +333,14 @@ export async function progressSnapshot(db: Db, studentId: string, today = new Da
         {
           itemId: m.itemId,
           bookPage: page,
-          segments: segs.filter((g) => g.itemId === m.itemId).map((g) => ({ text: g.text, role: g.roleKey })),
+          segments: segs
+            .filter((g) => g.itemId === m.itemId)
+            .map((g) => ({ text: g.text, role: g.roleKey, cellBreakAfter: g.cellBreakAfter || undefined })),
           script,
           missCount: m.missCount,
           correctStreak: m.correctStreak,
           mastered: m.masteredAt !== null,
+          removed: m.removedAt !== null || undefined,
           updatedAt: (m.masteredAt ?? m.lastMissedAt ?? st.createdAt).toISOString(),
         },
       ]),

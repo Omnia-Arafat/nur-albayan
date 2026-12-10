@@ -1,13 +1,4 @@
-import {
-  boolean,
-  integer,
-  pgEnum,
-  pgTable,
-  primaryKey,
-  text,
-  timestamp,
-  uuid,
-} from "drizzle-orm/pg-core";
+import { boolean, integer, jsonb, pgEnum, pgTable, primaryKey, text, timestamp, uuid } from "drizzle-orm/pg-core";
 
 import { id, timestamps } from "./_columns";
 import { translationsForKey } from "./_i18n";
@@ -104,8 +95,33 @@ export const students = pgTable("students", {
   /** The device-local profile this student was claimed from. */
   deviceProfileId: text("device_profile_id").unique(),
   claimedAt: timestamp("claimed_at", { withTimezone: true }),
+  /**
+   * The learner's own choices from their device, so another device opens the same way: settings (sound on,
+   * dark mode, letter colours... not the volume, which belongs to the device), with the time of the last
+   * change so the newer side wins.
+   */
+  settings: jsonb("settings").$type<Record<string, unknown>>().notNull().default({}),
+  prefsChangedAt: timestamp("prefs_changed_at", { withTimezone: true }),
+  /** The last placement test: { at, start, right, total }. */
+  placement: jsonb("placement").$type<{ at: string; start: number; right: number; total: number }>(),
+  /** The highest rung count reached in the ladder game (the ladder badge counts these). */
+  ladderPeaks: integer("ladder_peaks").notNull().default(0),
   ...timestamps(),
 }).enableRLS();
+
+/** A teacher's pen drawing on one page of the book, so it follows them from the device they prepare on to the class. */
+export const teacherPens = pgTable(
+  "teacher_pens",
+  {
+    profileId: uuid("profile_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    page: text("page").notNull(),
+    strokes: jsonb("strokes").$type<unknown[]>().notNull().default([]),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.profileId, t.page] })],
+).enableRLS();
 
 export const classrooms = pgTable("classrooms", {
   id: id(),

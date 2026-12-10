@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { useT } from "@/components/app/app-data";
 import { Icon } from "@/components/book/icon";
@@ -55,7 +55,7 @@ function paint(ctx: CanvasRenderingContext2D, s: Stroke, w: number, h: number) {
 
 /**
  * A pen for writing on a book page: a teacher circles a letter or underlines a word, by finger, stylus or
- * mouse. The drawing is kept on this device for each page and can be undone or cleared. While the pen is
+ * mouse. The drawing is kept on this device for each page (and in a signed-in teacher's account) and can be undone or cleared. While the pen is
  * off, the page works as usual and the drawing stays on top of it. Key it by page.
  */
 export function PenArea({ page, children }: { page: string; children: React.ReactNode }) {
@@ -68,6 +68,42 @@ export function PenArea({ page, children }: { page: string; children: React.Reac
   // Read once (the parent keys this by page); the server has no drawing, and the tools that show it only render with the pen on.
   const [strokes, setStrokes] = useState<Stroke[]>(() => (typeof window === "undefined" ? [] : load(page)));
   const drawing = useRef<Stroke | null>(null);
+  // A signed-in teacher's drawing is kept in their account too, so it follows them from the device they prepare
+  // on to the one in class. The account's drawing wins; a drawing made here before signing in goes up once.
+  const kept = useRef(false);
+  const sendTimer = useRef<number | undefined>(undefined);
+  const send = (next: Stroke[]) => {
+    window.clearTimeout(sendTimer.current);
+    sendTimer.current = window.setTimeout(() => {
+      void fetch(`/api/v1/me/pen/${page}`, {
+        method: "PUT",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ strokes: next }),
+        keepalive: true,
+      }).catch(() => {});
+    }, 800);
+  };
+  const sendNow = useEffectEvent(send);
+  useEffect(() => {
+    let live = true;
+    void fetch(`/api/v1/me/pen/${page}`, { cache: "no-store" })
+      .then((r) => (r.ok ? (r.json() as Promise<{ kept: boolean; strokes: Stroke[] | null }>) : null))
+      .then((d) => {
+        if (!live || !d?.kept) return;
+        kept.current = true;
+        if (d.strokes) {
+          setStrokes(d.strokes);
+          store(page, d.strokes);
+        } else {
+          const here = load(page);
+          if (here.length) sendNow(here);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [page]);
 
   const redraw = useCallback(() => {
     const c = canvas.current;
@@ -107,6 +143,7 @@ export function PenArea({ page, children }: { page: string; children: React.Reac
   const save = (next: Stroke[]) => {
     setStrokes(next);
     store(page, next);
+    if (kept.current) send(next);
   };
   const at = (e: React.PointerEvent) => {
     const r = box.current!.getBoundingClientRect();

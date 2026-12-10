@@ -111,6 +111,8 @@ export const mistakeBank = pgTable(
     correctStreak: integer("correct_streak").notNull().default(0),
     lastMissedAt: timestamp("last_missed_at", { withTimezone: true }),
     masteredAt: timestamp("mastered_at", { withTimezone: true }),
+    /** Taken out of the bank by hand (a teacher's call): mastered, but it earns no mastery. */
+    removedAt: timestamp("removed_at", { withTimezone: true }),
   },
   (t) => [primaryKey({ columns: [t.studentId, t.itemId] })],
 ).enableRLS();
@@ -225,6 +227,8 @@ export const effortDays = pgTable(
     day: date("day").notNull(),
     seconds: integer("seconds").notNull().default(0),
     words: integer("words").notNull().default(0),
+    /** Pages finished that day (a page read twice counts twice). */
+    pages: integer("pages").notNull().default(0),
   },
   (t) => [primaryKey({ columns: [t.studentId, t.day] })],
 ).enableRLS();

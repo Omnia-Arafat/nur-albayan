@@ -1509,6 +1509,7 @@
     "profile.ariaLevel": "الملف الشخصي: {name}، المستوى: {level}",
     "level.reached": "مستوى جديد! أصبحت «{name}»",
     "result.say": "{stars}. النقاط: +{points}. الكلمات الصحيحة: {correct} من {total}.",
-    "cert.headingOf": "شهادة إتمام: {unit}"
+    "cert.headingOf": "شهادة إتمام: {unit}",
+    "profile.nameFromAccount": "هذا الاسم محفوظ في حسابك، ويستطيع معلمك تغييره."
   }
 }

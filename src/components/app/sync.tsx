@@ -51,7 +51,12 @@ export async function syncProfile(p: LocalProfile): Promise<boolean> {
   if (!remote) return false;
   if (p.link && remote.studentId && p.link.studentId !== remote.studentId) return false;
   const merged = remote.profile ? mergeRemote(p, remote.profile) : p;
-  updateProfile(p.id, (q) => ({ ...merged, settings: q.settings }));
+  // A change made on this device while the account answered (settings, picture, colour) is kept.
+  updateProfile(p.id, (q) =>
+    q.prefsAt !== p.prefsAt
+      ? { ...merged, settings: q.settings, avatar: q.avatar, colorTokenKey: q.colorTokenKey, prefsAt: q.prefsAt }
+      : merged,
+  );
   const studentId = await upload(merged);
   if (!studentId) return false;
   markSaved(p.id, merged, studentId);
