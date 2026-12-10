@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
-import { useT } from "@/components/app/app-data";
+import { useApp, useT } from "@/components/app/app-data";
 import { Select, Stepper, Switch } from "@/components/book/controls";
+import { PLAYABLE } from "@/modules/games/screens";
 
 export type SettingView = {
   key: string;
@@ -18,9 +19,15 @@ export type SettingView = {
 
 /**
  * One setting drawn from its definition: a switch, a stepper or a dropdown. Saves on change and
- * rolls back if the server refuses. JSON settings have no control here yet.
+ * rolls back if the server refuses. The class's hidden games show as one switch per game; other JSON
+ * settings have no control here yet.
  */
 export function SettingControl({ setting, endpoint }: { setting: SettingView; endpoint: string }) {
+  if (setting.key === "games.hidden") return <HiddenGames setting={setting} endpoint={endpoint} />;
+  return <ValueControl setting={setting} endpoint={endpoint} />;
+}
+
+function ValueControl({ setting, endpoint }: { setting: SettingView; endpoint: string }) {
   const t = useT();
   const [value, setValue] = useState(setting.value);
   const [error, setError] = useState<string | null>(null);
@@ -74,5 +81,82 @@ export function SettingControl({ setting, endpoint }: { setting: SettingView; en
         </p>
       )}
     </div>
+  );
+}
+
+/**
+ * One switch per game the site has on, for a list of games to show or hide (on = shown). Saves each
+ * change on its own and rolls it back if the server refuses.
+ */
+export function GameSwitches({
+  title,
+  intro,
+  games,
+  isOn,
+  save,
+}: {
+  title: string;
+  intro?: string;
+  games: { key: string; name: string }[];
+  isOn: (key: string) => boolean;
+  save: (key: string, on: boolean) => Promise<boolean>;
+}) {
+  const t = useT();
+  const [pending, setPending] = useState<Record<string, boolean>>({});
+  const [error, setError] = useState<string | null>(null);
+  const flip = async (key: string, on: boolean) => {
+    setPending((p) => ({ ...p, [key]: on }));
+    setError(null);
+    const ok = await save(key, on);
+    setPending(({ [key]: _done, ...rest }) => rest);
+    if (!ok) setError(t("admin.saveFailed", { error: key }));
+  };
+  return (
+    <div className="nb-setting nb-game-switches">
+      <h3 className="nb-h3 nb-m0">{title}</h3>
+      {intro && <p className="nb-muted nb-small nb-m0">{intro}</p>}
+      {games.map((g) => (
+        <Switch key={g.key} label={g.name} checked={pending[g.key] ?? isOn(g.key)} onChange={(v) => flip(g.key, v)} />
+      ))}
+      {error && (
+        <p className="nb-error nb-m0" role="alert">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** A class's hidden games: only games the site has on are listed, so a teacher cannot bring back one the admin switched off. */
+function HiddenGames({ setting, endpoint }: { setting: SettingView; endpoint: string }) {
+  const t = useT();
+  const { catalog } = useApp();
+  const [hidden, setHidden] = useState<string[]>(
+    Array.isArray(setting.value) ? setting.value.filter((x): x is string => typeof x === "string") : [],
+  );
+  // The list as last sent, so a second switch flipped before the first save returns keeps both changes.
+  const sent = useRef(hidden);
+  const save = async (key: string, on: boolean) => {
+    const apply = (list: string[], show: boolean) =>
+      show ? list.filter((k) => k !== key) : [...new Set([...list, key])];
+    const next = apply(sent.current, on);
+    sent.current = next;
+    const r = await fetch(endpoint, {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ key: setting.key, value: next }),
+    }).catch(() => null);
+    if (!r?.ok) sent.current = apply(sent.current, !on);
+    setHidden(sent.current);
+    return Boolean(r?.ok);
+  };
+  return (
+    <GameSwitches
+      title={t("setting.games.hidden")}
+      intro={t("setting.games.hiddenIntro")}
+      games={catalog.games.filter((g) => PLAYABLE.has(g.key))}
+      isOn={(k) => !hidden.includes(k)}
+      save={save}
+    />
   );
 }

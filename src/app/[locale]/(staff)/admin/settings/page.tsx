@@ -1,8 +1,11 @@
 import { requireStaff } from "@/components/staff/access";
 import { AdminSettings } from "@/components/staff/admin-settings";
+import { allGames } from "@/modules/games/admin";
 import { settingsAt } from "@/modules/settings/service";
 
 export default async function Page({ params }: PageProps<"/[locale]/admin/settings">) {
-  const { db } = await requireStaff((await params).locale, "settings.platform");
-  return <AdminSettings settings={await settingsAt(db, "platform", null)} />;
+  const { locale } = await params;
+  const { db } = await requireStaff(locale, "settings.platform");
+  const [settings, games] = await Promise.all([settingsAt(db, "platform", null), allGames(db, locale)]);
+  return <AdminSettings settings={settings} games={games} />;
 }

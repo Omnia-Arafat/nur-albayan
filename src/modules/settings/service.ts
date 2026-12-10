@@ -5,13 +5,39 @@ import { and, asc, eq, isNull, sql } from "drizzle-orm";
 import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
 
+import shipped from "../../../seed/settings.json";
+
 export type Scope = (typeof s.settingScope.enumValues)[number];
 export type Definition = typeof s.settingDefinitions.$inferSelect;
+
+/**
+ * Definitions this release ships that the database may not hold yet (seed/settings.json is only loaded by
+ * db:seed), so a new setting works as soon as the site is deployed.
+ */
+const shippedDefs: Definition[] = (shipped as Partial<Definition>[]).map((d, i) => ({
+  options: null,
+  min: null,
+  max: null,
+  step: null,
+  position: i,
+  ...d,
+})) as Definition[];
+
+/** The stored definitions, plus any shipped one the database lacks. */
+async function definitions(db: Db): Promise<Definition[]> {
+  const stored = await db
+    .select()
+    .from(s.settingDefinitions)
+    .orderBy(asc(s.settingDefinitions.group), asc(s.settingDefinitions.position));
+  const missing = shippedDefs.filter((d) => !stored.some((x) => x.key === d.key));
+  if (!missing.length) return stored;
+  return [...stored, ...missing].sort((a, b) => a.group.localeCompare(b.group) || a.position - b.position);
+}
 
 /** Setting definitions that may be set at a scope, in admin order, with the value stored there (if any). */
 export async function settingsAt(db: Db, scope: Scope, scopeId: string | null) {
   const [defs, values] = await Promise.all([
-    db.select().from(s.settingDefinitions).orderBy(asc(s.settingDefinitions.group), asc(s.settingDefinitions.position)),
+    definitions(db),
     db
       .select()
       .from(s.settings)
@@ -41,13 +67,23 @@ export function validate(def: Definition, value: unknown): { ok: true; value: un
         ? { ok: true, value }
         : { ok: false, error: `one of ${(def.options ?? []).join(", ")}` };
     default:
+      if (def.key === "games.hidden")
+        return Array.isArray(value) && value.every((x) => typeof x === "string")
+          ? { ok: true, value: [...new Set(value)] }
+          : { ok: false, error: "expected a list of game keys" };
       return value === undefined ? { ok: false, error: "missing value" } : { ok: true, value };
   }
 }
 
 export async function setSetting(db: Db, scope: Scope, scopeId: string | null, key: string, value: unknown) {
-  const [def] = await db.select().from(s.settingDefinitions).where(eq(s.settingDefinitions.key, key));
-  if (!def) return { ok: false as const, error: "unknown setting" };
+  let [def] = await db.select().from(s.settingDefinitions).where(eq(s.settingDefinitions.key, key));
+  if (!def) {
+    // A setting this release added: store its definition first, since each value points to one.
+    const ship = shippedDefs.find((d) => d.key === key);
+    if (!ship) return { ok: false as const, error: "unknown setting" };
+    await db.insert(s.settingDefinitions).values(ship).onConflictDoNothing({ target: s.settingDefinitions.key });
+    def = ship;
+  }
   if (!def.allowedScopes.includes(scope)) return { ok: false as const, error: `cannot be set for a ${scope}` };
   const v = validate(def, value);
   if (!v.ok) return v;

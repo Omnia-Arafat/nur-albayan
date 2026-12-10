@@ -20,7 +20,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[locale
     <TeacherOverview
       classes={classes.map((c) => ({ id: c.id, name: c.name, students: Number(c.students) }))}
       overview={overview}
-      settings={settings.filter((x) => x.type === "boolean")}
+      settings={settings.filter((x) => x.type === "boolean" || x.key === "games.hidden")}
       leaders={leaders}
     />
   );

@@ -6,6 +6,7 @@ import { useMemo } from "react";
 
 import { useSound } from "@/components/app/sound";
 import { useApp, useT } from "@/components/app/app-data";
+import { useGames } from "@/components/app/games";
 import { ensureProfile } from "@/components/app/profiles";
 import { Icon } from "@/components/book/icon";
 import { Meter, Tag } from "@/components/book/parts";
@@ -154,6 +155,7 @@ export function GameShell({
   children: React.ReactNode;
 }) {
   const { catalog } = useApp();
+  const games = useGames();
   const t = useT();
   const game = catalog.games.find((g) => g.key === gameKey);
   const pal = paletteOf(game?.fillTokenKey);
@@ -171,8 +173,9 @@ export function GameShell({
     return t.href(`/games/${to}?${q.toString()}`);
   };
   // The word games share one tab row, so a child can switch game without leaving the room.
-  const tabs =
-    game?.kind === "wordwall" ? catalog.games.filter((g) => g.kind === "wordwall" && PLAYABLE.has(g.key)) : [];
+  const tabs = game?.kind === "wordwall" ? games.filter((g) => g.kind === "wordwall" && PLAYABLE.has(g.key)) : [];
+  // A teacher may hide a game for the class; a link to it shows a note instead of the board.
+  const hidden = Boolean(game) && !games.some((g) => g.key === gameKey);
   return (
     <main className="nb-page nb-narrow-wide">
       <div className="nb-spread">
@@ -224,7 +227,13 @@ export function GameShell({
           )}
         </div>
       )}
-      {children}
+      {hidden ? (
+        <section className="nb-card nb-anim-rise nb-empty">
+          <p className="nb-muted nb-center nb-m0">{t("games.hiddenByTeacher")}</p>
+        </section>
+      ) : (
+        children
+      )}
     </main>
   );
 }

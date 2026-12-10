@@ -97,6 +97,17 @@
     ]
   },
   {
+    "key": "games.hidden",
+    "type": "json",
+    "defaultValue": [],
+    "group": "games",
+    "allowedScopes": [
+      "teacher",
+      "classroom"
+    ],
+    "position": 4
+  },
+  {
     "key": "lesson.speedTimerSeconds",
     "type": "integer",
     "defaultValue": 10,

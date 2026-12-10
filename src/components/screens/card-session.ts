@@ -4,11 +4,12 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
 import { useApp, useT } from "@/components/app/app-data";
 import { ensureProfile } from "@/components/app/profiles";
-import { useSound } from "@/components/app/sound";
+import { useGames } from "@/components/app/games";
+import { useSettings, useSound } from "@/components/app/sound";
 import { useSpeak } from "@/components/app/speak";
 import type { Lesson } from "@/modules/content/service";
 import { PLAYABLE } from "@/modules/games/screens";
-import { active, type CardRead, earnedBadges, finishLesson } from "@/modules/progress/local";
+import { type CardRead, earnedBadges, finishLesson } from "@/modules/progress/local";
 import { updateProfile, useDevice } from "@/modules/progress/store";
 import { summarize } from "@/modules/scoring/engine";
 
@@ -56,12 +57,8 @@ export function cheerOf(list: { text: string; weight: number }[], seed: number) 
   return list[0]?.text ?? "";
 }
 
-/** A learner's choice on this device first, then the platform setting, then the fallback. */
-export function useLessonSetting() {
-  const { catalog } = useApp();
-  const mine = active(useDevice())?.settings ?? {};
-  return <T>(key: string, fallback: T) => (mine[key] ?? catalog.settings[key] ?? fallback) as T;
-}
+/** A learner's choice on this device first, then their class's, then the platform setting, then the fallback. */
+export const useLessonSetting = useSettings;
 
 /**
  * One reading session of a page's cards, shared by the book view and the cards view: the deck in order (or
@@ -78,6 +75,7 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
   const play = useSound();
   const say = useSpeak();
   const setting = useLessonSetting();
+  const games = useGames();
   const rules = catalog.scoring;
   // The teacher or a parent always grades the cards (the user's call, 2026-12-03).
   const grader = "teacher" as const;
@@ -115,7 +113,7 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
   const card = cards[i];
 
   // Breaks fall inside the deck (the one at the end is offered on the result screen).
-  const breakGames = catalog.games.filter((g) => g.kind === "break" && PLAYABLE.has(g.key) && BREAKS[g.key]);
+  const breakGames = games.filter((g) => g.kind === "break" && PLAYABLE.has(g.key) && BREAKS[g.key]);
   const breakAt =
     breaksOn && setting("games.breaksEnabled", true)
       ? [

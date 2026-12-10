@@ -1211,6 +1211,11 @@
     "credits.contact.phone": "Phone / WhatsApp:",
     "credits.contact.whatsapp": "WhatsApp:",
     "credits.contact.email": "Email:",
-    "credits.contact.telegram": "Telegram:"
+    "credits.contact.telegram": "Telegram:",
+    "games.hiddenByTeacher": "Your teacher has hidden this game for your class. Pick another one from the games page.",
+    "setting.games.hidden": "Class games",
+    "setting.games.hiddenIntro": "Switch off any game you do not want this class to see. Only games the admin has on are listed.",
+    "admin.games": "Site games",
+    "admin.gamesIntro": "A game switched off here shows to no learner, and no teacher can turn it on for a class."
   }
 }

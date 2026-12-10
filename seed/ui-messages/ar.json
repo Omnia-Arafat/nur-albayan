@@ -1211,6 +1211,11 @@
     "credits.contact.phone": "الهاتف / واتساب:",
     "credits.contact.whatsapp": "واتساب:",
     "credits.contact.email": "البريد الإلكتروني:",
-    "credits.contact.telegram": "تيليجرام:"
+    "credits.contact.telegram": "تيليجرام:",
+    "games.hiddenByTeacher": "أخفى معلّمك هذه اللعبة عن فصلك. اختر لعبة أخرى من صفحة الألعاب.",
+    "setting.games.hidden": "ألعاب الفصل",
+    "setting.games.hiddenIntro": "أطفئ اللعبة التي لا تريد أن يراها طلاب هذا الفصل. تظهر هنا الألعاب التي فتحها المشرف فقط.",
+    "admin.games": "ألعاب الموقع",
+    "admin.gamesIntro": "اللعبة المطفأة هنا لا تظهر لأي متعلّم، ولا يستطيع المعلّم فتحها لفصله."
   }
 }

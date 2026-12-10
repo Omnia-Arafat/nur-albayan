@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { useApp, useT } from "@/components/app/app-data";
+import { useGames } from "@/components/app/games";
+import { useSetting } from "@/components/app/sound";
 import { Seg, Select } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
 import { Tag } from "@/components/book/parts";
@@ -16,7 +18,9 @@ import { useDevice } from "@/modules/progress/store";
 import { currentPage } from "./journey";
 
 export function Games({ page }: { page: number | null }) {
-  const { catalog, lessons } = useApp();
+  const { lessons } = useApp();
+  const games = useGames();
+  const breaksOn = useSetting<unknown>("games.breaksEnabled", true) !== false;
   const t = useT();
   const router = useRouter();
   const me = active(useDevice());
@@ -40,7 +44,7 @@ export function Games({ page }: { page: number | null }) {
     })),
     ...(bank ? [{ value: "bank", label: t("games.sourceBank", { n: bank }) }] : []),
   ];
-  const tile = (g: (typeof catalog.games)[number]) => {
+  const tile = (g: (typeof games)[number]) => {
     const pal = g.fillTokenKey.split(".")[2];
     const ready = PLAYABLE.has(g.key) && (g.kind === "break" || source !== "");
     const body = (
@@ -95,7 +99,7 @@ export function Games({ page }: { page: number | null }) {
             />
           </div>
         </div>
-        <div className="nb-grid nb-grid-140">{catalog.games.filter((g) => g.kind === "wordwall").map(tile)}</div>
+        <div className="nb-grid nb-grid-140">{games.filter((g) => g.kind === "wordwall").map(tile)}</div>
       </section>
       <section className="nb-card nb-anim-rise" style={{ animationDelay: "120ms" }}>
         <div className="nb-spread">
@@ -103,13 +107,13 @@ export function Games({ page }: { page: number | null }) {
             <h2 className="nb-h2">{t("games.breaks")}</h2>
             <p className="nb-muted nb-m0">{t("games.breaksIntro")}</p>
           </div>
-          {catalog.settings["games.breaksEnabled"] !== false && (
+          {breaksOn && (
             <Tag palette="lime">
               <Icon name="flag" size={18} tone="lime" /> {t("games.open")}
             </Tag>
           )}
         </div>
-        <div className="nb-grid nb-grid-140">{catalog.games.filter((g) => g.kind === "break").map(tile)}</div>
+        <div className="nb-grid nb-grid-140">{games.filter((g) => g.kind === "break").map(tile)}</div>
       </section>
     </main>
   );

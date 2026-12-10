@@ -1075,7 +1075,7 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 .nb-report-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
 .nb-report-words{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 @container nb (max-width: 640px){
-.nb-game-tab span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nb-game-tab span:not(.nb-icon){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .nb-game-tab{padding-inline:8px}
 .nb-game-tabs{width:100%;justify-content:space-between}
 .nb-wall-boxes,.nb-wall-curtain{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -1129,3 +1129,4 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 /* The dua's author and the link to the team page, under the dua. */
 .nb-dua-by{display:block;font-size:.92em;margin-top:2px}
 .nb-dua-by a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.nb-game-switches{margin-top:8px}

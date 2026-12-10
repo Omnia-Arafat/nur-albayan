@@ -16,6 +16,9 @@ const { recordSession } = await import("@/modules/progress/server");
 const { getLesson } = await import("@/modules/content/service");
 const { setSetting, settingsAt } = await import("@/modules/settings/service");
 const { addStudent, classroomOverview } = await import("@/modules/classroom/service");
+const { classSettingsFor } = await import("@/modules/settings/class");
+const { allGames, setGameEnabled } = await import("@/modules/games/admin");
+const { getCatalog } = await import("@/modules/catalog/service");
 const { claimDeviceProgress } = await import("@/modules/progress/claim");
 const { newProfile } = await import("@/modules/progress/local");
 
@@ -100,6 +103,46 @@ describe("settings", () => {
       ]);
       expect(missing).toEqual([]);
     }
+  });
+});
+
+describe("class games and class settings", () => {
+  it("saves a class's hidden games even before the database holds the new definition", async () => {
+    await db.delete(s.settingDefinitions).where(eq(s.settingDefinitions.key, "games.hidden"));
+    expect((await settingsAt(db, "classroom", classroomId)).some((x) => x.key === "games.hidden")).toBe(true);
+    expect((await setSetting(db, "classroom", classroomId, "games.hidden", "xo")).ok).toBe(false);
+    expect((await setSetting(db, "platform", null, "games.hidden", ["xo"])).ok).toBe(false);
+    expect(await setSetting(db, "classroom", classroomId, "games.hidden", ["xo", "xo", "memory"])).toEqual({
+      ok: true,
+      value: ["xo", "memory"],
+    });
+  });
+
+  it("applies a class's settings to its students and to its teacher, and to no one else", async () => {
+    const student = {
+      profileId: crypto.randomUUID(),
+      studentId,
+      displayName: "S",
+      roleKey: "student",
+      permissions: [],
+    };
+    const teacher = { profileId: teacherId, displayName: "T", roleKey: "teacher", permissions: ["classrooms.manage"] };
+    const stranger = { ...teacher, profileId: crypto.randomUUID() };
+    for (const v of [student, teacher])
+      expect(await classSettingsFor(db, v)).toMatchObject({
+        "games.hidden": ["xo", "memory"],
+        "games.breaksEnabled": true,
+      });
+    expect(await classSettingsFor(db, stranger)).toEqual({});
+  });
+
+  it("lets the admin switch a game off for the whole site", async () => {
+    expect(await setGameEnabled(db, "no-such-game", false)).toBe(false);
+    expect(await setGameEnabled(db, "boxes", false)).toBe(true);
+    expect((await allGames(db, "ar")).find((g) => g.key === "boxes")).toMatchObject({ enabled: false });
+    expect((await getCatalog(db, "ar")).games.some((g) => g.key === "boxes")).toBe(false);
+    await setGameEnabled(db, "boxes", true);
+    expect((await getCatalog(db, "ar")).games.some((g) => g.key === "boxes")).toBe(true);
   });
 });
 

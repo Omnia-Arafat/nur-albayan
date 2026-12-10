@@ -1,12 +1,25 @@
 "use client";
 
+import { useState } from "react";
+
 import { useT } from "@/components/app/app-data";
+import type { AdminGame } from "@/modules/games/admin";
 
-import { SettingControl, type SettingView } from "./setting-control";
+import { GameSwitches, SettingControl, type SettingView } from "./setting-control";
 
-export function AdminSettings({ settings }: { settings: SettingView[] }) {
+export function AdminSettings({ settings, games }: { settings: SettingView[]; games: AdminGame[] }) {
   const t = useT();
+  const [on, setOn] = useState(() => Object.fromEntries(games.map((g) => [g.key, g.enabled])));
   const groups = [...new Set(settings.map((s) => s.group))];
+  const saveGame = async (key: string, enabled: boolean) => {
+    const r = await fetch("/api/v1/admin/games", {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ key, enabled }),
+    }).catch(() => null);
+    if (r?.ok) setOn((o) => ({ ...o, [key]: enabled }));
+    return Boolean(r?.ok);
+  };
   return (
     <div className="nb-stack-lg">
       <section className="nb-card nb-anim-rise">
@@ -14,6 +27,15 @@ export function AdminSettings({ settings }: { settings: SettingView[] }) {
         <p className="nb-sub">{t("admin.settingsIntro")}</p>
       </section>
       <div className="nb-grid nb-grid-320">
+        <section className="nb-card nb-anim-rise">
+          <GameSwitches
+            title={t("admin.games")}
+            intro={t("admin.gamesIntro")}
+            games={games}
+            isOn={(k) => on[k] === true}
+            save={saveGame}
+          />
+        </section>
         {groups.map((g) => {
           const shown = settings.filter((s) => s.group === g && s.type !== "json");
           if (!shown.length) return null;
