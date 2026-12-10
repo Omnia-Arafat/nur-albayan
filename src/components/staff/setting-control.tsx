@@ -110,8 +110,11 @@ export function GameSwitches({
   games,
   isOn,
   save,
+  level = 3,
 }: {
   title: string;
+  /** Its heading's level: 2 when it opens a card of its own (admin settings), 3 inside a settings group. */
+  level?: 2 | 3;
   intro?: string;
   games: { key: string; name: string }[];
   isOn: (key: string) => boolean;
@@ -129,7 +132,7 @@ export function GameSwitches({
   };
   return (
     <div className="nb-setting nb-game-switches">
-      <h3 className="nb-h3 nb-m0">{title}</h3>
+      {level === 2 ? <h2 className="nb-h3 nb-m0">{title}</h2> : <h3 className="nb-h3 nb-m0">{title}</h3>}
       {intro && <p className="nb-muted nb-small nb-m0">{intro}</p>}
       {games.map((g) => (
         <Switch key={g.key} label={g.name} checked={pending[g.key] ?? isOn(g.key)} onChange={(v) => flip(g.key, v)} />

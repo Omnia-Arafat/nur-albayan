@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
+
+import { announce } from "@/components/app/announce";
 
 import { useSound } from "@/components/app/sound";
 import { useApp, useT } from "@/components/app/app-data";
@@ -102,12 +104,15 @@ function Status({
   mode,
   mark,
   onAgain,
+  line,
 }: {
   turn: Player;
   result: { winner: Player } | "draw" | null;
   mode: Mode;
   mark: (p: Player) => React.ReactNode;
   onAgain: () => void;
+  /** The winning line in words (row and column of each cell), read after "you win". */
+  line?: string;
 }) {
   const t = useT();
   const play = useSound();
@@ -128,7 +133,8 @@ function Status({
           : t("break.turnOf", { name: name(turn) });
   return (
     <div className="nb-break-status">
-      <div className="nb-row nb-center">
+      <p className="nb-sr-only">{t("break.versus", { a: name("x"), b: name("o") })}</p>
+      <div className="nb-row nb-center" aria-hidden="true">
         {(["x", "o"] as const).map((p) => (
           <span key={p} className={`nb-break-side${!result && turn === p ? " on" : ""}`} style={pillVars(SIDE[p])}>
             {mark(p)} {name(p)}
@@ -137,6 +143,7 @@ function Status({
       </div>
       <p className={`nb-m0 nb-center nb-break-text${result ? " nb-anim-pop" : ""}`} role="status">
         {result && result !== "draw" && result.winner === "x" && <Icon name="crown" size={28} />} <b>{text}</b>
+        {line && <span className="nb-sr-only"> {line}</span>}
       </p>
       {result && (
         <button type="button" className="nb-btn nb-btn-ok nb-btn-big nb-self-center" onClick={onAgain}>
@@ -155,15 +162,25 @@ export function TicTacToe({ from, embedded }: { from: string; embedded?: boolean
   const b = useBreak("xo");
   const [board, setBoard] = useState<Cell[]>(Array(9).fill(null));
   const [turn, setTurn] = useState<Player>("x");
+  // The cell that takes Tab (the board is one stop; the arrows move inside it).
+  const [at, setAt] = useState(0);
+  const cells = useRef<(HTMLButtonElement | null)[]>([]);
   const result = xoResult(board);
   const computerTurn = b.mode === "computer" && turn === "o" && !result;
+  const where = (i: number) => t("break.at", { r: t.num(Math.floor(i / 3) + 1), c: t.num((i % 3) + 1) });
+  const sideName = (p: Player) => (p === "x" ? t("break.you") : t(`break.side.${b.mode}`));
 
+  // A sighted child sees where the computer played; a reader hears it.
+  const tell = useEffectEvent((i: number) =>
+    announce(t("break.moved", { name: t("break.side.computer"), at: where(i) })),
+  );
   useEffect(() => {
     if (!computerTurn) return;
     const id = setTimeout(() => {
       const i = xoMove(board, "o", b.level);
       setBoard((cur) => cur.map((c, k) => (k === i ? "o" : c)));
       setTurn("x");
+      tell(i);
     }, THINK_MS);
     return () => clearTimeout(id);
   }, [computerTurn, board, b.level]);
@@ -176,30 +193,80 @@ export function TicTacToe({ from, embedded }: { from: string; embedded?: boolean
   const again = () => {
     setBoard(Array(9).fill(null));
     setTurn("x");
+    setAt(0);
+    // The button that started the new game is gone: the reader goes back to the board.
+    requestAnimationFrame(() => cells.current[0]?.focus());
+  };
+  /** Arrow keys move between the cells, as in any grid (left and right follow the reading direction). */
+  const move = (e: React.KeyboardEvent, i: number) => {
+    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
+    const step: Record<string, number> = {
+      ArrowUp: -3,
+      ArrowDown: 3,
+      ArrowRight: rtl ? -1 : 1,
+      ArrowLeft: rtl ? 1 : -1,
+      Home: -(i % 3),
+      End: 2 - (i % 3),
+    };
+    const d = step[e.key];
+    if (d === undefined) return;
+    e.preventDefault();
+    const sameRow = e.key.startsWith("ArrowL") || e.key.startsWith("ArrowR");
+    const j = i + d;
+    if (j < 0 || j > 8 || (sameRow && Math.floor(j / 3) !== Math.floor(i / 3))) return;
+    setAt(j);
+    cells.current[j]?.focus();
   };
   const line = result && result !== "draw" ? result.line : [];
   return (
     <Frame embedded={embedded} gameKey="xo" from={from} tools={<BreakTools b={b} />}>
       <section className="nb-card nb-anim-rise nb-break-card">
-        <Status turn={turn} result={result} mode={b.mode} mark={(p) => <XoMark p={p} />} onAgain={again} />
+        <Status
+          turn={turn}
+          result={result}
+          mode={b.mode}
+          mark={(p) => <XoMark p={p} />}
+          onAgain={again}
+          line={line.length ? t("break.winLine", { cells: line.map(where).join(t("a11y.sep")) }) : undefined}
+        />
+        {/* A grid of three rows: the cells keep focus after a move (aria-disabled, not disabled), so a reader
+            never drops back to the top of the page. */}
         <div className="nb-xo" role="grid" aria-label={t("break.board")}>
-          {board.map((c, i) => (
-            <button
-              key={i}
-              type="button"
-              role="gridcell"
-              className={`nb-xo-cell nb-tr-press${line.includes(i) ? " win" : ""}`}
-              style={c ? pillVars(SIDE[c]) : undefined}
-              disabled={Boolean(c) || Boolean(result) || computerTurn}
-              aria-label={t(c ? `break.cell.${c === "x" ? "you" : "them"}` : "break.cell.empty", { n: t.num(i + 1) })}
-              onClick={() => play(i)}
-            >
-              {c && (
-                <span className="nb-anim-pop nb-flex">
-                  <XoMark p={c} />
-                </span>
-              )}
-            </button>
+          {[0, 1, 2].map((r) => (
+            <div key={r} role="row" className="nb-contents">
+              {board.slice(r * 3, r * 3 + 3).map((c, k) => {
+                const i = r * 3 + k;
+                const off = Boolean(c) || Boolean(result) || computerTurn;
+                return (
+                  <button
+                    key={i}
+                    ref={(el) => {
+                      cells.current[i] = el;
+                    }}
+                    type="button"
+                    role="gridcell"
+                    tabIndex={i === at ? 0 : -1}
+                    className={`nb-xo-cell nb-tr-press${line.includes(i) ? " win" : ""}`}
+                    style={c ? pillVars(SIDE[c]) : undefined}
+                    aria-disabled={off || undefined}
+                    aria-label={
+                      c
+                        ? t(c === "x" ? "break.cellOf.you" : "break.cellOf.them", { at: where(i), name: sideName(c) })
+                        : t("break.cellOf.empty", { at: where(i) })
+                    }
+                    onFocus={() => setAt(i)}
+                    onKeyDown={(e) => move(e, i)}
+                    onClick={() => play(i)}
+                  >
+                    {c && (
+                      <span className="nb-anim-pop nb-flex">
+                        <XoMark p={c} />
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
           ))}
         </div>
       </section>
@@ -216,44 +283,88 @@ export function ConnectFour({ from, embedded }: { from: string; embedded?: boole
   const [grid, setGrid] = useState<Grid>(fresh);
   const [turn, setTurn] = useState<Player>("x");
   const [last, setLast] = useState(-1);
+  const cols = useRef<(HTMLButtonElement | null)[]>([]);
   const result = c4Result(grid);
   const computerTurn = b.mode === "computer" && turn === "o" && !result;
+  const sideName = (p: Player) => (p === "x" ? t("break.you") : t(`break.side.${b.mode}`));
+  /** A hole in words: its column, and its row counted from the bottom (where the discs land). */
+  const where = (i: number) =>
+    t("break.c4.at", { c: t.num((i % grid.cols) + 1), r: t.num(grid.rows - Math.floor(i / grid.cols)) });
+  /** A column for a reader: what is in it from the bottom up, and how much room is left. */
+  const columnLabel = (col: number) => {
+    const discs: string[] = [];
+    for (let row = grid.rows - 1; row >= 0; row--) {
+      const c = grid.cells[row * grid.cols + col];
+      if (c) discs.push(sideName(c));
+    }
+    const n = t.num(col + 1);
+    if (!discs.length) return t("break.c4.empty", { n });
+    const free = grid.rows - discs.length;
+    return free
+      ? t("break.c4.col", { n, discs: discs.join(t("a11y.sep")), free: t.num(free) })
+      : t("break.c4.full", { n, discs: discs.join(t("a11y.sep")) });
+  };
+  const said = (who: Player, i: number) => announce(t("break.moved", { name: sideName(who), at: where(i) }));
+  const tell = useEffectEvent(said);
 
   useEffect(() => {
     if (!computerTurn) return;
     const id = setTimeout(() => {
       const col = c4Move(grid, "o", b.level);
-      setLast(landing(grid, col) * grid.cols + col);
+      const i = landing(grid, col) * grid.cols + col;
+      setLast(i);
       setGrid(drop(grid, col, "o"));
       setTurn("x");
+      tell("o", i);
     }, THINK_MS);
     return () => clearTimeout(id);
   }, [computerTurn, grid, b.level]);
 
   const play = (col: number) => {
     if (result || computerTurn || landing(grid, col) < 0) return;
-    setLast(landing(grid, col) * grid.cols + col);
+    const i = landing(grid, col) * grid.cols + col;
+    setLast(i);
     setGrid(drop(grid, col, turn));
     setTurn(turn === "x" ? "o" : "x");
+    // Where the disc came to rest is not where it was dropped: say it.
+    said(turn, i);
   };
   const again = () => {
     setGrid(fresh());
     setTurn("x");
     setLast(-1);
+    requestAnimationFrame(() => cols.current[Math.floor(grid.cols / 2)]?.focus());
   };
   const line = result && result !== "draw" ? result.line : [];
   return (
     <Frame embedded={embedded} gameKey="connect4" from={from} tools={<BreakTools b={b} />}>
       <section className="nb-card nb-anim-rise nb-break-card">
-        <Status turn={turn} result={result} mode={b.mode} mark={(p) => <Disc p={p} />} onAgain={again} />
-        <div className="nb-c4" style={{ "--cols": grid.cols } as React.CSSProperties} dir="ltr">
+        <Status
+          turn={turn}
+          result={result}
+          mode={b.mode}
+          mark={(p) => <Disc p={p} />}
+          onAgain={again}
+          line={line.length ? t("break.winLine", { cells: line.map(where).join(t("a11y.sep")) }) : undefined}
+        />
+        {/* Columns run in the reading direction, so column 1 is where a reader of the page starts. They stay
+            focusable when full or between turns (aria-disabled), so a move never drops the reader's place. */}
+        <div
+          className="nb-c4"
+          style={{ "--cols": grid.cols } as React.CSSProperties}
+          role="group"
+          aria-label={t("break.board")}
+        >
           {Array.from({ length: grid.cols }, (_, col) => (
             <button
               key={col}
+              ref={(el) => {
+                cols.current[col] = el;
+              }}
               type="button"
               className="nb-c4-col nb-tr-press"
-              disabled={Boolean(result) || computerTurn || landing(grid, col) < 0}
-              aria-label={t("break.column", { n: t.num(col + 1) })}
+              aria-disabled={Boolean(result) || computerTurn || landing(grid, col) < 0 || undefined}
+              aria-label={columnLabel(col)}
               onClick={() => play(col)}
             >
               {Array.from({ length: grid.rows }, (_, row) => {
@@ -311,10 +422,23 @@ export function MemoryMatch({ from, embedded }: { from: string; embedded?: boole
       </Frame>
     );
 
+  const wordOf = (w: (typeof chosen)[number]) => w.segments.map((x) => x.text).join("");
   const flip = (card: (typeof deck)[number]) => {
     if (r.up.length >= 2 || r.up.includes(card.k) || r.found.includes(card.w.id)) return;
     const up = [...r.up, card.k];
     const pair = up.length === 2 && up[0].split(":")[0] === up[1].split(":")[0];
+    // The second card turns back after a moment: a reader hears both words and whether they matched.
+    const word = wordOf(card.w);
+    const found = r.found.length + (pair ? 1 : 0);
+    announce(
+      up.length < 2
+        ? word
+        : pair
+          ? found === chosen.length
+            ? t("break.flip.won", { word, n: t.num(r.moves + 1) })
+            : t("break.flip.pair", { word, n: t.num(found), total: t.num(chosen.length) })
+          : t("break.flip.miss", { word }),
+    );
     setRun({
       ...r,
       up: pair ? [] : up,
@@ -332,15 +456,23 @@ export function MemoryMatch({ from, embedded }: { from: string; embedded?: boole
           </span>
           <span className="nb-muted">{t("break.moves", { n: t.num(r.moves) })}</span>
         </div>
-        <div className="nb-memory">
+        <div className="nb-memory" role="group" aria-label={t("break.board")}>
           {deck.map((card, i) => {
-            const shown = r.up.includes(card.k) || r.found.includes(card.w.id);
+            const done = r.found.includes(card.w.id);
+            const shown = r.up.includes(card.k) || done;
             return (
               <button
                 key={card.k}
                 type="button"
-                className={`nb-memory-card nb-tr-press${shown ? " up" : ""}${r.found.includes(card.w.id) ? " found" : ""}`}
-                aria-label={shown ? undefined : t("games.cellLabel", { n: t.num(i + 1) })}
+                className={`nb-memory-card nb-tr-press${shown ? " up" : ""}${done ? " found" : ""}`}
+                aria-label={
+                  done
+                    ? t("break.card.found", { word: wordOf(card.w) })
+                    : shown
+                      ? t("break.card.up", { word: wordOf(card.w) })
+                      : t("break.card.down", { n: t.num(i + 1) })
+                }
+                aria-disabled={done || undefined}
                 onClick={() => flip(card)}
               >
                 {shown ? (
@@ -363,13 +495,17 @@ export function MemoryMatch({ from, embedded }: { from: string; embedded?: boole
         </div>
         {won && (
           <div className="nb-break-status">
-            <p className="nb-m0 nb-center nb-break-text nb-anim-pop" role="status">
+            {/* Said by announce() with the last pair; here it is only shown. */}
+            <p className="nb-m0 nb-center nb-break-text nb-anim-pop">
               <Icon name="crown" size={28} /> <b>{t("break.memoryWin", { n: t.num(r.moves) })}</b>
             </p>
             <button
               type="button"
               className="nb-btn nb-btn-ok nb-btn-big nb-self-center"
-              onClick={() => setRound(round + 2)}
+              onClick={() => {
+                setRound(round + 2);
+                requestAnimationFrame(() => document.querySelector<HTMLElement>(".nb-memory-card")?.focus());
+              }}
             >
               {t("break.again")}
             </button>

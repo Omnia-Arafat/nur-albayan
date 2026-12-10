@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 
+import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
 import { ensureProfile } from "@/components/app/profiles";
 import { Icon } from "@/components/book/icon";
@@ -62,6 +63,24 @@ export function Placement() {
   const right = reads.filter((r) => r.right).length;
   const startLesson = lessons.find((l) => l.bookPage === start);
 
+  // A reader is taken to the test when it starts (the start button is gone), hears each card, and is taken to
+  // the suggestion at the end.
+  const test = useRef<HTMLElement>(null);
+  const done = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (stage === "test") test.current?.focus({ preventScroll: true });
+    if (stage === "result") done.current?.focus();
+  }, [stage]);
+  const sayCard = useEffectEvent(() => {
+    if (!w) return;
+    const progress = t("placement.progress", { n: t.num(reads.length + 1), total: t.num(words.length) });
+    announce(`${progress}${t("a11y.sep")}${w.segments.map((x) => x.text).join("")}`);
+  });
+  const wid = w?.id;
+  useEffect(() => {
+    if (stage === "test") sayCard();
+  }, [stage, wid]);
+
   return (
     <main className="nb-page nb-narrow">
       {(stage === "intro" || stage === "loading" || stage === "failed") && (
@@ -86,7 +105,13 @@ export function Placement() {
       )}
 
       {stage === "test" && w && (
-        <section className="nb-cards nb-cards-focus nb-anim-rise" aria-label={t("placement.title")}>
+        <section
+          ref={test}
+          tabIndex={-1}
+          className="nb-cards nb-cards-focus nb-anim-rise"
+          aria-label={t("placement.title")}
+        >
+          <h1 className="nb-sr-only">{t("placement.title")}</h1>
           <div className="nb-bigcard-head">
             <span className="nb-bigcard-count">
               {t("placement.progress", { n: t.num(reads.length + 1), total: t.num(words.length) })}
@@ -96,7 +121,11 @@ export function Placement() {
               <Tag palette="lavender">{t("placement.title")}</Tag>
             </span>
           </div>
-          <Meter value={reads.length / words.length} palette="lavender" />
+          <Meter
+            value={reads.length / words.length}
+            palette="lavender"
+            label={t("lesson.cardOf", { n: reads.length, total: words.length })}
+          />
           <div
             key={w.id}
             className="nb-bigcard nb-anim-turn"
@@ -135,7 +164,9 @@ export function Placement() {
       {stage === "result" && start !== null && (
         <section className="nb-card nb-anim-rise nb-placement-result" style={pillVars("lime")}>
           <Icon name="trophy" size={64} />
-          <h1 className="nb-h1">{t("placement.suggest", { page: start })}</h1>
+          <h1 ref={done} tabIndex={-1} className="nb-h1">
+            {t("placement.suggest", { page: start })}
+          </h1>
           {startLesson && (
             <p className="nb-sub nb-book-text" lang="ar">
               {startLesson.stageTitle} · {startLesson.title}

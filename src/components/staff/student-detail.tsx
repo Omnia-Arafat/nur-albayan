@@ -157,7 +157,11 @@ export function StudentDetail({ report }: { report: StudentReport }) {
                         </span>
                       </td>
                       <td data-label={t("report.colStars")}>
-                        <span className="nb-row nb-nowrap" aria-label={`${t.num(l.stars)} / ${t.num(maxStars)}`}>
+                        <span
+                          className="nb-row nb-nowrap"
+                          role="img"
+                          aria-label={`${t.num(l.stars)} / ${t.num(maxStars)}`}
+                        >
                           {Array.from({ length: maxStars }, (_, i) => (
                             <Icon key={i} name="star" size={18} tone={i < l.stars ? undefined : "gray"} />
                           ))}
@@ -165,7 +169,11 @@ export function StudentDetail({ report }: { report: StudentReport }) {
                       </td>
                       <td data-label={t("report.accuracy")}>
                         <span className="nb-row nb-nowrap nb-center-y nb-meter-cell">
-                          <Meter value={l.accuracy} palette={l.accuracy >= ON_TRACK ? "lime" : "salmon"} />
+                          <Meter
+                            value={l.accuracy}
+                            palette={l.accuracy >= ON_TRACK ? "lime" : "salmon"}
+                            label={t("report.accuracy")}
+                          />
                           {t.pct(l.accuracy)}
                         </span>
                       </td>

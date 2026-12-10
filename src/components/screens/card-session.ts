@@ -83,6 +83,8 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
   const shuffle = setting<boolean>("lesson.shuffleCards", false) === true;
   const noPenalty = setting("lesson.noPenalty", false);
   const speedSeconds = setting("lesson.speedTimerSeconds", 10);
+  // With the speed timer off (a child who needs more time, a screen reader), speed cards are dealt as plain cards.
+  const speedOn = setting<boolean>("lesson.speedTimer", true) !== false;
 
   const [round, setRound] = useState(1);
   const [i, setI] = useState(0);
@@ -109,8 +111,12 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
     );
     const deck = shuffle ? shuffled(all, round) : all;
     // Each card's kind is drawn at random for this session; the kind stored with the word is not used.
-    return seed === null ? deck : deck.map((c, n) => ({ ...c, it: { ...c.it, cardType: randomKind(seed, n) } }));
-  }, [lesson, catalog.palette, shuffle, round, seed]);
+    if (seed === null) return deck;
+    return deck.map((c, n) => {
+      const drawn = randomKind(seed, n);
+      return { ...c, it: { ...c.it, cardType: drawn === "speed" && !speedOn ? "normal" : drawn } };
+    });
+  }, [lesson, catalog.palette, shuffle, round, seed, speedOn]);
   const card = cards[i];
 
   // Breaks fall inside the deck (the one at the end is offered on the result screen).

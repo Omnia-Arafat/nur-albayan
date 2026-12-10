@@ -6,7 +6,15 @@ import { Ladder } from "@/components/screens/ladder";
 import { WordWall } from "@/components/screens/word-wall";
 import { getDb } from "@/db/client";
 import * as s from "@/db/schema";
+import { getCatalog } from "@/modules/catalog/service";
 import { PLAYABLE, WALL_GAMES } from "@/modules/games/screens";
+import { pageTitle } from "@/modules/i18n/title";
+
+export async function generateMetadata(props: PageProps<"/[locale]/games/[game]">) {
+  const { locale, game } = await props.params;
+  const name = (await getCatalog(await getDb(), locale)).games.find((g) => g.key === game)?.name;
+  return name ? { title: name } : pageTitle(locale, "nav.games");
+}
 
 /** The screen for each playable game, by its key in seed/games.json (see modules/games/screens). */
 const SCREENS: Record<string, (p: { from: string }) => React.ReactNode> = {

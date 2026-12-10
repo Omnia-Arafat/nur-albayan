@@ -2,6 +2,9 @@ import { requireStaff } from "@/components/staff/access";
 import { AdminSettings } from "@/components/staff/admin-settings";
 import { allGames } from "@/modules/games/admin";
 import { settingsAt } from "@/modules/settings/service";
+import { titled } from "@/modules/i18n/title";
+
+export const generateMetadata = titled("admin.settingsTitle");
 
 export default async function Page({ params }: PageProps<"/[locale]/admin/settings">) {
   const { locale } = await params;

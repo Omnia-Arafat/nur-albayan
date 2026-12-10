@@ -50,7 +50,7 @@ export function Review() {
                     {t("review.times", { n: t.num(r!.completedCount) })}
                   </span>
                 </span>
-                <span className="nb-review-stars" aria-label={`${t.num(r!.stars)} / ${t.num(most)}`}>
+                <span className="nb-review-stars" role="img" aria-label={`${t.num(r!.stars)} / ${t.num(most)}`}>
                   {Array.from({ length: most }, (_, i) => (
                     <Icon key={i} name="star" size={20} tone={i < r!.stars ? undefined : "yellow"} />
                   ))}

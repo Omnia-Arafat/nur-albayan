@@ -1,6 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+import { announce } from "@/components/app/announce";
 
 import { useApp, useT } from "@/components/app/app-data";
 import { Dialog } from "@/components/book/dialog";
@@ -67,9 +69,34 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
   const review = board.filter((w) => r.marks[w.id] === "review").length;
   const finished = game === "cards" ? r.deck.length === 0 : board.every((w) => r.marks[w.id]);
 
+  const textOf = (w: Word) => w.segments.map((x) => x.text).join("");
+  /**
+   * Where a reader's focus goes once the grading buttons are gone: back to the board (the same cell if it is
+   * still to read, else the next one), the deck or the wheel, or the "play again" button at the end.
+   */
+  const refocus = (from: string | null) => {
+    requestAnimationFrame(() => {
+      const root = document.querySelector<HTMLElement>(".nb-wall-room");
+      if (!root) return;
+      const again = root.querySelector<HTMLElement>("[data-wall-again]");
+      if (again) return again.focus();
+      if (game === "cards" || game === "wheel") return root.querySelector<HTMLElement>("[data-wall-go]")?.focus();
+      const cells = [...root.querySelectorAll<HTMLButtonElement>(".nb-wall-cell")];
+      const k = Math.max(
+        0,
+        cells.findIndex((c) => c.dataset.id === from),
+      );
+      const next = [...cells.slice(k), ...cells.slice(0, k)].find((c) => !c.disabled);
+      next?.focus();
+    });
+  };
   const open = (id: string) => {
     if (r.open || r.marks[id] === "done") return;
     setRun({ ...r, open: id });
+    const w = byId.get(id);
+    // On a board the focus stays on the cell, which now carries the word; the deck and the wheel hand it
+    // to the word itself (Reveal), since the button that opened it is disabled until the word is graded.
+    if (w && game !== "cards" && game !== "wheel") announce(textOf(w));
   };
   const judge = (result: "correct" | "wrong") => {
     if (!current) return;
@@ -84,17 +111,22 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
       points: r.points + points,
       tries: r.tries + 1,
     });
+    refocus(current.id);
   };
 
   const cell = (w: Word, k: number) => {
     const mark = r.marks[w.id];
     const isOpen = r.open === w.id;
     const shown = game === "honeycomb" || isOpen || mark === "done";
-    const label = shown ? undefined : t("games.cellLabel", { n: t.num(k + 1) });
+    // What a reader hears on each cell: its number while hidden, else its word, and how it was read.
+    const name = shown ? textOf(w) : t("games.cellLabel", { n: t.num(k + 1) });
+    const label =
+      mark === "done" ? t("games.cellDone", { name }) : mark === "review" ? t("games.cellReview", { name }) : name;
     return (
       <button
         key={w.id}
         type="button"
+        data-id={w.id}
         className={`nb-wall-cell nb-tr-press${isOpen ? " open" : ""}${mark ? ` ${mark}` : ""}`}
         style={pillVars(PALETTES[k % PALETTES.length])}
         disabled={mark === "done" || (r.open !== null && !isOpen)}
@@ -138,7 +170,7 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
 
   return (
     <GameShell gameKey={game} from={from}>
-      <div className="nb-cols">
+      <div className="nb-cols nb-wall-room">
         <section className="nb-card nb-col-main nb-anim-rise">
           <p className="nb-muted nb-center nb-m0">{t(`games.howTo.${game}`)}</p>
           {game === "cards" ? (
@@ -160,12 +192,28 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
           ) : (
             <div className={`nb-wall nb-wall-${game}`}>{board.map(cell)}</div>
           )}
-          {current && <Reveal word={current} flip={game === "cards" || game === "wheel"} onGrade={judge} />}
+          {current && (
+            <Reveal
+              word={current}
+              label={textOf(current)}
+              flip={game === "cards" || game === "wheel"}
+              focus={game === "cards" || game === "wheel"}
+              onGrade={judge}
+            />
+          )}
           {finished && !current && (
-            <div className="nb-band nb-center nb-anim-pop" role="status" style={pillVars("lime")}>
+            <div className="nb-band nb-center nb-anim-pop" style={pillVars("lime")}>
               <Icon name="crown" size={40} />
               <b>{t("games.finished", { n: t.num(done), total: t.num(board.length) })}</b>
-              <button type="button" className="nb-btn nb-btn-ok nb-btn-big" onClick={() => setRound(round + 1)}>
+              <button
+                type="button"
+                data-wall-again=""
+                className="nb-btn nb-btn-ok nb-btn-big"
+                onClick={() => {
+                  setRound(round + 1);
+                  refocus(null);
+                }}
+              >
                 {t("ladder.again")}
               </button>
             </div>
@@ -240,7 +288,15 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
               {board
                 .filter((w) => r.marks[w.id] === "review")
                 .map((w) => (
-                  <Pill key={w.id} segments={w.segments} script={w.script} card={w.card} kind={w.kind} palette="pink" size={22} />
+                  <Pill
+                    key={w.id}
+                    segments={w.segments}
+                    script={w.script}
+                    card={w.card}
+                    kind={w.kind}
+                    palette="pink"
+                    size={22}
+                  />
                 ))}
             </div>
           ) : (
@@ -253,11 +309,42 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
 }
 
 /** The chosen word, large, with the two grading buttons. */
-function Reveal({ word, flip, onGrade }: { word: Word; flip: boolean; onGrade: (r: "correct" | "wrong") => void }) {
+function Reveal({
+  word,
+  label,
+  flip,
+  focus,
+  onGrade,
+}: {
+  word: Word;
+  /** The word as text, the group's name: read when focus lands on it. */
+  label: string;
+  flip: boolean;
+  /** Take the focus when shown (the deck and the wheel, whose own button is disabled meanwhile). */
+  focus: boolean;
+  onGrade: (r: "correct" | "wrong") => void;
+}) {
   const t = useT();
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (focus) box.current?.focus();
+  }, [focus, word.id]);
   return (
-    <div className={`nb-wall-reveal ${flip ? "nb-anim-flip" : "nb-anim-pop"}`} aria-live="polite">
-      <Pill segments={word.segments} script={word.script} card={word.card} kind={word.kind} palette="yellow" size={40} />
+    <div
+      ref={box}
+      tabIndex={-1}
+      role="group"
+      aria-label={label}
+      className={`nb-wall-reveal ${flip ? "nb-anim-flip" : "nb-anim-pop"}`}
+    >
+      <Pill
+        segments={word.segments}
+        script={word.script}
+        card={word.card}
+        kind={word.kind}
+        palette="yellow"
+        size={40}
+      />
       <div className="nb-row nb-row-btns nb-center">
         <button type="button" className="nb-btn nb-btn-ok nb-btn-big" onClick={() => onGrade("correct")}>
           <Icon name="check" size={24} colours={{ fill: "color.surface", line: "color.surface" }} /> {t("lesson.right")}
@@ -291,7 +378,7 @@ function Deck({
         ))}
       </div>
       <span className="nb-muted">{t("games.cardsLeft", { n: t.num(left) })}</span>
-      <button type="button" className="nb-btn nb-btn-soft" disabled={!canDeal} onClick={onDeal}>
+      <button type="button" data-wall-go="" className="nb-btn nb-btn-soft" disabled={!canDeal} onClick={onDeal}>
         <Icon name="cards" size={22} tone={palette} /> {t("games.deal")}
       </button>
     </div>
@@ -331,7 +418,11 @@ function Wheel({
     // With less motion the turn is instant and no transitionend comes, so land straight away.
     const still = wheel.current && parseFloat(getComputedStyle(wheel.current).transitionDuration) === 0;
     if (still) onLand(pick.w.id, next);
-    else setSpin({ angle: next, target: pick.w.id });
+    else {
+      setSpin({ angle: next, target: pick.w.id });
+      // The wheel turns for a few seconds; a reader is told it is turning, then focus lands on the word.
+      announce(t("games.spinning"));
+    }
   };
   const r = 100;
   const point = (deg: number, rad = r) => {
@@ -386,6 +477,7 @@ function Wheel({
       </svg>
       <button
         type="button"
+        data-wall-go=""
         className="nb-btn nb-btn-ok nb-btn-big"
         disabled={busy || spin !== null || !left.length}
         onClick={go}

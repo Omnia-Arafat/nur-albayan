@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import { announce } from "@/components/app/announce";
 import { useT } from "@/components/app/app-data";
 import { useSetting } from "@/components/app/sound";
 import { Icon } from "@/components/book/icon";
@@ -35,6 +36,10 @@ export function Spell({ segments, script }: { segments: Run[]; script?: "naskh" 
   }, [open, step, n]);
 
   if (!on || !spellable(segments)) return null;
+  // The lighting is for the eyes; a reader hears the syllables in order, then the whole word.
+  const textOf = (runs: Run[]) => runs.map((r) => r.text).join("");
+  const sayAll = () =>
+    announce(t("spell.say", { parts: parts.map(({ p }) => textOf(p)).join(t("a11y.sep")), word: textOf(segments) }));
   const font = script === "uthmani" ? "var(--nb-font-quran)" : undefined;
 
   return (
@@ -47,13 +52,14 @@ export function Spell({ segments, script }: { segments: Run[]; script?: "naskh" 
         onClick={() => {
           setOpen(!open);
           setStep(open ? 0 : 1);
+          if (!open) sayAll();
         }}
       >
         <Icon name="spell" size={22} /> {t(open ? "spell.hide" : "spell.show")}
       </button>
       {open && (
         <div className="nb-spell" role="group" aria-label={t("spell.title")} style={{ fontFamily: font }}>
-          <ol className="nb-spell-parts nb-plain" dir="rtl">
+          <ol className="nb-spell-parts nb-plain" dir="rtl" aria-label={t("spell.title")}>
             {parts.map(({ p, gap }, i) => (
               <li
                 key={i}
@@ -66,14 +72,23 @@ export function Spell({ segments, script }: { segments: Run[]; script?: "naskh" 
               </li>
             ))}
           </ol>
-          <div className="nb-spell-whole" data-state={step > n ? "now" : "wait"} dir="rtl" style={pillVars("lime")}>
+          <div
+            className="nb-spell-whole"
+            data-state={step > n ? "now" : "wait"}
+            dir="rtl"
+            style={pillVars("lime")}
+            aria-hidden="true"
+          >
             <Word segments={segments} />
           </div>
           <button
             type="button"
             className="nb-chip-btn nb-tr-press"
             onMouseDown={(e) => e.preventDefault()}
-            onClick={() => setStep(1)}
+            onClick={() => {
+              setStep(1);
+              sayAll();
+            }}
           >
             <Icon name="review" size={18} /> {t("spell.again")}
           </button>

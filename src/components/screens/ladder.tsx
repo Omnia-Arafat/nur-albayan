@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 
+import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
 import { ensureProfile } from "@/components/app/profiles";
 import { Seg } from "@/components/book/controls";
@@ -39,11 +40,24 @@ export function Ladder({ from }: { from: string }) {
     const reachedPeak = result === "correct" && climbed.length + 1 === words.length;
     const gained = pointsFor(rules, { surface: "ladder", cardTypeKey: queue[0].cardType, result, reachedPeak });
     const [head, ...rest] = queue;
+    const nextQueue = result === "wrong" ? [...rest, head] : rest;
+    // The rung the child is on and the next word to read, said after each grade (the buttons keep focus).
+    const textOf = (w: Word) => w.segments.map((x) => x.text).join("");
+    const at = climbed.length + (result === "correct" ? 1 : 0);
+    announce(
+      reachedPeak
+        ? t("ladder.peak")
+        : t(result === "correct" ? "ladder.sayUp" : "ladder.sayStay", {
+            n: t.num(at + 1),
+            word: nextQueue[0] ? textOf(nextQueue[0]) : "",
+          }),
+    );
+    if (reachedPeak) requestAnimationFrame(() => document.querySelector<HTMLElement>("[data-ladder-again]")?.focus());
     setRun({
       key,
       tries: tries + 1,
       points: points + gained,
-      queue: result === "wrong" ? [...rest, head] : rest,
+      queue: nextQueue,
       climbed: result === "wrong" ? climbed : [...climbed, head],
     });
     // A slip banks the word like any other miss; the climb's points and peaks count toward the level.
@@ -79,20 +93,29 @@ export function Ladder({ from }: { from: string }) {
     <GameShell gameKey="ladder" from={from} tools={tools}>
       <div className="nb-cols">
         <section className="nb-card nb-col-main nb-anim-rise nb-ladder-card">
-          <div className={`nb-ladder-top${atPeak ? " nb-anim-pop" : ""}`}>
+          <div className={`nb-ladder-top${atPeak ? " nb-anim-pop" : ""}`} aria-hidden="true">
             <Icon name="crown" size={48} />
             <b>{atPeak ? t("ladder.peak") : t("ladder.top")}</b>
           </div>
-          <div className="nb-ladder" style={pillVars(pal)}>
+          {/* A list of rungs, top first: each says its number, its word and whether it is climbed, the one the
+              child stands on marked as the current step. */}
+          <ol className="nb-ladder" style={pillVars(pal)} aria-label={t("ladder.rungsLabel")}>
             {[...steps].reverse().map(({ w, k }) => {
               const state = k < climbed.length ? "done" : k === climbed.length ? "here" : "next";
+              const word = w ? w.segments.map((x) => x.text).join("") : "";
               return (
-                <div key={k} className={`nb-rung ${state}${state === "here" ? " nb-anim-pop" : ""}`}>
-                  <span className="nb-rung-no">
+                <li
+                  key={k}
+                  className={`nb-rung ${state}${state === "here" ? " nb-anim-pop" : ""}`}
+                  aria-current={state === "here" ? "step" : undefined}
+                >
+                  <span className="nb-sr-only">{t(`ladder.rungSay.${state}`, { n: t.num(k + 1), word })}</span>
+                  <span className="nb-rung-no" aria-hidden="true">
                     {state === "done" ? <Icon name="check" size={22} tone="lime" /> : <b>{t.num(k + 1)}</b>}
                   </span>
                   {w ? (
                     <Pill
+                      aria-hidden="true"
                       segments={w.segments}
                       script={w.script}
                       card={w.card}
@@ -103,14 +126,22 @@ export function Ladder({ from }: { from: string }) {
                   ) : (
                     <span className="nb-pill nb-rung-blank" style={pillVars("gray")} aria-hidden="true" />
                   )}
-                </div>
+                </li>
               );
             })}
-          </div>
+          </ol>
           <p className="nb-muted nb-center nb-m0">{t("ladder.howTo")}</p>
           {atPeak ? (
             <div className="nb-row nb-row-btns nb-center">
-              <button type="button" className="nb-btn nb-btn-ok nb-btn-big" onClick={() => setRound(round + 1)}>
+              <button
+                type="button"
+                data-ladder-again=""
+                className="nb-btn nb-btn-ok nb-btn-big"
+                onClick={() => {
+                  setRound(round + 1);
+                  requestAnimationFrame(() => document.querySelector<HTMLElement>("[data-ladder-grade]")?.focus());
+                }}
+              >
                 {t("ladder.again")}
               </button>
             </div>
@@ -118,6 +149,7 @@ export function Ladder({ from }: { from: string }) {
             <div className="nb-row nb-row-btns nb-center">
               <button
                 type="button"
+                data-ladder-grade=""
                 className="nb-btn nb-btn-ok nb-btn-big"
                 disabled={!queue.length}
                 onClick={() => grade("correct")}
@@ -143,7 +175,11 @@ export function Ladder({ from }: { from: string }) {
               <span className="nb-muted">{t("ladder.rung")}</span>
               <b>{t("ladder.of", { n: climbed.length, total: words.length })}</b>
             </div>
-            <Meter value={words.length ? climbed.length / words.length : 0} palette={pal} />
+            <Meter
+              value={words.length ? climbed.length / words.length : 0}
+              palette={pal}
+              label={t("ladder.of", { n: climbed.length, total: words.length })}
+            />
             <div className="nb-spread">
               <span className="nb-muted">{t("ladder.points")}</span>
               <b>{t.num(points)}</b>

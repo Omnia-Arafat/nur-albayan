@@ -56,7 +56,9 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
       {/* Like the original pages' page 0: a review of the words this learner still gets wrong. */}
       <section className="nb-cards-stage" aria-labelledby="nb-cards-stage-review">
         <div className="nb-row">
-          <Ribbon colour="color.danger">{t.num(0)}</Ribbon>
+          <Ribbon colour="color.danger" aria-hidden="true">
+            {t.num(0)}
+          </Ribbon>
           <h2 id="nb-cards-stage-review" className="nb-stage-title">
             {t("cards.reviewStage")}
           </h2>
@@ -85,7 +87,9 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
         return (
           <section key={st.position} className="nb-cards-stage" aria-labelledby={`nb-cards-stage-${st.position}`}>
             <div className="nb-row">
-              <Ribbon colour={st.tagToken ?? "color.purple.deep"}>{t.num(st.position)}</Ribbon>
+              <Ribbon colour={st.tagToken ?? "color.purple.deep"} aria-hidden="true">
+                {t.num(st.position)}
+              </Ribbon>
               <h2 id={`nb-cards-stage-${st.position}`} className="nb-stage-title">
                 {st.title}
               </h2>
@@ -116,7 +120,11 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
                             </Tag>
                           )}
                           {record && record.stars > 0 && (
-                            <span className="nb-cards-row-stars" aria-label={t("cards.stars", { n: record.stars })}>
+                            <span
+                              className="nb-cards-row-stars"
+                              role="img"
+                              aria-label={t("cards.stars", { n: record.stars })}
+                            >
                               {[0, 1, 2].map((i) => (
                                 <Icon key={i} name="star" size={18} tone={i < record.stars ? undefined : "gray"} />
                               ))}
@@ -128,6 +136,7 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
                       <span className="nb-cards-row-sub" lang="ar">
                         {p.title}
                       </span>
+                      {done && <span className="nb-sr-only">{t("cards.pageDone")}</span>}
                       <span className="nb-cards-row-foot">
                         <span>{p.drillable > 0 ? t("cards.count", { n: p.drillable }) : t("cards.fullPage")}</span>
                         <Icon name="next" size={24} tone="lavender" className="nb-dir-flip" />

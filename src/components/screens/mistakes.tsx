@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 
+import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
 import { Companion } from "@/components/app/farida";
 import { useDir, useShortcuts } from "@/components/app/keys";
@@ -76,15 +77,38 @@ export function Mistakes() {
           "cards.back": () => setQueue(null),
         }
       : {},
+    // Only while the review card has the focus (see the cards view).
+    () => Boolean(document.activeElement?.closest(".nb-mistakes-run")),
   );
+  // The review takes the focus when it starts, says each word, and hands the focus to its last button at the end.
+  const run = useRef<HTMLElement>(null);
+  const reviewing = queue !== null;
+  const current = queue?.[0];
+  const turn = current ? current.itemId + (miss ?? "") : null;
+  const sayWord = useEffectEvent(() => {
+    if (current) announce(current.segments.map((x) => x.text).join(""));
+    else run.current?.querySelector<HTMLElement>("button")?.focus();
+  });
+  useEffect(() => {
+    if (reviewing) run.current?.focus({ preventScroll: true });
+  }, [reviewing]);
+  useEffect(() => {
+    if (reviewing) sayWord();
+  }, [reviewing, turn]);
 
   if (queue) {
     const w = queue[0];
     return (
       <main className="nb-page nb-narrow">
-        <section className="nb-card nb-cards nb-anim-rise">
+        <section
+          ref={run}
+          tabIndex={-1}
+          aria-label={t("mistakes.title")}
+          className="nb-card nb-cards nb-anim-rise nb-mistakes-run"
+        >
           {w ? (
             <>
+              <h1 className="nb-sr-only">{t("mistakes.title")}</h1>
               <span className="nb-muted">{t("mistakes.words", { n: queue.length })}</span>
               <div
                 key={w.itemId + (miss ?? "")}
@@ -265,7 +289,7 @@ export function Mistakes() {
                 <span className="nb-muted">{t("mistakes.masteredWeek")}</span>
                 <b>{t.num(mastered)}</b>
               </div>
-              <Meter value={target ? mastered / target : 0} palette="mint" />
+              <Meter value={target ? mastered / target : 0} palette="mint" label={t("mistakes.masteredWeek")} />
               {mastered < target && (
                 <span className="nb-muted">
                   {t("mistakes.toBadge", {

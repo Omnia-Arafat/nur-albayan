@@ -44,6 +44,8 @@ export function Profile() {
   const set = (key: string, value: unknown) => edit((p) => ({ ...p, settings: { ...p.settings, [key]: value } }));
   const friend = useCompanion();
   const soundOn = useSetting<boolean>("sound.enabled", true) !== false;
+  // The speed challenge's countdown; off for a child who needs more time (a screen reader user, say).
+  const speedOn = useSetting<boolean>("lesson.speedTimer", true) !== false;
   const volume = Number(useSetting("sound.volume", 80));
   const themeMode = useSetting<"light" | "dark" | "system">("display.themeMode", "light");
   const fontScale = useSetting<"normal" | "large" | "xlarge">("display.fontScale", "normal");
@@ -230,6 +232,7 @@ export function Profile() {
                 onChange={(v) => set("display.fontScale", v)}
                 options={(["normal", "large", "xlarge"] as const).map((v) => ({ value: v, label: t(`option.${v}`) }))}
               />
+              <Switch label={t("profile.speedTimer")} checked={speedOn} onChange={(v) => set("lesson.speedTimer", v)} />
               <Switch
                 label={t("profile.sound")}
                 checked={soundOn}

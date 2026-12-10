@@ -4,6 +4,7 @@ import { eq } from "drizzle-orm";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 
+import { Announcer } from "@/components/app/announce";
 import { AppDataProvider } from "@/components/app/app-data";
 import { BookFontNotice } from "@/components/app/book-font";
 import { DeviceSettings } from "@/components/app/device-settings";
@@ -36,7 +37,8 @@ async function load(code: string) {
 export async function generateMetadata(props: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { messages } = await load((await props.params).locale);
   return {
-    title: messages.app?.["brand.name"],
+    // Each page names itself; the site's name follows, so the reader hears where they are first.
+    title: { default: messages.app?.["brand.name"] ?? "", template: `%s · ${messages.app?.["brand.name"] ?? ""}` },
     description: messages.app?.["brand.tagline"],
     icons: { apple: "/app-icon/apple-180.png" },
     appleWebApp: { capable: true, title: messages.app?.["brand.name"] },
@@ -82,6 +84,7 @@ export default async function LocaleLayout(props: LayoutProps<"/[locale]">) {
             <OfflineSupport />
             <FaridaHost />
             <FitText />
+            <Announcer />
             {props.children}
           </div>
         </AppDataProvider>
@@ -100,7 +103,9 @@ export default async function LocaleLayout(props: LayoutProps<"/[locale]">) {
 function bookFontBoot(families: string[]) {
   // Hamza, an open kasratan and the Uthmani sukun: the Arabic face and its Qur'anic marks.
   const sample = JSON.stringify("\u0621\u08F2\u06E1");
-  const fonts = JSON.stringify(families.flatMap((f) => [`400 1em '${f.replace(/'/g, "")}'`, `700 1em '${f.replace(/'/g, "")}'`]));
+  const fonts = JSON.stringify(
+    families.flatMap((f) => [`400 1em '${f.replace(/'/g, "")}'`, `700 1em '${f.replace(/'/g, "")}'`]),
+  );
   return `(function(){var r=document.documentElement,done=0;function set(v){r.dataset.bookFont=v;try{window.dispatchEvent(new Event("nb-book-font"))}catch(e){}}if(!document.fonts||!document.fonts.load){set("ready");return}Promise.all(${fonts}.map(function(f){return document.fonts.load(f,${sample})})).then(function(all){done=1;set(all.every(function(faces){return faces.length&&faces.every(function(x){return x.status==="loaded"})})?"ready":"failed")},function(){done=1;set("failed")});setTimeout(function(){if(!done)set("failed")},${BOOK_FONT_WAIT_MS})})()`;
 }
 

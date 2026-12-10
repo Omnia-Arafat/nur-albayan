@@ -1,6 +1,9 @@
 import { requireStaff } from "@/components/staff/access";
 import { TeacherClasses } from "@/components/staff/teacher-classes";
 import { listClassrooms } from "@/modules/classroom/service";
+import { titled } from "@/modules/i18n/title";
+
+export const generateMetadata = titled("staff.classes");
 
 export default async function Page({ params }: PageProps<"/[locale]/teacher/classes">) {
   const { db, viewer } = await requireStaff((await params).locale, "classrooms.manage");

@@ -4,6 +4,9 @@ import { requireStaff } from "@/components/staff/access";
 import { StudentDetail } from "@/components/staff/student-detail";
 import { studentReport } from "@/modules/classroom/report";
 import { isMember, listClassrooms } from "@/modules/classroom/service";
+import { titled } from "@/modules/i18n/title";
+
+export const generateMetadata = titled("staff.students");
 
 export default async function Page({ params, searchParams }: PageProps<"/[locale]/teacher/students/[studentId]">) {
   const { locale, studentId } = await params;

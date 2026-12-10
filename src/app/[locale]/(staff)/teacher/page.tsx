@@ -6,6 +6,9 @@ import { classLeaderboard, leaderboardOn } from "@/modules/classroom/leaderboard
 import { classroomOverview, listClassrooms } from "@/modules/classroom/service";
 import { settingsAt } from "@/modules/settings/service";
 import { teachToolsFor, timerFor } from "@/modules/teach/service";
+import { titled } from "@/modules/i18n/title";
+
+export const generateMetadata = titled("staff.overview");
 
 export default async function Page({ params, searchParams }: PageProps<"/[locale]/teacher">) {
   const { db, viewer } = await requireStaff((await params).locale, "classrooms.manage");

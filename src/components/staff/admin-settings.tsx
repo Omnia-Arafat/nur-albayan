@@ -31,6 +31,7 @@ export function AdminSettings({ settings, games }: { settings: SettingView[]; ga
       <div className="nb-grid nb-grid-320">
         <section className="nb-card nb-anim-rise">
           <GameSwitches
+            level={2}
             title={t("admin.games")}
             intro={t("admin.gamesIntro")}
             games={games}

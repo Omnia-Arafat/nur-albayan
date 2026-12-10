@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 
+import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
 import { Companion } from "@/components/app/farida";
 import { Avatar } from "@/components/app/header";
@@ -182,6 +183,37 @@ export function CardsLesson({
       deck.current?.focus({ preventScroll: true });
   }, [stage, i, leaving]);
 
+  // Each new card is said: a reader's focus stays on the card's region, which is not read again by itself.
+  const wordOf = (segments: { text: string }[]) => segments.map((x) => x.text).join("");
+  const sayCard = useEffectEvent(() => {
+    if (drill) {
+      if (drillCard) announce(wordOf(drillCard.it.segments));
+      return;
+    }
+    if (!card) return;
+    const kindText =
+      kind === "speed"
+        ? t("cards.kind.speed")
+        : kind === "golden"
+          ? t("cards.kind.golden", { n: worth?.correct ?? 0 })
+          : kind === "danger"
+            ? noPenalty
+              ? t("cards.kind.dangerSoft")
+              : t("cards.kind.danger", { n: Math.abs(worth?.wrong ?? 0) })
+            : "";
+    announce(
+      [t("cards.progress", { n: i + 1, total: cards.length }), kindText, wordOf(card.it.segments)]
+        .filter(Boolean)
+        .join(t("a11y.sep")),
+    );
+  });
+  const cardId = card?.it.id;
+  const drillId = drillCard?.it.id;
+  const onBreak = session.onBreak;
+  useEffect(() => {
+    if (stage === "deck" && !onBreak) sayCard();
+  }, [stage, i, cardId, drillId, onBreak]);
+
   const pages = lessons;
   // A typed page opens that page, or the nearest one there is.
   const openPage = (n: number) => {
@@ -297,6 +329,13 @@ export function CardsLesson({
                   "book.next": () => next !== null && router.push(t.href(`/cards/${next}`)),
                   "book.prev": () => prev !== null && router.push(t.href(`/cards/${prev}`)),
                 },
+    // One-key shortcuts act only where they belong: on the card while reading (so a screen reader's keys on
+    // another control never grade a card), and on the lesson itself elsewhere.
+    () => {
+      const at = document.activeElement;
+      if (stage === "deck") return Boolean(at?.closest(".nb-cards-deck"));
+      return !at || at === document.body || Boolean(at.closest("main"));
+    },
   );
 
   if (result)
@@ -309,6 +348,12 @@ export function CardsLesson({
 
   return (
     <main className="nb-page nb-lesson nb-focus nb-cards-lesson">
+      {/* The menu and the full page show the lesson's title as their heading; the other stages name it here. */}
+      {stage !== "menu" && stage !== "page" && (
+        <h1 className="nb-sr-only" lang="ar">
+          {lesson.title}
+        </h1>
+      )}
       {/* The lesson bar: back to every lesson, score, learner, the page box and (in the challenge) the card box. */}
       <header className="nb-cards-bar">
         {/* A slim navbar: all pages, then previous / this page's menu / next, then score, praise and the learner. */}
@@ -572,7 +617,7 @@ export function CardsLesson({
               <div className="nb-book" dir="rtl" lang="ar">
                 {lesson.nurPage ? (
                   <>
-                    <h1 className="sr-only">{lesson.title}</h1>
+                    <h1 className="nb-sr-only">{lesson.title}</h1>
                     <NurPageView page={lesson.nurPage}>{printed}</NurPageView>
                   </>
                 ) : (

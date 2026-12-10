@@ -35,7 +35,11 @@ export function Badges() {
           </div>
           <span className="nb-level nb-level-big">{t.num(current.position)}</span>
         </div>
-        <Meter value={next ? (xp - current.xpThreshold) / span : 1} palette="lime" />
+        <Meter
+          value={next ? (xp - current.xpThreshold) / span : 1}
+          palette="lime"
+          label={next ? t("badges.meterNext", { name: next.name }) : t("badges.meterTop")}
+        />
         <ol className="nb-levels">
           {levels.map((l) => {
             const state = l.key === current.key ? "here" : l.xpThreshold <= xp ? "done" : "next";
@@ -46,6 +50,7 @@ export function Badges() {
                 </span>
                 <b>{l.name}</b>
                 <span className="nb-muted">{t("badges.xp", { n: t.num(l.xpThreshold) })}</span>
+                {state === "done" && <span className="nb-sr-only">{t("badges.levelDone")}</span>}
               </li>
             );
           })}

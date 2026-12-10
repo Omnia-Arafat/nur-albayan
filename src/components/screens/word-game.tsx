@@ -183,9 +183,11 @@ export function GameShell({
         <Link href={t.href(`/games${/^\d+$/.test(from) ? `?page=${from}` : ""}`)} className="nb-btn nb-btn-quiet">
           <Icon name="next" size={20} tone="lavender" className="nb-flip nb-dir-flip" /> {t("nav.games")}
         </Link>
+        {/* The game's name is the page's heading (shown as its tag). */}
+        {game && <h1 className="nb-sr-only">{game.name}</h1>}
         <div className="nb-row">
           {game && (
-            <Tag palette={pal}>
+            <Tag palette={pal} aria-hidden="true">
               <Icon name={game.iconKey} size={18} tone={pal} /> {game.name}
             </Tag>
           )}
@@ -287,7 +289,7 @@ export function RoundPanel({
         <span className="nb-muted">{t("games.words")}</span>
         <b>{t("ladder.of", { n: done, total })}</b>
       </div>
-      <Meter value={total ? done / total : 0} palette={palette} />
+      <Meter value={total ? done / total : 0} palette={palette} label={t("games.words")} />
       <div className="nb-spread">
         <span className="nb-muted">{t("ladder.points")}</span>
         <b>{t.num(points)}</b>

@@ -1,24 +1,33 @@
 import { pillVars, tokenVar } from "./word";
 
 /** The book's ribbon tag (unit, lesson, "read and observe"); colour is a token key. */
-export function Ribbon({ colour, children }: { colour: string; children: React.ReactNode }) {
+export function Ribbon({
+  colour,
+  children,
+  ...rest
+}: { colour: string; children: React.ReactNode } & React.AriaAttributes) {
   return (
-    <span className="nb-ribbon" style={{ background: tokenVar(colour) }}>
+    <span className="nb-ribbon" style={{ background: tokenVar(colour) }} {...rest}>
       {children}
     </span>
   );
 }
 
-export function Tag({ palette, children }: { palette: string; children: React.ReactNode }) {
+export function Tag({
+  palette,
+  children,
+  ...rest
+}: { palette: string; children: React.ReactNode } & React.AriaAttributes) {
   return (
-    <span className="nb-tag" style={pillVars(palette)}>
+    <span className="nb-tag" style={pillVars(palette)} {...rest}>
       {children}
     </span>
   );
 }
 
 /** Progress bar; value 0..1, colour from a pill palette's line. */
-export function Meter({ value, palette = "lime", label }: { value: number; palette?: string; label?: string }) {
+/** A progress bar. `label` is required: a reader hears only "progress bar, 40%" without it. */
+export function Meter({ value, palette = "lime", label }: { value: number; palette?: string; label: string }) {
   const pct = `${Math.round(Math.min(1, Math.max(0, value)) * 100)}%`;
   return (
     <div

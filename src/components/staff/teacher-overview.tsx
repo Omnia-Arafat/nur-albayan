@@ -125,7 +125,11 @@ export function TeacherOverview({
                           "–"
                         ) : (
                           <span className="nb-row nb-nowrap nb-center-y nb-meter-cell">
-                            <Meter value={st.accuracy} palette={st.accuracy >= ON_TRACK ? "lime" : "salmon"} />
+                            <Meter
+                              value={st.accuracy}
+                              palette={st.accuracy >= ON_TRACK ? "lime" : "salmon"}
+                              label={t("teacher.colAccuracy")}
+                            />
                             {t.pct(st.accuracy)}
                           </span>
                         )}

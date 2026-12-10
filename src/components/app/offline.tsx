@@ -118,7 +118,11 @@ export function SaveBook() {
           <span className="nb-muted nb-small">
             {t("offline.saving", { n: t.num(progress.done), total: t.num(progress.total) })}
           </span>
-          <Meter value={progress.total ? progress.done / progress.total : 0} palette="sky" />
+          <Meter
+            value={progress.total ? progress.done / progress.total : 0}
+            palette="sky"
+            label={t("offline.saving", { n: t.num(progress.done), total: t.num(progress.total) })}
+          />
         </div>
       ) : (
         <>

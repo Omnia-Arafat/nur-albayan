@@ -11,6 +11,7 @@ import { useDevice } from "@/modules/progress/store";
 
 import { useApp, useT, xpRates } from "./app-data";
 import { useStickyHeader } from "./sticky-header";
+import { SkipLink } from "@/components/app/skip-link";
 
 /** Sections in the header's tab strip: route, label key and icon. The profile is the avatar at the end. */
 const TABS = [
@@ -51,6 +52,7 @@ export function Header() {
 
   return (
     <header className="nb-header nb-hd" role="banner" ref={bar}>
+      <SkipLink />
       <Link href={t.href("/cards")} className="nb-hd-brand" aria-label={t("brand.name")}>
         <span className="nb-hd-logo">
           <Icon name="book" size={26} />

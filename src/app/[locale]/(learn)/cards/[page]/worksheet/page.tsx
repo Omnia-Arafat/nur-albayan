@@ -4,6 +4,13 @@ import { Worksheet } from "@/components/screens/worksheet";
 import { getDb } from "@/db/client";
 import { pageParam } from "@/lib/api";
 import { getLesson } from "@/modules/content/service";
+import { pageTitle } from "@/modules/i18n/title";
+
+export async function generateMetadata(props: PageProps<"/[locale]/cards/[page]/worksheet">) {
+  const { locale, page } = await props.params;
+  const n = pageParam.safeParse(page);
+  return pageTitle(locale, "sheet.pageTitle", { page: n.success ? n.data : page });
+}
 
 /** A page's worksheet to print: its words shuffled, as a table to grade or as cards to cut out. */
 export default async function Page(props: PageProps<"/[locale]/cards/[page]/worksheet">) {

@@ -52,17 +52,22 @@ export function Board() {
   if (!s)
     return (
       <main className="nb-board nb-board-wait">
+        <h1 className="nb-sr-only">{t("board.pageTitle")}</h1>
         <Icon name="book" size={72} tone="lavender" />
         <p className="nb-h2 nb-center">{t("board.waiting")}</p>
       </main>
     );
   return (
     <main className="nb-board">
+      <h1 className="nb-sr-only">{t("board.pageTitle")}</h1>
       <div className="nb-spread nb-board-top">
         <b>{s.student}</b>
         <span>{t("lesson.cardOf", { n: Math.min(s.n, s.total), total: s.total })}</span>
       </div>
-      <Meter value={s.total ? (s.n - (s.card ? 1 : 0)) / s.total : 0} />
+      <Meter
+        value={s.total ? (s.n - (s.card ? 1 : 0)) / s.total : 0}
+        label={t("lesson.cardOf", { n: Math.min(s.n, s.total), total: s.total })}
+      />
       {s.card ? (
         <div
           key={`${s.n}`}

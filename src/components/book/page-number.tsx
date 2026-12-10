@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { announce } from "@/components/app/announce";
 import { useT } from "@/components/app/app-data";
 import { Icon } from "@/components/book/icon";
 
@@ -32,16 +33,23 @@ export function ShareButton({ page }: { page: number }) {
     try {
       await navigator.clipboard.writeText(`${text}\n${url}`);
       setState("copied");
+      announce(t("lesson.shareCopied"));
     } catch {
       setState("failed");
+      announce(t("lesson.shareFailed"));
     }
     setTimeout(() => setState("idle"), 3000);
   };
   return (
-    <button type="button" className="nb-btn nb-btn-soft nb-btn-share" onClick={share}>
+    // The button keeps its name; what happened ("link copied") is said through the app's live region.
+    <button type="button" className="nb-btn nb-btn-soft nb-btn-share" onClick={share} aria-label={t("lesson.share")}>
       <Icon name="share" size={22} />
-      <span role="status">
-        {state === "copied" ? t("lesson.shareCopied") : state === "failed" ? t("lesson.shareFailed") : t("lesson.share")}
+      <span aria-hidden="true">
+        {state === "copied"
+          ? t("lesson.shareCopied")
+          : state === "failed"
+            ? t("lesson.shareFailed")
+            : t("lesson.share")}
       </span>
     </button>
   );

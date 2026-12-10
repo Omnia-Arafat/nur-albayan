@@ -169,7 +169,10 @@ export function TeacherGrade({
               : ""}
           </span>
         </div>
-        <Meter value={cards.length ? reads.length / cards.length : 0} />
+        <Meter
+          value={cards.length ? reads.length / cards.length : 0}
+          label={t("lesson.cardOf", { n: reads.length, total: cards.length })}
+        />
         {done ? (
           <>
             <Ring

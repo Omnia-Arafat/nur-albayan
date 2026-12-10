@@ -5,6 +5,14 @@ import { getDb } from "@/db/client";
 import { pageParam } from "@/lib/api";
 import { ruleSlides } from "@/modules/content/rules";
 import { getLesson, listLessons } from "@/modules/content/service";
+import { pageTitle } from "@/modules/i18n/title";
+
+export async function generateMetadata(props: PageProps<"/[locale]/cards/[page]">) {
+  const { locale, page } = await props.params;
+  const n = pageParam.safeParse(page);
+  const lesson = n.success ? (await listLessons(await getDb(), locale)).find((l) => l.bookPage === n.data) : undefined;
+  return pageTitle(locale, "lesson.pageTag", { page: n.success ? n.data : page }, lesson?.title);
+}
 
 /** One page of the book: its menu, the full page, its rules and the challenge card by card. */
 export default async function Page(props: PageProps<"/[locale]/cards/[page]">) {

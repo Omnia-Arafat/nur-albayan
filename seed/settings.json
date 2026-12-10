@@ -108,6 +108,20 @@
     "position": 4
   },
   {
+    "key": "lesson.speedTimer",
+    "type": "boolean",
+    "defaultValue": true,
+    "group": "lesson",
+    "allowedScopes": [
+      "platform",
+      "teacher",
+      "classroom",
+      "student",
+      "device"
+    ],
+    "position": 0
+  },
+  {
     "key": "lesson.speedTimerSeconds",
     "type": "integer",
     "defaultValue": 10,
@@ -119,7 +133,7 @@
       "student",
       "device"
     ],
-    "position": 0,
+    "position": 1,
     "min": 3,
     "max": 60,
     "step": 1
@@ -136,7 +150,7 @@
       "student",
       "device"
     ],
-    "position": 1
+    "position": 2
   },
   {
     "key": "lesson.noPenalty",
@@ -150,7 +164,7 @@
       "student",
       "device"
     ],
-    "position": 2
+    "position": 3
   },
   {
     "key": "lesson.manualAdvance",
@@ -164,7 +178,7 @@
       "student",
       "device"
     ],
-    "position": 3
+    "position": 4
   },
   {
     "key": "lesson.remediationDrillMode",
@@ -178,7 +192,7 @@
       "student",
       "device"
     ],
-    "position": 4,
+    "position": 5,
     "options": [
       "loop",
       "single_pass",
@@ -195,7 +209,7 @@
       "teacher",
       "classroom"
     ],
-    "position": 5,
+    "position": 6,
     "options": [
       "best",
       "latest",
@@ -374,7 +388,7 @@
       "teacher",
       "classroom"
     ],
-    "position": 6
+    "position": 7
   },
   {
     "key": "teach.boardEnabled",

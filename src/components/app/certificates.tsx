@@ -68,7 +68,11 @@ export function Certificates({ me }: { me: LocalProfile }) {
               <b lang="ar" className="nb-book-text">
                 {s.title}
               </b>
-              <Meter value={s.done / s.pages.length} palette={on ? "yellow" : "lime"} />
+              <Meter
+                value={s.done / s.pages.length}
+                palette={on ? "yellow" : "lime"}
+                label={t("cert.pages", { n: t.num(s.done), total: t.num(s.pages.length) })}
+              />
               <span className="nb-muted nb-small">
                 {t("cert.pages", { n: t.num(s.done), total: t.num(s.pages.length) })}
               </span>
