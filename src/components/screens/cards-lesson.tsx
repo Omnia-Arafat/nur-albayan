@@ -263,14 +263,14 @@ export function CardsLesson({
   );
   // The guidance printed at the foot of the book page, for the teacher and the parents.
   const guidance = lesson.teacherNote ? (
-    <aside className="nb-card nb-cards-guidance" style={pillVars("yellow")} aria-label={t("cards.guidance")}>
+    <section className="nb-card nb-cards-guidance" style={pillVars("yellow")} aria-label={t("cards.guidance")}>
       <h2 className="nb-h3 nb-m0">
         <Icon name="bulb" size={22} /> {t("cards.guidance")}
       </h2>
       <div className="nb-note" dir="rtl" lang="ar">
         <NoteText text={lesson.teacherNote} />
       </div>
-    </aside>
+    </section>
   ) : null;
 
   useShortcuts(

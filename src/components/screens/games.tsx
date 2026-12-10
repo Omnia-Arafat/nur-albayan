@@ -105,7 +105,7 @@ export function Games({ page }: { page: number | null }) {
         <div className="nb-spread">
           <div>
             <h2 className="nb-h2">{t("games.breaks")}</h2>
-            <p className="nb-muted nb-m0">{t("games.breaksIntro")}</p>
+            <p className="nb-muted nb-m0">{t("games.breaksAbout")}</p>
           </div>
           {breaksOn && (
             <Tag palette="lime">

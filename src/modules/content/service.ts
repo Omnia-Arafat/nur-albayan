@@ -238,7 +238,7 @@ export type Word = {
   script: "naskh" | "uthmani";
   /** The word's nur-albayan-dataset card id, or null. */
   card: string | null;
-  segments: { text: string; role: string }[];
+  segments: { text: string; role: string; cellBreakAfter?: boolean }[];
 };
 
 /** Words by item id, as cards and the album draw them. Unknown ids are left out. */
@@ -253,8 +253,13 @@ export async function wordsByIds(db: Db, ids: string[]): Promise<Word[]> {
       .where(inArray(s.items.id, ids)),
     db.select().from(s.itemSegments).where(inArray(s.itemSegments.itemId, ids)).orderBy(asc(s.itemSegments.position)),
   ]);
-  const byItem = new Map<string, { text: string; role: string }[]>();
-  for (const g of segs) byItem.set(g.itemId, [...(byItem.get(g.itemId) ?? []), { text: g.text, role: g.roleKey }]);
+  // A letter tile's letter and its name sit in separate cells (cellBreakAfter), so they are not drawn as one word.
+  const byItem = new Map<string, { text: string; role: string; cellBreakAfter?: boolean }[]>();
+  for (const g of segs)
+    byItem.set(g.itemId, [
+      ...(byItem.get(g.itemId) ?? []),
+      { text: g.text, role: g.roleKey, cellBreakAfter: g.cellBreakAfter || undefined },
+    ]);
   return rows.map((r) => ({
     id: r.id,
     bookPage: r.bookPage,

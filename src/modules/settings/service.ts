@@ -25,12 +25,17 @@ const shippedDefs: Definition[] = (shipped as Partial<Definition>[]).map((d, i) 
   ...d,
 })) as Definition[];
 
-/** The stored definitions, plus any shipped one the database lacks. */
+/** Settings an earlier release defined that nothing reads any more; a database seeded then may still hold them. */
+const RETIRED = new Set(["lesson.manualAdvance"]);
+
+/** The stored definitions, plus any shipped one the database lacks, less the retired ones. */
 async function definitions(db: Db): Promise<Definition[]> {
-  const stored = await db
-    .select()
-    .from(s.settingDefinitions)
-    .orderBy(asc(s.settingDefinitions.group), asc(s.settingDefinitions.position));
+  const stored = (
+    await db
+      .select()
+      .from(s.settingDefinitions)
+      .orderBy(asc(s.settingDefinitions.group), asc(s.settingDefinitions.position))
+  ).filter((d) => !RETIRED.has(d.key));
   const missing = shippedDefs.filter((d) => !stored.some((x) => x.key === d.key));
   if (!missing.length) return stored;
   return [...stored, ...missing].sort((a, b) => a.group.localeCompare(b.group) || a.position - b.position);
@@ -89,6 +94,7 @@ export function validate(def: Definition, value: unknown): { ok: true; value: un
 }
 
 export async function setSetting(db: Db, scope: Scope, scopeId: string | null, key: string, value: unknown) {
+  if (RETIRED.has(key)) return { ok: false as const, error: "unknown setting" };
   let [def] = await db.select().from(s.settingDefinitions).where(eq(s.settingDefinitions.key, key));
   if (!def) {
     // A setting this release added: store its definition first, since each value points to one.

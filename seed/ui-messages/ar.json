@@ -617,7 +617,6 @@
     "games.sourcePage": "صفحة {page}: {title}",
     "games.sourceBank": "بنك الأخطاء: {n} كلمة",
     "games.breaks": "استراحة",
-    "games.breaksIntro": "تفتح بعد كل درسين فى الرحلة، أو متى سمح المعلم.",
     "games.open": "مفتوحة الآن",
     "games.soon": "قريبًا",
     "ladder.top": "القمة",
@@ -786,7 +785,6 @@
     "setting.lesson.speedTimerSeconds": "ثوانى بطاقة السرعة",
     "setting.lesson.shuffleCards": "خلط البطاقات",
     "setting.lesson.noPenalty": "بدون خصم للخطأ",
-    "setting.lesson.manualAdvance": "الانتقال يدويًا",
     "setting.lesson.remediationDrillMode": "طريقة مراجعة الأخطاء",
     "setting.lesson.repeatPolicy": "نتيجة الدرس المكرر",
     "setting.display.fontScale": "حجم الخط",
@@ -1537,6 +1535,7 @@
     "shapes.nextQuestion": "السؤال التالي",
     "shapes.finish": "النتيجة",
     "shapes.done": "أتممت الاختبار {n}",
-    "shapes.rightOf": "{n} صحيحة من {total}"
+    "shapes.rightOf": "{n} صحيحة من {total}",
+    "games.breaksAbout": "ألعاب قصيرة تظهر أثناء تحدي البطاقات وفي آخره، ويمكن لعبها هنا متى شئت."
   }
 }

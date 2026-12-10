@@ -1372,3 +1372,5 @@ ol.nb-ladder{list-style:none;margin-block:0}
 .nb-shapes-sum{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:0}
 .nb-shapes-break{width:100%}
 @media (max-width:700px){.nb-shapes-cols{grid-template-columns:1fr}}
+.nb-cards-intro .nb-h1{color:var(--nb-color-red-text)}
+.nb-btn-ok:not(.nb-btn-big){font-size:19px}

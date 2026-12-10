@@ -167,20 +167,6 @@
     "position": 3
   },
   {
-    "key": "lesson.manualAdvance",
-    "type": "boolean",
-    "defaultValue": false,
-    "group": "lesson",
-    "allowedScopes": [
-      "platform",
-      "teacher",
-      "classroom",
-      "student",
-      "device"
-    ],
-    "position": 4
-  },
-  {
     "key": "lesson.remediationDrillMode",
     "type": "enum",
     "defaultValue": "loop",
