@@ -1192,6 +1192,25 @@
     "games.reportClose": "Close",
     "games.reportRight": "Read right",
     "games.reportClean": "No word to review. Well done!",
-    "games.reportEmpty": "No word read yet. Play, then come back to the report."
+    "games.reportEmpty": "No word read yet. Play, then come back to the report.",
+    "break.mood.great": "Wonderful mastery!",
+    "break.mood.good": "Well done, keep going!",
+    "break.mood.practice": "Needs a little more practice",
+    "break.intro": "Time for a game break!",
+    "break.play": "Start playing",
+    "cards.drill.menu": "Fix this challenge's mistakes ({n})",
+    "cards.drill.title": "Fixing this challenge's mistakes",
+    "cards.drill.left": "{n} left",
+    "cards.drill.done": "Well done! Every word read right ({n})",
+    "cards.drill.back": "Back to the challenge (card {n})",
+    "credits.title": "Team and review board",
+    "credits.intro": "The people who built, reviewed and checked the Nur Al-Bayan interactive pages.",
+    "credits.group.team": "Development team",
+    "credits.group.review": "Scientific review board",
+    "credits.group.method": "Method and script standards",
+    "credits.contact.phone": "Phone / WhatsApp:",
+    "credits.contact.whatsapp": "WhatsApp:",
+    "credits.contact.email": "Email:",
+    "credits.contact.telegram": "Telegram:"
   }
 }

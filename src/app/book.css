@@ -1086,3 +1086,46 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 .nb-wheel{pointer-events:none}
 /* With the speed timer in the bar the two menus give way, so the bar stays on one row. */
 .nb-cards-nav:has(.nb-cards-timer) .nb-cards-section-menu,.nb-cards-nav:has(.nb-cards-timer) .nb-cards-card-menu{flex:1 1 170px}
+
+/* Game break, first screen: how the reading went so far, the game, then "play" or "continue reading". */
+.nb-break-intro {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 32px 20px;
+  text-align: center;
+  background: var(--fill);
+  border-color: var(--line);
+}
+.nb-break-stars {
+  display: inline-flex;
+  gap: 4px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--nb-color-surface);
+  border: 2px solid var(--line);
+}
+.nb-break-title {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  color: var(--nb-color-purple-deep);
+}
+.nb-break-game {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+/* Team and review board (/credits). */
+.nb-credits-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:12px}
+.nb-credit{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px;border-radius:18px;border:1.5px solid var(--nb-color-border);background:var(--nb-color-surface)}
+.nb-credit-name{margin:0;font-size:1.25rem;color:var(--nb-color-ink)}
+.nb-credit .nb-dua{margin-top:4px}
+.nb-credit-contacts{display:grid;gap:4px;margin-top:auto;padding-top:10px;border-top:1px solid var(--nb-color-border);align-self:stretch;overflow-wrap:anywhere}
+.nb-credit-contacts a{color:var(--nb-color-purple-deep);font-weight:700}
+.nb-credit-method{display:grid;gap:10px;line-height:1.8}
+/* The dua's author and the link to the team page, under the dua. */
+.nb-dua-by{display:block;font-size:.92em;margin-top:2px}
+.nb-dua-by a{color:inherit;text-decoration:underline;text-underline-offset:3px}

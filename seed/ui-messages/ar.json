@@ -1192,6 +1192,25 @@
     "games.reportClose": "إغلاق",
     "games.reportRight": "قُرئت صحيحة",
     "games.reportClean": "لا كلمة للمراجعة، أحسنت!",
-    "games.reportEmpty": "لم تُقرأ كلمة بعد، ابدأ اللعب ثم عد إلى التقرير."
+    "games.reportEmpty": "لم تُقرأ كلمة بعد، ابدأ اللعب ثم عد إلى التقرير.",
+    "break.mood.great": "إتقان مبارك!",
+    "break.mood.good": "أحسنت، استمر!",
+    "break.mood.practice": "تحتاج تدريبًا إضافيًا",
+    "break.intro": "حان وقت استراحة الألعاب!",
+    "break.play": "ابدأ اللعب",
+    "cards.drill.menu": "عالج أخطاء التحدي ({n})",
+    "cards.drill.title": "معالجة أخطاء التحدي",
+    "cards.drill.left": "باقي {n}",
+    "cards.drill.done": "أحسنت! صحّحت كل الكلمات ({n})",
+    "cards.drill.back": "ارجع إلى التحدي (البطاقة {n})",
+    "credits.title": "فريق العمل وهيئة المراجعة والتدقيق",
+    "credits.intro": "توثيق القائمين على تطوير ومراجعة وضبط صفحات نور البيان التفاعلية.",
+    "credits.group.team": "فريق التطوير والبرمجة",
+    "credits.group.review": "هيئة المراجعة والتدقيق العلمي",
+    "credits.group.method": "المنهجية العلمية وضبط الرسم",
+    "credits.contact.phone": "الهاتف / واتساب:",
+    "credits.contact.whatsapp": "واتساب:",
+    "credits.contact.email": "البريد الإلكتروني:",
+    "credits.contact.telegram": "تيليجرام:"
   }
 }

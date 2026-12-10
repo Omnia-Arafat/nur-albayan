@@ -61,6 +61,23 @@ export function CardsLesson({
     breaksOn,
   });
   const { cards, card, i, toCard, reads, result, grade, timed, left, cheer, burst, celebrate } = session;
+  // A break first shows how the reading went so far and offers the game; it is played only on "play".
+  const [playingAt, setPlayingAt] = useState(-1);
+  // A short review of the cards read wrong so far in this challenge; it does not change the challenge's grades.
+  const [drill, setDrill] = useState<{ queue: string[]; right: number } | null>(null);
+  const missedNow = reads.filter((r) => r.result !== "correct").map((r) => r.itemId);
+  const drillCard = drill?.queue.length ? cards.find((c) => c.it.id === drill.queue[0]) : undefined;
+  const drillGrade = (res: "correct" | "wrong") => {
+    if (!drill || !drillCard) return;
+    const [head, ...rest] = drill.queue;
+    // A miss goes back to the end of the review, as the old remediation did, until it is read right.
+    setDrill(res === "correct" ? { queue: rest, right: drill.right + 1 } : { ...drill, queue: [...rest, head] });
+  };
+  const rightSoFar = reads.filter((r) => r.result === "correct").length;
+  const share = reads.length ? rightSoFar / reads.length : 0;
+  const breakStars = Math.max(1, Math.round(share * 5));
+  const breakMood = share >= 0.9 ? "great" : share >= 0.6 ? "good" : "practice";
+  const breakMeta = session.breakGames.find((g) => g.key === (session.breakGame ?? session.breakGames[0]?.key));
   const rules: (
     | { kind: "slide"; key: string; slide: RuleSlide }
     | { kind: "section"; key: string; section: Lesson["sections"][number] }
@@ -179,26 +196,32 @@ export function CardsLesson({
   useShortcuts(
     result || session.onBreak
       ? {}
-      : stage === "deck"
+      : drill
         ? {
-            "cards.right": () => grade("correct"),
-            "cards.again": () => grade("wrong"),
-            "cards.back": () => guard(toMenu),
-            "book.next": () => toCard(i + 1),
-            "book.prev": () => toCard(i - 1),
-            "book.first": () => toCard(0),
-            "book.last": () => toCard(cards.length - 1),
+            "cards.right": () => drillGrade("correct"),
+            "cards.again": () => drillGrade("wrong"),
+            "cards.back": () => setDrill(null),
           }
-        : stage === "rules"
+        : stage === "deck"
           ? {
-              "book.next": () => (rule + 1 < rules.length ? setRule(rule + 1) : start()),
-              "book.prev": () => setRule(Math.max(0, rule - 1)),
-              "cards.back": () => setStage("menu"),
+              "cards.right": () => grade("correct"),
+              "cards.again": () => grade("wrong"),
+              "cards.back": () => guard(toMenu),
+              "book.next": () => toCard(i + 1),
+              "book.prev": () => toCard(i - 1),
+              "book.first": () => toCard(0),
+              "book.last": () => toCard(cards.length - 1),
             }
-          : {
-              "book.next": () => next !== null && router.push(t.href(`/cards/${next}`)),
-              "book.prev": () => prev !== null && router.push(t.href(`/cards/${prev}`)),
-            },
+          : stage === "rules"
+            ? {
+                "book.next": () => (rule + 1 < rules.length ? setRule(rule + 1) : start()),
+                "book.prev": () => setRule(Math.max(0, rule - 1)),
+                "cards.back": () => setStage("menu"),
+              }
+            : {
+                "book.next": () => next !== null && router.push(t.href(`/cards/${next}`)),
+                "book.prev": () => prev !== null && router.push(t.href(`/cards/${prev}`)),
+              },
   );
 
   if (result)
@@ -274,13 +297,31 @@ export function CardsLesson({
                 </b>
               }
               groups={[
+                ...(missedNow.length
+                  ? [
+                      {
+                        items: [
+                          {
+                            key: "drill",
+                            label: t("cards.drill.menu", { n: t.num(missedNow.length) }),
+                            icon: <Icon name="review" size={22} tone="peach" />,
+                            current: drill !== null,
+                            onSelect: () => setDrill({ queue: missedNow, right: 0 }),
+                          },
+                        ],
+                      },
+                    ]
+                  : []),
                 {
                   items: cards.map((c, k) => ({
                     key: `card-${k}`,
                     label: c.it.segments.map((g) => g.text).join(""),
                     hint: t("cards.cardOnly", { n: t.num(k + 1) }),
-                    current: k === i,
-                    onSelect: () => toCard(k),
+                    current: !drill && k === i,
+                    onSelect: () => {
+                      setDrill(null);
+                      toCard(k);
+                    },
                   })),
                 },
               ]}
@@ -461,7 +502,42 @@ export function CardsLesson({
         </section>
       )}
 
-      {stage === "deck" && session.onBreak && (
+      {stage === "deck" && session.onBreak && playingAt !== reads.length && (
+        <section
+          className="nb-card nb-break-intro nb-anim-pop"
+          aria-label={t("lesson.breakTitle")}
+          style={pillVars("lime")}
+        >
+          {celebrate && <Celebrate burst={reads.length + 1000} big />}
+          <span className="nb-break-stars" role="img" aria-label={t("result.stars", { n: t.num(breakStars) })}>
+            {Array.from({ length: 5 }, (_, k) => (
+              <Icon key={k} name="star" size={30} tone={k < breakStars ? undefined : "gray"} />
+            ))}
+          </span>
+          <h2 className="nb-break-title">{t(`break.mood.${breakMood}`)}</h2>
+          <p className="nb-m0">{t("break.intro")}</p>
+          {breakMeta && (
+            <p className="nb-break-game">
+              <Icon name={breakMeta.iconKey ?? "grid-3"} size={30} /> <b>{breakMeta.name}</b>
+            </p>
+          )}
+          <div className="nb-row nb-row-btns nb-center">
+            <button type="button" className="nb-btn nb-btn-ok nb-btn-big" onClick={() => setPlayingAt(reads.length)}>
+              <Icon
+                name={breakMeta?.iconKey ?? "grid-3"}
+                size={24}
+                colours={{ fill: "color.surface", line: "color.surface" }}
+              />{" "}
+              {t("break.play")}
+            </button>
+            <button type="button" className="nb-btn nb-btn-soft nb-btn-big" onClick={session.resume}>
+              {t("lesson.continue")} <Icon name="next" size={22} className="nb-dir-flip" />
+            </button>
+          </div>
+        </section>
+      )}
+
+      {stage === "deck" && session.onBreak && playingAt === reads.length && (
         <section className="nb-card nb-anim-rise nb-break-embed" aria-label={t("lesson.breakTitle")}>
           <div className="nb-spread">
             <div>
@@ -485,7 +561,71 @@ export function CardsLesson({
         </section>
       )}
 
-      {stage === "deck" && !session.onBreak && card && (
+      {stage === "deck" && !session.onBreak && drill && (
+        <section
+          className="nb-cards nb-cards-focus nb-cards-deck nb-cards-drill nb-anim-rise"
+          aria-label={t("cards.drill.title")}
+        >
+          <div className="nb-bigcard-head">
+            <span className="nb-bigcard-count">{t("cards.drill.title")}</span>
+            <span />
+            <span className="nb-bigcard-kind">
+              {drillCard && (
+                <Tag palette="peach">
+                  <Icon name="review" size={18} tone="peach" />{" "}
+                  {t("cards.drill.left", { n: t.num(drill.queue.length) })}
+                </Tag>
+              )}
+            </span>
+          </div>
+          {drillCard ? (
+            <>
+              <div
+                key={`${drillCard.it.id}:${drill.queue.length}:${drill.right}`}
+                className="nb-bigcard nb-anim-turn"
+                style={{
+                  ...pillVars("peach"),
+                  fontFamily: drillCard.it.script === "uthmani" ? "var(--nb-font-quran)" : undefined,
+                }}
+              >
+                <BigWord segments={drillCard.it.segments} card={drillCard.it.card} kind={drillCard.kind} />
+              </div>
+              <div className="nb-focus-btns">
+                <button
+                  type="button"
+                  className="nb-btn nb-btn-ok nb-btn-big"
+                  aria-keyshortcuts={ariaKeys("cards.right", dir)}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => drillGrade("correct")}
+                >
+                  <Icon name="check" size={26} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
+                  {t("lesson.right")}
+                </button>
+                <button
+                  type="button"
+                  className="nb-btn nb-btn-again nb-btn-big"
+                  aria-keyshortcuts={ariaKeys("cards.again", dir)}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => drillGrade("wrong")}
+                >
+                  {t("lesson.again")}
+                </button>
+              </div>
+            </>
+          ) : (
+            <div className="nb-band nb-center nb-anim-pop" role="status" style={pillVars("lime")}>
+              {celebrate && <Celebrate burst={drill.right + 2000} />}
+              <Icon name="crown" size={40} />
+              <b>{t("cards.drill.done", { n: t.num(drill.right) })}</b>
+            </div>
+          )}
+          <button type="button" className="nb-btn nb-btn-soft" onClick={() => setDrill(null)}>
+            {t("cards.drill.back", { n: t.num(i + 1) })} <Icon name="next" size={20} className="nb-dir-flip" />
+          </button>
+        </section>
+      )}
+
+      {stage === "deck" && !session.onBreak && !drill && card && (
         <section
           ref={deck}
           tabIndex={-1}

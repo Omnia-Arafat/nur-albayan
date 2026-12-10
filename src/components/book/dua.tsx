@@ -1,9 +1,14 @@
 "use client";
 
+import Link from "next/link";
+
 import { useT } from "@/components/app/app-data";
 
+import credits from "../../../seed/credits.json";
+
 /**
- * The dedication line at the top of every book page (ui_messages book.dua, editable in the admin texts).
+ * The dedication line at the top of every book page (ui_messages book.dua, editable in the admin texts), signed by
+ * the sheikh who first built the interactive pages, with a link to the team and review board (/credits).
  * It is the same Arabic line in every language; an empty text hides it.
  */
 export function Dua() {
@@ -14,6 +19,9 @@ export function Dua() {
   return (
     <p className="nb-dua" dir="rtl" lang="ar">
       {text}
+      <span className="nb-dua-by">
+        — {credits.duaBy} · <Link href={t.href("/credits")}>{t("credits.title")}</Link>
+      </span>
     </p>
   );
 }
