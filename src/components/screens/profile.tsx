@@ -9,25 +9,13 @@ import { SaveBook } from "@/components/app/offline";
 import { useApp, useT } from "@/components/app/app-data";
 import { useCompanion } from "@/components/app/farida";
 import { Avatar } from "@/components/app/header";
-import { useSetting } from "@/components/app/sound";
 import { addProfile } from "@/components/app/profiles";
-import { Seg, Switch } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
 import { pillVars, tokenVar } from "@/components/book/word";
 import type { LocalProfile } from "@/modules/progress/local";
 import { skillLevelOf, unitsOf } from "@/modules/progress/skill";
 import { updateProfile, useDevice, writeDevice } from "@/modules/progress/store";
-import { playCue, sounds } from "@/modules/sound/cues";
 import { CHARACTERS, characterImage, COMPANION_SETTING } from "@/modules/characters";
-
-/** Device settings a learner can switch; read by DeviceSettings. Defaults are on unless listed here. */
-export const SETTINGS = [
-  { key: "colours", label: "profile.colours", fallback: true },
-  { key: "lessMotion", label: "profile.lessMotion", fallback: false },
-] as const;
-
-/** Volume steps offered on the profile (percent). */
-const VOLUMES = [25, 50, 75, 100];
 
 export function Profile() {
   const { catalog, lessons } = useApp();
@@ -61,14 +49,6 @@ export function Profile() {
   }, [linked]);
   const ownName = !linked || classTeacher === null;
   const friend = useCompanion();
-  const soundOn = useSetting<boolean>("sound.enabled", true) !== false;
-  // The speed challenge's countdown; off for a child who needs more time (a screen reader user, say).
-  const speedOn = useSetting<boolean>("lesson.speedTimer", true) !== false;
-  const volume = Number(useSetting("sound.volume", 80));
-  const themeMode = useSetting<"light" | "dark" | "system">("display.themeMode", "light");
-  const fontScale = useSetting<"normal" | "large" | "xlarge">("display.fontScale", "normal");
-  const numerals = useSetting<"locale" | "arab" | "latn">("display.numerals", "locale");
-  const colourCues = useSetting<boolean>("display.colourCues", false) === true;
   const remove = () => {
     if (!me) return;
     const profiles = device.profiles.filter((p) => p.id !== me.id);
@@ -242,67 +222,14 @@ export function Profile() {
         )}
         <aside className="nb-col-side">
           {me && (
-            <section className="nb-card nb-anim-rise">
-              <h2 className="nb-h2">{t("profile.settings")}</h2>
-              {SETTINGS.map((s) => (
-                <Switch
-                  key={s.key}
-                  label={t(s.label)}
-                  checked={(me.settings[s.key] as boolean | undefined) ?? s.fallback}
-                  onChange={(v) => edit((p) => ({ ...p, settings: { ...p.settings, [s.key]: v } }))}
-                />
-              ))}
-              <Seg
-                label={t("profile.theme")}
-                wide
-                value={themeMode}
-                onChange={(v) => set("display.themeMode", v)}
-                options={[
-                  { value: "light", label: t("profile.themeLight") },
-                  { value: "dark", label: t("profile.themeDark") },
-                  { value: "system", label: t("profile.themeSystem") },
-                ]}
-              />
-              <Seg
-                label={t("setting.display.fontScale")}
-                wide
-                value={fontScale}
-                onChange={(v) => set("display.fontScale", v)}
-                options={(["normal", "large", "xlarge"] as const).map((v) => ({ value: v, label: t(`option.${v}`) }))}
-              />
-              <Seg
-                label={t("setting.display.numerals")}
-                wide
-                value={numerals}
-                onChange={(v) => set("display.numerals", v)}
-                options={(["locale", "arab", "latn"] as const).map((v) => ({ value: v, label: t(`option.${v}`) }))}
-              />
-              <Switch
-                label={t("profile.colourCues")}
-                checked={colourCues}
-                onChange={(v) => set("display.colourCues", v)}
-              />
-              <Switch label={t("profile.speedTimer")} checked={speedOn} onChange={(v) => set("lesson.speedTimer", v)} />
-              <Switch
-                label={t("profile.sound")}
-                checked={soundOn}
-                onChange={(v) => {
-                  set("sound.enabled", v);
-                  if (v) playCue(sounds, "tap", volume);
-                }}
-              />
-              {soundOn && (
-                <Seg
-                  label={t("profile.volume")}
-                  wide
-                  value={String(volume)}
-                  onChange={(v) => {
-                    set("sound.volume", Number(v));
-                    playCue(sounds, "correct", Number(v));
-                  }}
-                  options={VOLUMES.map((n) => ({ value: String(n), label: t.pct(n / 100) }))}
-                />
-              )}
+            <section className="nb-card nb-anim-rise" aria-labelledby="nb-profile-settings">
+              <h2 className="nb-h2" id="nb-profile-settings">
+                {t("profile.settings")}
+              </h2>
+              <p className="nb-muted nb-m0">{t("profile.settingsIntro")}</p>
+              <Link href={t.href("/settings")} className="nb-btn nb-btn-soft nb-w-auto nb-self-start">
+                <Icon name="settings" size={22} /> {t("profile.openSettings", { name: me.name })}
+              </Link>
             </section>
           )}
           <AccountCard />

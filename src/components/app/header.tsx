@@ -98,6 +98,15 @@ export function Header() {
         >
           <Icon name="question" size={20} />
         </Link>
+        <Link
+          href={t.href("/settings")}
+          className="nb-hd-lang nb-hd-help nb-tr-press"
+          aria-label={t("nav.settings")}
+          aria-current={rest.startsWith("/settings") ? "page" : undefined}
+          title={t("nav.settings")}
+        >
+          <Icon name="settings" size={20} />
+        </Link>
         {others.map((l) => (
           <Link
             key={l.code}

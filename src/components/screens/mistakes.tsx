@@ -6,6 +6,7 @@ import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
 import { Companion } from "@/components/app/farida";
 import { useDir, useShortcuts } from "@/components/app/keys";
+import { useSetting } from "@/components/app/sound";
 import { Icon } from "@/components/book/icon";
 import { Dots, Meter } from "@/components/book/parts";
 import { Spell } from "@/components/book/spell";
@@ -36,7 +37,9 @@ export function Mistakes() {
   const me = active(useDevice());
   const rules = catalog.scoring;
   const need = rules?.mastery.consecutiveCorrect ?? 3;
-  const [mode, setMode] = useState<Mode>((catalog.settings["lesson.remediationDrillMode"] as Mode) ?? "loop");
+  // The learner's own choice in their settings, else their class's, else the platform's.
+  const chosen = useSetting<Mode>("lesson.remediationDrillMode", "loop");
+  const [mode, setMode] = useState<Mode>(chosen);
   const [queue, setQueue] = useState<Mistake[] | null>(null);
   const [miss, setMiss] = useState<string | null>(null);
   const open = me ? openMistakes(me) : [];

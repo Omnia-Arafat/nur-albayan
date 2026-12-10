@@ -20,6 +20,17 @@ export type SettingView = {
   group: string;
 };
 
+/** The order setting groups appear in, on the admin's and the teacher's settings pages alike. */
+export const GROUP_ORDER = ["lesson", "display", "sound", "games", "gamification", "teach", "timer"];
+
+/** Settings split into their groups, in GROUP_ORDER (a group not listed there comes last). */
+export function byGroup<T extends { group: string }>(settings: T[]) {
+  const rank = (g: string) => (GROUP_ORDER.includes(g) ? GROUP_ORDER.indexOf(g) : GROUP_ORDER.length);
+  return [...new Set(settings.map((s) => s.group))]
+    .sort((a, b) => rank(a) - rank(b))
+    .map((group) => ({ group, items: settings.filter((s) => s.group === group) }));
+}
+
 /**
  * One setting drawn from its definition: a switch, a stepper or a dropdown. Saves on change and
  * rolls back if the server refuses. The class's hidden games show as one switch per game; other JSON
@@ -29,13 +40,16 @@ export function SettingControl({
   setting,
   endpoint,
   lockedTools = [],
+  nested,
 }: {
   setting: SettingView;
   endpoint: string;
+  /** Inside a group that has its own heading (h3), so a list's heading is an h4. */
+  nested?: boolean;
   /** Teaching tools the site leaves out, which a teacher cannot bring back (not listed). */
   lockedTools?: string[];
 }) {
-  if (setting.key === "games.hidden") return <HiddenGames setting={setting} endpoint={endpoint} />;
+  if (setting.key === "games.hidden") return <HiddenGames setting={setting} endpoint={endpoint} nested={nested} />;
   if (setting.key === TIMER_PRESETS) return <TimerPresets setting={setting} endpoint={endpoint} />;
   if (setting.key === TEACH_HIDDEN) return <HiddenTools setting={setting} endpoint={endpoint} locked={lockedTools} />;
   return <ValueControl setting={setting} endpoint={endpoint} />;
@@ -110,11 +124,11 @@ export function GameSwitches({
   games,
   isOn,
   save,
-  level = 3,
+  nested,
 }: {
   title: string;
-  /** Its heading's level: 2 when it opens a card of its own (admin settings), 3 inside a settings group. */
-  level?: 2 | 3;
+  /** Inside a group that has its own h3: the title is an h4. */
+  nested?: boolean;
   intro?: string;
   games: { key: string; name: string }[];
   isOn: (key: string) => boolean;
@@ -132,7 +146,7 @@ export function GameSwitches({
   };
   return (
     <div className="nb-setting nb-game-switches">
-      {level === 2 ? <h2 className="nb-h3 nb-m0">{title}</h2> : <h3 className="nb-h3 nb-m0">{title}</h3>}
+      {nested ? <h4 className="nb-h3 nb-m0">{title}</h4> : <h3 className="nb-h3 nb-m0">{title}</h3>}
       {intro && <p className="nb-muted nb-small nb-m0">{intro}</p>}
       {games.map((g) => (
         <Switch key={g.key} label={g.name} checked={pending[g.key] ?? isOn(g.key)} onChange={(v) => flip(g.key, v)} />
@@ -147,7 +161,7 @@ export function GameSwitches({
 }
 
 /** A class's hidden games: only games the site has on are listed, so a teacher cannot bring back one the admin switched off. */
-function HiddenGames({ setting, endpoint }: { setting: SettingView; endpoint: string }) {
+function HiddenGames({ setting, endpoint, nested }: { setting: SettingView; endpoint: string; nested?: boolean }) {
   const t = useT();
   const { catalog } = useApp();
   const [hidden, setHidden] = useState<string[]>(
@@ -171,6 +185,7 @@ function HiddenGames({ setting, endpoint }: { setting: SettingView; endpoint: st
   };
   return (
     <GameSwitches
+      nested={nested}
       title={t("setting.games.hidden")}
       intro={t("setting.games.hiddenIntro")}
       games={catalog.games.filter((g) => PLAYABLE.has(g.key))}

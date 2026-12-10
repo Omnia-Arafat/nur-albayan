@@ -1454,3 +1454,9 @@ ol.nb-ladder{list-style:none;margin-block:0}
 .nb-cards-tile-scan .nb-cards-tile-icon{width:52px;height:72px;overflow:hidden;padding:0}
 .nb-cards-num:has(.nb-scan-thumb){position:relative;width:58px;height:82px;padding:0;overflow:hidden;border-width:2px;border-radius:10px;background:var(--nb-color-surface)}
 .nb-scan-done{position:absolute;inset-block-end:2px;inset-inline-end:2px;display:flex;border-radius:50%;background:var(--nb-color-surface)}
+/* Settings pages (learner, teacher, admin): cards flow in columns so short groups do not leave gaps; the DOM order (what a screen reader follows) stays the group order. */
+.nb-settings-grid{columns:340px 3;column-gap:20px;margin-block-end:-20px}
+.nb-settings-grid>*{break-inside:avoid;margin-block-end:20px}
+.nb-settings-inner{columns:300px 2;column-gap:28px;margin-block-start:6px}
+.nb-settings-inner>.nb-settings-group{display:flex;flex-direction:column;gap:12px;margin-block-end:24px}
+.nb-settings-group>.nb-h3{padding-block-end:6px;border-block-end:2px solid var(--nb-color-border)}

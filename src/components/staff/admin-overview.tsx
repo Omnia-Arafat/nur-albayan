@@ -1,6 +1,5 @@
 "use client";
 
-
 import { useT } from "@/components/app/app-data";
 import { Icon } from "@/components/book/icon";
 import { pillVars } from "@/components/book/word";

@@ -10,15 +10,24 @@ export function Seg<T extends string>({
   value,
   onChange,
   wide,
+  showLabel,
 }: {
   label: string;
   options: { value: T; label: string }[];
   value: T;
   onChange: (v: T) => void;
   wide?: boolean;
+  /** Shows the label above the choices too (a settings page), not only to screen readers. */
+  showLabel?: boolean;
 }) {
-  return (
-    <div className={`nb-seg${wide ? " nb-seg-wide" : ""}`} role="group" aria-label={label}>
+  const id = useId();
+  const seg = (
+    <div
+      className={`nb-seg${wide ? " nb-seg-wide" : ""}`}
+      role="group"
+      aria-label={showLabel ? undefined : label}
+      aria-labelledby={showLabel ? id : undefined}
+    >
       {options.map((o) => (
         <button
           key={o.value}
@@ -30,6 +39,15 @@ export function Seg<T extends string>({
           {o.label}
         </button>
       ))}
+    </div>
+  );
+  if (!showLabel) return seg;
+  return (
+    <div className="nb-field">
+      <span className="nb-label" id={id}>
+        {label}
+      </span>
+      {seg}
     </div>
   );
 }

@@ -12,7 +12,6 @@ import type { LeaderRow } from "@/modules/classroom/leaderboard";
 import type { Overview } from "@/modules/classroom/service";
 
 import { ClassPicker } from "./class-picker";
-import { SettingControl, type SettingView } from "./setting-control";
 
 /** Students whose accuracy is at or above this read as on track (a display threshold, not scoring). */
 const ON_TRACK = 0.8;
@@ -20,12 +19,10 @@ const ON_TRACK = 0.8;
 export function TeacherOverview({
   classes,
   overview,
-  settings,
   leaders,
 }: {
   classes: { id: string; name: string; students: number }[];
   overview: Overview | null;
-  settings: SettingView[];
   leaders: LeaderRow[] | null;
 }) {
   const t = useT();
@@ -165,16 +162,12 @@ export function TeacherOverview({
           )}
         </section>
         {leaders && <Leaderboard title={t("leaders.title")} rows={leaders} />}
-        <section className="nb-card nb-no-print">
-          <h2 className="nb-h2">{t("teacher.classSettings")}</h2>
-          {settings.map((s) => (
-            <SettingControl
-              key={`${classroom.id}:${s.key}`}
-              setting={s}
-              endpoint={`/api/v1/classrooms/${classroom.id}/settings`}
-            />
-          ))}
-        </section>
+        <Link
+          href={`${t.href("/teacher/settings")}?class=${classroom.id}`}
+          className="nb-btn nb-btn-soft nb-w-auto nb-self-start nb-no-print"
+        >
+          <Icon name="settings" size={22} /> {t("teacher.classSettings")}
+        </Link>
       </aside>
     </div>
   );

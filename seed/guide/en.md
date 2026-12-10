@@ -83,7 +83,14 @@ Every word the learner reads correctly goes into their album, sorted by the book
 ### 6. My badges
 The achievements page: the current level and what is left for the next, the effort log, certificates, badges, and the class leaderboard when the teacher has switched it on.
 
-The **profile** opens from the reader badge in the top bar. It is where you pick the active reader or add a new one, change the letter, colour and companion, set the settings, take the placement test, use an account, save the book for offline use, and make backups.
+The **profile** opens from the reader badge in the top bar. It is where you pick the active reader or add a new one, change the letter, colour and companion, take the placement test, use an account, save the book for offline use, and make backups.
+
+**Settings** open from their button in the top bar or from the profile. They belong to the active reader on this device, in three parts:
+- **Display and reading:** the day or night look, the text size, the digits, colouring the syllables, a mark under colours, and less motion.
+- **Lesson and review:** the speed challenge countdown and its seconds, game breaks, and how mistakes are reviewed.
+- **Sound:** the cheering sounds and their volume.
+
+**“Back to the original settings”** returns them all to what the teacher or administrator chose.
 
 ---
 
@@ -133,10 +140,9 @@ A lesson’s score never goes below zero.
 The teacher (or the administrator, for the whole site) shapes the card session for their class:
 - **Shuffle cards:** mix the words instead of keeping the page’s order, so the child cannot lean on where a word sits on the page.
 - **No penalty for mistakes:** stops points being taken off, to spare beginners and strugglers.
-- **Speed challenge countdown:** on or off, and its seconds. A reader can also switch it off in their own profile if they need more time or use a screen reader.
+- **Speed challenge countdown:** on or off, and its seconds. A reader can also switch it off, or give it more seconds, in their own settings if they need more time or use a screen reader.
 - **“Spell” button:** shown or hidden.
 - **Game breaks:** on or off.
-- **Score for a repeated lesson (set by the administrator or teacher):** the best result (the default), the latest attempt, or all sessions added together.
 
 #### d. Game breaks
 When game breaks are on, the session pauses a third of the way through, two-thirds of the way through and at the end for a light game, and one tap (“Continue reading”) takes the learner back to where they stopped.
@@ -265,7 +271,11 @@ The teacher dashboard has what a teacher needs to run classes:
 - A table of learners: where each has reached, their accuracy, their streak and their words waiting for review.
 - **Most missed words:** the words the class gets wrong most often, to review together.
 - **Print the class report.**
-- **Class settings:** game breaks, the games shown to the class, the leaderboard, the speed countdown, shuffling, no penalty, the “Spell” button and sounds.
+
+### Teacher settings
+The **Settings** page in the teacher’s menu:
+- **The chosen class’s settings:** grouped into the lesson (the speed countdown and its seconds, shuffling, no penalty, how mistakes are reviewed, the “Spell” button), display, sound, games (game breaks and the games shown to the class), and points and levels (the leaderboard).
+- **Teaching tools and the class timer:** the teacher’s own, following them into every class.
 
 ### Grading session
 The teacher picks the class, then the learner, then the page. The learner reads to the teacher, who presses the grading buttons on their own device, and each reading is saved in the learner’s record under the teacher’s name.
