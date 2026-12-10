@@ -106,20 +106,22 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
   // "Sounds and cheers" covers the confetti too; reduced motion hides it (book.css).
   const celebrate = setting<boolean>("sound.enabled", true) !== false;
 
-  // Speed cards count down; a right read after the timer still scores, at the late rate.
+  // Speed cards count down in tenths of a second; a right read after the timer still scores, at the late rate.
   const timed = card?.it.cardType === "speed";
-  const [left, setLeft] = useState(speedSeconds);
+  const [tenths, setTenths] = useState(speedSeconds * 10);
   const [cardKey, setCardKey] = useState("");
   const thisKey = `${round}:${i}`;
   if (cardKey !== thisKey) {
     setCardKey(thisKey);
-    setLeft(speedSeconds);
+    setTenths(speedSeconds * 10);
   }
   useEffect(() => {
-    if (!timed || !running || onBreak || left <= 0) return;
-    const id = setTimeout(() => setLeft((n) => n - 1), 1000);
+    if (!timed || !running || onBreak || tenths <= 0) return;
+    const id = setTimeout(() => setTenths((n) => n - 1), 100);
     return () => clearTimeout(id);
-  }, [timed, running, onBreak, left]);
+  }, [timed, running, onBreak, tenths]);
+  /** Whole seconds left on a speed card (rounded up, so "1" shows until the very end). */
+  const left = Math.ceil(tenths / 10);
 
   /** Points so far this session, scored as the finished session will be (shown live in the cards view). */
   const points = rules
@@ -163,7 +165,12 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
       }
       return;
     }
-    // Finished: fold the session into the active device profile (one is created on first use).
+    finish(nextReads);
+  };
+
+  /** Fold the reads into the active device profile (one is created on first use) and show the result. */
+  const finish = (nextReads: CardRead[]) => {
+    if (!rules) return;
     const me = ensureProfile(device, catalog, t("profile.defaultName"));
     const done = finishLesson(me, rules, lesson.bookPage, nextReads);
     const before = new Set(me.badges);
@@ -198,6 +205,11 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
     reads,
     result,
     grade,
+    /** End the challenge early, keeping the cards read so far (nothing to keep: back to the start). */
+    finishEarly: () => (reads.length ? finish(reads) : undefined),
+    /** Tenths of a second left on a speed card, and the full time. */
+    tenths,
+    speedSeconds,
     restart,
     points,
     timed,

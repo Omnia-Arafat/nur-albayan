@@ -36,7 +36,7 @@
       },
       "items": [
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "وٱلأرض فرشنها فنعم ٱلمهدون",
@@ -494,7 +494,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "شهد عليهم سمعهم وأبصرهم",
@@ -962,7 +962,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "يحي ويميت وإليه ترجعون",
@@ -1408,7 +1408,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "uthmani",
           "rowBand": 3,
           "searchText": "قال وما علمى بما كانوا يعملون",
@@ -1886,7 +1886,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 4,
           "searchText": "تتجافى جنوبهم عن ٱلمضاجع",
@@ -2309,7 +2309,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 5,
           "searchText": "أفمن هذا ٱلحديث تعجبون",
@@ -2767,7 +2767,7 @@
       },
       "items": [
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "هل أتىك حديث ضيف إبرهيم ٱلمكرمين",

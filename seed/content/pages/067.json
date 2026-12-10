@@ -36,7 +36,7 @@
       },
       "items": [
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "يعلمه",
@@ -378,7 +378,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "فمهل",
@@ -691,7 +691,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "ٱلفتاح",
@@ -855,7 +855,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "نسوى",
@@ -1173,7 +1173,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "ننكسه",
@@ -1332,7 +1332,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 3,
           "searchText": "تسوى",
@@ -1496,7 +1496,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 3,
           "searchText": "محلقين",
@@ -1588,7 +1588,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "uthmani",
           "rowBand": 3,
           "searchText": "ستين",
@@ -1737,7 +1737,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 4,
           "searchText": "وبست",
@@ -1916,7 +1916,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 4,
           "searchText": "حرقوه",
@@ -2100,7 +2100,7 @@
       },
       "items": [
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "فسبح بحمد ربك",
@@ -2459,7 +2459,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "إن ولى ٱلله",
@@ -2896,7 +2896,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "حتى تأتيهم ٱلبينة",
@@ -3075,7 +3075,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "uthmani",
           "rowBand": 3,
           "searchText": "لأقطعن أيديكم وأرجلكم",

@@ -931,7 +931,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "إنما قولنا لشىء إذا أردنه أن نقول له كن فيكون",
@@ -3847,7 +3847,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 9,
           "searchText": "وٱلذين يصلون ما أمر ٱلله به أن يوصل ويخشون ربهم",

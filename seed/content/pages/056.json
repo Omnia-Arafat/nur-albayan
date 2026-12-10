@@ -550,7 +550,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "ل",
@@ -625,7 +625,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "ى",
@@ -1168,7 +1168,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "شاكر",
@@ -1682,7 +1682,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 3,
           "searchText": "متع",
@@ -1954,7 +1954,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 4,
           "searchText": "قرية",
@@ -2085,7 +2085,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 4,
           "searchText": "أمم",

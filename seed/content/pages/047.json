@@ -30,7 +30,7 @@
       },
       "items": [
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "حل",
@@ -75,7 +75,7 @@
           "image": "solve"
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "رن",
@@ -232,7 +232,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "أخ",
@@ -328,7 +328,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "أو",
@@ -424,7 +424,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "من",
@@ -520,7 +520,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "بع",
@@ -616,7 +616,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "قل",
@@ -712,7 +712,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "بح",
@@ -842,7 +842,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "فجر",
@@ -958,7 +958,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "بعض",
@@ -1016,7 +1016,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "قرب",
@@ -1132,7 +1132,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "عمر",
@@ -1258,7 +1258,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "تنهر",
@@ -1394,7 +1394,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "نطوي",
@@ -1457,7 +1457,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "ينسي",
@@ -1583,7 +1583,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "naskh",
           "rowBand": 3,
           "searchText": "يصحو",
@@ -1709,7 +1709,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 3,
           "searchText": "يرسو",
@@ -1845,7 +1845,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 4,
           "searchText": "المطر",
@@ -2001,7 +2001,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "naskh",
           "rowBand": 4,
           "searchText": "العرض",

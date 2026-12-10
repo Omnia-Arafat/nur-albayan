@@ -155,15 +155,14 @@ export function Result({
             {t("result.next", { page: next })} <Icon name="next" size={22} className="nb-dir-flip" />
           </Link>
         )}
-        {missed.length > 0 ? (
+        {missed.length > 0 && (
           <Link href={t.href("/mistakes")} className="nb-btn nb-btn-soft">
-            <Icon name="review" size={24} /> {t("result.reviewWords")}
+            <Icon name="box" size={24} /> {t("result.reviewWords")}
           </Link>
-        ) : (
-          <button type="button" className="nb-btn nb-btn-soft" onClick={onAgain}>
-            <Icon name="review" size={24} /> {t("result.again")}
-          </button>
         )}
+        <button type="button" className="nb-btn nb-btn-soft" onClick={onAgain}>
+          <Icon name="review" size={24} /> {t("result.again")}
+        </button>
         {lesson.sections.some((x) => x.items.some((i) => i.isDrillable)) && (
           <Link href={t.href(`/games?page=${lesson.bookPage}`)} className="nb-btn nb-btn-quiet">
             <Icon name="cards" size={24} /> {t("result.break")}

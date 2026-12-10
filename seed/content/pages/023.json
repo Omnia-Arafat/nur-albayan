@@ -166,7 +166,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "وبسط فرشه فقعد",
@@ -600,7 +600,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "مرض فضعف بدنه",
@@ -1097,7 +1097,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "وقرأ كتبه فعلم",
@@ -1575,7 +1575,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "ظلم فصبر فنصر",
@@ -1713,7 +1713,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "كمل أدبه فحسن خلقه",

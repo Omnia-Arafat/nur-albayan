@@ -34,7 +34,7 @@
       },
       "items": [
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "أسوار",
@@ -180,7 +180,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "سندس",
@@ -321,7 +321,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "مكواة",
@@ -457,7 +457,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "آتوه",
@@ -520,7 +520,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "آيتين",
@@ -656,7 +656,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "يبصرون",
@@ -817,7 +817,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "العقاب",
@@ -920,7 +920,7 @@
       },
       "items": [
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "أقمنا صلاتنا عند أوقاتها",
@@ -1397,7 +1397,7 @@
           "image": "zakat"
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "صمنا رمضان فصامت جوارحنا",
@@ -1839,7 +1839,7 @@
           "image": "hajj"
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 4,
           "searchText": "كملت أركان إسلامنا بعد شهادتنا",

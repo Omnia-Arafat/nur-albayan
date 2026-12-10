@@ -40,7 +40,7 @@
       },
       "items": [
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "إن ٱلحكم إلا لله يقص ٱلحق وهو خير ٱلفصلين",
@@ -1593,7 +1593,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 4,
           "searchText": "لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه",
@@ -2251,7 +2251,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 6,
           "searchText": "لا تقوم الساعة حتى يمر الرجل بقبر الرجل فيقول يا ليتني مكانه",
@@ -2720,7 +2720,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 7,
           "searchText": "الجنة أقرب إلى أحدكم من شراك نعله، والنار مثل ذلك",

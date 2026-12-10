@@ -157,7 +157,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "ت - تا",
@@ -287,7 +287,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "ج - جا",
@@ -540,7 +540,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "ذ - ذا",
@@ -719,7 +719,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "سا",
@@ -848,7 +848,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "ضا",
@@ -1063,7 +1063,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "فا",
@@ -1235,7 +1235,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "ما",
@@ -1364,7 +1364,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "وا",
@@ -1904,7 +1904,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "نم ← نام",
@@ -2170,7 +2170,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "ذهب ← ذاهب",
@@ -2374,7 +2374,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "عبد ← عابد ← عباد",
@@ -2532,7 +2532,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "ثبت ← ثابت ← ثبات",

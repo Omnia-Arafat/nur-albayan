@@ -1369,7 +1369,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "فطل",
@@ -1432,7 +1432,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "كل",
@@ -1689,7 +1689,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "شقى",

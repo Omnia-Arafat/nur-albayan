@@ -35,7 +35,7 @@
       },
       "items": [
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "بدد = بد",
@@ -123,7 +123,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "وف ف = وف",
@@ -299,7 +299,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "فص صا = فصا",
@@ -485,7 +485,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "دع عا = دعا",
@@ -583,7 +583,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "خصص = خص",
@@ -840,7 +840,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "حج",
@@ -938,7 +938,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "بث",
@@ -1036,7 +1036,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "سن",
@@ -1139,7 +1139,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "غطا",
@@ -1247,7 +1247,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "زوا",
@@ -1355,7 +1355,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "غشا",
@@ -1536,7 +1536,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "جمع ← جمع",
@@ -1642,7 +1642,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "فتح ← فتح",
@@ -1854,7 +1854,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "رسخ ← رسخ",
@@ -1960,7 +1960,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "وقع ← وقع",
@@ -2087,7 +2087,7 @@
       },
       "items": [
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "نجر ← نجار",
@@ -2335,7 +2335,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "طوف ← طواف",
@@ -2583,7 +2583,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "حمل ← حمال",
@@ -2707,7 +2707,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "وقف ← وقاف",

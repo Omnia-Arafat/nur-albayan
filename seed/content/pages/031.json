@@ -392,7 +392,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "شيعته",
@@ -582,7 +582,7 @@
       },
       "items": [
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "عمله فرءاه",
@@ -811,7 +811,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "وصحبته وبنيه",
@@ -958,7 +958,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "سنعيدها سيرتها",
@@ -1092,7 +1092,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "بلى قدرين",
@@ -1469,7 +1469,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 3,
           "searchText": "ولى فيها مارب",
@@ -1603,7 +1603,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "uthmani",
           "rowBand": 4,
           "searchText": "وكتبه ورسله",
@@ -1888,7 +1888,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 5,
           "searchText": "كذلك يريهم",

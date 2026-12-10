@@ -39,7 +39,7 @@
       },
       "items": [
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "ود",
@@ -159,7 +159,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "صلى",
@@ -293,7 +293,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "نزل",
@@ -427,7 +427,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "عم",
@@ -542,7 +542,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "لما",
@@ -671,7 +671,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "أحس",
@@ -797,7 +797,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "فتم",
@@ -1191,7 +1191,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 3,
           "searchText": "أسس",
@@ -1258,7 +1258,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "uthmani",
           "rowBand": 3,
           "searchText": "أطلع",
@@ -1407,7 +1407,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 4,
           "searchText": "سحار",
@@ -1849,7 +1849,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 5,
           "searchText": "تزكى",
@@ -1998,7 +1998,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "uthmani",
           "rowBand": 5,
           "searchText": "يتمطى",
@@ -2172,7 +2172,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 6,
           "searchText": "فنردها",
@@ -2264,7 +2264,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 6,
           "searchText": "تلقونه",
@@ -2467,7 +2467,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "uthmani",
           "rowBand": 6,
           "searchText": "تبرنا",
@@ -2752,7 +2752,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 7,
           "searchText": "يصعد",
@@ -2926,7 +2926,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "uthmani",
           "rowBand": 7,
           "searchText": "ذكيتم",

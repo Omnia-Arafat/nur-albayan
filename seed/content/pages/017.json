@@ -133,7 +133,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "ركب وردف",
@@ -329,7 +329,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "سكت فسلم",
@@ -525,7 +525,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "فهم وعلم",
@@ -721,7 +721,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "ركض فتعب",
@@ -917,7 +917,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "naskh",
           "rowBand": 3,
           "searchText": "حفظ فقوى",
@@ -1113,7 +1113,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 3,
           "searchText": "طعم فشبع",
@@ -1309,7 +1309,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 4,
           "searchText": "نعم وأمن",
@@ -1505,7 +1505,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "naskh",
           "rowBand": 5,
           "searchText": "قعد وشهد",
@@ -1701,7 +1701,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 5,
           "searchText": "كذب فخسر",
@@ -1959,7 +1959,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "علم بك فأذن لك",
@@ -2120,7 +2120,7 @@
       },
       "items": [
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "أكل وشرب - فحمد ولبس - وخرج لعمله",

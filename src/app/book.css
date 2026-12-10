@@ -1025,3 +1025,64 @@ html[data-offline] .nb-app{padding-bottom:110px}
 .nb-anim-turn[data-back]{--nb-turn:-1}
 html[dir="rtl"] .nb-anim-turn{--nb-turn:-1}
 html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
+
+/* Above the challenge card: the card count, the last praise (a pill that stays until the next answer) and the card's kind. */
+.nb-bigcard-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;width:min(100%,900px);min-height:52px;margin-block-end:calc(clamp(16px,3vh,28px) * -0.5)}
+.nb-bigcard-count{justify-self:start;font-weight:900;font-size:15px;color:var(--nb-color-ink-muted);white-space:nowrap}
+.nb-bigcard-kind{justify-self:end}
+.nb-bigcard-kind .nb-tag{height:34px;font-size:14px}
+.nb-praise-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 20px;border-radius:999px;background:var(--nb-color-surface);border:3px solid var(--nb-color-pill-green-line);box-shadow:var(--nb-shadow-soft);font-family:var(--nb-font-ui);font-weight:900;font-size:clamp(18px,2.2vw,24px);color:var(--nb-color-success);white-space:nowrap}
+.nb-cards-focus .nb-bigcard[data-kind="golden"]{border-color:var(--nb-color-gold);border-width:4px;box-shadow:0 0 0 6px color-mix(in srgb,var(--nb-color-gold) 22%,transparent),inset 0 0 36px color-mix(in srgb,var(--nb-color-gold) 30%,transparent),var(--nb-shadow-soft)}
+.nb-cards-focus .nb-bigcard[data-kind="speed"]{border-color:var(--nb-color-cyan);border-width:4px;box-shadow:0 0 0 6px color-mix(in srgb,var(--nb-color-cyan) 18%,transparent),inset 0 0 30px var(--fill),var(--nb-shadow-soft)}
+.nb-cards-focus .nb-bigcard[data-kind="danger"]{border-color:var(--nb-color-pill-rose-line);border-width:4px;border-style:dashed;box-shadow:0 0 0 6px color-mix(in srgb,var(--nb-color-pill-rose-line) 16%,transparent),inset 0 0 30px var(--nb-color-pill-rose-fill),var(--nb-shadow-soft)}
+.nb-late-note{display:inline-flex;align-items:center;gap:6px;margin:0;padding:6px 14px;border-radius:999px;background:var(--nb-color-pill-salmon-fill);border:2px solid var(--nb-color-pill-salmon-line);font-weight:800;font-size:14px}
+/* The speed timer in the lesson bar, counting tenths of a second. */
+.nb-cards-timer{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding-inline:12px;border-radius:999px;background:var(--nb-color-pill-yellow-fill);border:2px solid var(--nb-color-pill-yellow-line);font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nb-cards-timer b{font-size:18px;min-width:3.2em;text-align:center}
+.nb-cards-timer[data-late]{background:var(--nb-color-pill-salmon-fill);border-color:var(--nb-color-pill-salmon-line)}
+/* The challenge's progress strip: green into gold as the deck is read. */
+.nb-cards-bar .nb-meter>span{background:linear-gradient(to right,var(--nb-color-pill-green-line),var(--nb-color-gold))}
+.nb-cards-bar .nb-meter:dir(rtl)>span{background:linear-gradient(to left,var(--nb-color-pill-green-line),var(--nb-color-gold))}
+/* Dialog (dialog.tsx): a short question with its answers stacked. */
+.nb-dialog-small{width:min(440px,100%);display:flex;flex-direction:column;gap:14px;text-align:center}
+.nb-dialog-title{display:flex;align-items:center;justify-content:center;gap:10px;margin:0}
+.nb-dialog-actions{display:flex;flex-direction:column;gap:8px}
+.nb-dialog-actions .nb-btn{width:100%;justify-content:center}
+@container nb (max-width: 640px){
+.nb-bigcard-head{grid-template-columns:auto minmax(0,1fr) auto;gap:6px;min-height:40px}
+.nb-bigcard-count{font-size:13px}
+.nb-praise-pill{padding:4px 12px;font-size:16px;border-width:2px}
+.nb-bigcard-kind .nb-tag{height:30px;font-size:12px;padding-inline:8px}
+.nb-cards-nav:has(.nb-cards-timer){grid-template-areas:"home page score me" "menu card card card" "timer praise praise praise"}
+.nb-cards-timer{grid-area:timer;justify-self:start;min-height:36px;padding-inline:8px}
+.nb-cards-timer b{font-size:16px}
+}
+
+/* The games room (word-game.tsx): one row of game tabs, and the page-mistakes filter. */
+.nb-game-room-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.nb-game-tabs{display:flex;gap:4px;padding:4px;border-radius:18px;background:var(--nb-color-surface);border:2px solid var(--nb-color-divider);overflow-x:auto;max-width:100%;scrollbar-width:none}
+.nb-game-tab{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding-inline:10px 12px;border-radius:14px;border:2px solid transparent;color:var(--nb-color-ink);font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+.nb-game-tab:hover{background:var(--nb-color-paper)}
+.nb-game-tab[aria-current="page"]{background:var(--fill);border-color:var(--line)}
+.nb-game-missed{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding-inline:12px 14px;border-radius:999px;background:var(--nb-color-pill-salmon-fill);border:2px solid var(--nb-color-pill-salmon-line);color:var(--nb-color-ink);font-weight:800;font-size:14px;text-decoration:none}
+.nb-game-missed[aria-pressed="true"]{background:var(--nb-color-pill-salmon-line);color:var(--nb-color-surface)}
+/* Boxes and curtains: a big number and an "open" chip on each closed one. */
+.nb-wall-boxes,.nb-wall-curtain{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.nb-wall-boxes .nb-wall-cell:not(.open):not(.done),.nb-wall-curtain .nb-wall-cell:not(.open):not(.done){flex-direction:column;gap:8px;min-height:132px}
+.nb-wall-boxes .nb-wall-no,.nb-wall-curtain .nb-wall-no{font-size:48px}
+.nb-wall-open{position:relative;z-index:1;padding:2px 12px;border-radius:999px;background:var(--nb-color-surface);border:2px solid var(--line);font-weight:800;font-size:13px}
+.nb-wall-foot{display:flex;justify-content:center;padding-block-start:12px;border-block-start:2px dashed var(--nb-color-divider)}
+.nb-report-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.nb-report-words{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+@container nb (max-width: 640px){
+.nb-game-tab span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nb-game-tab{padding-inline:8px}
+.nb-game-tabs{width:100%;justify-content:space-between}
+.nb-wall-boxes,.nb-wall-curtain{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nb-wall-boxes .nb-wall-cell:not(.open):not(.done),.nb-wall-curtain .nb-wall-cell:not(.open):not(.done){min-height:96px}
+.nb-wall-boxes .nb-wall-no,.nb-wall-curtain .nb-wall-no{font-size:34px}
+}
+/* The turning wheel takes no taps: its rotated corners would cover the spin button. */
+.nb-wheel{pointer-events:none}
+/* With the speed timer in the bar the two menus give way, so the bar stays on one row. */
+.nb-cards-nav:has(.nb-cards-timer) .nb-cards-section-menu,.nb-cards-nav:has(.nb-cards-timer) .nb-cards-card-menu{flex:1 1 170px}

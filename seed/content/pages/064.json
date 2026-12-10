@@ -493,7 +493,7 @@
       },
       "items": [
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "ٱلطارق",
@@ -649,7 +649,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "ٱلصعقة",
@@ -810,7 +810,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "ٱلتقوى",
@@ -981,7 +981,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "ٱللطيف",
@@ -1059,7 +1059,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "ٱلذباب",
@@ -1210,7 +1210,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "ٱلسجدون",
@@ -1391,7 +1391,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "ٱلدهر",
@@ -1464,7 +1464,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 3,
           "searchText": "ٱلناس",
@@ -1620,7 +1620,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 3,
           "searchText": "للصلوة",
@@ -1859,7 +1859,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 4,
           "searchText": "ٱلثقلان",
@@ -2020,7 +2020,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 4,
           "searchText": "ٱلظلمين",
@@ -2134,7 +2134,7 @@
       },
       "items": [
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "يولج ٱليل فى ٱلنهار",
@@ -2472,7 +2472,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "وإنه لمن ٱلصدقين",
@@ -2798,7 +2798,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "وٱلذين هم للزكوة فعلون",
@@ -3007,7 +3007,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "ٱلشهر ٱلحرام بٱلشهر ٱلحرام",

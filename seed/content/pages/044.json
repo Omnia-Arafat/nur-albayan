@@ -36,7 +36,7 @@
       },
       "items": [
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "أدبر يسعى",
@@ -274,7 +274,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "ٱلفزع ٱلأكبر",
@@ -398,7 +398,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "قوسين أو أدنى",
@@ -666,7 +666,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "وينون عنه",
@@ -785,7 +785,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "ويعلم ما تفعلون",
@@ -1078,7 +1078,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "ٱلقرون ٱلأولى",
@@ -1316,7 +1316,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 3,
           "searchText": "يخطف أبصرهم",
@@ -1569,7 +1569,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 4,
           "searchText": "ونحن له مسلمون",
@@ -1835,7 +1835,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "uthmani",
           "rowBand": 4,
           "searchText": "وهو ٱلحكيم ٱلخبير",
@@ -2471,7 +2471,7 @@
       },
       "items": [
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "قال لا تؤاخذنى بما نسيت ولا ترهقنى",
@@ -2949,7 +2949,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "يعلم ما بين أيديهم وما خلفهم",
@@ -3477,7 +3477,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "هم لأمنتهم وعهدهم رعون",

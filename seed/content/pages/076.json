@@ -717,7 +717,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "يمشى مكبا على وجهه",
@@ -1333,7 +1333,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 3,
           "searchText": "وٱلأقربين بٱلمعروف حقا على ٱلمتقين",
@@ -3075,7 +3075,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 7,
           "searchText": "يسلونك كأنك حفى عنها",

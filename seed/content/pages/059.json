@@ -320,7 +320,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "قال قد أوتيت سؤلك",
@@ -1766,7 +1766,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 3,
           "searchText": "فإذا هى شخصة أبصر",
@@ -2119,7 +2119,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "uthmani",
           "rowBand": 4,
           "searchText": "فليس عليكم جناح",
@@ -2589,7 +2589,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 5,
           "searchText": "ليريه كيف يورى",
@@ -2915,7 +2915,7 @@
       },
       "items": [
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "وأرسلنه إلى مائة ألف أو يزيدون",

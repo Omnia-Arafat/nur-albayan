@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 
 import { useSound } from "@/components/app/sound";
@@ -8,7 +9,9 @@ import { useApp, useT } from "@/components/app/app-data";
 import { ensureProfile } from "@/components/app/profiles";
 import { Icon } from "@/components/book/icon";
 import { Meter, Tag } from "@/components/book/parts";
+import { pillVars } from "@/components/book/word";
 import { earnedBadges, gameRead, openMistakes, active, scriptOfMistake } from "@/modules/progress/local";
+import { PLAYABLE } from "@/modules/games/screens";
 import { updateProfile, useDevice } from "@/modules/progress/store";
 import { pointsFor } from "@/modules/scoring/engine";
 
@@ -35,8 +38,37 @@ export const shuffled = <T,>(xs: T[], seed: number) =>
     .sort((a, b) => a.k - b.k)
     .map((v) => v.x);
 
-/** The words a game plays with. `ready` is false while the page's words are still loading. */
+/** Ids of the words of a page that are still in the learner's mistake bank. */
+export function usePageMistakes(from: string) {
+  const me = active(useDevice());
+  return useMemo(
+    () =>
+      new Set(
+        me && /^\d+$/.test(from)
+          ? openMistakes(me)
+              .filter((m) => m.bookPage === Number(from))
+              .map((m) => m.itemId)
+          : [],
+      ),
+    [me, from],
+  );
+}
+
+/**
+ * The words a game plays with. `ready` is false while the page's words are still loading. With ?missed=1
+ * a page's game plays only the words of that page still in the mistake bank (all of them when none is).
+ */
 export function useGameWords(from: string): { words: Word[]; ready: boolean } {
+  const { words, ready } = usePageWords(from);
+  const missed = usePageMistakes(from);
+  const only = useSearchParams().get("missed") === "1";
+  return useMemo(() => {
+    const kept = only ? words.filter((w) => missed.has(w.id)) : [];
+    return { ready, words: kept.length ? kept : words };
+  }, [words, ready, missed, only]);
+}
+
+function usePageWords(from: string): { words: Word[]; ready: boolean } {
   const { locale } = useApp();
   const me = active(useDevice());
   const page = from === "bank" ? null : Number(from);
@@ -125,6 +157,22 @@ export function GameShell({
   const t = useT();
   const game = catalog.games.find((g) => g.key === gameKey);
   const pal = paletteOf(game?.fillTokenKey);
+  const query = useSearchParams();
+  const missed = usePageMistakes(from);
+  const onlyMissed = query.get("missed") === "1";
+  /** This room's link with one query value changed (null drops it). */
+  const href = (to: string, key?: string, value?: string | null) => {
+    const q = new URLSearchParams(query.toString());
+    if (!q.has("from")) q.set("from", from);
+    if (key) {
+      if (value === null || value === undefined) q.delete(key);
+      else q.set(key, value);
+    }
+    return t.href(`/games/${to}?${q.toString()}`);
+  };
+  // The word games share one tab row, so a child can switch game without leaving the room.
+  const tabs =
+    game?.kind === "wordwall" ? catalog.games.filter((g) => g.kind === "wordwall" && PLAYABLE.has(g.key)) : [];
   return (
     <main className="nb-page nb-narrow-wide">
       <div className="nb-spread">
@@ -140,6 +188,42 @@ export function GameShell({
           {tools}
         </div>
       </div>
+      {(tabs.length > 1 || missed.size > 0) && (
+        <div className="nb-game-room-bar">
+          {tabs.length > 1 && (
+            <nav className="nb-game-tabs" aria-label={t("games.switch")}>
+              {tabs.map((g) => {
+                const p = paletteOf(g.fillTokenKey);
+                return (
+                  <Link
+                    key={g.key}
+                    href={href(g.key)}
+                    replace
+                    className="nb-game-tab nb-tr-press"
+                    aria-current={g.key === gameKey ? "page" : undefined}
+                    title={g.name}
+                    style={pillVars(p)}
+                  >
+                    <Icon name={g.iconKey} size={24} tone={p} />
+                    <span>{g.name}</span>
+                  </Link>
+                );
+              })}
+            </nav>
+          )}
+          {missed.size > 0 && (
+            <Link
+              href={href(gameKey, "missed", onlyMissed ? null : "1")}
+              replace
+              className="nb-game-missed nb-tr-press"
+              aria-pressed={onlyMissed}
+              role="button"
+            >
+              <Icon name="flag" size={20} tone="salmon" /> {t("games.onlyMissed", { n: missed.size })}
+            </Link>
+          )}
+        </div>
+      )}
       {children}
     </main>
   );

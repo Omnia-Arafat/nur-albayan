@@ -1199,6 +1199,26 @@
     "cards.gamesHint": "Play with this page's words",
     "cards.rulesTag": "Rule",
     "cards.cardOnly": "Card {n}",
-    "cards.pageList": "All pages"
+    "cards.pageList": "All pages",
+    "cards.progress": "Card {n} of {total}",
+    "cards.seconds": "{s} s",
+    "cards.kind.speed": "Speed challenge!",
+    "cards.kind.golden": "Golden word! Worth {n}",
+    "cards.kind.danger": "Focus! A miss costs {n}",
+    "cards.kind.dangerSoft": "Focus!",
+    "cards.lateNote": "Time's up: a right read now scores {n}",
+    "cards.exit.title": "End the challenge now?",
+    "cards.exit.text": "{n} of {total} cards read. Save them and see the result, or leave without saving?",
+    "cards.exit.save": "Save and finish",
+    "cards.exit.discard": "Leave without saving",
+    "cards.exit.resume": "Keep reading",
+    "games.switch": "Switch game",
+    "games.onlyMissed": "This page's mistakes ({n})",
+    "games.openBox": "Open",
+    "games.report": "Performance report",
+    "games.reportClose": "Close",
+    "games.reportRight": "Read right",
+    "games.reportClean": "No word to review. Well done!",
+    "games.reportEmpty": "No word read yet. Play, then come back to the report."
   }
 }

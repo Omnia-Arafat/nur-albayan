@@ -16,6 +16,7 @@ import { Icon } from "@/components/book/icon";
 import { Meter, Ribbon, Tag } from "@/components/book/parts";
 import { RuleSlideView } from "@/components/book/rule-slide";
 import { ViewSwitch } from "@/components/book/view-switch";
+import { Dialog } from "@/components/book/dialog";
 import { useTurnBack } from "@/components/book/turn";
 import { BigWord, pillVars } from "@/components/book/word";
 import type { RuleSlide } from "@/modules/content/rules";
@@ -47,7 +48,7 @@ export function CardsLesson({
   prev: number | null;
   next: number | null;
 }) {
-  const { catalog, lessons } = useApp();
+  const { catalog, lessons, locale } = useApp();
   const t = useT();
   const router = useRouter();
   const dir = useDir();
@@ -74,6 +75,32 @@ export function CardsLesson({
   const ruleBack = useTurnBack(rule);
   const cardBack = useTurnBack(i);
 
+  // The card's kind (golden, speed, danger) and what it is worth, from the scoring profile.
+  const kind = card?.it.cardType ?? "normal";
+  const worth = catalog.scoring?.cardTypes[kind];
+  const noPenalty = setting<boolean>("lesson.noPenalty", false) === true;
+  // The speed timer in tenths of a second, in the locale's digits (9.9, ٩٫٩).
+  const seconds = new Intl.NumberFormat(`${locale.code}-u-nu-${locale.numberingSystem}`, {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }).format(session.tenths / 10);
+
+  // Leaving a challenge half read asks first: keep what was read, leave without it, or go on reading.
+  const [leaving, setLeaving] = useState<(() => void) | null>(null);
+  const busy = stage === "deck" && reads.length > 0 && !result;
+  const guard = (go: () => void) => (busy ? setLeaving(() => go) : go());
+  const guardLink = (href: string) => (e: React.MouseEvent) => {
+    if (!busy) return;
+    e.preventDefault();
+    setLeaving(() => () => router.push(href));
+  };
+  useEffect(() => {
+    if (!busy) return;
+    const stay = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener("beforeunload", stay);
+    return () => window.removeEventListener("beforeunload", stay);
+  }, [busy]);
+
   // Like the original pages, the lesson is its own screen: the site header steps aside for the lesson bar.
   useEffect(() => {
     const root = document.documentElement;
@@ -88,10 +115,11 @@ export function CardsLesson({
 
   // The card keeps the keyboard focus, so Enter and space grade it instead of pressing the last button clicked.
   const deck = useRef<HTMLElement>(null);
+  // Closing the leave question gives the card the focus back too (not the link that opened it).
   useEffect(() => {
-    if (stage === "deck" && !document.activeElement?.closest(".nb-numnav"))
+    if (stage === "deck" && !leaving && !document.activeElement?.closest(".nb-numnav"))
       deck.current?.focus({ preventScroll: true });
-  }, [stage, i]);
+  }, [stage, i, leaving]);
 
   const pages = lessons.filter((l) => l.drillable > 0);
   // A typed page with no cards opens the nearest one that has them.
@@ -155,7 +183,7 @@ export function CardsLesson({
         ? {
             "cards.right": () => grade("correct"),
             "cards.again": () => grade("wrong"),
-            "cards.back": toMenu,
+            "cards.back": () => guard(toMenu),
             "book.next": () => toCard(i + 1),
             "book.prev": () => toCard(i - 1),
             "book.first": () => toCard(0),
@@ -187,7 +215,12 @@ export function CardsLesson({
       <header className="nb-cards-bar">
         {/* A slim navbar: all pages, then previous / this page's menu / next, then score, praise and the learner. */}
         <nav className="nb-cards-nav" aria-label={t("cards.nav")}>
-          <Link href={t.href("/cards")} className="nb-cards-icon-btn nb-tr-press" aria-label={t("cards.home")}>
+          <Link
+            href={t.href("/cards")}
+            onClick={guardLink(t.href("/cards"))}
+            className="nb-cards-icon-btn nb-tr-press"
+            aria-label={t("cards.home")}
+          >
             <Icon name="grid-3" size={22} tone="lavender" />
           </Link>
           <NumberNav
@@ -195,9 +228,9 @@ export function CardsLesson({
             label={t("lesson.navPage")}
             value={lesson.bookPage}
             total={t("lesson.navOf", { total: pages.at(-1)?.bookPage ?? lesson.bookPage })}
-            onGo={openPage}
-            onPrev={prev !== null ? () => router.push(t.href(`/cards/${prev}`)) : null}
-            onNext={next !== null ? () => router.push(t.href(`/cards/${next}`)) : null}
+            onGo={(n) => guard(() => openPage(n))}
+            onPrev={prev !== null ? () => guard(() => router.push(t.href(`/cards/${prev}`))) : null}
+            onNext={next !== null ? () => guard(() => router.push(t.href(`/cards/${next}`))) : null}
             prevLabel={t("lesson.prev")}
             nextLabel={t("lesson.next")}
             list={pages.map((l) => ({ value: l.bookPage, hint: l.title }))}
@@ -215,7 +248,7 @@ export function CardsLesson({
                   hint: x.hint,
                   icon: <Icon name={x.icon} size={22} />,
                   current: x.value === section,
-                  onSelect: () => goSection(x.value),
+                  onSelect: () => (x.value === "deck" ? goSection(x.value) : guard(() => goSection(x.value))),
                 })),
               },
             ]}
@@ -254,6 +287,17 @@ export function CardsLesson({
             />
           )}
           <div className="nb-cards-tools">
+            {inDeck && session.timed && (
+              <span
+                className="nb-cards-timer"
+                role="timer"
+                data-late={session.left > 0 ? undefined : ""}
+                aria-label={session.left > 0 ? t("lesson.timeLeft", { n: session.left }) : t("lesson.late")}
+              >
+                <Icon name="timer" size={18} />
+                <b>{session.left > 0 ? t("cards.seconds", { s: seconds }) : t("lesson.late")}</b>
+              </span>
+            )}
             <span className="nb-cards-score" role="status" aria-live="polite">
               <Icon name="star" size={18} />
               <span className="nb-cards-score-label">{t("cards.score")}</span>
@@ -263,6 +307,7 @@ export function CardsLesson({
           </div>
           <Link
             href={t.href("/profile")}
+            onClick={guardLink(t.href("/profile"))}
             className="nb-cards-me nb-tr-press"
             aria-label={me?.name ?? t("profile.chip")}
             title={me?.name ?? t("profile.chip")}
@@ -447,32 +492,53 @@ export function CardsLesson({
           className="nb-cards nb-cards-focus nb-cards-deck nb-anim-rise"
           aria-label={t("lesson.cards")}
         >
+          {/* Above the card: where the child is in the deck, the last praise, and what kind of card this is. */}
+          <div className="nb-bigcard-head">
+            <span className="nb-bigcard-count">{t("cards.progress", { n: i + 1, total: cards.length })}</span>
+            <span className="nb-bigcard-praise" role="status">
+              {cheer && (
+                <span key={reads.length} className="nb-praise-pill nb-anim-pop">
+                  <Icon name="star" size={24} /> {cheer}
+                </span>
+              )}
+            </span>
+            <span className="nb-bigcard-kind">
+              {kind === "speed" && (
+                <Tag palette="sky">
+                  <Icon name="timer" size={18} tone="sky" /> {t("cards.kind.speed")}
+                </Tag>
+              )}
+              {kind === "golden" && (
+                <Tag palette="yellow">
+                  <Icon name="star" size={18} /> {t("cards.kind.golden", { n: worth?.correct ?? 0 })}
+                </Tag>
+              )}
+              {kind === "danger" && (
+                <Tag palette="salmon">
+                  <Icon name="warning" size={18} tone="salmon" />{" "}
+                  {noPenalty ? t("cards.kind.dangerSoft") : t("cards.kind.danger", { n: Math.abs(worth?.wrong ?? 0) })}
+                </Tag>
+              )}
+            </span>
+          </div>
           <div
             key={card.it.id}
             className="nb-bigcard nb-anim-turn"
             data-back={cardBack ? "" : undefined}
+            data-kind={kind === "normal" ? undefined : kind}
             style={{
               ...pillVars(card.palette),
               fontFamily: card.it.script === "uthmani" ? "var(--nb-font-quran)" : undefined,
             }}
           >
-            {timed && (
-              <span className="nb-bigcard-timer">
-                <Tag palette={left > 0 ? "sky" : "salmon"}>
-                  <Icon name="timer" size={18} />{" "}
-                  {left > 0 ? t("lesson.timeLeft", { n: t.num(left) }) : t("lesson.late")}
-                </Tag>
-              </span>
-            )}
             <BigWord segments={card.it.segments} card={card.it.card} kind={card.kind} />
-            {cheer && (
-              <span className="nb-cheer-wrap" role="status">
-                <span key={reads.length} className="nb-cheer nb-anim-cheer">
-                  <Icon name="star" size={40} /> {cheer}
-                </span>
-              </span>
-            )}
           </div>
+          {timed && left <= 0 && (
+            <p className="nb-late-note nb-anim-pop" role="status">
+              <Icon name="timer" size={20} tone="salmon" />{" "}
+              {t("cards.lateNote", { n: worth?.lateCorrect ?? worth?.correct ?? 0 })}
+            </p>
+          )}
           {celebrate && burst > 0 && <Celebrate burst={burst} />}
           <div className="nb-focus-btns">
             <button
@@ -501,6 +567,46 @@ export function CardsLesson({
             </button>
           )}
         </section>
+      )}
+
+      {leaving && (
+        <Dialog
+          title={t("cards.exit.title")}
+          icon="flag"
+          tone="peach"
+          onClose={() => setLeaving(null)}
+          actions={
+            <>
+              <button
+                type="button"
+                className="nb-btn nb-btn-ok"
+                onClick={() => {
+                  setLeaving(null);
+                  session.finishEarly();
+                }}
+              >
+                <Icon name="check" size={22} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
+                {t("cards.exit.save")}
+              </button>
+              <button
+                type="button"
+                className="nb-btn nb-btn-soft"
+                onClick={() => {
+                  const go = leaving;
+                  setLeaving(null);
+                  go();
+                }}
+              >
+                {t("cards.exit.discard")}
+              </button>
+              <button type="button" className="nb-btn nb-btn-quiet" onClick={() => setLeaving(null)}>
+                {t("cards.exit.resume")}
+              </button>
+            </>
+          }
+        >
+          <p className="nb-m0">{t("cards.exit.text", { n: reads.length, total: cards.length })}</p>
+        </Dialog>
       )}
     </main>
   );

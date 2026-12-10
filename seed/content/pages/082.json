@@ -33,7 +33,7 @@
       },
       "items": [
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "رضى ٱلله عنهم ورضوا عنه ذلك لمن خشى ربه",
@@ -1394,7 +1394,7 @@
       },
       "items": [
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "يخرج من بين ٱلصلب وٱلترائب",
@@ -1628,7 +1628,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "ٱلسماء منفطر به",

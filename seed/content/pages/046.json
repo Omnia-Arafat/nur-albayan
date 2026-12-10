@@ -36,7 +36,7 @@
       },
       "items": [
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "أوفوا ٱلكيل ولا تكونوا من ٱلمخسرين",
@@ -559,7 +559,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "ولا تنزعوا فتفشلوا وتذهب ريحكم",
@@ -1112,7 +1112,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "يصلح لكم أعملكم ويغفر لكم",
@@ -1630,7 +1630,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "uthmani",
           "rowBand": 3,
           "searchText": "وأمرت أن أكون من ٱلمسلمين",
@@ -2113,7 +2113,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 4,
           "searchText": "ولقد سبقت كلمتنا لعبادنا ٱلمرسلين",
@@ -2631,7 +2631,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 5,
           "searchText": "ونصرنهم فكانوا هم ٱلغلبين",
@@ -3094,7 +3094,7 @@
       },
       "items": [
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "فكبكبوا فيها هم وٱلغاون وجنود إبليس أجمعون",

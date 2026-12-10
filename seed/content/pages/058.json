@@ -303,7 +303,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "هو نبؤا عظيم",
@@ -891,7 +891,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "خلق ٱلموت وٱلحيوة",
@@ -1199,7 +1199,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 3,
           "searchText": "عليما حكيما",
@@ -1809,7 +1809,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 4,
           "searchText": "لا يجدون نكاحا",
@@ -2065,7 +2065,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 5,
           "searchText": "بٱلأفق ٱلأعلى",
@@ -2581,7 +2581,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "speed",
           "script": "uthmani",
           "rowBand": 6,
           "searchText": "خاوية على عروشها",
@@ -2849,7 +2849,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "golden",
           "script": "uthmani",
           "rowBand": 7,
           "searchText": "وسلم على ٱلمرسلين",
@@ -3013,7 +3013,7 @@
           }
         },
         {
-          "cardType": "normal",
+          "cardType": "danger",
           "script": "uthmani",
           "rowBand": 7,
           "searchText": "فما له من هاد",
