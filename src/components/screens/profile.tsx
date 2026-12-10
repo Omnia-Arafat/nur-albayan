@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { AccountCard } from "@/components/app/account";
 import { DeviceBackupCard } from "@/components/app/backup";
@@ -44,6 +44,22 @@ export function Profile() {
   const edit = (fn: (p: LocalProfile) => LocalProfile) =>
     me && updateProfile(me.id, (p) => ({ ...fn(p), prefsAt: new Date().toISOString() }));
   const set = (key: string, value: unknown) => edit((p) => ({ ...p, settings: { ...p.settings, [key]: value } }));
+  // A learner in an account names themselves only when no teacher does: the account's class teacher, if any
+  // (undefined while it is asked). A profile kept on the device alone is always the learner's to name.
+  const linked = Boolean(me?.link);
+  const [classTeacher, setClassTeacher] = useState<string | null | undefined>(undefined);
+  useEffect(() => {
+    if (!linked) return;
+    let live = true;
+    fetch("/api/v1/me", { cache: "no-store" })
+      .then((r) => (r.ok ? (r.json() as Promise<{ student?: unknown; teacher?: string | null }>) : null))
+      .then((d) => live && d?.student && setClassTeacher(d.teacher ?? null))
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [linked]);
+  const ownName = !linked || classTeacher === null;
   const friend = useCompanion();
   const soundOn = useSetting<boolean>("sound.enabled", true) !== false;
   // The speed challenge's countdown; off for a child who needs more time (a screen reader user, say).
@@ -115,12 +131,22 @@ export function Profile() {
                 className="nb-input"
                 value={me.name}
                 maxLength={24}
-                readOnly={Boolean(me.link)}
-                aria-describedby={me.link ? "nb-name-from-account" : undefined}
+                readOnly={!ownName}
+                aria-describedby={!ownName ? "nb-name-from-account" : undefined}
                 onChange={(e) => edit((p) => ({ ...p, name: e.target.value }))}
-                onBlur={(e) => !e.target.value.trim() && edit((p) => ({ ...p, name: t("profile.defaultName") }))}
+                onBlur={(e) => {
+                  const name = e.target.value.trim() || t("profile.defaultName");
+                  if (name !== e.target.value) edit((p) => ({ ...p, name }));
+                  // In an account with no teacher, the account takes the new name too (it wins at the next sync).
+                  if (me.link)
+                    void fetch("/api/v1/me", {
+                      method: "PATCH",
+                      headers: { "content-type": "application/json" },
+                      body: JSON.stringify({ name }),
+                    }).catch(() => {});
+                }}
               />
-              {me.link && (
+              {!ownName && (
                 <span id="nb-name-from-account" className="nb-muted">
                   {t("profile.nameFromAccount")}
                 </span>

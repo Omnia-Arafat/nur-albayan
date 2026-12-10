@@ -26,7 +26,14 @@ const shippedDefs: Definition[] = (shipped as Partial<Definition>[]).map((d, i) 
 })) as Definition[];
 
 /** Settings an earlier release defined that nothing reads any more; a database seeded then may still hold them. */
-const RETIRED = new Set(["lesson.manualAdvance"]);
+const RETIRED = new Set([
+  "lesson.manualAdvance",
+  "gamification.dailyGoalLessons",
+  "display.fontPreference",
+  "lesson.repeatPolicy",
+  "games.defaultMode",
+  "games.defaultDifficulty",
+]);
 
 /** The stored definitions, plus any shipped one the database lacks, less the retired ones. */
 async function definitions(db: Db): Promise<Definition[]> {
