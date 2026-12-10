@@ -1216,6 +1216,18 @@
     "setting.games.hidden": "Class games",
     "setting.games.hiddenIntro": "Switch off any game you do not want this class to see. Only games the admin has on are listed.",
     "admin.games": "Site games",
-    "admin.gamesIntro": "A game switched off here shows to no learner, and no teacher can turn it on for a class."
+    "admin.gamesIntro": "A game switched off here shows to no learner, and no teacher can turn it on for a class.",
+    "farida.name": "Farida",
+    "farida.close": "Farida is cheering you on. Tap to close",
+    "farida.streak.1": "Wonderful! {n} right answers in a row. Keep going!",
+    "farida.streak.2": "Great! {n} right in a row. You are a star!",
+    "farida.streak.3": "Well done! {n} right reads with no mistake. Keep it up!",
+    "farida.page.1": "Well done! You finished page {page}.",
+    "farida.page.2": "Great reading! Page {page} is done.",
+    "farida.page.3": "I am proud of you! You finished page {page}.",
+    "farida.level.1": "Congratulations! You reached a new level: {name}.",
+    "farida.level.2": "Here we go! You are now at level {name}.",
+    "farida.next.1": "On to page {page}. I am with you!",
+    "farida.next.2": "Page {page} is waiting for you. Good luck!"
   }
 }

@@ -2,14 +2,15 @@
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
-import { useApp, useT } from "@/components/app/app-data";
+import { useApp, useT, xpRates } from "@/components/app/app-data";
+import { cheerFarida } from "@/components/app/farida";
 import { ensureProfile } from "@/components/app/profiles";
 import { useGames } from "@/components/app/games";
 import { useSettings, useSound } from "@/components/app/sound";
 import { useSpeak } from "@/components/app/speak";
 import type { Lesson } from "@/modules/content/service";
 import { PLAYABLE } from "@/modules/games/screens";
-import { type CardRead, earnedBadges, finishLesson } from "@/modules/progress/local";
+import { type CardRead, earnedBadges, finishLesson, levelOf, xpOf } from "@/modules/progress/local";
 import { updateProfile, useDevice } from "@/modules/progress/store";
 import { summarize } from "@/modules/scoring/engine";
 
@@ -184,6 +185,9 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
       setBurst((n) => n + 1);
       // The same cheer that pops over the card is said aloud (inside the tap, as phones require).
       if (cheers.length) say(cheerOf(cheers, nextReads.length));
+      // Every ten right answers in a row, Farida comes to cheer.
+      const run = nextReads.length - 1 - nextReads.findLastIndex((r) => r.result !== "correct");
+      if (run > 0 && run % 10 === 0) cheerFarida("streak", { n: run });
     }
     if (i + 1 < cards.length) {
       setI(i + 1);
@@ -208,6 +212,12 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
       badges: [...new Set([...me.badges, ...badges])],
     };
     updateProfile(me.id, () => profile);
+    // A new level, else a page done well (two stars or more, as the result title says), brings Farida.
+    const rates = xpRates(catalog);
+    const level = (p: typeof me) => levelOf(catalog.levels, xpOf(p, rules, rates)).current;
+    const now = level(profile);
+    if (now.position > level(me).position) cheerFarida("level", { name: now.name });
+    else if (done.summary.stars >= 2) cheerFarida("page", { page: lesson.bookPage });
     setResult({
       summary: done.summary,
       missed: done.missed,

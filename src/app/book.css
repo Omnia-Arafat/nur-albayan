@@ -1130,3 +1130,11 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 .nb-dua-by{display:block;font-size:.92em;margin-top:2px}
 .nb-dua-by a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .nb-game-switches{margin-top:8px}
+/* Farida, the cheering friend: a card at the bottom corner, above everything, that closes on a tap. */
+.nb-farida{position:fixed;inset-inline-start:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:80;display:flex;align-items:flex-end;gap:10px;max-width:min(420px,calc(100vw - 32px));padding:0;background:none;border:0;font:inherit;color:var(--nb-color-ink);cursor:pointer;text-align:start}
+.nb-farida-face{flex:none;width:88px;height:88px;border-radius:50%;background:var(--nb-color-pill-lavender-fill);border:3px solid var(--nb-color-pill-lavender-line);padding:6px;object-fit:contain}
+.nb-farida-bubble{display:flex;flex-direction:column;gap:2px;margin-bottom:18px;padding:10px 14px;border-radius:18px;border-end-start-radius:4px;background:var(--nb-color-surface);border:2px solid var(--nb-color-pill-lavender-line);box-shadow:0 6px 0 var(--nb-color-border);font-weight:800;font-size:16px;line-height:1.5}
+.nb-farida-bubble b{color:var(--nb-color-purple-deep);font-size:14px}
+/* On a phone the grading buttons sit at the bottom, so Farida comes in at the top instead. */
+@media (max-width:640px){.nb-farida{bottom:auto;top:calc(12px + env(safe-area-inset-top));align-items:flex-start}.nb-farida-face{width:64px;height:64px}.nb-farida-bubble{font-size:15px;margin:10px 0 0;border-end-start-radius:18px;border-start-start-radius:4px}}
+@media print{.nb-farida{display:none}}

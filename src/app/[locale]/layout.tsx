@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { AppDataProvider } from "@/components/app/app-data";
 import { BookFontNotice } from "@/components/app/book-font";
 import { DeviceSettings } from "@/components/app/device-settings";
+import { FaridaHost } from "@/components/app/farida";
 import { OfflineSupport } from "@/components/app/offline";
 import { FitText } from "@/components/book/fit-text";
 import { DEVICE_KEY } from "@/modules/progress/keys";
@@ -79,6 +80,7 @@ export default async function LocaleLayout(props: LayoutProps<"/[locale]">) {
             <DeviceSettings />
             <BookFontNotice />
             <OfflineSupport />
+            <FaridaHost />
             <FitText />
             {props.children}
           </div>

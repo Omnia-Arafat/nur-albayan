@@ -3,6 +3,7 @@
 import Link from "next/link";
 
 import { useApp, useT, xpRates } from "@/components/app/app-data";
+import { cheerFarida } from "@/components/app/farida";
 import { Icon } from "@/components/book/icon";
 import { Ribbon, Ring, Tag } from "@/components/book/parts";
 import { Pill, pillVars } from "@/components/book/word";
@@ -151,7 +152,11 @@ export function Result({
 
       <div className="nb-row nb-row-btns nb-center">
         {next !== null && (
-          <Link href={t.href(`${base}/${next}`)} className="nb-btn nb-btn-ok nb-anim-shine nb-cta">
+          <Link
+            href={t.href(`${base}/${next}`)}
+            className="nb-btn nb-btn-ok nb-anim-shine nb-cta"
+            onClick={() => cheerFarida("next", { page: next })}
+          >
             {t("result.next", { page: next })} <Icon name="next" size={22} className="nb-dir-flip" />
           </Link>
         )}
