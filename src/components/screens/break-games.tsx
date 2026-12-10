@@ -31,7 +31,7 @@ import { GameShell, NoWords, shuffled, useGameWords } from "./word-game";
  * against the teacher on the same screen, on a board size the player picks, and keep the score of the
  * rounds played; the memory game keeps the best number of tries.
  */
-type Mode = "computer" | "teacher" | "solo";
+export type Mode = "computer" | "teacher" | "solo";
 type Starter = "me" | "them" | "alternate";
 const STARTERS: Starter[] = ["alternate", "me", "them"];
 type BreakConfig = {
@@ -49,7 +49,7 @@ type BreakConfig = {
 };
 
 /** On its own page a break has the games frame; inside a lesson it is just the board and its tools. */
-function Frame({
+export function Frame({
   embedded,
   gameKey,
   from,
@@ -77,10 +77,10 @@ function Frame({
 }
 
 /** Pause before the computer answers, so its move reads as a turn rather than a jump. */
-const THINK_MS = 450;
-const SIDE: Record<Player, string> = { x: "pink", o: "sky" };
+export const THINK_MS = 450;
+export const SIDE: Record<Player, string> = { x: "pink", o: "sky" };
 
-function useBreak(key: string, sizesOf: (cfg: BreakConfig) => string[] = () => []) {
+export function useBreak(key: string, sizesOf: (cfg: BreakConfig) => string[] = () => []) {
   const { catalog } = useApp();
   const cfg = (catalog.games.find((g) => g.key === key)?.defaultConfig ?? {}) as BreakConfig;
   const modes = cfg.modes ?? ["computer", "teacher"];
@@ -114,19 +114,21 @@ function useBreak(key: string, sizesOf: (cfg: BreakConfig) => string[] = () => [
     first,
   };
 }
-type Break = ReturnType<typeof useBreak>;
+export type Break = ReturnType<typeof useBreak>;
 
 /**
  * The start screen of a board game: the rule in one line, a big button for each opponent (the most common choice
  * is one press away), and the settings folded under one button, with what they are now in a line above it.
  */
-function Setup({ b, rule, sizeLabel }: { b: Break; rule: string; sizeLabel: (v: string) => string }) {
+export function Setup({ b, rule, sizeLabel }: { b: Break; rule: string; sizeLabel: (v: string) => string }) {
   const t = useT();
   const [open, setOpen] = useState(false);
+  // Who starts only matters with two sides.
+  const duo = b.modes.some((m) => m !== "solo");
   const summary = [
     b.modes.includes("computer") && t("break.summary.level", { v: t(`break.level.${b.level}`) }),
     b.sizes.length > 1 && t("break.summary.size", { v: sizeLabel(b.size) }),
-    t("break.summary.starter", { v: t(`break.starter.${b.starter}`) }),
+    duo && t("break.summary.starter", { v: t(`break.starter.${b.starter}`) }),
   ].filter(Boolean);
   return (
     <section className="nb-card nb-anim-rise nb-break-card nb-break-setup">
@@ -175,12 +177,14 @@ function Setup({ b, rule, sizeLabel }: { b: Break; rule: string; sizeLabel: (v: 
               options={b.sizes.map((v) => ({ value: v, label: sizeLabel(v) }))}
             />
           )}
-          <Seg
-            label={t("break.starter")}
-            value={b.starter}
-            onChange={b.setStarter}
-            options={STARTERS.map((v) => ({ value: v, label: t(`break.starter.${v}`) }))}
-          />
+          {duo && (
+            <Seg
+              label={t("break.starter")}
+              value={b.starter}
+              onChange={b.setStarter}
+              options={STARTERS.map((v) => ({ value: v, label: t(`break.starter.${v}`) }))}
+            />
+          )}
         </div>
       )}
     </section>
@@ -188,19 +192,19 @@ function Setup({ b, rule, sizeLabel }: { b: Break; rule: string; sizeLabel: (v: 
 }
 
 /** Back to the start screen (the reader lands on its first button). */
-function toSetup(b: Break) {
+export function toSetup(b: Break) {
   b.setStarted(false);
   requestAnimationFrame(() => document.querySelector<HTMLElement>(".nb-break-choice")?.focus());
 }
 
-type Result = { winner: Player } | "draw" | null;
+export type Result = { winner: Player } | "draw" | null;
 type Tally = { scope: string; game: number; x: number; o: number; draw: number };
 
 /**
  * The score of the rounds played on this board, counted once per round as it ends. A new opponent or level starts
  * the count again (a new board size remounts the board, which does the same).
  */
-function useTally(scope: string, game: number, result: Result): Tally {
+export function useTally(scope: string, game: number, result: Result): Tally {
   const zero: Tally = { scope, game: -1, x: 0, o: 0, draw: 0 };
   const [tally, setTally] = useState<Tally>(zero);
   let cur = tally.scope === scope ? tally : zero;
@@ -213,7 +217,7 @@ function useTally(scope: string, game: number, result: Result): Tally {
 }
 
 /** Whose turn it is, or how the game ended, with the two sides' marks. */
-function Status({
+export function Status({
   turn,
   result,
   mode,
@@ -222,7 +226,8 @@ function Status({
   onSetup,
   line,
   tally,
-  goal,
+  rule,
+  score,
 }: {
   turn: Player;
   result: Result;
@@ -233,8 +238,10 @@ function Status({
   /** The winning line in words (row and column of each cell), read after "you win". */
   line?: string;
   tally: Tally;
-  /** How many in a line win, shown under the sides. */
-  goal?: number;
+  /** The rule in a line, shown under the sides. */
+  rule?: string;
+  /** What the versus bar shows between the sides, when not the rounds won (the boxes of this round, say). */
+  score?: [number, number];
 }) {
   const t = useT();
   const play = useSound();
@@ -268,13 +275,13 @@ function Status({
           </span>
         ))}
         <b className="nb-versus-score">
-          <span>{t.num(tally.x)}</span>
+          <span>{t.num(score ? score[0] : tally.x)}</span>
           <span className="nb-muted">:</span>
-          <span>{t.num(tally.o)}</span>
+          <span>{t.num(score ? score[1] : tally.o)}</span>
         </b>
       </div>
       {tally.draw > 0 && <p className="nb-m0 nb-center nb-muted">{t("break.draws", { n: t.num(tally.draw) })}</p>}
-      {goal && <p className="nb-m0 nb-center nb-muted">{t("break.goal", { k: t.num(goal) })}</p>}
+      {rule && <p className="nb-m0 nb-center nb-muted">{rule}</p>}
       <p className={`nb-m0 nb-center nb-break-text${result ? " nb-anim-pop" : ""}`} role="status">
         {result && result !== "draw" && result.winner === "x" && <Icon name="crown" size={28} />} <b>{text}</b>
         {line && <span className="nb-sr-only"> {line}</span>}
@@ -306,7 +313,7 @@ function Status({
 }
 
 /** Under the board while a round is on: leave it for the start screen. */
-function StopButton({ onSetup }: { onSetup: () => void }) {
+export function StopButton({ onSetup }: { onSetup: () => void }) {
   const t = useT();
   return (
     <button type="button" className="nb-btn nb-btn-soft nb-self-center" onClick={onSetup}>
@@ -419,7 +426,7 @@ function XoBoard({ b }: { b: Break }) {
         onAgain={again}
         onSetup={() => toSetup(b)}
         tally={tally}
-        goal={k}
+        rule={t("break.goal", { k: t.num(k) })}
         line={line.length ? t("break.winLine", { cells: line.map(where).join(t("a11y.sep")) }) : undefined}
       />
       {/* A grid of rows: the cells keep focus after a move (aria-disabled, not disabled), so a reader never drops
@@ -568,7 +575,7 @@ function C4Board({ b }: { b: Break }) {
         onAgain={again}
         onSetup={() => toSetup(b)}
         tally={tally}
-        goal={4}
+        rule={t("break.goal", { k: t.num(4) })}
         line={line.length ? t("break.winLine", { cells: line.map(where).join(t("a11y.sep")) }) : undefined}
       />
       {/* Columns run in the reading direction, so column 1 is where a reader of the page starts. They stay

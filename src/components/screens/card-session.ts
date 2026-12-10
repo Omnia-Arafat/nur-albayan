@@ -15,6 +15,7 @@ import { updateProfile, useDevice } from "@/modules/progress/store";
 import { summarize } from "@/modules/scoring/engine";
 
 import { ConnectFour, MemoryMatch, TicTacToe } from "./break-games";
+import { DotsAndBoxes } from "./dots-game";
 import { paletteOf } from "./page-view";
 import type { ResultData } from "./result";
 import { shuffled } from "./word-game";
@@ -24,6 +25,7 @@ export const BREAKS: Record<string, (p: { from: string; embedded?: boolean }) =>
   xo: TicTacToe,
   connect4: ConnectFour,
   memory: MemoryMatch,
+  dots: DotsAndBoxes,
 };
 
 /** Pick a cheer by weight. */

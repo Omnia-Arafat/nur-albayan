@@ -73,6 +73,37 @@
     }
   },
   {
+    "key": "dots",
+    "kind": "break",
+    "position": 3,
+    "iconKey": "square",
+    "fillTokenKey": "color.pill.lime.fill",
+    "enabled": true,
+    "defaultConfig": {
+      "modes": [
+        "computer",
+        "teacher"
+      ],
+      "difficulties": [
+        "easy",
+        "smart"
+      ],
+      "sizes": [
+        3,
+        4,
+        5
+      ]
+    },
+    "i18n": {
+      "ar": {
+        "name": "النقاط والمربعات"
+      },
+      "en": {
+        "name": "Dots and Boxes"
+      }
+    }
+  },
+  {
     "key": "boxes",
     "kind": "wordwall",
     "position": 10,

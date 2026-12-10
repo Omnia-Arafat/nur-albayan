@@ -2,6 +2,7 @@ import { and, eq } from "drizzle-orm";
 import { notFound, redirect } from "next/navigation";
 
 import { ConnectFour, MemoryMatch, TicTacToe } from "@/components/screens/break-games";
+import { DotsAndBoxes } from "@/components/screens/dots-game";
 import { Ladder } from "@/components/screens/ladder";
 import { WordWall } from "@/components/screens/word-wall";
 import { getDb } from "@/db/client";
@@ -22,6 +23,7 @@ const SCREENS: Record<string, (p: { from: string }) => React.ReactNode> = {
   xo: TicTacToe,
   connect4: ConnectFour,
   memory: MemoryMatch,
+  dots: DotsAndBoxes,
   ...Object.fromEntries(WALL_GAMES.map((g) => [g, ({ from }: { from: string }) => <WordWall game={g} from={from} />])),
 };
 
