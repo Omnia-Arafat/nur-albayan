@@ -33,7 +33,7 @@
       },
       "items": [
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "رب ب = رب",
@@ -121,7 +121,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "عف ف = عف",
@@ -307,7 +307,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "جد دى = جدى",
@@ -478,7 +478,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "مك",
@@ -584,7 +584,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "قط",
@@ -690,7 +690,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "حق",
@@ -796,7 +796,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "فض",
@@ -911,7 +911,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "أمى",
@@ -1035,7 +1035,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "عمى",
@@ -1243,7 +1243,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "ملك ← ملك",
@@ -1366,7 +1366,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "علم ← علم",
@@ -1612,7 +1612,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "بشر ← بشر",
@@ -1735,7 +1735,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "فسر ← فسر",
@@ -1946,7 +1946,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "شبه",
@@ -2080,7 +2080,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "ثوب",
@@ -2214,7 +2214,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "حرض",
@@ -2348,7 +2348,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "كطى",
@@ -2473,7 +2473,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "إياك",
@@ -2617,7 +2617,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "بشق",
@@ -2680,7 +2680,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "عدوى",
@@ -2834,7 +2834,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "أعزة",

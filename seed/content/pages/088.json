@@ -1229,7 +1229,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 3,
           "searchText": "وأوحى إلى نوح أنه لن يؤمن من قومك إلا من قد ءامن",
@@ -2604,7 +2604,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 6,
           "searchText": "أثم إذا ما وقع ءامنتم به ءالن وقد كنتم به تستعجلون",

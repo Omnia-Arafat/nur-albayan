@@ -40,7 +40,7 @@
       },
       "items": [
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "نحن نقص عليك أحسن ٱلقصص",
@@ -438,7 +438,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "كلمة ٱلذين كفروا ٱلسفلى",
@@ -856,7 +856,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "ولو أرادوا ٱلخروج لأعدوا",
@@ -1070,7 +1070,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "ثم تردون إلى علم ٱلغيب",
@@ -1871,7 +1871,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 4,
           "searchText": "يمنون عليك أن أسلموا",
@@ -2483,7 +2483,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 6,
           "searchText": "يوسف أيها ٱلصديق أفتنا",
@@ -2891,7 +2891,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 7,
           "searchText": "وأحلوا قومهم دار ٱلبوار",
@@ -3100,7 +3100,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 7,
           "searchText": "ولا يرد بأسنا عن ٱلقوم ٱلمجرمين",

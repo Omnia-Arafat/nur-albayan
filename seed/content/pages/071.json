@@ -39,7 +39,7 @@
       },
       "items": [
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "يختص",
@@ -175,7 +175,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "فأمه",
@@ -252,7 +252,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "تمر",
@@ -397,7 +397,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "ٱلسر",
@@ -469,7 +469,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "يتطهرون",
@@ -648,7 +648,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "ٱلتنور",
@@ -817,7 +817,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "كرسيه",
@@ -904,7 +904,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "يبدل",
@@ -1063,7 +1063,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 3,
           "searchText": "تبوئ",
@@ -1140,7 +1140,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 3,
           "searchText": "ٱلنعمة",
@@ -1309,7 +1309,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 4,
           "searchText": "يكور",
@@ -1550,7 +1550,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 4,
           "searchText": "غدوها",
@@ -1709,7 +1709,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 5,
           "searchText": "عليون",
@@ -1796,7 +1796,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 5,
           "searchText": "أميون",
@@ -1965,7 +1965,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 6,
           "searchText": "يسيركم",
@@ -2149,7 +2149,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 6,
           "searchText": "يسمعون",
@@ -2246,7 +2246,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 6,
           "searchText": "يدعون",
@@ -2410,7 +2410,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 7,
           "searchText": "ٱلحى",
@@ -2478,7 +2478,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 7,
           "searchText": "متعنا",

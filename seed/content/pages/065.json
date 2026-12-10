@@ -40,7 +40,7 @@
       },
       "items": [
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "ٱلذين يتبعون ٱلرسول",
@@ -418,7 +418,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "كأنما يساقون إلى ٱلموت",
@@ -756,7 +756,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "أو لتعودن فى ملتنا",
@@ -925,7 +925,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "قتلهم ٱلله أنى يؤفكون",
@@ -1293,7 +1293,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 3,
           "searchText": "وٱلذين هم عن ٱللغو معرضون",
@@ -1696,7 +1696,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 4,
           "searchText": "فضل ٱلله ٱلمجهدين",
@@ -1865,7 +1865,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 5,
           "searchText": "وأن ٱلله علم ٱلغيوب",
@@ -2258,7 +2258,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 6,
           "searchText": "وهو يتولى ٱلصلحين",
@@ -2640,7 +2640,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 7,
           "searchText": "وإبرهيم ٱلذى وفى",
@@ -2804,7 +2804,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 7,
           "searchText": "لنكونن من ٱلشكرين",

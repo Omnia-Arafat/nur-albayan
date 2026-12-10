@@ -382,7 +382,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "وأوحينآ إليهم فعل ٱلخيرت ( )",
@@ -1463,7 +1463,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "وسبح بحمد ربك بٱلعشى وٱلإبكر ( )",

@@ -1071,7 +1071,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "ألا بذكر ٱلله تطمئن ٱلقلوب",
@@ -1451,7 +1451,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "ٱليوم يئس ٱلذين كفروا من دينكم",
@@ -1865,7 +1865,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 3,
           "searchText": "بئس ٱلٱسم ٱلفسوق بعد ٱلإيمن",
@@ -2630,7 +2630,7 @@
       },
       "items": [
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "قد أفلح ٱلمؤمنون",
@@ -3031,7 +3031,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "يؤم المصلين أقرؤهم للقرآن",
@@ -3494,7 +3494,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "الصديق يؤثر في صديقه",
@@ -3853,7 +3853,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 3,
           "searchText": "يرؤف الكبير بالصغير",
@@ -4031,7 +4031,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 3,
           "searchText": "لا تؤذ الحيوان أبدا",

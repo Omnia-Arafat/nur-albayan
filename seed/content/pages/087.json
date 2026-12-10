@@ -1117,7 +1117,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 3,
           "searchText": "وترى ٱلشمس إذا طلعت تزور عن كهفهم ذات ٱليمين",
@@ -2294,7 +2294,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 6,
           "searchText": "ولو أنهم إذ ظلموا أنفسهم جاءوك فٱستغفروا ٱلله",
@@ -2678,7 +2678,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 7,
           "searchText": "يبنى ٱركب معنا ولا تكن مع ٱلكفرين",
@@ -3321,7 +3321,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 9,
           "searchText": "قالوا يموسى إما أن تلقى وإما أن نكون أول من ألقى",

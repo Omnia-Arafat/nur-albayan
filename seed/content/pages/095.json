@@ -3421,7 +3421,7 @@
       },
       "items": [
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "النجوم",

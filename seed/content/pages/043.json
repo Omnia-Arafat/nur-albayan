@@ -40,7 +40,7 @@
       },
       "items": [
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "ولا تحزن عليهم",
@@ -328,7 +328,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "هو أغنى وأقنى",
@@ -462,7 +462,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "وأوفوا بعهدى",
@@ -695,7 +695,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "خلقنا زوجين",
@@ -814,7 +814,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "يقرءون كتبهم",
@@ -1067,7 +1067,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "هو أضحك وأبكى",
@@ -1330,7 +1330,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 3,
           "searchText": "كهشيم ٱلمحتظر",
@@ -1593,7 +1593,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 4,
           "searchText": "وكرهوا رضونه",
@@ -1875,7 +1875,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 4,
           "searchText": "ويخرج أضغنكم",
@@ -2138,7 +2138,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 5,
           "searchText": "بخيلك ورجلك",
@@ -2381,7 +2381,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 6,
           "searchText": "وإسحق ويعقوب",
@@ -2629,7 +2629,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 6,
           "searchText": "أكثرهم لا يعلمون",
@@ -2783,7 +2783,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 7,
           "searchText": "وأن أقم وجهك",
@@ -3035,7 +3035,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 7,
           "searchText": "وقعت ٱلواقعة",
@@ -3297,7 +3297,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 8,
           "searchText": "فراق بينى وبينك",
@@ -3441,7 +3441,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 8,
           "searchText": "يمشى على رجلين",

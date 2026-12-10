@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
 import { useApp, useT } from "@/components/app/app-data";
 import { ensureProfile } from "@/components/app/profiles";
@@ -25,6 +25,29 @@ export const BREAKS: Record<string, (p: { from: string; embedded?: boolean }) =>
 };
 
 /** Pick a cheer by weight. */
+/** Share of each card kind in a session's random draw (the rest are normal cards). */
+const RANDOM_KINDS: [string, number][] = [
+  ["speed", 0.15],
+  ["golden", 0.15],
+  ["danger", 0.1],
+];
+
+let draw = typeof window === "undefined" ? 0 : Math.random();
+const readDraw = () => draw;
+const noDraw = () => null;
+const noSubscribe = () => () => {};
+
+/** The kind of the n-th card for a session seed: the same answer for the whole round. */
+export function randomKind(seed: number, n: number) {
+  const r = Math.abs(Math.sin((seed * 1e6 + n) * 12.9898) * 43758.5453) % 1;
+  let edge = 0;
+  for (const [kind, share] of RANDOM_KINDS) {
+    edge += share;
+    if (r < edge) return kind;
+  }
+  return "normal";
+}
+
 export function cheerOf(list: { text: string; weight: number }[], seed: number) {
   const total = list.reduce((n, m) => n + m.weight, 0);
   let x = (seed * 9301 + 49297) % 233280;
@@ -70,6 +93,11 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
   const [breakGame, setBreakGame] = useState<string | null>(null);
   const [onBreak, setOnBreak] = useState(false);
 
+  // A random draw of card kinds, made in the browser (the server page has none); each round and each visit draws again.
+  const drawn = useSyncExternalStore(noSubscribe, readDraw, noDraw);
+  const seed = drawn === null ? null : drawn + round;
+  useEffect(() => () => void (draw = Math.random()), []);
+
   const cards = useMemo(() => {
     const all = lesson.sections.flatMap((s) =>
       s.items
@@ -80,8 +108,10 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
         }))
         .filter(({ it }) => it.isDrillable && s.kind !== "rule_definition" && s.kind !== "story"),
     );
-    return shuffle ? shuffled(all, round) : all;
-  }, [lesson, catalog.palette, shuffle, round]);
+    const deck = shuffle ? shuffled(all, round) : all;
+    // Each card's kind is drawn at random for this session; the kind stored with the word is not used.
+    return seed === null ? deck : deck.map((c, n) => ({ ...c, it: { ...c.it, cardType: randomKind(seed, n) } }));
+  }, [lesson, catalog.palette, shuffle, round, seed]);
   const card = cards[i];
 
   // Breaks fall inside the deck (the one at the end is offered on the result screen).

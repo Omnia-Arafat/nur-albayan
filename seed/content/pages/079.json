@@ -34,7 +34,7 @@
       },
       "items": [
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "وإذ قلنا للملئكة ٱسجدوا لأدم فسجدوا إلا إبليس أبى وٱستكبر وكان من ٱلكفرين",
@@ -975,7 +975,7 @@
       },
       "items": [
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "وأمره إلى ٱلله",
@@ -1613,7 +1613,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "إلفهم رحلة ٱلشتاء وٱلصيف",
@@ -2024,7 +2024,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "إياك نعبد وإياك نستعين",
@@ -2256,7 +2256,7 @@
       },
       "items": [
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "ألم تر إلى ٱلذى حاج إبرهم",
@@ -2674,7 +2674,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "ءالن وقد عصيت قبل",
@@ -2858,7 +2858,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "فلما رأوها قالوا إنا لضالون",
@@ -3411,7 +3411,7 @@
       },
       "items": [
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "لا إلى هؤلاء ولا إلى هؤلاء",

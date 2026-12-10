@@ -40,7 +40,7 @@
       },
       "items": [
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "إن ولى ٱلله ٱلذى نزل ٱلكتب وهو يتولى ٱلصلحين",
@@ -1352,7 +1352,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 3,
           "searchText": "وقل رب ٱغفر وٱرحم وأنت خير ٱلرحمين",
@@ -1641,7 +1641,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 4,
           "searchText": "لا تحقرن من المعروف شيئا ولو أن تلقى أخاك بوجه طلق",
@@ -2389,7 +2389,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 6,
           "searchText": "صلاة الجماعة تفضل صلاة الفذ بسبع وعشرين درجة",
@@ -2758,7 +2758,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 7,
           "searchText": "من أحدث فى أمرنا هذا ما ليس منه فهو رد",

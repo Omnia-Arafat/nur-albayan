@@ -646,7 +646,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "كانوا من ءايتنا عجبا",
@@ -1923,7 +1923,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 6,
           "searchText": "بذنوب عباده خبيرا",
@@ -2408,7 +2408,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 8,
           "searchText": "فيكون معه نذيرا",

@@ -134,7 +134,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "ءامنوا وعملوا",
@@ -382,7 +382,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "فغلبوا هنالك",
@@ -605,7 +605,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "ستجدون ءاخرين",
@@ -734,7 +734,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "فيكيدوا لك",
@@ -972,7 +972,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "نسيا حوتهما",
@@ -1175,7 +1175,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 3,
           "searchText": "هذه بضعتنا",
@@ -1406,7 +1406,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 4,
           "searchText": "وما كانوا سبقين",
@@ -1669,7 +1669,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 4,
           "searchText": "وطور سينين",
@@ -1897,7 +1897,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 5,
           "searchText": "فيها روسى",
@@ -2120,7 +2120,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 6,
           "searchText": "إلهه هوىه",
@@ -2341,7 +2341,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 6,
           "searchText": "ههنا قعدون",
@@ -2594,7 +2594,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 7,
           "searchText": "لسحرن يريدان",
@@ -3011,7 +3011,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 8,
           "searchText": "فسلكه ينبيع",
@@ -3148,7 +3148,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 8,
           "searchText": "ترك ءال موسى",

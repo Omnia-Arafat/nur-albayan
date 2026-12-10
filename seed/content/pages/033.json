@@ -126,7 +126,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "قل ← قولى",
@@ -308,7 +308,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "بح ← بوحى",
@@ -490,7 +490,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "تب ← توبى",
@@ -581,7 +581,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "شهد ← شوهد",
@@ -793,7 +793,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "لحظ ← لوحظ",
@@ -977,7 +977,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "موهن",
@@ -1103,7 +1103,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "طوبى",
@@ -1229,7 +1229,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "شورى",
@@ -1345,7 +1345,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "توبوا",
@@ -1480,7 +1480,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "يقول",
@@ -1614,7 +1614,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "يغوث",
@@ -1748,7 +1748,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "هرون",
@@ -1887,7 +1887,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 3,
           "searchText": "نورث",
@@ -2017,7 +2017,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 3,
           "searchText": "يوسف",
@@ -2147,7 +2147,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 3,
           "searchText": "صدور",
@@ -2277,7 +2277,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 4,
           "searchText": "طالوت",
@@ -2417,7 +2417,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 4,
           "searchText": "ساهون",

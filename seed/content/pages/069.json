@@ -34,7 +34,7 @@
       },
       "items": [
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "الفلاح",
@@ -2378,7 +2378,7 @@
       },
       "items": [
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "الأذان",

@@ -484,7 +484,7 @@
       },
       "items": [
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "حفظت جزأين من القرآن",
@@ -1210,7 +1210,7 @@
       },
       "items": [
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "سمعت نداءه من بعيد",
@@ -2324,7 +2324,7 @@
       },
       "items": [
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "إنه هو يبدئ ويعيد",
@@ -2895,7 +2895,7 @@
       },
       "items": [
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "وٱتل عليهم نبأ إبرهيم",
@@ -3445,7 +3445,7 @@
       },
       "items": [
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "يخرج منهما ٱللؤلؤ وٱلمرجان",
@@ -4086,7 +4086,7 @@
       },
       "items": [
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "كل شىء هالك إلا وجهه",
@@ -4511,7 +4511,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "كل شيء بقضاء وقدر",

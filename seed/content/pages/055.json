@@ -273,7 +273,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "يخوضوا فى حديث",
@@ -645,7 +645,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "فى ٱلفلك ٱلمشحون",
@@ -1119,7 +1119,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 3,
           "searchText": "وٱلقمر إذا تلىها",
@@ -1719,7 +1719,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 4,
           "searchText": "لا يفلح ٱلكفرون",
@@ -2701,7 +2701,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 7,
           "searchText": "ذو فضل عظيم",

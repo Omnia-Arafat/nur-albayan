@@ -40,7 +40,7 @@
       },
       "items": [
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "ولا يحيق ٱلمكر ٱلسيئ إلا بأهله",
@@ -527,7 +527,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "هل أنبئكم على من تنزل ٱلشيطين",
@@ -1229,7 +1229,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "وجعلنا فى ذريته ٱلنبوة وٱلكتب",
@@ -1503,7 +1503,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 3,
           "searchText": "يجبال أوبى معه وٱلطير",
@@ -1899,7 +1899,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 4,
           "searchText": "إنا منجوك وأهلك إلا ٱمرأتك",
@@ -2138,7 +2138,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 4,
           "searchText": "فكذبوه فأخذهم عذاب يوم ٱلظلة",
@@ -2606,7 +2606,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 5,
           "searchText": "وجعلنا ذريته هم ٱلباقين",
@@ -3062,7 +3062,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 6,
           "searchText": "عليه توكلت وعليه فليتوكل ٱلمتوكلون",
@@ -3391,7 +3391,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 7,
           "searchText": "ورفع أبويه على ٱلعرش وخروا",

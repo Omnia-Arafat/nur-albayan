@@ -73,7 +73,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "ب",
@@ -155,7 +155,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "ث",
@@ -237,7 +237,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "ح",
@@ -319,7 +319,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "د",
@@ -401,7 +401,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "ر",
@@ -551,7 +551,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "س س س",
@@ -646,7 +646,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "ش ش ش",
@@ -836,7 +836,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "ض ض ض",
@@ -1021,7 +1021,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "ظ ظ ظ",
@@ -1111,7 +1111,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "ع ع ع",
@@ -1301,7 +1301,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 3,
           "searchText": "ف ف ف",
@@ -1491,7 +1491,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 3,
           "searchText": "ك ك ك",
@@ -1586,7 +1586,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 4,
           "searchText": "ل ل ل",
@@ -1766,7 +1766,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 4,
           "searchText": "ن ن ن",
@@ -1956,7 +1956,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 5,
           "searchText": "و و و",

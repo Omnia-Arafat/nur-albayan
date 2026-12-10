@@ -40,7 +40,7 @@
       },
       "items": [
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "إذا ٱلشمس كورت",
@@ -353,7 +353,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 1,
           "searchText": "أبلغكم رسلت ربى",
@@ -691,7 +691,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "ولا يحرمون ما حرم ٱلله ورسوله",
@@ -949,7 +949,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "رب ٱغفر لى ولولدى",
@@ -1327,7 +1327,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 3,
           "searchText": "ويثبت به ٱلأقدام",
@@ -1665,7 +1665,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 4,
           "searchText": "وعتوا عن أمر ربهم",
@@ -1834,7 +1834,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 5,
           "searchText": "ثم لأصلبنكم أجمعين",
@@ -2232,7 +2232,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 6,
           "searchText": "وفى ٱلرقاب وٱلغرمين",
@@ -2575,7 +2575,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 7,
           "searchText": "يجدلونك فى ٱلحق بعد ما تبين",
@@ -2814,7 +2814,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 7,
           "searchText": "ولا يدينون دين ٱلحق",

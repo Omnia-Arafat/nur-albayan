@@ -103,7 +103,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "حسابي",
@@ -243,7 +243,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "أجيب",
@@ -377,7 +377,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "يضيق",
@@ -444,7 +444,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "ديوان",
@@ -652,7 +652,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "آكلين",
@@ -724,7 +724,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "آياتي",
@@ -787,7 +787,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "آخذين",
@@ -941,7 +941,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 3,
           "searchText": "فدائي",
@@ -1091,7 +1091,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 3,
           "searchText": "فرشي",
@@ -1345,7 +1345,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "راحتي في طاعة خالقي",
@@ -1499,7 +1499,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "زارني خالي ومعه خالتي",
@@ -1673,7 +1673,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "أحافظ على كتبي وأدواتي",
@@ -2026,7 +2026,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "يسير سامي مع أخيه شادي",
@@ -2200,7 +2200,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 3,
           "searchText": "زار أبي صديقه",

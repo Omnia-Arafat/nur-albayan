@@ -235,7 +235,7 @@
       },
       "items": [
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 0,
           "searchText": "هذا فراق بينى وبينك",
@@ -897,7 +897,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 2,
           "searchText": "هذان خصمان ٱختصموا",
@@ -1613,7 +1613,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 4,
           "searchText": "ذلك بما عصوا وكانوا يعتدون",
@@ -2039,7 +2039,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 5,
           "searchText": "ذلكم أزكى لكم وأطهر",
@@ -2430,7 +2430,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 6,
           "searchText": "أولئك يؤمنون به",
@@ -2790,7 +2790,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "uthmani",
           "rowBand": 7,
           "searchText": "ولكن ٱلمنفقين لا يعلمون",
@@ -3013,7 +3013,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 7,
           "searchText": "أخي فقير لكنه كريم",

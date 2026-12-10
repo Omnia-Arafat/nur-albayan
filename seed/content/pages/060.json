@@ -39,7 +39,7 @@
       },
       "items": [
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 0,
           "searchText": "قرأت سورة عظيمة",
@@ -322,7 +322,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 1,
           "searchText": "سلكت طريقا مستقيما",
@@ -630,7 +630,7 @@
           }
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 2,
           "searchText": "دخلت بستانا جميلا",
@@ -928,7 +928,7 @@
           }
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 3,
           "searchText": "ركبت في قطار سريع",
@@ -1226,7 +1226,7 @@
           }
         },
         {
-          "cardType": "danger",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 4,
           "searchText": "تمر من نخل",
@@ -1436,7 +1436,7 @@
           "image": "pen-p60"
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 5,
           "searchText": "شربت لبنا من كوب",
@@ -1711,7 +1711,7 @@
           "image": "quran-reading-p60"
         },
         {
-          "cardType": "speed",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 6,
           "searchText": "أخذت ورقة وقلما",
@@ -2021,7 +2021,7 @@
           "image": "birdcage"
         },
         {
-          "cardType": "golden",
+          "cardType": "normal",
           "script": "naskh",
           "rowBand": 7,
           "searchText": "شارع واسع",
