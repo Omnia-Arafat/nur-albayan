@@ -1345,7 +1345,7 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 .nb-sheet-cut{grid-template-columns:repeat(3,1fr)}
 }
 .nb-spell-gap{margin-inline-start:18px}
-.nb-sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.nb-sr-only{position:absolute!important;inset-inline-start:0;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 .nb-skip{position:absolute;inset-inline-start:12px;top:-100px;z-index:1000;padding:10px 16px;border-radius:12px;background:var(--nb-color-surface);color:var(--nb-color-ink);border:2px solid var(--nb-color-ink);font-weight:700}
 .nb-skip:focus{top:12px}
 .nb-contents{display:contents}
