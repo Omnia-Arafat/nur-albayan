@@ -17,6 +17,7 @@ export function Dialog({
   onClose,
   children,
   actions,
+  large,
 }: {
   title: string;
   icon?: string;
@@ -24,12 +25,14 @@ export function Dialog({
   onClose: () => void;
   children?: React.ReactNode;
   actions?: React.ReactNode;
+  /** A wide window (a picture to look at) instead of the small one. */
+  large?: boolean;
 }) {
   const id = useId();
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const back = document.activeElement as HTMLElement | null;
-    box.current?.querySelector<HTMLElement>("button, a[href]")?.focus();
+    box.current?.querySelector<HTMLElement>("button:not(:disabled), a[href]")?.focus();
     return () => back?.focus?.();
   }, []);
   const keys = (e: React.KeyboardEvent) => {
@@ -40,7 +43,7 @@ export function Dialog({
     if (e.key !== "Tab" || !box.current) return;
     const all = [
       ...box.current.querySelectorAll<HTMLElement>(
-        "button:not(:disabled), a[href], input:not([tabindex='-1']), textarea, select",
+        "button:not(:disabled), a[href], input:not([tabindex='-1']), textarea, select, [tabindex='0']",
       ),
     ];
     const first = all[0];
@@ -57,7 +60,7 @@ export function Dialog({
     <div className="nb-overlay" data-nb-modal="" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div
         ref={box}
-        className="nb-card nb-dialog nb-dialog-small nb-anim-pop"
+        className={`nb-card nb-dialog ${large ? "nb-dialog-large" : "nb-dialog-small"} nb-anim-pop`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={id}

@@ -3,6 +3,7 @@
 import Link from "next/link";
 
 import { useApp, useT } from "@/components/app/app-data";
+import { pageScan } from "@/modules/book/page-image";
 import { Icon } from "@/components/book/icon";
 import { Ribbon, Tag } from "@/components/book/parts";
 import { pillVars } from "@/components/book/word";
@@ -135,7 +136,22 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
                     >
                       <span className="nb-cards-row-top">
                         <span className="nb-cards-num" aria-hidden="true">
-                          {done ? <Icon name="check" size={30} tone="lime" /> : <Icon name="book" size={28} />}
+                          {pageScan(p.bookPage, true) ? (
+                            <>
+                              {/* The page as printed, so a teacher knows it at a glance. */}
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img className="nb-scan-thumb" src={pageScan(p.bookPage, true)!} alt="" loading="lazy" />
+                              {done && (
+                                <span className="nb-scan-done">
+                                  <Icon name="check" size={22} tone="lime" />
+                                </span>
+                              )}
+                            </>
+                          ) : done ? (
+                            <Icon name="check" size={30} tone="lime" />
+                          ) : (
+                            <Icon name="book" size={28} />
+                          )}
                         </span>
                         <span className="nb-cards-row-tags">
                           {withRules.has(p.bookPage) && (

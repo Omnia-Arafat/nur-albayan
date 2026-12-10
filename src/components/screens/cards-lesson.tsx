@@ -20,6 +20,7 @@ import { RuleSlideView } from "@/components/book/rule-slide";
 import { PenArea } from "@/components/book/pen";
 import { NurPageView } from "@/components/book/nur";
 import { PageNumber, ShareButton } from "@/components/book/page-number";
+import { PageScanTile } from "@/components/book/page-scan";
 import { PageNote } from "@/components/staff/note-box";
 import { Dialog } from "@/components/book/dialog";
 import { useTurnBack } from "@/components/book/turn";
@@ -571,6 +572,7 @@ export function CardsLesson({
                 </span>
               </Link>
             )}
+            <PageScanTile page={lesson.bookPage} />
             {hasShapes(lesson.bookPage) && (
               <Link
                 href={t.href(`/cards/${lesson.bookPage}/shapes`)}

@@ -30,7 +30,9 @@ const isStatic = (url) =>
     (url.pathname.startsWith("/_next/static/") ||
       url.pathname.startsWith("/fonts/") ||
       url.pathname.startsWith("/app-icon/") ||
-      url.pathname.startsWith("/brand/")));
+      url.pathname.startsWith("/brand/") ||
+      // Book page pictures: kept once seen, so a page opened before shows offline too.
+      url.pathname.startsWith("/book-pages/")));
 
 async function cacheFirst(request) {
   const cache = await caches.open(STATIC);
