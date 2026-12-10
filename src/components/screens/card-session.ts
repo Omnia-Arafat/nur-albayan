@@ -7,7 +7,6 @@ import { cheerFarida } from "@/components/app/farida";
 import { ensureProfile } from "@/components/app/profiles";
 import { useGames } from "@/components/app/games";
 import { useSettings, useSound } from "@/components/app/sound";
-import { useSpeak } from "@/components/app/speak";
 import type { Lesson } from "@/modules/content/service";
 import { PLAYABLE } from "@/modules/games/screens";
 import { type CardRead, earnedBadges, finishLesson } from "@/modules/progress/local";
@@ -64,7 +63,7 @@ export const useLessonSetting = useSettings;
 
 /**
  * One reading session of a page's cards, shared by the book view and the cards view: the deck in order (or
- * shuffled), grading with sound, voice and confetti, the speed timer, game breaks inside the deck, and the
+ * shuffled), grading with sound and confetti, the speed timer, game breaks inside the deck, and the
  * finished session folded into the learner's profile on this device.
  *
  * `running` is true while the deck is on screen (the speed timer only counts then).
@@ -75,7 +74,6 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
   const t = useT();
   const device = useDevice();
   const play = useSound();
-  const say = useSpeak();
   const setting = useLessonSetting();
   const games = useGames();
   const rules = catalog.scoring;
@@ -190,8 +188,6 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
     setReads(nextReads);
     if (res === "correct") {
       setBurst((n) => n + 1);
-      // The same cheer that pops over the card is said aloud (inside the tap, as phones require).
-      if (cheers.length) say(cheerOf(cheers, nextReads.length));
       // Every ten right answers in a row, Farida comes to cheer.
       const run = nextReads.length - 1 - nextReads.findLastIndex((r) => r.result !== "correct");
       if (run > 0 && run % 10 === 0) cheerFarida("streak", { n: run });

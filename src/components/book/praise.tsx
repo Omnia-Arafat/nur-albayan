@@ -4,12 +4,11 @@ import { useState } from "react";
 
 import { useT } from "@/components/app/app-data";
 import { useSetting, useSound } from "@/components/app/sound";
-import { useSpeak } from "@/components/app/speak";
 import { Celebrate } from "@/components/book/celebrate";
 import { Icon } from "@/components/book/icon";
 import { pillVars } from "@/components/book/word";
 
-/** The teacher's quick praise: an icon in its pill palette, and the word said with it. */
+/** The teacher's quick praise: an icon in its pill palette, and the word shown with it. */
 const PRAISE = [
   { icon: "star", palette: "yellow", key: "cards.praiseStar" },
   { icon: "heart", palette: "rose", key: "cards.praiseHeart" },
@@ -19,18 +18,16 @@ const PRAISE = [
 
 /**
  * Four round buttons for praising the learner on the spot (star, heart, crown, trophy), as on the original
- * pages. A tap plays the fanfare, says the praise aloud, pops the icon big over the page and fills the
+ * pages. A tap plays the fanfare, pops the icon big over the page and fills the
  * screen with confetti. It gives no points: it is encouragement, not a grade.
  */
 export function PraiseBar() {
   const t = useT();
   const play = useSound();
-  const say = useSpeak();
   const [shown, setShown] = useState<{ n: number; i: number } | null>(null);
   const celebrate = useSetting<boolean>("sound.enabled", true) !== false;
   const praise = (i: number) => {
     play("finish");
-    say(t(PRAISE[i].key));
     setShown((s) => ({ n: (s?.n ?? 0) + 1, i }));
   };
   const now = shown ? PRAISE[shown.i] : null;
