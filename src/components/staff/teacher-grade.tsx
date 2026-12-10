@@ -48,7 +48,7 @@ export function TeacherGrade({
             kind: s.kind,
             palette: paletteOf(s, it, idx, catalog.palette),
           }))
-          .filter(({ it }) => it.isDrillable && s.kind !== "rule_definition" && s.kind !== "story"),
+          .filter(({ it }) => it.isDrillable && s.kind !== "rule_definition"),
       ),
     [lesson, catalog.palette],
   );

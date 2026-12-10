@@ -302,6 +302,7 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-strip-cell{min-width:1.6em;white-space:nowrap}
 .nb-bigcard-word{display:block;width:100%;min-width:0;text-align:center;white-space:nowrap}
 .nb-bigcard-long{font-size:.4em;line-height:1.9;white-space:normal}.nb-bigcard-long .nb-runs{white-space:normal}
+.nb-bigcard-long.nb-bigcard-para{font-size:clamp(26px,.2em,40px);line-height:2.1;text-align:justify;text-align-last:center;padding-block:18px}
 .nb-bigcard-timer{position:absolute;top:14px;inset-inline-start:16px;font-family:var(--nb-font-ui);font-size:16px;line-height:1.2}
 /* The cheer after a right answer: big, centred over the card, popping in and floating away (motion "cheer"). */
 .nb-cheer-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:3}

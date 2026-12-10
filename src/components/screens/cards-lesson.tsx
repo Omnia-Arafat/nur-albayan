@@ -37,6 +37,16 @@ type Stage = "menu" | "rules" | "deck";
  * games), the page's rules one at a time, then the challenge card by card with a bar for the score, the
  * learner, the page and the card. Grading, breaks and the summary are the book view's own (useCardSession).
  */
+/** A card's name in the card list: its text, or the first words of a long passage. */
+const cardName = (segments: { text: string }[]) => {
+  const words = segments
+    .map((g) => g.text)
+    .join("")
+    .trim()
+    .split(/\s+/);
+  return words.length > 5 ? `${words.slice(0, 4).join(" ")} …` : words.join(" ");
+};
+
 export function CardsLesson({
   lesson,
   slides,
@@ -289,7 +299,7 @@ export function CardsLesson({
                       k
                         ? [
                             <bdi key={k} dir="rtl" lang="ar">
-                              {card?.it.segments.map((g) => g.text).join("") ?? ""}
+                              {card ? cardName(card.it.segments) : ""}
                             </bdi>,
                             part,
                           ]
@@ -316,7 +326,7 @@ export function CardsLesson({
                 {
                   items: cards.map((c, k) => ({
                     key: `card-${k}`,
-                    label: c.it.segments.map((g) => g.text).join(""),
+                    label: cardName(c.it.segments),
                     hint: t("cards.cardOnly", { n: t.num(k + 1) }),
                     current: !drill && k === i,
                     onSelect: () => {

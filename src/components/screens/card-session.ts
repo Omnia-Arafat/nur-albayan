@@ -105,7 +105,7 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
           kind: s.kind,
           palette: paletteOf(s, it, idx, catalog.palette),
         }))
-        .filter(({ it }) => it.isDrillable && s.kind !== "rule_definition" && s.kind !== "story"),
+        .filter(({ it }) => it.isDrillable && s.kind !== "rule_definition"),
     );
     const deck = shuffle ? shuffled(all, round) : all;
     // Each card's kind is drawn at random for this session; the kind stored with the word is not used.

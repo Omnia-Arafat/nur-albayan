@@ -145,9 +145,19 @@ export function Pill({
  * a whole verse or sentence is drawn smaller and wraps between its words instead.
  */
 export function BigWord({ segments, card, kind }: { segments: Run[]; card?: NurCard | string | null; kind?: string }) {
-  const long = /\s/.test(segments.map((s) => s.text).join("").trim());
+  const text = segments
+    .map((s) => s.text)
+    .join("")
+    .trim();
+  const long = /\s/.test(text);
+  // A whole paragraph (the reading passages of the spelling drills) is set as a block of text, not one big line.
+  const para = text.length > 90;
   return (
-    <span className={`nb-bigcard-word nb-fit${long ? " nb-bigcard-long" : ""}`} data-fit-min="0.3" dir="rtl">
+    <span
+      className={`nb-bigcard-word nb-fit${long ? " nb-bigcard-long" : ""}${para ? " nb-bigcard-para" : ""}`}
+      data-fit-min="0.3"
+      dir="rtl"
+    >
       <Word segments={segments} card={card} kind={kind} />
     </span>
   );
