@@ -94,7 +94,7 @@ export function StudentDetail({ report }: { report: StudentReport }) {
           <section className="nb-card nb-anim-rise">
             <div className="nb-spread nb-no-print">
               <Link href={t.href(`/teacher/students?class=${classroom.id}`)} className="nb-btn nb-btn-quiet">
-                <Icon name="next" size={20} tone="lavender" className="nb-flip nb-dir-flip" /> {t("report.back")}
+                <Icon name="back" size={20} tone="lavender" /> {t("report.back")}
               </Link>
               <button type="button" className="nb-btn nb-btn-soft nb-w-auto" onClick={() => window.print()}>
                 <Icon name="book" size={22} /> {t("report.print")}

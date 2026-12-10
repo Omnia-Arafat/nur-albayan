@@ -261,6 +261,39 @@
     ]
   },
   {
+    "key": "display.numerals",
+    "type": "enum",
+    "defaultValue": "locale",
+    "group": "display",
+    "allowedScopes": [
+      "platform",
+      "teacher",
+      "classroom",
+      "student",
+      "device"
+    ],
+    "position": 3,
+    "options": [
+      "locale",
+      "arab",
+      "latn"
+    ]
+  },
+  {
+    "key": "display.colourCues",
+    "type": "boolean",
+    "defaultValue": false,
+    "group": "display",
+    "allowedScopes": [
+      "platform",
+      "teacher",
+      "classroom",
+      "student",
+      "device"
+    ],
+    "position": 4
+  },
+  {
     "key": "gamification.dailyGoalLessons",
     "type": "integer",
     "defaultValue": 3,

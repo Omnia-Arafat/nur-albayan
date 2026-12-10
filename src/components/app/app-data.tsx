@@ -6,6 +6,9 @@ import type { Catalog } from "@/modules/catalog/service";
 import { effectiveScore } from "@/modules/scoring/engine";
 import type { LessonListItem } from "@/modules/content/service";
 import { fill, type Locale, type Messages } from "@/modules/i18n/service";
+import { active } from "@/modules/progress/local";
+import { useDevice } from "@/modules/progress/store";
+import { useClassSettings } from "@/modules/settings/class-store";
 
 export type AppData = {
   locale: Locale;
@@ -36,15 +39,29 @@ export function useApp() {
 }
 
 /**
+ * The digits numbers are written in: the language's own (Eastern ١٢٣ in Arabic), unless the display.numerals
+ * setting picks Eastern or Western ones, for a family or a class used to the other. Read here, as useSettings reads
+ * it, so that this file does not import the settings hook that imports it.
+ */
+export function useNumbering() {
+  const { locale, catalog } = useApp();
+  const mine = active(useDevice())?.settings ?? {};
+  const cls = useClassSettings();
+  const pick = mine["display.numerals"] ?? cls["display.numerals"] ?? catalog.settings["display.numerals"];
+  return pick === "arab" || pick === "latn" ? pick : locale.numberingSystem;
+}
+
+/**
  * t("nav.games"), t("lesson.cardOf", { n, total }); numbers are written in the locale's digits, and a count `n` of
  * one or two picks the key.one / key.two wording where there is one.
  */
 export function useT() {
   const { messages, locale } = useApp();
+  const nu = useNumbering();
   return useMemo(() => {
-    const nf = new Intl.NumberFormat(`${locale.code}-u-nu-${locale.numberingSystem}`);
+    const nf = new Intl.NumberFormat(`${locale.code}-u-nu-${nu}`);
     const num = (n: number) => nf.format(n);
-    const pf = new Intl.NumberFormat(`${locale.code}-u-nu-${locale.numberingSystem}`, { style: "percent" });
+    const pf = new Intl.NumberFormat(`${locale.code}-u-nu-${nu}`, { style: "percent" });
     const pct = (x: number) => pf.format(x);
     // A value written the other way round (an Arabic page title in an English sentence, a Latin name in an Arabic
     // one) is wrapped in first-strong isolates, so it does not drag the sentence's colon or numbers to the wrong side.
@@ -65,7 +82,7 @@ export function useT() {
     };
     const has = (key: string) => messages.app?.[key] != null;
     return Object.assign(t, { num, pct, has, href: (path: string) => `/${locale.code}${path}` });
-  }, [messages, locale]);
+  }, [messages, locale, nu]);
 }
 
 /** XP per finished page and per star, from the gamification settings. */

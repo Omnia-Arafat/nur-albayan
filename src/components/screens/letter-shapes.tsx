@@ -61,14 +61,13 @@ export function LetterShapes({ page }: { page: number }) {
     <main className="nb-page nb-shapes">
       <div className="nb-spread">
         <Link href={t.href(`/cards/${page}`)} className="nb-btn nb-btn-quiet">
-          <Icon name="next" size={20} tone="lavender" className="nb-flip nb-dir-flip" />{" "}
-          {t("lesson.pageTag", { page: t.num(page) })}
+          <Icon name="back" size={20} tone="lavender" /> {t("lesson.pageTag", { page: t.num(page) })}
         </Link>
         <h1 className="nb-h2 nb-m0">{t("shapes.title")}</h1>
       </div>
       <nav className="nb-shapes-bar" aria-label={t("shapes.title")}>
         <button type="button" className="nb-btn nb-btn-soft" disabled={at === 0} onClick={() => go(at - 1)}>
-          <Icon name="next" size={20} className="nb-flip nb-dir-flip" /> {t("shapes.prev")}
+          <Icon name="back" size={20} /> {t("shapes.prev")}
         </button>
         <Dropdown
           label={t("shapes.jump")}
@@ -97,7 +96,7 @@ export function LetterShapes({ page }: { page: number }) {
           disabled={at === STEPS.length - 1}
           onClick={() => go(at + 1)}
         >
-          {t("shapes.next")} <Icon name="next" size={20} className="nb-dir-flip" />
+          {t("shapes.next")} <Icon name="forward" size={20} />
         </button>
       </nav>
 
@@ -130,8 +129,7 @@ export function LetterShapes({ page }: { page: number }) {
           </div>
           <div className="nb-row nb-center">
             <button type="button" className="nb-btn nb-btn-ok nb-btn-big" onClick={() => go(at + 1)}>
-              {STEPS[at + 1]?.kind === "quiz" ? t("shapes.toQuiz") : t("shapes.next")}{" "}
-              <Icon name="next" size={22} className="nb-dir-flip" />
+              {STEPS[at + 1]?.kind === "quiz" ? t("shapes.toQuiz") : t("shapes.next")} <Icon name="forward" size={22} />
             </button>
           </div>
         </section>
@@ -308,11 +306,11 @@ function Quiz({
           )}
           {last ? (
             <Link href={t.href(`/cards/${page}`)} className="nb-btn nb-btn-ok nb-btn-big">
-              {t("lesson.pageTag", { page: t.num(page) })} <Icon name="next" size={22} className="nb-dir-flip" />
+              {t("lesson.pageTag", { page: t.num(page) })} <Icon name="forward" size={22} />
             </Link>
           ) : (
             <button type="button" className="nb-btn nb-btn-ok nb-btn-big" onClick={onContinue}>
-              {t("shapes.next")} <Icon name="next" size={22} className="nb-dir-flip" />
+              {t("shapes.next")} <Icon name="forward" size={22} />
             </button>
           )}
         </div>
@@ -396,7 +394,7 @@ function Quiz({
         <div className="nb-row nb-center">
           <button type="button" className="nb-btn nb-btn-ok nb-btn-big" onClick={nextQuestion}>
             {qi + 1 < step.questions.length ? t("shapes.nextQuestion") : t("shapes.finish")}{" "}
-            <Icon name="next" size={22} className="nb-dir-flip" />
+            <Icon name="forward" size={22} />
           </button>
         </div>
       )}

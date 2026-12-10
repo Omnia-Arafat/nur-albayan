@@ -72,8 +72,7 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
             </span>
           </p>
           <Link href={t.href(`/cards/${next.bookPage}`)} className="nb-btn nb-btn-ok nb-btn-big nb-w-auto">
-            {t("cards.continueOpen", { page: t.num(next.bookPage) })}{" "}
-            <Icon name="next" size={22} className="nb-dir-flip" />
+            {t("cards.continueOpen", { page: t.num(next.bookPage) })} <Icon name="forward" size={22} />
           </Link>
         </section>
       )}
@@ -99,7 +98,7 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
               <span className="nb-cards-row-title">{t("cards.reviewTitle")}</span>
               <span className="nb-cards-row-foot">
                 <span>{bank.length ? t("cards.count", { n: bank.length }) : t("cards.bankEmpty")}</span>
-                <Icon name="next" size={24} tone="lavender" className="nb-dir-flip" />
+                <Icon name="forward" size={24} tone="lavender" />
               </span>
             </Link>
           </li>
@@ -164,7 +163,7 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
                       {done && <span className="nb-sr-only">{t("cards.pageDone")}</span>}
                       <span className="nb-cards-row-foot">
                         <span>{p.drillable > 0 ? t("cards.count", { n: p.drillable }) : t("cards.fullPage")}</span>
-                        <Icon name="next" size={24} tone="lavender" className="nb-dir-flip" />
+                        <Icon name="forward" size={24} tone="lavender" />
                       </span>
                     </Link>
                   </li>

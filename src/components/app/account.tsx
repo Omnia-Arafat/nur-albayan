@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-import { useApp, useT } from "@/components/app/app-data";
+import { useApp, useNumbering, useT } from "@/components/app/app-data";
 import { Seg } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
 import { tokenVar } from "@/components/book/word";
@@ -326,6 +326,7 @@ export function SignInForm({ methods, next, onSignedIn }: { methods: Methods; ne
 export function AccountCard() {
   const t = useT();
   const { locale } = useApp();
+  const nu = useNumbering();
   const { me, reload } = useMe();
   const device = useDevice();
   const profile = active(device);
@@ -338,7 +339,7 @@ export function AccountCard() {
     setState(ok ? "idle" : "failed");
     reload();
   };
-  const time = new Intl.DateTimeFormat(`${locale.code}-u-nu-${locale.numberingSystem}`, {
+  const time = new Intl.DateTimeFormat(`${locale.code}-u-nu-${nu}`, {
     dateStyle: "medium",
     timeStyle: "short",
   });

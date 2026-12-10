@@ -68,7 +68,7 @@ export function Spell({ segments, script }: { segments: Run[]; script?: "naskh" 
                 aria-current={i + 1 === step ? "step" : undefined}
                 style={pillVars(i % 2 ? "sky" : "peach")}
               >
-                <Word segments={p} />
+                <Word segments={p} script={script} />
               </li>
             ))}
           </ol>
@@ -79,7 +79,7 @@ export function Spell({ segments, script }: { segments: Run[]; script?: "naskh" 
             style={pillVars("lime")}
             aria-hidden="true"
           >
-            <Word segments={segments} />
+            <Word segments={segments} script={script} />
           </div>
           <button
             type="button"

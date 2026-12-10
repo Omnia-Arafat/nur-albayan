@@ -1,7 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 
+import { useT } from "@/components/app/app-data";
+import { useSetting } from "@/components/app/sound";
+import { addCues, cueText, removeCues } from "@/components/book/colour-cues";
 import type { NurCard, NurPage } from "@/modules/content/service";
 
 /**
@@ -91,6 +94,22 @@ export function loadNur(): Promise<Nur | null> {
  * viewer. `children` is the site's rendering, shown until the drawing is ready; the shadow root (with no slot)
  * then replaces it, and screen readers read the card's text from inside it.
  */
+/** The colour cues setting (see colour-cues.ts). */
+const useCuesOn = () => useSetting<boolean>("display.colourCues", false) === true;
+
+/** The words a screen reader hears for a card's colours. */
+const cueWords = (t: ReturnType<typeof useT>, card: NurCard) =>
+  cueText(card, (colour, text) => t("cue.say", { colour: t(`cue.${colour}`), text }), t("a11y.sep"));
+
+/** Adds the hidden words for a card's colours after its spoken text. */
+function sayCues(into: Element, text: string) {
+  if (!text || into.querySelector(":scope > .nb-cue-say")) return;
+  const say = document.createElement("span");
+  say.className = "sr-only nb-cue-say";
+  say.textContent = text;
+  into.append(say);
+}
+
 export function NurText({
   card,
   kind,
@@ -102,8 +121,14 @@ export function NurText({
   children?: React.ReactNode;
 }) {
   const host = useRef<HTMLSpanElement>(null);
+  const t = useT();
+  const cuesOn = useCuesOn();
+  const describe = useEffectEvent((card: NurCard) => cueWords(t, card));
+  // A card built by the site (see runsCard) is a new object each render: redraw only when its content changes.
+  const key = typeof card === "string" ? card : JSON.stringify(card);
   useEffect(() => {
     let live = true;
+    const card: NurCard | string = typeof key === "string" && key.startsWith("{") ? JSON.parse(key) : key;
     loadNur().then(async (nur) => {
       if (!nur) return;
       const found = await cardOf(nur, card, kind);
@@ -114,18 +139,41 @@ export function NurText({
       sheet.textContent = nur.css + SITE_CSS;
       const box = document.createElement("span");
       box.className = "nb-viewer";
-      box.append(nur.api.spokenText(found.card), nur.api.cardText(found.card, nur.style, found.kind));
+      box.append(
+        nur.api.spokenText(found.card),
+        nur.api.cardText(found.card, withSiteColours(nur, found.card, el), found.kind),
+      );
       root.replaceChildren(sheet, box);
+      if (cuesOn) {
+        addCues(box);
+        sayCues(box, describe(found.card));
+      }
     });
     return () => {
       live = false;
     };
-  }, [card, kind]);
+  }, [key, kind, cuesOn]);
   return (
     <span ref={host} className="nur-bayan" dir="rtl" lang="ar">
       {children}
     </span>
   );
+}
+
+/**
+ * A card built by the site names its colours by the theme's variables (--nb-role-target...). The package paints
+ * an SVG fill, which cannot read a CSS variable, so each one is resolved here to the colour it holds now.
+ */
+function withSiteColours(nur: Nur, card: NurCard, el: Element) {
+  const names = ((card.colours as [number, string, string][] | undefined) ?? [])
+    .map((c) => c[2])
+    .filter((c) => c.startsWith("--"));
+  if (!names.length) return nur.style;
+  const css = getComputedStyle(el);
+  const base = nur.style as { colours?: Record<string, string> };
+  const colours = { ...base.colours };
+  for (const name of names) colours[name] = css.getPropertyValue(name).trim() || "currentColor";
+  return { ...base, colours };
 }
 
 async function cardOf(nur: Nur, card: NurCard | string, kind = "word_rows") {
@@ -147,6 +195,34 @@ export function NurPageView({ page, children }: { page: NurPage; children?: Reac
   const slot = useRef<HTMLDivElement>(null);
   // The page number now drawn; the site's rendering shows while another page is on its way.
   const [drawn, setDrawn] = useState<number | null>(null);
+  const t = useT();
+  const cuesOn = useCuesOn();
+  const describe = useEffectEvent((card: NurCard) => cueWords(t, card));
+  // Cues on the drawn page, again whenever the package redraws it (it does when the page's width changes).
+  useEffect(() => {
+    const root = slot.current?.querySelector(".nur-bayan")?.shadowRoot;
+    if (drawn !== page.page || !root) return;
+    let cards: Map<string, NurCard> | null = null;
+    const apply = async () => {
+      if (!cuesOn) return removeCues(root);
+      addCues(root);
+      if (!cards) {
+        const nur = await loadNur();
+        if (!nur) return;
+        const data = await loadPage(nur, page.page);
+        cards = new Map(data.sections.flatMap((sec) => sec.cards.map((c) => [c.id, c] as const)));
+      }
+      root.querySelectorAll<HTMLElement>("li.nb-card[data-id]").forEach((li) => {
+        const card = cards?.get(li.dataset.id ?? "");
+        if (card) sayCues(li, describe(card));
+      });
+    };
+    void apply();
+    if (!cuesOn) return;
+    const watch = new MutationObserver(() => void apply());
+    watch.observe(root, { childList: true, subtree: true });
+    return () => watch.disconnect();
+  }, [drawn, page.page, cuesOn]);
   useEffect(() => {
     let live = true;
     slot.current?.replaceChildren();

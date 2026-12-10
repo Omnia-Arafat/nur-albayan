@@ -519,12 +519,7 @@ export function CardsLesson({
                   <b>{t("cards.byCard")}</b>
                   <small>{t("cards.byCardHint", { n: cards.length })}</small>
                 </span>
-                <Icon
-                  name="next"
-                  size={26}
-                  className="nb-dir-flip"
-                  colours={{ fill: "color.surface", line: "color.surface" }}
-                />
+                <Icon name="forward" size={26} colours={{ fill: "color.surface", line: "color.surface" }} />
               </button>
             )}
             {rules.length > 0 && (
@@ -678,16 +673,16 @@ export function CardsLesson({
           <div className="nb-focus-btns nb-cards-rule-btns">
             {rule > 0 ? (
               <button type="button" className="nb-btn nb-btn-soft nb-btn-big" onClick={() => setRule(rule - 1)}>
-                <Icon name="next" size={22} tone="lavender" className="nb-flip nb-dir-flip" /> {t("cards.rulePrev")}
+                <Icon name="back" size={22} tone="lavender" /> {t("cards.rulePrev")}
               </button>
             ) : null}
             {rule + 1 < rules.length ? (
               <button type="button" className="nb-btn nb-btn-ok nb-btn-big" onClick={() => setRule(rule + 1)}>
-                {t("cards.ruleNext")} <Icon name="next" size={22} className="nb-dir-flip" />
+                {t("cards.ruleNext")} <Icon name="forward" size={22} />
               </button>
             ) : (
               <button type="button" className="nb-btn nb-btn-ok nb-btn-big nb-anim-shine nb-cta" onClick={start}>
-                {t("cards.start")} <Icon name="next" size={22} className="nb-dir-flip" />
+                {t("cards.start")} <Icon name="forward" size={22} />
               </button>
             )}
           </div>
@@ -724,7 +719,7 @@ export function CardsLesson({
               {t("break.play")}
             </button>
             <button type="button" className="nb-btn nb-btn-soft nb-btn-big" onClick={session.resume}>
-              {t("lesson.continue")} <Icon name="next" size={22} className="nb-dir-flip" />
+              {t("lesson.continue")} <Icon name="forward" size={22} />
             </button>
           </div>
         </section>
@@ -738,7 +733,7 @@ export function CardsLesson({
               <p className="nb-muted nb-m0">{t("lesson.breakText")}</p>
             </div>
             <button type="button" className="nb-btn nb-btn-ok" onClick={session.resume}>
-              {t("lesson.continue")} <Icon name="next" size={22} className="nb-dir-flip" />
+              {t("lesson.continue")} <Icon name="forward" size={22} />
             </button>
           </div>
           <Seg
@@ -814,7 +809,7 @@ export function CardsLesson({
             </div>
           )}
           <button type="button" className="nb-btn nb-btn-soft" onClick={() => setDrill(null)}>
-            {t("cards.drill.back", { n: t.num(i + 1) })} <Icon name="next" size={20} className="nb-dir-flip" />
+            {t("cards.drill.back", { n: t.num(i + 1) })} <Icon name="forward" size={20} />
           </button>
         </section>
       )}
@@ -898,7 +893,7 @@ export function CardsLesson({
           </div>
           {i > 0 && (
             <button type="button" className="nb-btn nb-btn-quiet" onClick={() => toCard(i - 1)}>
-              <Icon name="next" size={20} tone="lavender" className="nb-flip nb-dir-flip" /> {t("lesson.prevCard")}
+              <Icon name="back" size={20} tone="lavender" /> {t("lesson.prevCard")}
             </button>
           )}
         </section>

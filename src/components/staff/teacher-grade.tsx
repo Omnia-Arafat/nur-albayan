@@ -127,7 +127,7 @@ export function TeacherGrade({
           disabled={!student}
           onClick={() => setStarted(true)}
         >
-          {t("grade.start")} <Icon name="next" size={22} className="nb-dir-flip" />
+          {t("grade.start")} <Icon name="forward" size={22} />
         </button>
       </section>
     );

@@ -154,7 +154,7 @@ export function Placement() {
           </div>
           {reads.length > 0 && (
             <button type="button" className="nb-btn nb-btn-quiet" onClick={() => setReads(reads.slice(0, -1))}>
-              <Icon name="next" size={20} tone="lavender" className="nb-flip nb-dir-flip" /> {t("lesson.prevCard")}
+              <Icon name="back" size={20} tone="lavender" /> {t("lesson.prevCard")}
             </button>
           )}
         </section>
@@ -186,7 +186,7 @@ export function Placement() {
           <p className="nb-muted nb-m0">{t("placement.only")}</p>
           <div className="nb-row nb-row-btns nb-center">
             <Link href={t.href(`/cards/${start}`)} className="nb-btn nb-btn-ok nb-w-auto">
-              {t("placement.open", { page: start })} <Icon name="next" size={22} className="nb-dir-flip" />
+              {t("placement.open", { page: start })} <Icon name="forward" size={22} />
             </Link>
             <button type="button" className="nb-btn nb-btn-soft nb-w-auto" onClick={begin}>
               {t("placement.retake")}

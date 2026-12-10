@@ -31,7 +31,7 @@ const long = (w: SheetWord) => w.segments.map((s) => s.text).join("").length > 4
 
 /**
  * A page's worksheet for the classroom or home, without a screen: its words in a new order each time, as a
- * table with a ✓ and a ✗ box for each word (and the total, the teacher's notes and a parent's signature), or as
+ * table with a right and an again box for each word (and the total, the teacher's notes and a parent's signature), or as
  * large cards to cut out.
  */
 export function Worksheet({ page, title, words }: { page: number; title: string; words: SheetWord[] }) {
@@ -49,8 +49,7 @@ export function Worksheet({ page, title, words }: { page: number; title: string;
     <main className="nb-page nb-narrow nb-sheet-page">
       <div className="nb-sheet-controls nb-no-print">
         <Link href={t.href(`/cards/${page}`)} className="nb-btn nb-btn-quiet nb-w-auto">
-          <Icon name="next" size={20} tone="lavender" className="nb-flip nb-dir-flip" />{" "}
-          {t("cards.pageName", { page })}
+          <Icon name="back" size={20} tone="lavender" /> {t("cards.pageName", { page })}
         </Link>
         <Seg
           label={t("sheet.kind")}
@@ -100,8 +99,12 @@ export function Worksheet({ page, title, words }: { page: number; title: string;
                 <tr>
                   <th scope="col">#</th>
                   <th scope="col">{t("sheet.word")}</th>
-                  <th scope="col">{t("sheet.right")}</th>
-                  <th scope="col">{t("sheet.again")}</th>
+                  <th scope="col">
+                    <Icon name="check" size={20} /> {t("sheet.rightHead")}
+                  </th>
+                  <th scope="col">
+                    <Icon name="cross" size={20} /> {t("sheet.againHead")}
+                  </th>
                 </tr>
               </thead>
               <tbody>

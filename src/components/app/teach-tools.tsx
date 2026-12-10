@@ -494,7 +494,7 @@ export function TeachTools() {
             if (open) setTool("pointer");
           }}
         >
-          <Icon name={open ? "next" : "tools"} size={26} className={open ? "nb-dir-flip" : undefined} />
+          <Icon name={open ? "forward" : "tools"} size={26} />
         </button>
         {open && (
           <div className="nb-teach-bar" role="toolbar" aria-orientation="vertical" aria-label={t("teach.title")}>

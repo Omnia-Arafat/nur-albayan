@@ -82,7 +82,7 @@ export function NumberNav({
         disabled={!onPrev}
         onClick={() => onPrev?.()}
       >
-        <Icon name="next" size={24} tone="lavender" className="nb-flip nb-dir-flip" />
+        <Icon name="back" size={24} tone="lavender" />
       </button>
       <label className="nb-numnav-mid" htmlFor={id}>
         <span>{label}</span>
@@ -143,7 +143,7 @@ export function NumberNav({
         disabled={!onNext}
         onClick={() => onNext?.()}
       >
-        <Icon name="next" size={24} tone="lavender" className="nb-dir-flip" />
+        <Icon name="forward" size={24} tone="lavender" />
       </button>
     </form>
   );

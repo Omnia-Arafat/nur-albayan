@@ -51,6 +51,8 @@ export function Profile() {
   const volume = Number(useSetting("sound.volume", 80));
   const themeMode = useSetting<"light" | "dark" | "system">("display.themeMode", "light");
   const fontScale = useSetting<"normal" | "large" | "xlarge">("display.fontScale", "normal");
+  const numerals = useSetting<"locale" | "arab" | "latn">("display.numerals", "locale");
+  const colourCues = useSetting<boolean>("display.colourCues", false) === true;
   const remove = () => {
     if (!me) return;
     const profiles = device.profiles.filter((p) => p.id !== me.id);
@@ -241,6 +243,18 @@ export function Profile() {
                 value={fontScale}
                 onChange={(v) => set("display.fontScale", v)}
                 options={(["normal", "large", "xlarge"] as const).map((v) => ({ value: v, label: t(`option.${v}`) }))}
+              />
+              <Seg
+                label={t("setting.display.numerals")}
+                wide
+                value={numerals}
+                onChange={(v) => set("display.numerals", v)}
+                options={(["locale", "arab", "latn"] as const).map((v) => ({ value: v, label: t(`option.${v}`) }))}
+              />
+              <Switch
+                label={t("profile.colourCues")}
+                checked={colourCues}
+                onChange={(v) => set("display.colourCues", v)}
               />
               <Switch label={t("profile.speedTimer")} checked={speedOn} onChange={(v) => set("lesson.speedTimer", v)} />
               <Switch

@@ -38,6 +38,43 @@ const MARKS = /([\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E4\u06E
  * `marks` draws every haraka in one book colour (the pages that print black letters with red harakat);
  * `tint` is the book's decorative colour for the plain letters (the alphabet tiles).
  */
+/**
+ * A card in the dataset's shape built from the site's coloured runs, for words the dataset has no card for (the
+ * syllables of guided spelling, the rule slides). The package then shapes it with HarfBuzz and paints each letter
+ * and mark in its colour; colouring marks with CSS spans does not work (Chromium paints a mark with its letter) and
+ * splitting a word into spans breaks its joining. Colours are the theme's variables, resolved when drawn.
+ */
+export function runsCard(
+  segments: Run[],
+  { marks, tint, script = "imlaei" }: { marks?: string; tint?: string; script?: string } = {},
+): NurCard {
+  const colours: [number, string, string][] = [];
+  const cells: [number, number][] = [];
+  let text = "";
+  let i = 0;
+  let cellStart = 0;
+  segments.forEach((s, k) => {
+    const role = s.role === "base" && tint ? cssVar(`color.${tint}`) : `--nb-role-${s.role}`;
+    for (const ch of s.text) {
+      if (/\S/.test(ch)) {
+        const mark = MARK.test(ch);
+        colours.push([i, mark ? "mark" : "base", mark && marks ? cssVar(`color.${marks}`) : role]);
+      }
+      text += ch;
+      i++;
+    }
+    if (s.cellBreakAfter && k < segments.length - 1) {
+      let end = i;
+      while (end > cellStart && /\s/.test(text[end - 1])) end--;
+      cells.push([cellStart, end]);
+      cellStart = i;
+    }
+  });
+  if (cells.length) cells.push([cellStart, i]);
+  return { id: "p000-word", script, text, colours, ...(cells.length > 1 ? { cells } : {}) };
+}
+const MARK = new RegExp(`^${MARKS.source.slice(1, -2)}$`);
+
 export function Word({
   segments,
   colours = true,
@@ -45,6 +82,7 @@ export function Word({
   tint,
   card,
   kind = "word_rows",
+  script,
 }: {
   segments: Run[];
   colours?: boolean;
@@ -54,13 +92,36 @@ export function Word({
   card?: NurCard | string | null;
   /** The card's section kind (word_rows, sentences...), which picks its font as in the viewer. */
   kind?: string;
+  /** For a word with no dataset card: "uthmani" draws it in the Mushaf font. */
+  script?: "naskh" | "uthmani";
 }) {
-  if (card && colours)
+  if (colours)
     return (
-      <NurText card={card} kind={kind}>
-        <Word segments={segments} marks={marks} tint={tint} />
+      <NurText
+        card={card ?? runsCard(segments, { marks, tint, script: script === "uthmani" ? "uthmani" : "imlaei" })}
+        kind={kind}
+      >
+        <WordRuns segments={segments} marks={marks} tint={tint} />
       </NurText>
     );
+  return <WordRuns segments={segments} colours={false} />;
+}
+
+/**
+ * The site's own drawing of a word as spans, shown until the package has drawn it (and, uncoloured, for plain
+ * words): fine for uncoloured text, but a coloured mark takes its letter's colour in Chromium.
+ */
+function WordRuns({
+  segments,
+  colours = true,
+  marks,
+  tint,
+}: {
+  segments: Run[];
+  colours?: boolean;
+  marks?: string;
+  tint?: string;
+}) {
   // Letters join only inside one of the book's cells: a cell break (the letter, then its name; the letters
   // of a word spelled out) is a gap, never a joined letter.
   const texts: string[] = [];

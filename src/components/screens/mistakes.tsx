@@ -188,7 +188,7 @@ export function Mistakes() {
             </div>
             {open.length > 0 && (
               <button type="button" className="nb-btn nb-btn-ok nb-only-phone" onClick={() => setQueue(open)}>
-                {t("mistakes.review", { n: open.length })} <Icon name="next" size={22} className="nb-dir-flip" />
+                {t("mistakes.review", { n: open.length })} <Icon name="forward" size={22} />
               </button>
             )}
           </section>
@@ -280,7 +280,7 @@ export function Mistakes() {
               disabled={!open.length}
               onClick={() => setQueue(open)}
             >
-              {t("mistakes.review", { n: open.length })} <Icon name="next" size={22} className="nb-dir-flip" />
+              {t("mistakes.review", { n: open.length })} <Icon name="forward" size={22} />
             </button>
           </section>
           {badge && (

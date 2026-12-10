@@ -181,7 +181,7 @@ export function GameShell({
     <main className="nb-page nb-narrow-wide">
       <div className="nb-spread">
         <Link href={t.href(`/games${/^\d+$/.test(from) ? `?page=${from}` : ""}`)} className="nb-btn nb-btn-quiet">
-          <Icon name="next" size={20} tone="lavender" className="nb-flip nb-dir-flip" /> {t("nav.games")}
+          <Icon name="back" size={20} tone="lavender" /> {t("nav.games")}
         </Link>
         {/* The game's name is the page's heading (shown as its tag). */}
         {game && <h1 className="nb-sr-only">{game.name}</h1>}

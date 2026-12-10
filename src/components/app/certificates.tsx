@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-import { useApp, useT } from "@/components/app/app-data";
+import { useApp, useNumbering, useT } from "@/components/app/app-data";
 import { Icon } from "@/components/book/icon";
 import { Meter } from "@/components/book/parts";
 import { pillVars } from "@/components/book/word";
@@ -91,11 +91,12 @@ function useTeacher(linked: boolean) {
 /** One stage's certificate, made to print (or save as PDF) and give to the family. */
 export function Certificate({ me, position }: { me: LocalProfile | null; position: number }) {
   const { lessons, locale, catalog } = useApp();
+  const nu = useNumbering();
   const t = useT();
   const teacher = useTeacher(Boolean(me?.link));
   const stage = stagesOf(lessons, me).find((s) => s.position === position);
   const maxStars = Math.max(0, ...(catalog.scoring?.stars ?? []).map((s) => s.stars));
-  const date = new Intl.DateTimeFormat(`${locale.code}-u-nu-${locale.numberingSystem}`, { dateStyle: "long" });
+  const date = new Intl.DateTimeFormat(`${locale.code}-u-nu-${nu}`, { dateStyle: "long" });
 
   if (!me || !stage || !earned(stage))
     return (
@@ -113,7 +114,7 @@ export function Certificate({ me, position }: { me: LocalProfile | null; positio
     <>
       <div className="nb-row nb-no-print">
         <Link href={t.href("/badges")} className="nb-btn nb-btn-quiet nb-w-auto">
-          <Icon name="next" size={20} tone="lavender" className="nb-flip nb-dir-flip" /> {t("cert.back")}
+          <Icon name="back" size={20} tone="lavender" /> {t("cert.back")}
         </Link>
         <button type="button" className="nb-btn nb-btn-soft nb-w-auto" onClick={() => window.print()}>
           <Icon name="certificate" size={22} /> {t("cert.print")}
