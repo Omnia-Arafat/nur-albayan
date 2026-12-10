@@ -5,6 +5,7 @@ import { and, asc, count, desc, eq, gte, isNotNull, isNull, sql } from "drizzle-
 import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
 import { placeholders } from "@/modules/i18n/placeholders";
+import { shippedText, shippedTexts } from "@/modules/i18n/service";
 
 /* ---------- interface text ---------- */
 
@@ -14,13 +15,22 @@ export type MessageRow = { namespace: string; key: string; values: Record<string
 export async function messageTable(db: Db): Promise<MessageRow[]> {
   const rows = await db.select().from(s.uiMessages).orderBy(asc(s.uiMessages.namespace), asc(s.uiMessages.key));
   const out = new Map<string, MessageRow>();
+  // The texts the app ships with come first, so a key the database does not have yet can still be edited.
+  for (const [namespace, key, locale, value] of shippedTexts()) {
+    const id = `${namespace}\u0000${key}`;
+    const row = out.get(id) ?? { namespace, key, values: {} };
+    row.values[locale] = value;
+    out.set(id, row);
+  }
   for (const r of rows) {
     const id = `${r.namespace}\u0000${r.key}`;
     const row = out.get(id) ?? { namespace: r.namespace, key: r.key, values: {} };
     row.values[r.locale] = r.value;
     out.set(id, row);
   }
-  return [...out.values()];
+  return [...out.values()].sort((x, y) =>
+    x.namespace === y.namespace ? (x.key < y.key ? -1 : x.key > y.key ? 1 : 0) : x.namespace < y.namespace ? -1 : 1,
+  );
 }
 
 /**
@@ -35,10 +45,15 @@ export async function setMessage(
     .select()
     .from(s.uiMessages)
     .where(and(eq(s.uiMessages.namespace, input.namespace), eq(s.uiMessages.key, input.key)));
-  if (!existing.length) return { ok: false, error: "unknown" };
   const [def] = await db.select().from(s.locales).where(eq(s.locales.isDefault, true));
-  const source = existing.find((r) => r.locale === def?.code) ?? existing[0];
-  if (source.locale !== input.locale && placeholders(source.value).join() !== placeholders(input.value).join())
+  const shipped = (locale: string) => shippedText(input.namespace, input.key, locale);
+  if (!existing.length && !shipped("ar") && !shipped("en")) return { ok: false, error: "unknown" };
+  const defCode = def?.code ?? "en";
+  const sourceValue =
+    existing.find((r) => r.locale === defCode)?.value ?? shipped(defCode) ?? existing[0]?.value ?? shipped("ar") ?? "";
+  const sourceLocale =
+    existing.find((r) => r.locale === defCode) || shipped(defCode) ? defCode : (existing[0]?.locale ?? "ar");
+  if (sourceLocale !== input.locale && placeholders(sourceValue).join() !== placeholders(input.value).join())
     return { ok: false, error: "placeholders" };
   await db
     .insert(s.uiMessages)

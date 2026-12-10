@@ -9,6 +9,18 @@ import enSeed from "../../../seed/ui-messages/en.json";
 /** The texts the app ships with: a key the database does not have (yet) still shows its text, not the raw key. */
 const SHIPPED: Record<string, Messages> = { ar: arSeed, en: enSeed };
 
+/** The shipped text for a key in a locale, if the app ships one. */
+export const shippedText = (namespace: string, key: string, locale: string): string | undefined =>
+  SHIPPED[locale]?.[namespace]?.[key];
+
+/** Every shipped text, as [namespace, key, locale, value]. */
+export const shippedTexts = (): [string, string, string, string][] =>
+  Object.entries(SHIPPED).flatMap(([locale, nss]) =>
+    Object.entries(nss).flatMap(([ns, keys]) =>
+      Object.entries(keys).map(([k, v]) => [ns, k, locale, v] as [string, string, string, string]),
+    ),
+  );
+
 export type Locale = typeof locales.$inferSelect;
 export type Messages = Record<string, Record<string, string>>;
 
