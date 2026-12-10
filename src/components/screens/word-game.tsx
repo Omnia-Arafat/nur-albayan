@@ -73,7 +73,7 @@ export function useGameWords(from: string): { words: Word[]; ready: boolean } {
 function usePageWords(from: string): { words: Word[]; ready: boolean } {
   const { locale } = useApp();
   const me = active(useDevice());
-  const page = from === "bank" ? null : Number(from);
+  const page = from === "bank" || !from ? null : Number(from);
   const lesson = useLesson(page, locale.code);
   return useMemo(() => {
     if (from === "bank")

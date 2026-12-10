@@ -252,6 +252,23 @@
       }
     },
     {
+      "key": "win-beat",
+      "use": "The cells of a winning line in the break games, beating a few times",
+      "duration": "motion.normal",
+      "easing": "easing.gentle",
+      "iterations": "3",
+      "fill": "none",
+      "frames": {
+        "0%": "transform:scale(1)",
+        "50%": "transform:scale(1.12)",
+        "100%": "transform:scale(1)"
+      },
+      "reduced": {
+        "0%": "opacity:1",
+        "100%": "opacity:1"
+      }
+    },
+    {
       "key": "turn-next",
       "use": "A book page arriving after turning forward (it slides in from the side the reading moves to)",
       "duration": "motion.normal",

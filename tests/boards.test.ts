@@ -17,6 +17,18 @@ describe("tic-tac-toe", () => {
     expect(xoMove(xo("x........"), "o", "smart")).toBe(4);
   });
 
+  it("plays four in a row on a 5x5 board", () => {
+    const five = (s: string) => xo(s.replace(/\s/g, ""));
+    const b = five("xxxx. ooo.. ..... ..... .....");
+    expect(xoResult(b, 3)).toMatchObject({ winner: "x", line: [0, 1, 2] });
+    expect(xoResult(b, 4)).toMatchObject({ winner: "x", line: [0, 1, 2, 3] });
+    expect(xoResult(five("xxx.. ooo.. ..... ..... ....."), 4)).toBeNull();
+    // Wins first, else blocks the other side's four, else takes the middle.
+    expect(xoMove(five("ooo.. xx... x.... ..... ....."), "o", "smart", Math.random, 4)).toBe(3);
+    expect(xoMove(five("xxx.. oo... ..... ..... ....."), "o", "smart", Math.random, 4)).toBe(3);
+    expect(xoMove(five("..... ..... ..... ..... ....."), "o", "smart", Math.random, 4)).toBe(12);
+  });
+
   it("easy only ever plays a free cell", () => {
     const b = xo("xoxoxo...");
     for (let i = 0; i < 20; i++) expect([6, 7, 8]).toContain(xoMove(b, "x", "easy"));

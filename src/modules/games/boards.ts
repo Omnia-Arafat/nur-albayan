@@ -1,5 +1,5 @@
 /**
- * Board logic and the computer player for the break games (tic-tac-toe and Connect 4).
+ * Board logic and the computer player for the break games (tic-tac-toe and Connect 4), on any board size.
  * "easy" plays any free move; "smart" wins when it can, blocks the other side's win, then prefers
  * the middle. Pure functions over plain arrays, so the screens stay thin and the rules are tested.
  */
@@ -10,43 +10,78 @@ export type Difficulty = "easy" | "smart";
 const other = (p: Player): Player => (p === "x" ? "o" : "x");
 const pickAny = <T>(xs: T[], rand: () => number) => xs[Math.floor(rand() * xs.length)];
 
-// ---------- tic-tac-toe: 9 cells, row by row ----------
+// ---------- tic-tac-toe: size x size cells, row by row; `k` marks in a line win (3 on 3x3, 4 on 5x5) ----------
 
-const LINES = [
-  [0, 1, 2],
-  [3, 4, 5],
-  [6, 7, 8],
-  [0, 3, 6],
-  [1, 4, 7],
-  [2, 5, 8],
-  [0, 4, 8],
-  [2, 4, 6],
-];
+const lineCache = new Map<string, number[][]>();
+
+/** Every run of `k` cells in a row, a column or a diagonal of a size x size board. */
+export function xoLines(size: number, k: number): number[][] {
+  const id = `${size}:${k}`;
+  const hit = lineCache.get(id);
+  if (hit) return hit;
+  const lines: number[][] = [];
+  for (let r = 0; r < size; r++)
+    for (let c = 0; c < size; c++)
+      for (const [dr, dc] of [
+        [0, 1],
+        [1, 0],
+        [1, 1],
+        [1, -1],
+      ]) {
+        const end = [r + dr * (k - 1), c + dc * (k - 1)];
+        if (end[0] < size && end[1] >= 0 && end[1] < size)
+          lines.push(Array.from({ length: k }, (_, i) => (r + dr * i) * size + c + dc * i));
+      }
+  lineCache.set(id, lines);
+  return lines;
+}
+
+const sizeOf = (b: Cell[]) => Math.round(Math.sqrt(b.length));
 
 /** The winner and the winning line, "draw" on a full board, or null while the game goes on. */
-export function xoResult(b: Cell[]): { winner: Player; line: number[] } | "draw" | null {
-  for (const line of LINES) {
-    const [a, c, d] = line;
-    if (b[a] && b[a] === b[c] && b[a] === b[d]) return { winner: b[a] as Player, line };
+export function xoResult(b: Cell[], k = 3): { winner: Player; line: number[] } | "draw" | null {
+  for (const line of xoLines(sizeOf(b), k)) {
+    const p = b[line[0]];
+    if (p && line.every((i) => b[i] === p)) return { winner: p, line };
   }
   return b.every(Boolean) ? "draw" : null;
 }
 
 const free = (b: Cell[]) => b.flatMap((c, i) => (c ? [] : [i]));
 
-export function xoMove(b: Cell[], me: Player, level: Difficulty, rand = Math.random): number {
+/**
+ * "smart": win if it can, else block the other side's win, else take the cell that helps most: each line through it
+ * still open to a side counts, more the more of that side's marks it already holds (so the middle comes first on an
+ * empty board, and a line the other side is building gets blocked early).
+ */
+export function xoMove(b: Cell[], me: Player, level: Difficulty, rand = Math.random, k = 3): number {
   const open = free(b);
   if (level === "easy") return pickAny(open, rand);
   const winsWith = (p: Player) =>
     open.find((i) => {
-      const r = xoResult(b.map((c, k) => (k === i ? p : c)));
+      const r = xoResult(
+        b.map((c, n) => (n === i ? p : c)),
+        k,
+      );
       return r !== null && r !== "draw" && r.winner === p;
     });
   const win = winsWith(me) ?? winsWith(other(me));
   if (win !== undefined) return win;
-  if (!b[4]) return 4;
-  const corners = [0, 2, 6, 8].filter((i) => !b[i]);
-  return corners.length ? pickAny(corners, rand) : pickAny(open, rand);
+  const lines = xoLines(sizeOf(b), k);
+  const worth = (i: number) =>
+    lines
+      .filter((l) => l.includes(i))
+      .reduce((sum, l) => {
+        const mine = l.filter((n) => b[n] === me).length;
+        const theirs = l.filter((n) => b[n] === other(me)).length;
+        return sum + (theirs ? 0 : 4 ** mine) + (mine ? 0 : 3 ** theirs);
+      }, 0);
+  const scores = open.map(worth);
+  const best = Math.max(...scores);
+  return pickAny(
+    open.filter((_, n) => scores[n] === best),
+    rand,
+  );
 }
 
 // ---------- Connect 4: cols x rows, cell index = row * cols + col, row 0 at the top ----------
