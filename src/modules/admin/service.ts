@@ -158,7 +158,6 @@ export type PlatformOverview = {
   withAccount: number;
   teachers: number;
   classrooms: number;
-  pages: { published: number; total: number };
   activeLearners: number;
   sessions: number;
   reads: number;
@@ -168,7 +167,7 @@ export type PlatformOverview = {
 
 export async function platformOverview(db: Db, days = 7): Promise<PlatformOverview> {
   const since = new Date(Date.now() - days * 86_400_000);
-  const [[learners], [withAccount], [teachers], [classrooms], pages, [active], [reads], [badges]] = await Promise.all([
+  const [[learners], [withAccount], [teachers], [classrooms], [active], [reads], [badges]] = await Promise.all([
     db.select({ n: count() }).from(s.students),
     db.select({ n: count() }).from(s.students).where(isNotNull(s.students.profileId)),
     db
@@ -176,7 +175,6 @@ export async function platformOverview(db: Db, days = 7): Promise<PlatformOvervi
       .from(s.profiles)
       .where(sql`${s.profiles.roleKey} in ('teacher', 'admin')`),
     db.select({ n: count() }).from(s.classrooms).where(isNull(s.classrooms.archivedAt)),
-    db.select({ status: s.lessons.status, n: count() }).from(s.lessons).groupBy(s.lessons.status),
     db
       .select({ learners: sql<number>`count(distinct ${s.sessions.studentId})`, sessions: count() })
       .from(s.sessions)
@@ -197,10 +195,6 @@ export async function platformOverview(db: Db, days = 7): Promise<PlatformOvervi
     withAccount: Number(withAccount.n),
     teachers: Number(teachers.n),
     classrooms: Number(classrooms.n),
-    pages: {
-      published: Number(pages.find((p) => p.status === "published")?.n ?? 0),
-      total: pages.reduce((n, p) => n + Number(p.n), 0),
-    },
     activeLearners: Number(active?.learners ?? 0),
     sessions: Number(active?.sessions ?? 0),
     reads: total,

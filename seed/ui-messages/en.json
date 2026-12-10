@@ -961,8 +961,6 @@
     "adminHome.withAccount": "of them with an account",
     "adminHome.teachers": "teachers and admins",
     "adminHome.classes": "classes",
-    "adminHome.book": "Book pages",
-    "adminHome.published": "{n} of {total} pages published.",
     "adminHome.active": "learners read",
     "adminHome.sessions": "lessons read",
     "adminHome.reads": "words graded",

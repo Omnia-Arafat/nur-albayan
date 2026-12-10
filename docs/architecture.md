@@ -143,19 +143,13 @@ At request time the theme is compiled to a `:root{--nb-...}` stylesheet, cached 
 
 ---
 
-## 5. Book content pipeline
+## 5. Book content
 
-> Settled (2026-12-10): the content is final, pages 8 to 95 come from nur-albayan-dataset and are drawn by its nur-bayan package, and the admin page editor was removed. The plan below is kept for its history.
-
-The PDF is a scan (no text layer), and OCR on fully voweled Arabic is not reliable enough to trust for tashkeel. So:
-
-1. **Import what already exists.** `nur-albayan-pages` has pages 6 to 95 as structured cards (`{w, theme, t}`) with color spans (`c-red`, `c-blue`, `c-black`) and `rules/*.json`. A one-time importer parses each span into `item_segments` (`c-red → target`, `c-blue → contrast`, `c-black → base`, `c-purple → secondary`), `theme → row_band`, `t → card_type`. This covers about 1,900 cards.
-2. **Fill the gaps from the scan.** Pages 1 to 5 (alphabet, picture-word grids), the stories and the rule tables are entered in the admin editor with the page scan shown side by side.
-3. **Review against the book.** Every lesson starts as `draft`. The editor shows the scan next to the rendered lesson; a reviewer checks tashkeel, colors and order, then publishes. Lessons are versioned.
-4. **Assets.** Picture-word photos are replaced with licensed or original images (the scan quality is poor). Distributor branding (OsraWay, Cryp2Day) is dropped.
-5. **Validation at save.** Zod rules: every word segment is fully voweled, every item has exactly one target role where the section requires it, Quran items use the Uthmani script, page order is unique.
-
----
+The content is settled. Pages 8 to 95 come from nur-albayan-dataset
+(https://github.com/kamalyaser31/nur-albayan-dataset): its page JSON files and its nur-bayan drawing package
+(`public/nur-bayan`) are the source, taken as they are, with no proofreading or editing on this side. Pages 1 to 7
+are not in the dataset and keep their own JSON in `seed/content`. A new dataset release is brought in with
+`pnpm book:import-dataset`, then `pnpm book:sync --apply` (see docs/schema.md).
 
 ## 6. Engines
 
@@ -196,7 +190,6 @@ The pages repo has no separate admin area. Its "dashboard" is the student roster
 
 **Admin**
 - Users: create and disable teachers, see all students and classrooms.
-- Curriculum: the content editor (stages, units, lessons, sections, items as segments, rules, teacher notes, riddles) with the book scan side by side; draft, review, publish, version history.
 - Design system: edit tokens, semantic roles, pill palettes and fonts, with live preview on a sample page.
 - Scoring and games: edit and version scoring profiles, card types, game registry and per-lesson game overrides, feedback messages.
 - Gamification: badges, levels, avatars, daily goal defaults.

@@ -3,7 +3,6 @@
 
 import { useT } from "@/components/app/app-data";
 import { Icon } from "@/components/book/icon";
-import { Meter } from "@/components/book/parts";
 import { pillVars } from "@/components/book/word";
 import type { PlatformOverview } from "@/modules/admin/service";
 
@@ -39,20 +38,12 @@ export function AdminOverview({ data }: { data: PlatformOverview }) {
       ))}
     </div>
   );
-  const share = data.pages.total ? data.pages.published / data.pages.total : 0;
   return (
     <div className="nb-stack-lg">
       <section className="nb-card nb-anim-rise">
         <h1 className="nb-h1">{t("adminHome.title")}</h1>
         <p className="nb-sub">{t("adminHome.people")}</p>
         {tiles(people)}
-      </section>
-      <section className="nb-card nb-anim-rise">
-        <h2 className="nb-h2">{t("adminHome.book")}</h2>
-        <p className="nb-m0">
-          {t("adminHome.published", { n: t.num(data.pages.published), total: t.num(data.pages.total) })}
-        </p>
-        <Meter value={share} palette="lime" label={t.pct(share)} />
       </section>
       <section className="nb-card nb-anim-rise">
         <h2 className="nb-h2">{t("teacher.lastDays", { n: t.num(data.days) })}</h2>

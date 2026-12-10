@@ -961,8 +961,6 @@
     "adminHome.withAccount": "منهم لهم حساب",
     "adminHome.teachers": "معلم ومشرف",
     "adminHome.classes": "فصل",
-    "adminHome.book": "صفحات الكتاب",
-    "adminHome.published": "منشور {n} من {total} صفحة.",
     "adminHome.active": "متعلم قرأ",
     "adminHome.sessions": "درس قُرئ",
     "adminHome.reads": "كلمة صُححت",
