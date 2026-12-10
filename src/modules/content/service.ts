@@ -69,7 +69,7 @@ const pick = <T extends { locale: string }>(rows: T[], locale: string, fallback:
 
 async function defaultLocale(db: Db) {
   const [l] = await db.select().from(s.locales).where(eq(s.locales.isDefault, true));
-  return l?.code ?? "ar";
+  return l?.code ?? "en";
 }
 
 /** Every lesson (one per printed page) in book order, for the journey map. Archived pages are left out. */

@@ -100,7 +100,7 @@ export function SignIn({
                   <span className="nb-big-avatar nb-staff-avatar" aria-hidden="true">
                     <span className="nb-avatar-letter">{Array.from(p.name)[0]}</span>
                   </span>
-                  <b>{p.name}</b>
+                  <b dir="auto">{p.name}</b>
                   <span className="nb-muted">{t(p.roleKey === "admin" ? "staff.admin" : "staff.teacher")}</span>
                 </button>
               ))}

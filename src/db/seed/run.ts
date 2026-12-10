@@ -26,7 +26,7 @@ export async function runSeed(db: AnyDb, data: SeedData) {
     // platform
     await tx
       .insert(s.locales)
-      .values(data.locales)
+      .values([...data.locales].sort((a, b) => Number(a.isDefault) - Number(b.isDefault))) // the old default gives way first
       .onConflictDoUpdate({
         target: s.locales.code,
         set: excluded(["name", "dir", "numberingSystem", "isDefault", "enabled", "position"]),

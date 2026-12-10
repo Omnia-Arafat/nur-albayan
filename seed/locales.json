@@ -1,18 +1,18 @@
 [
   {
-    "code": "ar",
-    "name": "العربية",
-    "dir": "rtl",
-    "numberingSystem": "arab",
+    "code": "en",
+    "name": "English",
+    "dir": "ltr",
+    "numberingSystem": "latn",
     "isDefault": true,
     "enabled": true,
     "position": 0
   },
   {
-    "code": "en",
-    "name": "English",
-    "dir": "ltr",
-    "numberingSystem": "latn",
+    "code": "ar",
+    "name": "العربية",
+    "dir": "rtl",
+    "numberingSystem": "arab",
     "isDefault": false,
     "enabled": true,
     "position": 1
