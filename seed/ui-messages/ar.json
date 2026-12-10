@@ -1510,6 +1510,9 @@
     "level.reached": "مستوى جديد! أصبحت «{name}»",
     "result.say": "{stars}. النقاط: +{points}. الكلمات الصحيحة: {correct} من {total}.",
     "cert.headingOf": "شهادة إتمام: {unit}",
-    "profile.nameFromAccount": "هذا الاسم محفوظ في حسابك، ويستطيع معلمك تغييره."
+    "profile.nameFromAccount": "هذا الاسم محفوظ في حسابك، ويستطيع معلمك تغييره.",
+    "guide.title": "دليل الاستخدام",
+    "guide.open": "دليل الاستخدام",
+    "guide.contents": "المحتويات"
   }
 }

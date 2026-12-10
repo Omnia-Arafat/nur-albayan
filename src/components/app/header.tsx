@@ -90,6 +90,14 @@ export function Header() {
             <b>{t.num(days)}</b>
           </span>
         </Link>
+        <Link
+          href={t.href("/guide")}
+          className="nb-hd-lang nb-hd-help nb-tr-press"
+          aria-label={t("guide.open")}
+          title={t("guide.open")}
+        >
+          <Icon name="question" size={20} />
+        </Link>
         {others.map((l) => (
           <Link
             key={l.code}

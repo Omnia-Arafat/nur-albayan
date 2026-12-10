@@ -1510,6 +1510,9 @@
     "level.reached": "New level! You are now “{name}”",
     "result.say": "{stars}. Points: +{points}. Correct words: {correct} of {total}.",
     "cert.headingOf": "Certificate: {unit}",
-    "profile.nameFromAccount": "This name is kept in your account; your teacher can change it."
+    "profile.nameFromAccount": "This name is kept in your account; your teacher can change it.",
+    "guide.title": "User guide",
+    "guide.open": "User guide",
+    "guide.contents": "Contents"
   }
 }
