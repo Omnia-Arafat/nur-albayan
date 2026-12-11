@@ -21,10 +21,29 @@ function fit(el: HTMLElement) {
   // A box mid-animation is drawn scaled; undo that so the word is measured at its laid-out size.
   const drawn = el.getBoundingClientRect().width;
   const need = range.getBoundingClientRect().width * (drawn > 0 ? el.offsetWidth / drawn : 1);
-  if (need <= room + 0.5) return;
   const base = parseFloat(cs.fontSize);
   const min = Number(el.dataset.fitMin) || MIN_SCALE;
-  el.style.fontSize = `${Math.max(base * min, Math.floor(((base * room) / need) * 0.97 * 10) / 10)}px`;
+  if (need > room + 0.5)
+    el.style.fontSize = `${Math.max(base * min, Math.floor(((base * room) / need) * 0.97 * 10) / 10)}px`;
+  if (el.dataset.fitTall !== undefined) fitTall(el, base * min);
+}
+
+/**
+ * A text that wraps (a whole verse on a card) fits its box's height too: its letters shrink until its lines
+ * fit between the box's top and bottom padding. A box that grows with its text never asks this of it.
+ */
+function fitTall(el: HTMLElement, floor: number) {
+  const box = el.parentElement;
+  if (!box) return;
+  const bs = getComputedStyle(box);
+  const room = box.clientHeight - parseFloat(bs.paddingBlockStart) - parseFloat(bs.paddingBlockEnd);
+  if (room <= 0) return;
+  let size = parseFloat(getComputedStyle(el).fontSize);
+  // Lines rewrap as the letters shrink, so the height is measured again after each step.
+  for (let k = 0; k < 8 && el.offsetHeight > room + 1 && size > floor; k++) {
+    size = Math.max(floor, Math.floor(size * Math.max(0.6, Math.sqrt(room / el.offsetHeight)) * 0.97 * 10) / 10);
+    el.style.fontSize = `${size}px`;
+  }
 }
 
 /** Watches the page for those boxes and keeps their text fitted as the screen, fonts or content change. */
@@ -32,13 +51,19 @@ export function FitText() {
   useEffect(() => {
     const seen = new WeakSet<Element>();
     const resize = new ResizeObserver((entries) => {
-      for (const e of entries) fit(e.target as HTMLElement);
+      for (const e of entries) {
+        const at = e.target as HTMLElement;
+        // A box watched for its height hands the change to the text inside it.
+        const el = at.matches(FIT) ? at : at.querySelector<HTMLElement>(":scope > [data-fit-tall]");
+        if (el) fit(el);
+      }
     });
     const scan = (root: ParentNode) => {
       for (const el of root.querySelectorAll<HTMLElement>(FIT)) {
         if (seen.has(el)) continue;
         seen.add(el);
         resize.observe(el);
+        if (el.dataset.fitTall !== undefined && el.parentElement) resize.observe(el.parentElement);
       }
     };
     let queued = 0;

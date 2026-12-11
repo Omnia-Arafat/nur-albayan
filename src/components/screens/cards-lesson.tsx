@@ -328,7 +328,9 @@ export function CardsLesson({
     );
 
   return (
-    <main className="nb-page nb-lesson nb-focus nb-cards-lesson">
+    <main
+      className={`nb-page nb-lesson nb-focus nb-cards-lesson${stage === "deck" && !session.onBreak ? " nb-cards-play" : ""}`}
+    >
       {/* The menu and the full page show the lesson's title as their heading; the other stages name it here. */}
       {stage !== "menu" && stage !== "page" && (
         <h1 className="nb-sr-only" lang="ar">
@@ -378,23 +380,25 @@ export function CardsLesson({
             list={pages.map((l) => ({ value: l.bookPage, hint: l.title }))}
             listLabel={t("cards.pageList")}
           />
-          <Dropdown
-            label={t("cards.section")}
-            className="nb-cards-section-menu"
-            trigger={<b>{here.label}</b>}
-            groups={[
-              {
-                items: sections.map((x) => ({
-                  key: x.value,
-                  label: x.label,
-                  hint: x.hint,
-                  icon: <Icon name={x.icon} size={22} />,
-                  current: x.value === section,
-                  onSelect: () => (x.value === "deck" ? goSection(x.value) : guard(() => goSection(x.value))),
-                })),
-              },
-            ]}
-          />
+          {!inDeck && (
+            <Dropdown
+              label={t("cards.section")}
+              className="nb-cards-section-menu"
+              trigger={<b>{here.label}</b>}
+              groups={[
+                {
+                  items: sections.map((x) => ({
+                    key: x.value,
+                    label: x.label,
+                    hint: x.hint,
+                    icon: <Icon name={x.icon} size={22} />,
+                    current: x.value === section,
+                    onSelect: () => (x.value === "deck" ? goSection(x.value) : guard(() => goSection(x.value))),
+                  })),
+                },
+              ]}
+            />
+          )}
           {inDeck && (
             <Dropdown
               label={t("lesson.navCard")}
@@ -443,30 +447,31 @@ export function CardsLesson({
                     },
                   })),
                 },
+                // The lesson's other sections (its menu, the full page, the games), so the bar keeps one menu.
+                {
+                  title: t("cards.section"),
+                  items: sections
+                    .filter((x) => x.value !== "deck")
+                    .map((x) => ({
+                      key: `section-${x.value}`,
+                      label: x.label,
+                      hint: x.hint,
+                      icon: <Icon name={x.icon} size={22} />,
+                      onSelect: () => guard(() => goSection(x.value)),
+                    })),
+                },
               ]}
             />
           )}
           <div className="nb-cards-tools">
-            {inDeck && session.timed && (
-              <span
-                className="nb-cards-timer"
-                role="timer"
-                data-late={session.left > 0 ? undefined : ""}
-                aria-label={session.left > 0 ? t("lesson.timeLeft", { n: session.left }) : t("lesson.late")}
-              >
-                <Icon name="timer" size={18} />
-                <b>{session.left > 0 ? t("cards.seconds", { s: seconds }) : t("lesson.late")}</b>
-              </span>
-            )}
             {/* Not a live region: the score would be read after every card. It is said once, on the result. */}
             <span className="nb-cards-score">
               <Icon name="star" size={18} />
               <span className="nb-cards-score-label">{t("cards.score")}</span>
               <span className="nb-sr-only">{t("a11y.sep")}</span>
-              {/* A lone Arabic zero looks like a dot: before the first point the star stands alone (read aloud as 0). */}
-              <b className={session.points > 0 ? undefined : "nb-sr-only"}>{t.num(session.points)}</b>
+              <b>{t.num(session.points)}</b>
             </span>
-            <PraiseBar />
+            <PraiseBar compact={inDeck} />
           </div>
           <ReportIssue className="nb-cards-icon-btn nb-cards-report" />
           <Link
@@ -482,7 +487,7 @@ export function CardsLesson({
         {stage === "deck" && cards.length > 0 && (
           <Meter
             value={reads.length / cards.length}
-            label={t("lesson.cardOf", { n: reads.length, total: cards.length })}
+            label={t("cards.readOf", { n: reads.length, total: cards.length })}
           />
         )}
       </header>
@@ -776,18 +781,6 @@ export function CardsLesson({
           className="nb-cards nb-cards-focus nb-cards-deck nb-cards-drill nb-anim-rise"
           aria-label={t("cards.drill.title")}
         >
-          <div className="nb-bigcard-head">
-            <span className="nb-bigcard-count">{t("cards.drill.title")}</span>
-            <span />
-            <span className="nb-bigcard-kind">
-              {drillCard && (
-                <Tag palette="peach">
-                  <Icon name="review" size={18} tone="peach" />{" "}
-                  {t("cards.drill.left", { n: t.num(drill.queue.length) })}
-                </Tag>
-              )}
-            </span>
-          </div>
           {drillCard ? (
             <>
               <div
@@ -798,6 +791,13 @@ export function CardsLesson({
                   fontFamily: drillCard.it.script === "uthmani" ? "var(--nb-font-quran)" : undefined,
                 }}
               >
+                <span className="nb-bigcard-corner nb-bigcard-count">{t("cards.drill.title")}</span>
+                <span className="nb-bigcard-corner nb-bigcard-kind">
+                  <Tag palette="peach">
+                    <Icon name="review" size={18} tone="peach" />{" "}
+                    {t("cards.drill.left", { n: t.num(drill.queue.length) })}
+                  </Tag>
+                </span>
                 <BigWord segments={drillCard.it.segments} card={drillCard.it.card} kind={drillCard.kind} />
               </div>
               <div className="nb-focus-btns">
@@ -829,7 +829,7 @@ export function CardsLesson({
               <b>{t("cards.drill.done", { n: t.num(drill.right) })}</b>
             </div>
           )}
-          <button type="button" className="nb-btn nb-btn-soft" onClick={() => setDrill(null)}>
+          <button type="button" className="nb-btn nb-btn-soft nb-drill-back" onClick={() => setDrill(null)}>
             {t("cards.drill.back", { n: t.num(i + 1) })} <Icon name="forward" size={20} />
           </button>
         </section>
@@ -842,40 +842,13 @@ export function CardsLesson({
           className="nb-cards nb-cards-focus nb-cards-deck nb-anim-rise"
           aria-label={t("lesson.cards")}
         >
-          {/* Above the card: where the child is in the deck, the last praise, and what kind of card this is. */}
-          <div className="nb-bigcard-head">
-            <span className="nb-bigcard-count">{t("cards.progress", { n: i + 1, total: cards.length })}</span>
-            <span className="nb-bigcard-praise" role="status">
-              {cheer && (
-                <span key={reads.length} className="nb-praise-pill nb-anim-pop">
-                  <Icon name="star" size={24} /> {cheer}
-                </span>
-              )}
-            </span>
-            <span className="nb-bigcard-kind">
-              {kind === "speed" && (
-                <Tag palette="sky">
-                  <Icon name="timer" size={18} tone="sky" /> {t("cards.kind.speed")}
-                </Tag>
-              )}
-              {kind === "golden" && (
-                <Tag palette="yellow">
-                  <Icon name="star" size={18} /> {t("cards.kind.golden", { n: worth?.correct ?? 0 })}
-                </Tag>
-              )}
-              {kind === "danger" && (
-                <Tag palette="salmon">
-                  <Icon name="warning" size={18} tone="salmon" />{" "}
-                  {noPenalty ? t("cards.kind.dangerSoft") : t("cards.kind.danger", { n: Math.abs(worth?.wrong ?? 0) })}
-                </Tag>
-              )}
-            </span>
-          </div>
-          {/* Arrows on both sides of the card move between the examples without grading them. */}
+          {/* The card fills the screen between the bar and the buttons. Its corners carry where the child is in
+              the deck and what kind of card this is (with the speed countdown), so nothing above it moves the card;
+              the arrows to the previous and next example sit over its sides. */}
           <div className="nb-bigcard-row">
             <button
               type="button"
-              className="nb-bigcard-arrow nb-tr-press"
+              className="nb-bigcard-arrow nb-bigcard-prev nb-tr-press"
               aria-label={t("lesson.prevCard")}
               title={t("lesson.prevCard")}
               disabled={i === 0}
@@ -894,11 +867,52 @@ export function CardsLesson({
                 fontFamily: card.it.script === "uthmani" ? "var(--nb-font-quran)" : undefined,
               }}
             >
+              <span className="nb-bigcard-corner nb-bigcard-count">
+                {t("cards.progress", { n: i + 1, total: cards.length })}
+              </span>
+              <span className="nb-bigcard-corner nb-bigcard-kind">
+                {kind === "speed" && (
+                  <Tag palette="sky">
+                    <Icon name="timer" size={18} tone="sky" /> {t("cards.kind.speed")}
+                  </Tag>
+                )}
+                {kind === "golden" && (
+                  <Tag palette="yellow">
+                    <Icon name="star" size={18} /> {t("cards.kind.golden", { n: worth?.correct ?? 0 })}
+                  </Tag>
+                )}
+                {kind === "danger" && (
+                  <Tag palette="salmon">
+                    <Icon name="warning" size={18} tone="salmon" />{" "}
+                    {noPenalty
+                      ? t("cards.kind.dangerSoft")
+                      : t("cards.kind.danger", { n: Math.abs(worth?.wrong ?? 0) })}
+                  </Tag>
+                )}
+                {session.timed && (
+                  <span
+                    className="nb-cards-timer"
+                    role="timer"
+                    data-late={session.left > 0 ? undefined : ""}
+                    aria-label={session.left > 0 ? t("lesson.timeLeft", { n: session.left }) : t("lesson.late")}
+                  >
+                    <Icon name="timer" size={18} />
+                    {/* Once the time is up the badge keeps its colour; the strip at the card's foot says so. */}
+                    {session.left > 0 && <b>{t("cards.seconds", { s: seconds })}</b>}
+                  </span>
+                )}
+              </span>
               <BigWord segments={card.it.segments} card={card.it.card} kind={card.kind} />
+              {timed && left <= 0 && (
+                <p className="nb-late-note nb-anim-pop" role="status">
+                  <Icon name="timer" size={20} tone="salmon" />{" "}
+                  {t("cards.lateNote", { n: worth?.lateCorrect ?? worth?.correct ?? 0 })}
+                </p>
+              )}
             </div>
             <button
               type="button"
-              className="nb-bigcard-arrow nb-tr-press"
+              className="nb-bigcard-arrow nb-bigcard-next nb-tr-press"
               aria-label={t("lesson.nextCard")}
               title={t("lesson.nextCard")}
               disabled={i + 1 >= cards.length}
@@ -907,13 +921,15 @@ export function CardsLesson({
             >
               <Icon name="forward" size={30} tone="lavender" />
             </button>
+            {/* The last praise: a pill over the card's top edge that stays until the next answer. */}
+            <span className="nb-bigcard-praise" role="status">
+              {cheer && (
+                <span key={reads.length} className="nb-praise-pill nb-anim-pop">
+                  <Icon name="star" size={24} /> {cheer}
+                </span>
+              )}
+            </span>
           </div>
-          {timed && left <= 0 && (
-            <p className="nb-late-note nb-anim-pop" role="status">
-              <Icon name="timer" size={20} tone="salmon" />{" "}
-              {t("cards.lateNote", { n: worth?.lateCorrect ?? worth?.correct ?? 0 })}
-            </p>
-          )}
           {celebrate && burst > 0 && <Celebrate burst={burst} />}
           <div className="nb-focus-btns">
             <button

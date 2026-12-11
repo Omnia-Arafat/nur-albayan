@@ -1157,6 +1157,7 @@
     "cards.cardOnly": "البطاقة {n}",
     "cards.pageList": "كل الصفحات",
     "cards.progress": "البطاقة {n} من {total}",
+    "cards.readOf": "قرأت {n} من {total}",
     "cards.seconds": "{s} ث",
     "cards.kind.speed": "تحدي السرعة!",
     "cards.kind.golden": "كلمة ذهبية! نقاطها {n}",

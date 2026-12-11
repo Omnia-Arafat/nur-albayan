@@ -1157,6 +1157,7 @@
     "cards.cardOnly": "Card {n}",
     "cards.pageList": "All pages",
     "cards.progress": "Card {n} of {total}",
+    "cards.readOf": "Read {n} of {total}",
     "cards.seconds": "{s} s",
     "cards.kind.speed": "Speed challenge!",
     "cards.kind.golden": "Golden word! Worth {n} points",

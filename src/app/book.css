@@ -1515,3 +1515,57 @@ ol.nb-ladder{list-style:none;margin-block:0}
 /* A phone: the teaching tools (drawing, covers, the light) are for the class's big screen, so they are left
    out here; the class timer alone keeps the corner. */
 @media (max-width: 640px){.nb-teach{display:none}.nb-timer-open{inset-inline-end:10px}}
+/* The challenge (card by card): one slim bar, the card filling the screen below it, and the two grading buttons
+   at the foot. The card's count, kind and countdown sit in its corners and the late note on its lower edge, so
+   nothing above the card changes size and moves it. The site's announcement waits for the end of the lesson. */
+.nb-cards-lesson{width:100%}
+:root:has(.nb-cards-play) .nb-announcement{display:none}
+.nb-page.nb-cards-play{height:100svh;min-height:420px;padding-block:8px;gap:8px}
+:root:has(.nb-teach,.nb-timer-open) main.nb-cards-play{padding-block-end:8px}
+.nb-cards-play .nb-cards-bar{position:relative;top:0;flex:none;padding-block:5px 9px}
+.nb-cards-play .nb-cards-nav{flex-wrap:nowrap}
+.nb-cards-play .nb-cards-card-menu{flex:1 1 220px;max-width:440px;min-width:0}
+.nb-cards-play .nb-cards-bar>.nb-meter{position:absolute;inset-inline:18px;bottom:2px;height:4px;border:0}
+.nb-praise-menu{flex:none}
+.nb-praise-menu .nb-dropdown-btn{min-height:40px;gap:6px;padding-inline:10px;border-radius:999px;background:var(--nb-color-pill-yellow-fill);border-color:var(--nb-color-pill-yellow-line)}
+.nb-praise-menu .nb-dropdown-face>b{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.nb-praise-menu .chev{display:none}
+.nb-cards-play .nb-cards-focus{flex:1 1 auto;min-height:0;gap:8px}
+.nb-cards-play .nb-bigcard-row{position:relative;flex:1 1 auto;min-height:0;width:100%;margin:0}
+.nb-cards-play .nb-cards-focus .nb-bigcard{position:relative;flex:1 1 auto;width:100%;height:100%;min-height:0;margin:0;padding:52px clamp(60px,7vw,88px) 44px;overflow:hidden}
+.nb-cards-play .nb-cards-drill>.nb-bigcard{padding-inline:20px}
+.nb-cards-play .nb-bigcard-arrow{position:absolute;top:50%;z-index:2;transform:translateY(-50%);opacity:.7;background:color-mix(in srgb,var(--nb-color-pill-lavender-fill) 80%,transparent)}
+.nb-cards-play .nb-bigcard-arrow:hover,.nb-cards-play .nb-bigcard-arrow:focus-visible{opacity:1}
+.nb-cards-play .nb-bigcard-arrow:disabled{opacity:.25}
+.nb-cards-play .nb-bigcard-prev{inset-inline-start:10px}
+.nb-cards-play .nb-bigcard-next{inset-inline-end:10px}
+.nb-bigcard-corner{position:absolute;top:12px;z-index:1;display:flex;align-items:center;gap:6px;font-family:var(--nb-font-ui);line-height:1.2}
+.nb-bigcard-corner.nb-bigcard-count{inset-inline-start:16px;font-size:15px}
+.nb-bigcard-corner.nb-bigcard-kind{inset-inline-end:14px}
+.nb-bigcard-corner .nb-cards-timer{min-height:34px;padding-inline:10px}
+.nb-bigcard-corner .nb-cards-timer b{font-size:16px}
+.nb-cards-play .nb-bigcard-praise{position:absolute;top:0;left:50%;z-index:3;transform:translate(-50%,-40%);pointer-events:none}
+.nb-cards-play .nb-late-note{position:absolute;inset-inline:0;bottom:0;justify-content:center;font-family:var(--nb-font-ui);border-radius:0;border-width:2px 0 0;padding:5px 12px;line-height:1.4}
+/* The buttons stay clear of the class timer and the teaching tools floating in the corner. */
+.nb-cards-play{--nb-float-room:0px}
+:root:has(.nb-timer-open) .nb-cards-play{--nb-float-room:130px}
+.nb-cards-play .nb-focus-btns{position:static;flex:none;width:min(640px,calc(100% - 2 * var(--nb-float-room)));padding:0;background:none;box-shadow:none}
+.nb-cards-play .nb-focus-btns .nb-btn-big{min-height:56px}
+.nb-cards-play .nb-drill-back{flex:none;min-height:40px}
+@container nb (max-width: 640px){
+.nb-page.nb-cards-play{padding-inline:8px}
+.nb-cards-play .nb-cards-nav{grid-template-areas:"home page page score report me" "card card card card praise praise"}
+.nb-cards-play .nb-praise-menu{grid-area:praise;justify-self:stretch}
+.nb-cards-play .nb-cards-focus .nb-bigcard{padding:44px 46px 40px;font-size:calc(100px * var(--nb-text-scale,1))}
+.nb-cards-play .nb-bigcard-arrow{width:40px;height:40px}
+.nb-cards-play .nb-bigcard-prev{inset-inline-start:4px}
+.nb-cards-play .nb-bigcard-next{inset-inline-end:4px}
+.nb-bigcard-corner{top:8px}
+.nb-bigcard-corner.nb-bigcard-count{inset-inline-start:12px;font-size:13px}
+.nb-bigcard-corner.nb-bigcard-kind{inset-inline-end:10px}
+.nb-cards-play .nb-late-note{font-size:13px}
+:root:has(.nb-timer-open) .nb-cards-play{--nb-float-room:0px}
+:root:has(.nb-timer-open) .nb-cards-play .nb-focus-btns{width:auto;align-self:stretch;margin-inline-end:56px}
+}
+/* A verse or sentence takes the room the card now has; the fit by height shrinks it when it would overflow. */
+.nb-cards-play .nb-bigcard-long:not(.nb-bigcard-para){font-size:.62em}

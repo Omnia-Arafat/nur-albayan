@@ -243,6 +243,7 @@ export function BigWord({ segments, card, kind }: { segments: Run[]; card?: NurC
     <span
       className={`nb-bigcard-word nb-fit${long ? " nb-bigcard-long" : ""}${para ? " nb-bigcard-para" : ""}`}
       data-fit-min="0.3"
+      data-fit-tall=""
       dir="rtl"
     >
       <Word segments={segments} card={card} kind={kind} />
