@@ -1512,9 +1512,7 @@ ol.nb-ladder{list-style:none;margin-block:0}
 .nb-versus .nb-break-side{justify-self:center;text-align:center;white-space:normal}
 .nb-versus-score{font-size:26px;min-width:0}
 }
-/* A phone: the teaching tools (drawing, covers, the light) are for the class's big screen, so they are left
-   out here; the class timer alone keeps the corner. */
-@media (max-width: 640px){.nb-teach{display:none}.nb-timer-open{inset-inline-end:10px}}
+
 /* The challenge (card by card): one slim bar, the card filling the screen below it, and the two grading buttons
    at the foot. The card's count, kind and countdown sit in its corners and the late note on its lower edge, so
    nothing above the card changes size and moves it. The site's announcement waits for the end of the lesson. */
@@ -1548,7 +1546,7 @@ ol.nb-ladder{list-style:none;margin-block:0}
 .nb-cards-play .nb-late-note{position:absolute;inset-inline:0;bottom:0;justify-content:center;font-family:var(--nb-font-ui);border-radius:0;border-width:2px 0 0;padding:5px 12px;line-height:1.4}
 /* The buttons stay clear of the class timer and the teaching tools floating in the corner. */
 .nb-cards-play{--nb-float-room:0px}
-:root:has(.nb-timer-open) .nb-cards-play{--nb-float-room:130px}
+:root:has(.nb-teach,.nb-timer-open) .nb-cards-play{--nb-float-room:130px}
 .nb-cards-play .nb-focus-btns{position:static;flex:none;width:min(640px,calc(100% - 2 * var(--nb-float-room)));padding:0;background:none;box-shadow:none}
 .nb-cards-play .nb-focus-btns .nb-btn-big{min-height:56px}
 .nb-cards-play .nb-drill-back{flex:none;min-height:40px}
@@ -1564,8 +1562,10 @@ ol.nb-ladder{list-style:none;margin-block:0}
 .nb-bigcard-corner.nb-bigcard-count{inset-inline-start:12px;font-size:13px}
 .nb-bigcard-corner.nb-bigcard-kind{inset-inline-end:10px}
 .nb-cards-play .nb-late-note{font-size:13px}
-:root:has(.nb-timer-open) .nb-cards-play{--nb-float-room:0px}
-:root:has(.nb-timer-open) .nb-cards-play .nb-focus-btns{width:auto;align-self:stretch;margin-inline-end:56px}
+:root:has(.nb-teach,.nb-timer-open) .nb-cards-play{--nb-float-room:0px}
+:root:has(.nb-teach,.nb-timer-open) .nb-cards-play .nb-focus-btns{width:auto;align-self:stretch;margin-inline-end:56px}
+:root:has(.nb-teach):has(.nb-timer-open) .nb-cards-play .nb-focus-btns{margin-inline-end:106px}
+:root:has(.nb-teach):has(.nb-timer-open) .nb-cards-play .nb-focus-btns .nb-btn-big{font-size:16px}
 }
 /* A verse or sentence takes the room the card now has; the fit by height shrinks it when it would overflow. */
 .nb-cards-play .nb-bigcard-long:not(.nb-bigcard-para){font-size:.62em}
@@ -1584,3 +1584,37 @@ ol.nb-ladder{list-style:none;margin-block:0}
 /* The card menu's face: a long verse takes two lines, then ends with an ellipsis; the whole of it is its tooltip
    and is in the menu. */
 .nb-cards-card-menu .nb-dropdown-face>b:only-child{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;font-size:15px;line-height:1.3}
+/* The teaching bar on a phone or a small tablet: closed, its button waits in the corner by the timer's; open, it
+   lies along the foot of the screen with its tools scrolling sideways, undo and clear at its end, and the timer's
+   button above it. In the challenge the card makes room for it, so it covers neither the word nor the buttons. */
+@media (max-width: 640px){
+.nb-teach[data-open]{inset-inline:6px;bottom:8px;flex-direction:row-reverse;align-items:stretch;max-height:none}
+.nb-teach[data-open] .nb-teach-bar{flex:1 1 auto;min-width:0;flex-direction:row;gap:4px;padding:3px 6px;border-radius:16px}
+.nb-teach[data-open] .nb-teach-list{flex:1 1 auto;min-width:0;flex-direction:row;gap:4px;overflow-x:auto;overflow-y:hidden}
+.nb-teach[data-open] .nb-teach-foot{flex-direction:row;gap:4px;padding-block-start:0;border-block-start:0;padding-inline-start:4px;border-inline-start:2px solid var(--nb-color-divider)}
+.nb-teach[data-open] .nb-teach-group{flex-direction:row}
+.nb-teach[data-open] .nb-teach-sep{width:2px;height:28px;align-self:center}
+.nb-teach[data-open] .nb-teach-inks{flex:none;grid-template-columns:repeat(3,18px);align-content:center}
+:root:has(.nb-teach[data-open]) .nb-timer-open{bottom:66px;inset-inline-end:6px}
+:root:has(.nb-teach[data-open]) main{padding-block-end:120px}
+:root:has(.nb-teach[data-open]) main.nb-cards-play{padding-block-end:62px}
+:root:has(.nb-teach[data-open]) .nb-cards-play .nb-focus-btns{margin-inline-end:0}
+:root:has(.nb-teach[data-open]):has(.nb-timer-open) .nb-cards-play .nb-focus-btns{margin-inline-end:56px}
+}
+/* A tablet or a narrow window: the open bar stands at the side of the screen, so the challenge's card makes room. */
+@media (min-width: 641px) and (max-width: 1420px){
+:root:has(.nb-teach[data-open]) .nb-page.nb-cards-play{padding-inline-end:88px}
+}
+/* A tablet: the challenge bar keeps one line by showing "Back", "Score" and the page box's words to a screen reader
+   only, so the card menu keeps room for the card's name. */
+@container nb (min-width: 641px) and (max-width: 1060px){
+.nb-cards-play .nb-cards-nav .nb-cards-back{width:44px;padding-inline:0}
+.nb-cards-play .nb-cards-back-label{display:none}
+.nb-cards-play .nb-cards-score-label,.nb-cards-play .nb-cards-nav .nb-numnav-mid>span:first-child,.nb-cards-play .nb-cards-nav .nb-numnav-mid>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nb-cards-play .nb-cards-card-menu{min-width:150px}
+}
+/* A small tablet: as on a phone, the card menu takes a line of its own under the bar's buttons. */
+@container nb (min-width: 641px) and (max-width: 820px){
+.nb-cards-play .nb-cards-nav{flex-wrap:wrap}
+.nb-cards-play .nb-cards-card-menu{order:9;flex:1 1 100%;max-width:none}
+}
