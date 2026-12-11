@@ -109,6 +109,10 @@ function MancalaBoard({ b }: { b: Break }) {
       className={`nb-mancala-store${last === STORE[p] ? " last" : ""}`}
       style={{ ...pillVars(SIDE[p]), gridColumn: col }}
     >
+      {/* Whose store this is, shown; a reader hears it with the count below. */}
+      <small className="nb-mancala-store-name" aria-hidden="true">
+        {name(p)}
+      </small>
       <Seeds n={board[STORE[p]]} />
       <b aria-hidden="true">
         <Num n={board[STORE[p]]} />

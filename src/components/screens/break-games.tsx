@@ -803,7 +803,7 @@ function MemoryBoard({
           )}
         </div>
       )}
-      <div className="nb-memory" role="group" aria-label={t("break.board")}>
+      <div className="nb-memory" data-cards={deck.length} role="group" aria-label={t("break.board")}>
         {deck.map((card, i) => {
           const done = r.found.includes(card.w.id);
           const shown = r.up.includes(card.k) || done;
@@ -835,6 +835,9 @@ function MemoryBoard({
                     kind={card.w.kind}
                     palette={done ? (duel ? SIDE[r.by[card.w.id]] : "lime") : "yellow"}
                     size={22}
+                    // Every card keeps one size: a long verse wraps and shrinks inside it instead of growing it.
+                    data-fit-tall=""
+                    data-fit-min="0.3"
                   />
                 </span>
               ) : (
