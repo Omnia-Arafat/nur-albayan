@@ -25,6 +25,15 @@ import { ariaKeys } from "@/modules/keyboard/keys";
 import { updateProfile, useDevice } from "@/modules/progress/store";
 
 type Mode = "loop" | "single_pass" | "instant_repeat";
+
+/** A verse or a sentence (words with spaces, not a word cut into cells) takes a whole row of the bank's grid. */
+const isLong = (m: Mistake) =>
+  /\s/.test(
+    m.segments
+      .map((s) => s.text)
+      .join("")
+      .trim(),
+  ) && !m.segments.some((s) => s.cellBreakAfter);
 const MODES: { value: Mode; key: string; icon: string }[] = [
   { value: "loop", key: "loop", icon: "review" },
   { value: "single_pass", key: "single", icon: "next" },
@@ -41,6 +50,8 @@ export function Mistakes() {
   const chosen = useSetting<Mode>("lesson.remediationDrillMode", "loop");
   const [mode, setMode] = useState<Mode>(chosen);
   const [queue, setQueue] = useState<Mistake[] | null>(null);
+  /** The words a review began with, so its progress and its summary count against them. */
+  const [started, setStarted] = useState<string[]>([]);
   const [miss, setMiss] = useState<string | null>(null);
   const open = me ? openMistakes(me) : [];
   const byPage = [...new Set(open.map((m) => m.bookPage))].sort((a, b) => a - b);
@@ -63,6 +74,11 @@ export function Mistakes() {
 
   // A badge won while reviewing (the 20 words mastered, say), named under the card until the next one.
   const [won, setWon] = useState<string | null>(null);
+  const begin = (words: Mistake[]) => {
+    setStarted(words.map((m) => m.itemId));
+    setWon(null);
+    setQueue(words);
+  };
   const grade = (result: "correct" | "wrong") => {
     if (!queue?.length || !me || !rules) return;
     const [w, ...rest] = queue;
@@ -111,6 +127,13 @@ export function Mistakes() {
 
   if (queue) {
     const w = queue[0];
+    const total = started.length;
+    const stillOpen = new Set(open.map((m) => m.itemId));
+    const masteredNow = started.filter((id) => !stillOpen.has(id)).length;
+    const leftInBank = started.length - masteredNow;
+    // The current word's mastery as it stands now (the queue keeps the word as it was when the review began).
+    const streak = w ? (open.find((m) => m.itemId === w.itemId)?.correctStreak ?? w.correctStreak) : 0;
+    const finished = total - new Set(queue.map((m) => m.itemId)).size;
     return (
       <main className="nb-page nb-narrow">
         <section
@@ -119,10 +142,22 @@ export function Mistakes() {
           aria-label={t("mistakes.title")}
           className="nb-card nb-cards nb-anim-rise nb-mistakes-run"
         >
+          {/* A way out at any time, back to the bank (the words keep what this review gave them). */}
+          <div className="nb-mistakes-run-top">
+            <button type="button" className="nb-btn nb-btn-soft nb-btn-share" onClick={() => setQueue(null)}>
+              <Icon name="back" size={20} /> {t("mistakes.exit")}
+            </button>
+            {w && <Dots n={streak} total={need} label={t("mistakes.mastery", { n: streak, total: need })} />}
+          </div>
           {w ? (
             <>
               <h1 className="nb-sr-only">{t("mistakes.title")}</h1>
-              <span className="nb-muted">{t("mistakes.words", { n: queue.length })}</span>
+              <Meter
+                value={total ? finished / total : 0}
+                palette="mint"
+                label={t("mistakes.progress", { n: finished, total })}
+              />
+              <span className="nb-muted">{t("mistakes.progress", { n: finished, total })}</span>
               <div
                 key={w.itemId + (miss ?? "")}
                 className="nb-bigcard nb-anim-pop"
@@ -165,6 +200,16 @@ export function Mistakes() {
             <>
               <Icon name="trophy" size={72} />
               <h1 className="nb-h1 nb-ok-title">{t("mistakes.done")}</h1>
+              <ul className="nb-mistakes-sum" role="list">
+                <li>
+                  <Dots n={need} total={need} label={t("mistakes.mastered")} />
+                  {t("mistakes.sumMastered", { n: masteredNow })}
+                </li>
+                <li>
+                  <Dots n={0} total={need} label={t("mistakes.new")} />
+                  {t("mistakes.sumLeft", { n: leftInBank })}
+                </li>
+              </ul>
               <button type="button" className="nb-btn nb-btn-soft" onClick={() => setQueue(null)}>
                 {t("mistakes.title")}
               </button>
@@ -174,6 +219,41 @@ export function Mistakes() {
       </main>
     );
   }
+
+  const startCard = (
+    <section className="nb-card">
+      <h2 className="nb-h2">{t("mistakes.start")}</h2>
+      <div className="nb-field">
+        <span className="nb-label">{t("mistakes.mode")}</span>
+        <div className="nb-choice" role="radiogroup" aria-label={t("mistakes.mode")}>
+          {MODES.map((m) => (
+            <button
+              key={m.value}
+              type="button"
+              role="radio"
+              aria-checked={mode === m.value}
+              className="nb-tr-state"
+              onClick={() => setMode(m.value)}
+            >
+              <Icon name={m.icon} size={26} tone={mode === m.value ? undefined : "gray"} />
+              <span>
+                <b>{t(`mistakes.${m.key}`)}</b>
+                <span className="nb-muted">{t(`mistakes.${m.key}Hint`)}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <button
+        type="button"
+        className="nb-btn nb-btn-ok nb-anim-shine"
+        disabled={!open.length}
+        onClick={() => begin(open)}
+      >
+        {t("mistakes.review", { n: open.length })} <Icon name="forward" size={22} />
+      </button>
+    </section>
+  );
 
   return (
     <main className="nb-page">
@@ -203,12 +283,9 @@ export function Mistakes() {
                 <span className="nb-muted">{t("mistakes.mastered")}</span>
               </span>
             </div>
-            {open.length > 0 && (
-              <button type="button" className="nb-btn nb-btn-ok nb-only-phone" onClick={() => setQueue(open)}>
-                {t("mistakes.review", { n: open.length })} <Icon name="forward" size={22} />
-              </button>
-            )}
           </section>
+          {/* On a phone the way to review (and its start button) follows the intro, before the word lists. */}
+          {open.length > 0 && <div className="nb-only-phone">{startCard}</div>}
           {removed && (
             <div className="nb-undo nb-anim-pop" role="status">
               <span>{t("mistakes.removed")}</span>
@@ -238,7 +315,7 @@ export function Mistakes() {
                 </div>
                 <div className="nb-grid nb-grid-140">
                   {words.map((m) => (
-                    <div key={m.itemId} className="nb-mcell">
+                    <div key={m.itemId} className={`nb-mcell${isLong(m) ? " nb-mcell-wide" : ""}`}>
                       <Pill segments={m.segments} script={scriptOfMistake(m)} card={m.card} palette="pink" size={26} />
                       <span className="nb-mcell-foot">
                         <Dots
@@ -268,38 +345,7 @@ export function Mistakes() {
           })}
         </div>
         <aside className="nb-col-side">
-          <section className="nb-card">
-            <h2 className="nb-h2">{t("mistakes.start")}</h2>
-            <div className="nb-field">
-              <span className="nb-label">{t("mistakes.mode")}</span>
-              <div className="nb-choice" role="radiogroup" aria-label={t("mistakes.mode")}>
-                {MODES.map((m) => (
-                  <button
-                    key={m.value}
-                    type="button"
-                    role="radio"
-                    aria-checked={mode === m.value}
-                    className="nb-tr-state"
-                    onClick={() => setMode(m.value)}
-                  >
-                    <Icon name={m.icon} size={26} tone={mode === m.value ? undefined : "gray"} />
-                    <span>
-                      <b>{t(`mistakes.${m.key}`)}</b>
-                      <span className="nb-muted">{t(`mistakes.${m.key}Hint`)}</span>
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
-            <button
-              type="button"
-              className="nb-btn nb-btn-ok nb-anim-shine"
-              disabled={!open.length}
-              onClick={() => setQueue(open)}
-            >
-              {t("mistakes.review", { n: open.length })} <Icon name="forward" size={22} />
-            </button>
-          </section>
+          <div className="nb-hide-phone">{startCard}</div>
           {badge && (
             <section className="nb-card">
               <div className="nb-spread">

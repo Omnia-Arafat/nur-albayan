@@ -1618,3 +1618,14 @@ ol.nb-ladder{list-style:none;margin-block:0}
 .nb-cards-play .nb-cards-nav{flex-wrap:wrap}
 .nb-cards-play .nb-cards-card-menu{order:9;flex:1 1 100%;max-width:none}
 }
+/* The mistakes bank: a verse or a sentence takes a whole row and wraps at a readable size; a word cut into cells is
+   one joined box; the remove button is big enough for a finger. The review has a way out, the word's mastery
+   dots and its progress, and a summary at the end. */
+.nb-mcell-wide{grid-column:1 / -1}
+.nb-mcell-wide .nb-pill{--size:30px}
+.nb-mcell{--nb-cell-gap:0;--nb-cell-join:0;--nb-cell-join-pad:0;--nb-cell-join-r:0}
+.nb-mcell .nb-chip-btn{min-height:44px;padding-inline:16px}
+.nb-mistakes-run-top{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+.nb-mistakes-run .nb-meter{width:100%}
+.nb-mistakes-sum{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none;font-weight:800;font-size:18px}
+.nb-mistakes-sum li{display:flex;align-items:center;gap:10px}
