@@ -1213,9 +1213,9 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 .nb-teach-canvas[data-tool="text"]{cursor:text}
 .nb-teach-canvas[data-tool="laser"]{cursor:none}
 .nb-teach-canvas[data-tool="mark"]{cursor:pointer}
-.nb-teach{position:fixed;inset-inline-end:10px;bottom:14px;z-index:80;display:flex;flex-direction:column-reverse;align-items:center;gap:8px;max-height:calc(100svh - 96px);font-family:var(--nb-font-ui)}
+.nb-teach{position:fixed;inset-inline-end:10px;bottom:14px;z-index:80;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:8px;max-height:calc(100svh - 96px);font-family:var(--nb-font-ui)}
 .nb-teach-toggle{flex:none;display:flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:16px;background:var(--nb-color-pill-lavender-fill);border:3px solid var(--nb-color-pill-lavender-line);box-shadow:var(--nb-shadow-soft);cursor:pointer}
-.nb-teach-bar{min-height:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;overflow-y:auto;border-radius:20px;background:var(--nb-color-surface);border:3px solid var(--nb-color-pill-lavender-line);box-shadow:var(--nb-shadow-soft)}
+.nb-teach-bar{min-height:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;overflow:hidden;border-radius:20px;background:var(--nb-color-surface);border:3px solid var(--nb-color-pill-lavender-line);box-shadow:var(--nb-shadow-soft)}
 .nb-teach-btn{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:transparent;border:2px solid transparent;cursor:pointer}
 .nb-teach-btn:hover{background:var(--nb-color-pill-lavender-fill)}
 .nb-teach-btn[aria-pressed="true"]{background:var(--nb-color-pill-lavender-fill);border-color:var(--nb-color-purple-deep)}
@@ -1569,3 +1569,8 @@ ol.nb-ladder{list-style:none;margin-block:0}
 }
 /* A verse or sentence takes the room the card now has; the fit by height shrinks it when it would overflow. */
 .nb-cards-play .nb-bigcard-long:not(.nb-bigcard-para){font-size:.62em}
+/* The teaching bar: its tools scroll on a short screen while undo and clear stay at its foot; the shapes open
+   into a group of three while one is in hand. */
+.nb-teach-list{min-height:0;display:flex;flex-direction:column;align-items:center;gap:6px;overflow-y:auto;scrollbar-width:thin}
+.nb-teach-foot{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding-block-start:6px;border-block-start:2px solid var(--nb-color-divider)}
+.nb-teach-group{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:3px;border-radius:14px;background:var(--nb-color-paper)}

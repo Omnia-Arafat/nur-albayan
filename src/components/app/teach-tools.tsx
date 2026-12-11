@@ -43,6 +43,11 @@ type Mark = { t: "mark"; ink: string; l: number; top: number; r: number; b: numb
 type Area = { l: number; top: number; r: number; b: number };
 type Shape = Line | Box | Text | Cover | Mark;
 type Edge = "l" | "top" | "r" | "b";
+type Shape3 = Box["t"];
+const SHAPES: Shape3[] = ["arrow", "square", "ellipse"];
+const isShape = (x: Tool): x is Shape3 => (SHAPES as Tool[]).includes(x);
+/** The tools that draw in a colour: the colours and the line width show only while one of them is in hand. */
+const INKED: Tool[] = ["pen", "highlighter", "arrow", "square", "ellipse", "text", "mark"];
 
 const ICON: Record<Tool, string> = {
   pointer: "pointer",
@@ -283,6 +288,8 @@ export function TeachTools() {
   const [open, setOpen] = useState(false);
   const [tool, setTool] = useState<Tool>("pointer");
   const [ink, setInk] = useState<string>(INKS[0]);
+  /** The shape the shapes button takes up again: the last one used. */
+  const [lastShape, setLastShape] = useState<Shape3>("arrow");
   const [width, setWidth] = useState<number>(WIDTHS[0]);
   const [shapes, setShapes] = useState<Shape[]>([]);
   const [past, setPast] = useState<Shape[][]>([]);
@@ -569,6 +576,28 @@ export function TeachTools() {
     setPast(past.slice(0, -1));
   };
   const clear = () => shapes.length && commit([]);
+  const pick = (x: Tool) => {
+    setTool(x);
+    if (isShape(x)) setLastShape(x);
+  };
+  const tool3 = (x: Tool) => (
+    <button
+      key={x}
+      type="button"
+      className="nb-teach-btn"
+      aria-pressed={active === x}
+      title={t.has(`teach.hint.${x}`) ? t(`teach.hint.${x}`) : t(`teach.tool.${x}`)}
+      aria-label={t(`teach.tool.${x}`)}
+      onClick={() => pick(x)}
+    >
+      <Icon name={ICON[x]} size={24} />
+    </button>
+  );
+  // The bar's order, with the shapes the site and the teacher keep folded into one place (where the first was).
+  const shapes3 = tools.filter(isShape);
+  const bar: (Tool | "shapes")[] = (["pointer", ...tools] as Tool[]).flatMap((x) =>
+    !isShape(x) ? [x] : x === shapes3[0] ? (["shapes"] as const) : [],
+  );
 
   return (
     <>
@@ -617,78 +646,87 @@ export function TeachTools() {
         </button>
         {open && (
           <div className="nb-teach-bar" role="toolbar" aria-orientation="vertical" aria-label={t("teach.title")}>
-            {(["pointer", ...tools] as Tool[]).map((x) => (
-              <button
-                key={x}
-                type="button"
-                className="nb-teach-btn"
-                aria-pressed={active === x}
-                title={t.has(`teach.hint.${x}`) ? t(`teach.hint.${x}`) : t(`teach.tool.${x}`)}
-                aria-label={t(`teach.tool.${x}`)}
-                onClick={() => setTool(x)}
-              >
-                <Icon name={ICON[x]} size={24} />
-              </button>
-            ))}
-            {view.board && (
-              <button
-                type="button"
-                className="nb-teach-btn"
-                aria-pressed={boardOn}
-                title={boardOn ? t("teach.boardExit") : t("teach.board")}
-                aria-label={boardOn ? t("teach.boardExit") : t("teach.board")}
-                onClick={() => setBoard(!boardOn)}
-              >
-                <Icon name="board" size={24} />
-              </button>
-            )}
-            <span className="nb-teach-sep" aria-hidden="true" />
-            <div className="nb-teach-inks" role="radiogroup" aria-label={t("teach.colour")}>
-              {INKS.map((c) => (
+            {/* The tools scroll if the screen is short; undo and clear stay in reach at the foot. */}
+            <div className="nb-teach-list">
+              {bar.map((x) =>
+                x === "shapes" ? (
+                  // The three shapes are one button (the last shape used); while a shape is in hand all three show.
+                  isShape(active) ? (
+                    <div key={x} className="nb-teach-group" role="group" aria-label={t("teach.shapes")}>
+                      {shapes3.map((y) => tool3(y))}
+                    </div>
+                  ) : (
+                    tool3(shapes3.includes(lastShape) ? lastShape : shapes3[0])
+                  )
+                ) : (
+                  tool3(x)
+                ),
+              )}
+              {view.board && (
                 <button
-                  key={c}
                   type="button"
-                  role="radio"
-                  aria-checked={ink === c}
-                  aria-label={t(`teach.ink.${c}`)}
-                  title={t(`teach.ink.${c}`)}
-                  className="nb-teach-ink"
-                  style={{ background: tokenVar(c) }}
-                  onClick={() => setInk(c)}
-                />
-              ))}
+                  className="nb-teach-btn"
+                  aria-pressed={boardOn}
+                  title={boardOn ? t("teach.boardExit") : t("teach.board")}
+                  aria-label={boardOn ? t("teach.boardExit") : t("teach.board")}
+                  onClick={() => setBoard(!boardOn)}
+                >
+                  <Icon name="board" size={24} />
+                </button>
+              )}
+              {INKED.includes(active) && (
+                <>
+                  <span className="nb-teach-sep" aria-hidden="true" />
+                  <div className="nb-teach-inks" role="radiogroup" aria-label={t("teach.colour")}>
+                    {INKS.map((c) => (
+                      <button
+                        key={c}
+                        type="button"
+                        role="radio"
+                        aria-checked={ink === c}
+                        aria-label={t(`teach.ink.${c}`)}
+                        title={t(`teach.ink.${c}`)}
+                        className="nb-teach-ink"
+                        style={{ background: tokenVar(c) }}
+                        onClick={() => setInk(c)}
+                      />
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    className="nb-teach-btn nb-teach-width"
+                    aria-pressed={width === WIDTHS[1]}
+                    title={t("teach.thick")}
+                    aria-label={t("teach.thick")}
+                    onClick={() => setWidth(width === WIDTHS[0] ? WIDTHS[1] : WIDTHS[0])}
+                  >
+                    <span style={{ height: width, background: tokenVar(ink) }} />
+                  </button>
+                </>
+              )}
             </div>
-            <button
-              type="button"
-              className="nb-teach-btn nb-teach-width"
-              aria-pressed={width === WIDTHS[1]}
-              title={t("teach.thick")}
-              aria-label={t("teach.thick")}
-              onClick={() => setWidth(width === WIDTHS[0] ? WIDTHS[1] : WIDTHS[0])}
-            >
-              <span style={{ height: width, background: tokenVar(ink) }} />
-            </button>
-            <span className="nb-teach-sep" aria-hidden="true" />
-            <button
-              type="button"
-              className="nb-teach-btn"
-              title={t("teach.undo")}
-              aria-label={t("teach.undo")}
-              disabled={!past.length}
-              onClick={undo}
-            >
-              <Icon name="undo" size={24} />
-            </button>
-            <button
-              type="button"
-              className="nb-teach-btn"
-              title={t("teach.clear")}
-              aria-label={t("teach.clear")}
-              disabled={!shapes.length}
-              onClick={clear}
-            >
-              <Icon name="trash" size={24} />
-            </button>
+            <div className="nb-teach-foot">
+              <button
+                type="button"
+                className="nb-teach-btn"
+                title={t("teach.undo")}
+                aria-label={t("teach.undo")}
+                disabled={!past.length}
+                onClick={undo}
+              >
+                <Icon name="undo" size={24} />
+              </button>
+              <button
+                type="button"
+                className="nb-teach-btn"
+                title={t("teach.clear")}
+                aria-label={t("teach.clear")}
+                disabled={!shapes.length}
+                onClick={clear}
+              >
+                <Icon name="trash" size={24} />
+              </button>
+            </div>
           </div>
         )}
       </aside>
