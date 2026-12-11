@@ -608,6 +608,7 @@
     "result.again": "Read the page again",
     "result.break": "Game break",
     "result.newBadge": "New badge: {name}",
+    "result.pass": "You have read {covered} of the {total} cards on this page. The page counts as read once all its cards are read.",
     "result.stars": "{n} stars",
     "games.title": "Word games",
     "games.intro": "Play with the words of the lesson you are reading; every right word adds points.",

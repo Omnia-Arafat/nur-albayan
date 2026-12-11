@@ -21,6 +21,8 @@ export type ResultData = {
   newBadges: string[];
   profile: LocalProfile;
   total: number;
+  /** A short session of a page not yet covered: cards read so far, of all its cards. */
+  pass?: { covered: number; total: number };
 };
 
 export function Result({
@@ -59,7 +61,8 @@ export function Result({
       correct: t.num(summary.correct),
       total: t.num(data.total),
     });
-    announce(reached ? `${said} ${t("level.reached", { name: t(current.key) })}` : said);
+    const pass = data.pass && t("result.pass", { covered: t.num(data.pass.covered), total: t.num(data.pass.total) });
+    announce([said, reached && t("level.reached", { name: t(current.key) }), pass].filter(Boolean).join(" "));
   });
   useEffect(() => sayResult(), []);
 
@@ -124,6 +127,11 @@ export function Result({
         {reached && (
           <p className="nb-band nb-center nb-anim-pop nb-m0" style={pillVars("yellow")}>
             <Icon name="level" size={28} tone="yellow" /> <b>{t("level.reached", { name: t(current.key) })}</b>
+          </p>
+        )}
+        {data.pass && (
+          <p className="nb-band nb-center nb-m0" style={pillVars("lavender")}>
+            {t("result.pass", { covered: t.num(data.pass.covered), total: t.num(data.pass.total) })}
           </p>
         )}
         {nextLevel?.unit && (

@@ -91,7 +91,7 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
   // With the speed timer off (a child who needs more time, a screen reader), speed cards are dealt as plain cards.
   const speedOn = setting<boolean>("lesson.speedTimer", true) !== false;
   // A short session deals this many cards of the page ("all": the whole page). Each finished session moves on
-  // to the next cards, so a page is covered over a few sessions.
+  // to the next cards, so a page is covered over a few sessions, and counts as read once all are covered.
   const perSession = Number(setting<string>("lesson.sessionLength", "all")) || 0;
 
   const [round, setRound] = useState(1);
@@ -101,31 +101,35 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
   const [burst, setBurst] = useState(0);
   const [breakGame, setBreakGame] = useState<string | null>(null);
   const [onBreak, setOnBreak] = useState(false);
-  // Sessions finished on this page, taken while no card has been read yet (the device loads after the first paint),
-  // so finishing this session does not change its cards under the result screen.
-  const doneNow = active(device)?.records[String(lesson.bookPage)]?.completedCount ?? 0;
-  const [doneAtStart, setDoneAtStart] = useState(doneNow);
-  if (reads.length === 0 && !result && doneAtStart !== doneNow) setDoneAtStart(doneNow);
+  // Cards of this page already read in earlier short sessions, taken while no card has been read yet (the device
+  // loads after the first paint), so finishing this session does not change its cards under the result screen.
+  const coveredNow = active(device)?.passes[String(lesson.bookPage)]?.covered ?? 0;
+  const [coveredAtStart, setCoveredAtStart] = useState(coveredNow);
+  if (reads.length === 0 && !result && coveredAtStart !== coveredNow) setCoveredAtStart(coveredNow);
 
   // A random draw of card kinds, made in the browser (the server page has none); each round and each visit draws again.
   const drawn = useSyncExternalStore(noSubscribe, readDraw, noDraw);
   const seed = drawn === null ? null : drawn + round;
   useEffect(() => () => void (draw = Math.random()), []);
 
+  const all = useMemo(
+    () =>
+      lesson.sections.flatMap((s) =>
+        s.items
+          .map((it, idx) => ({
+            it,
+            kind: s.kind,
+            palette: paletteOf(s, it, idx, catalog.palette),
+          }))
+          .filter(({ it }) => it.isDrillable && s.kind !== "rule_definition"),
+      ),
+    [lesson, catalog.palette],
+  );
+  const short = perSession > 0 && all.length > perSession;
   const cards = useMemo(() => {
-    const all = lesson.sections.flatMap((s) =>
-      s.items
-        .map((it, idx) => ({
-          it,
-          kind: s.kind,
-          palette: paletteOf(s, it, idx, catalog.palette),
-        }))
-        .filter(({ it }) => it.isDrillable && s.kind !== "rule_definition"),
-    );
-    const part =
-      perSession > 0 && all.length > perSession
-        ? Array.from({ length: perSession }, (_, n) => all[(doneAtStart * perSession + n) % all.length])
-        : all;
+    // The next cards after those already covered; the last part of a page may be shorter.
+    const start = coveredAtStart % all.length;
+    const part = short ? all.slice(start, start + perSession) : all;
     const deck = shuffle ? shuffled(part, round) : part;
     // Each card's kind is drawn at random for this session; the kind stored with the word is not used.
     if (seed === null) return deck;
@@ -133,7 +137,7 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
       const drawn = randomKind(seed, n);
       return { ...c, it: { ...c.it, cardType: drawn === "speed" && !speedOn ? "normal" : drawn } };
     });
-  }, [lesson, catalog.palette, shuffle, round, seed, speedOn, perSession, doneAtStart]);
+  }, [all, short, shuffle, round, seed, speedOn, perSession, coveredAtStart]);
   const card = cards[i];
 
   // Breaks fall inside the deck (the one at the end is offered on the result screen).
@@ -225,7 +229,8 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
   const finish = (nextReads: CardRead[]) => {
     if (!rules) return;
     const me = ensureProfile(device, catalog, t("profile.defaultName"));
-    const done = finishLesson(me, rules, lesson.bookPage, nextReads);
+    const part = short ? { cards: cards.length, total: all.length } : undefined;
+    const done = finishLesson(me, rules, lesson.bookPage, nextReads, new Date(), part);
     const before = new Set(me.badges);
     const badges = earnedBadges(done.profile, catalog.badges);
     const profile = {
@@ -244,6 +249,7 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
       newBadges: badges.filter((b) => !before.has(b)),
       profile,
       total: nextReads.length,
+      pass: done.pass,
     });
   };
 

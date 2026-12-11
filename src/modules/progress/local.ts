@@ -65,6 +65,28 @@ export const localProfile = z.object({
   placement: z.object({ at: z.string(), start: z.number(), right: z.number(), total: z.number() }).optional(),
   /** Points won in games (word wall, ladder); they count toward the level like lesson points. */
   gamePoints: z.number().default(0),
+  /**
+   * A page read in short sessions (setting lesson.sessionLength): how many of its cards are read so far and
+   * those reads. The page counts as read (record, stars, levels) only once every card is covered.
+   * Kept on the device; a sync keeps it as it is.
+   */
+  passes: z
+    .record(
+      z.string(),
+      z.object({
+        covered: z.number(),
+        reads: z.array(
+          z.object({
+            cardTypeKey: z.string(),
+            result: z.enum(["correct", "wrong"]),
+            gradedBy: z.enum(["self", "teacher"]),
+            timedOut: z.boolean().optional(),
+            noPenalty: z.boolean().optional(),
+          }),
+        ),
+      }),
+    )
+    .default({}),
   settings: z.record(z.string(), z.unknown()).default({}),
   /** When the learner last changed their settings, picture or colour: on a sync the newer side wins. */
   prefsAt: z.string().optional(),
@@ -183,14 +205,25 @@ export type CardRead = {
   noPenalty?: boolean;
 };
 
-/** Fold a finished lesson session into the profile: record, mistake bank, reading day. */
+/**
+ * Fold a finished lesson session into the profile: record, mistake bank, reading day.
+ * `part` is given when the session read only some of the page's cards (a short session): the page's
+ * record waits until the sessions together have covered every card, then counts all their reads.
+ */
 export function finishLesson(
   p: LocalProfile,
   rules: ScoringRules,
   bookPage: number,
   reads: CardRead[],
   now = new Date(),
-): { profile: LocalProfile; summary: SessionSummary; missed: CardRead[] } {
+  part?: { cards: number; total: number },
+): {
+  profile: LocalProfile;
+  summary: SessionSummary;
+  missed: CardRead[];
+  /** Set while the page is still being read in parts: cards covered so far, of all its cards. */
+  pass?: { covered: number; total: number };
+} {
   const attempts: ScoredAttempt[] = reads.map((r) => ({
     surface: "card",
     cardTypeKey: r.cardTypeKey,
@@ -201,7 +234,25 @@ export function finishLesson(
   }));
   const summary = summarize(rules, attempts);
   const key = String(bookPage);
-  const records = { ...p.records, [key]: applySession(p.records[key] ?? emptyRecord, summary) };
+  const before = p.passes[key];
+  const covered = (before?.covered ?? 0) + (part?.cards ?? 0);
+  const partial = !!part && covered < part.total;
+  const passes = { ...p.passes };
+  delete passes[key];
+  if (partial) {
+    const kept = attempts.map(({ cardTypeKey, result, gradedBy, timedOut, noPenalty }) => ({
+      cardTypeKey,
+      result,
+      gradedBy,
+      timedOut,
+      noPenalty,
+    }));
+    passes[key] = { covered, reads: [...(before?.reads ?? []), ...kept] };
+  }
+  const whole = before
+    ? summarize(rules, [...before.reads.map((r) => ({ ...r, surface: "card" as const })), ...attempts])
+    : summary;
+  const records = partial ? p.records : { ...p.records, [key]: applySession(p.records[key] ?? emptyRecord, whole) };
   const mistakes = { ...p.mistakes };
   for (const r of reads) {
     const prev = mistakes[r.itemId];
@@ -220,17 +271,17 @@ export function finishLesson(
   }
   const day = dayKey(now);
   const days = p.days.includes(day) ? p.days : [...p.days, day];
-  const pagesByDay = { ...p.pagesByDay, [day]: (p.pagesByDay[day] ?? 0) + 1 };
+  const pagesByDay = partial ? p.pagesByDay : { ...p.pagesByDay, [day]: (p.pagesByDay[day] ?? 0) + 1 };
   const missed = reads
     .filter((r) => r.result === "wrong")
     .filter((r, i, all) => all.findIndex((x) => x.itemId === r.itemId) === i);
   const right = reads.filter((r) => r.result === "correct" && !r.timedOut).map((r) => ({ itemId: r.itemId, bookPage }));
   const profile = addToAlbum(
-    addEffort({ ...p, records, mistakes, days, pagesByDay }, { words: reads.length }, now),
+    addEffort({ ...p, records, mistakes, days, pagesByDay, passes }, { words: reads.length }, now),
     right,
     now,
   );
-  return { profile, summary, missed };
+  return { profile, summary, missed, ...(partial && part ? { pass: { covered, total: part.total } } : {}) };
 }
 
 /** Takes a word out of the bank by hand. `undo` puts it back as it was. */

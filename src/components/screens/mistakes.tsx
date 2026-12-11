@@ -13,6 +13,7 @@ import { Spell } from "@/components/book/spell";
 import { BigWord, Pill, pillVars, spoken } from "@/components/book/word";
 import {
   active,
+  earnedBadges,
   type Mistake,
   masteredCount,
   openMistakes,
@@ -61,10 +62,20 @@ export function Mistakes() {
     setRemoved(null);
   };
 
+  // A badge won while reviewing (the 20 words mastered, say), named under the card until the next one.
+  const [won, setWon] = useState<string | null>(null);
   const grade = (result: "correct" | "wrong") => {
     if (!queue?.length || !me || !rules) return;
     const [w, ...rest] = queue;
-    updateProfile(me.id, (p) => reviewMistake(p, rules, w.itemId, result));
+    // Mastering words here earns badges straight away, as a lesson or a game does.
+    const withBadges = (p: typeof me) => {
+      const next = reviewMistake(p, rules, w.itemId, result);
+      return { ...next, badges: [...new Set([...p.badges, ...earnedBadges(next, catalog.badges)])] };
+    };
+    const fresh = withBadges(me).badges.filter((b) => !me.badges.includes(b));
+    const badge = catalog.badges.find((b) => fresh.includes(b.key));
+    setWon(badge ? badge.name : null);
+    updateProfile(me.id, withBadges);
     if (result === "wrong" && mode === "instant_repeat" && miss !== w.itemId) {
       setMiss(w.itemId);
       return; // the same word again, straight away
@@ -146,6 +157,11 @@ export function Mistakes() {
                   {t("lesson.again")}
                 </button>
               </div>
+              {won && (
+                <p className="nb-band nb-center nb-anim-pop" role="status" style={pillVars("yellow")}>
+                  <Icon name="crown" size={28} /> <b>{t("result.newBadge", { name: won })}</b>
+                </p>
+              )}
             </>
           ) : (
             <>

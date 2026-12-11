@@ -81,6 +81,32 @@ describe("device progress", () => {
     expect(earnedBadges(fresh, seed.badges, day)).toEqual([]);
   });
 
+  it("counts a page read in short sessions only once all its cards are covered", () => {
+    const first = finishLesson(fresh, rules, 41, [word("a", "correct"), word("b", "wrong")], day, {
+      cards: 2,
+      total: 3,
+    });
+    expect(first.pass).toEqual({ covered: 2, total: 3 });
+    expect(first.profile.records["41"]).toBeUndefined();
+    expect(first.profile.pagesByDay[dayKey(day)]).toBeUndefined();
+    expect(earnedBadges(first.profile, seed.badges, day)).not.toContain("first-lesson");
+    // The words and the reading day count straight away.
+    expect(Object.keys(first.profile.mistakes)).toEqual(["b"]);
+    expect(first.profile.days).toEqual([dayKey(day)]);
+
+    const last = finishLesson(first.profile, rules, 41, [word("c", "correct")], day, { cards: 1, total: 3 });
+    expect(last.pass).toBeUndefined();
+    expect(last.profile.passes["41"]).toBeUndefined();
+    expect(last.profile.records["41"].completedCount).toBe(1);
+    // The stars come from every card of the page: 2 right of 3.
+    expect(last.profile.records["41"].stars).toBe(
+      finishLesson(fresh, rules, 41, [word("a", "correct"), word("b", "wrong"), word("c", "correct")], day).summary
+        .stars,
+    );
+    expect(last.profile.pagesByDay[dayKey(day)]).toBe(1);
+    expect(earnedBadges(last.profile, seed.badges, day)).toContain("first-lesson");
+  });
+
   it("logs effort and fills the words album with words read right", () => {
     const reads = [word("a", "correct"), word("b", "wrong"), word("c", "correct")];
     const { profile } = finishLesson(fresh, rules, 41, reads, day);

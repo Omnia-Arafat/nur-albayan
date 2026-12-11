@@ -86,7 +86,7 @@ The **profile** opens from the reader badge in the top bar. It is where you pick
 
 **Settings** open from their button in the top bar or from the profile. They belong to the active reader on this device, in three parts:
 - **Display and reading:** the day or night look, the text size, wider space between words and lines, the digits, higher contrast, colouring the syllables, a mark under colours, and less motion.
-- **Lesson and review:** the card session length (the whole page, or 10 or 20 cards, each session going on from where the last stopped), the speed challenge countdown and its seconds, game breaks, how mistakes are reviewed, and hiding points and rankings for a child who finds competing hard.
+- **Lesson and review:** the card session length (the whole page, or 10 or 20 cards, each session going on from where the last stopped; the page counts as read only once all its cards are read), the speed challenge countdown and its seconds, game breaks, how mistakes are reviewed, and hiding points and rankings for a child who finds competing hard.
 - **Sound:** the cheering sounds and their volume.
 
 **“Back to the original settings”** returns them all to what the teacher or administrator chose. A setting the teacher locked for the reader’s class says “set by your teacher” and cannot be changed here.
@@ -157,6 +157,7 @@ After the last card, the result appears:
 - **Level:** if this page completed a unit of the book, a “New level!” message appears, with a bar showing what is left of the next unit.
 - **Words to review:** listed, with a note that they went into the mistake bank.
 - **New badge:** if one was earned in this session.
+- **Short session:** with 10 or 20 cards a session and the page not yet covered, the screen says how many of its cards have been read; the page counts as read (its stars and level) only after the session that covers its last cards.
 - **What next:** the next lesson, review the words, read the page again, or a game break.
 
 ### Fourth: the printable worksheet
