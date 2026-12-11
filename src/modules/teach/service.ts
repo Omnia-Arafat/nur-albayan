@@ -9,24 +9,26 @@ import { TEACH_BOARD, TEACH_ENABLED, TEACH_HIDDEN, type TeachToolsView } from ".
 
 const list = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);
 
-/** Staff are the people who see the teaching tools: teachers and admins. */
+/** Staff are teachers and admins: they keep their own choices for the teaching tools and the timer. */
 export const isStaff = (viewer: Viewer) => viewer.permissions.includes("reports.view");
 
+/** A staff member's own settings rows; anyone else (a visitor or a student) has none and follows the site. */
+const ownRows = (db: Db, viewer: Viewer | null) =>
+  viewer && isStaff(viewer) ? settingsAt(db, "teacher", viewer.profileId) : Promise.resolve([]);
+
 /**
- * The side bar as one staff member sees it: the site's choice (admin settings) first, then their own. The bar
- * shows only if both leave it on, and a tool is left out if either hides it.
+ * The side bar as one person sees it: the site's choice (admin settings) first, then a staff member's own. It
+ * shows for everyone, visitors included, unless the site (or, for staff, they) switch it off; a tool is left
+ * out if either hides it.
  */
-export async function teachToolsFor(db: Db, viewer: Viewer): Promise<TeachToolsView> {
-  const [site, own] = await Promise.all([
-    settingsAt(db, "platform", null),
-    settingsAt(db, "teacher", viewer.profileId),
-  ]);
+export async function teachToolsFor(db: Db, viewer: Viewer | null): Promise<TeachToolsView> {
+  const [site, own] = await Promise.all([settingsAt(db, "platform", null), ownRows(db, viewer)]);
   const at = (rows: typeof site, key: string) => rows.find((r) => r.key === key)?.value;
   const siteEnabled = at(site, TEACH_ENABLED) !== false;
   const siteHidden = list(at(site, TEACH_HIDDEN));
   const mineOn = at(own, TEACH_ENABLED) !== false;
   return {
-    enabled: isStaff(viewer) && siteEnabled && mineOn,
+    enabled: siteEnabled && mineOn,
     hidden: [...new Set([...siteHidden, ...list(at(own, TEACH_HIDDEN))])],
     board: at(site, TEACH_BOARD) !== false && at(own, TEACH_BOARD) !== false,
     siteHidden,
@@ -38,21 +40,18 @@ export async function teachToolsFor(db: Db, viewer: Viewer): Promise<TeachToolsV
 }
 
 /**
- * The class timer as one staff member sees it: on only if the site and they leave it on; their own ready-made
- * times when they have set them, else the site's.
+ * The class timer as one person sees it: on for everyone, visitors included, unless the site (or, for staff,
+ * they) switch it off; a staff member's own ready-made times when they have set them, else the site's.
  */
-export async function timerFor(db: Db, viewer: Viewer): Promise<TimerView> {
-  const [site, own] = await Promise.all([
-    settingsAt(db, "platform", null),
-    settingsAt(db, "teacher", viewer.profileId),
-  ]);
+export async function timerFor(db: Db, viewer: Viewer | null): Promise<TimerView> {
+  const [site, own] = await Promise.all([settingsAt(db, "platform", null), ownRows(db, viewer)]);
   const row = (rows: typeof site, key: string) => rows.find((r) => r.key === key);
   const siteEnabled = row(site, TIMER_ENABLED)?.value !== false;
   const times = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is number => Number.isInteger(x)) : []);
   const mineTimes = row(own, TIMER_PRESETS);
   const presets = mineTimes?.isSet ? times(mineTimes.value) : times(row(site, TIMER_PRESETS)?.value);
   return {
-    enabled: isStaff(viewer) && siteEnabled && row(own, TIMER_ENABLED)?.value !== false,
+    enabled: siteEnabled && row(own, TIMER_ENABLED)?.value !== false,
     presets: presets.length ? presets : [60, 180, 300],
     siteEnabled,
     mine: own
