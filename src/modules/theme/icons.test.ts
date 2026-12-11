@@ -12,7 +12,7 @@ const tokens = new Set(
   ),
 );
 const iconKeysInSeed = [
-  ...["badges.json", "games.json", "card-types.json", "levels.json"].flatMap((f) =>
+  ...["badges.json", "games.json", "card-types.json"].flatMap((f) =>
     (
       JSON.parse(readFileSync(join(process.cwd(), "seed", f), "utf8")) as {
         iconKey: string;

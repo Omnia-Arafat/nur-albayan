@@ -48,30 +48,6 @@
     "weight": 1
   },
   {
-    "kind": "correct",
-    "locale": "ar",
-    "text": "",
-    "weight": 1
-  },
-  {
-    "kind": "correct",
-    "locale": "en",
-    "text": "",
-    "weight": 1
-  },
-  {
-    "kind": "correct",
-    "locale": "ar",
-    "text": "",
-    "weight": 1
-  },
-  {
-    "kind": "correct",
-    "locale": "en",
-    "text": "",
-    "weight": 1
-  },
-  {
     "kind": "wrong",
     "locale": "ar",
     "text": "تحتاج تدريباً إضافياً",

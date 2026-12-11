@@ -97,7 +97,7 @@ export const seedSchemas = {
   ),
   roles: z.object({
     roles: z.array(z.object({ key: z.string(), position: z.number().int(), i18n: i18n({ label: z.string() }) })),
-    permissions: z.array(z.object({ key: z.string(), i18n: i18n({ description: z.string() }) })),
+    permissions: z.array(z.object({ key: z.string() })),
     rolePermissions: z.record(z.string(), z.array(z.string())),
   }),
   avatars: z.object({
@@ -106,15 +106,6 @@ export const seedSchemas = {
     ),
     colors: z.array(z.object({ tokenKey: z.string(), position: z.number().int() })),
   }),
-  levels: z.array(
-    z.object({
-      key: z.string(),
-      position: z.number().int(),
-      xpThreshold: z.number().int().min(0),
-      iconKey: z.string(),
-      i18n: i18n({ name: z.string() }),
-    }),
-  ),
   badges: z.array(
     z.object({
       key: z.string(),
@@ -155,7 +146,6 @@ const files = {
   feedbackMessages: "feedback-messages.json",
   roles: "roles.json",
   avatars: "avatars.json",
-  levels: "levels.json",
   badges: "badges.json",
   settings: "settings.json",
 } as const satisfies Record<Exclude<keyof typeof seedSchemas, "uiMessages">, string>;

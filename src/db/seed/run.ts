@@ -32,17 +32,8 @@ export async function runSeed(db: AnyDb, data: SeedData) {
         set: excluded(["name", "dir", "numberingSystem", "isDefault", "enabled", "position"]),
       });
 
-    for (const [locale, namespaces] of Object.entries(data.uiMessages)) {
-      const rows = Object.entries(namespaces).flatMap(([namespace, msgs]) =>
-        Object.entries(msgs).map(([key, value]) => ({ namespace, key, locale, value })),
-      );
-      for (let i = 0; i < rows.length; i += 500) {
-        await tx
-          .insert(s.uiMessages)
-          .values(rows.slice(i, i + 500))
-          .onConflictDoNothing({ target: [s.uiMessages.namespace, s.uiMessages.key, s.uiMessages.locale] });
-      }
-    }
+    // UI texts ship with the app (seed/ui-messages, read at runtime); ui_messages holds only the admin's edits,
+    // so a copy here would hide every later change to a shipped text.
 
     await tx
       .insert(s.settingDefinitions)
@@ -150,10 +141,6 @@ export async function runSeed(db: AnyDb, data: SeedData) {
       .values(data.roles.permissions.map(({ key }) => ({ key })))
       .onConflictDoNothing();
     await tx
-      .insert(s.permissionsI18n)
-      .values(data.roles.permissions.flatMap((p) => i18nRows(p.key, p.i18n)))
-      .onConflictDoNothing();
-    await tx
       .insert(s.rolePermissions)
       .values(
         Object.entries(data.roles.rolePermissions).flatMap(([roleKey, keys]) =>
@@ -170,14 +157,6 @@ export async function runSeed(db: AnyDb, data: SeedData) {
       .onConflictDoNothing({ target: s.avatarColors.tokenKey });
 
     // gamification
-    await tx
-      .insert(s.levels)
-      .values(data.levels.map(({ i18n: _i18n, ...l }) => l))
-      .onConflictDoNothing();
-    await tx
-      .insert(s.levelsI18n)
-      .values(data.levels.flatMap((l) => i18nRows(l.key, l.i18n)))
-      .onConflictDoNothing();
     await tx
       .insert(s.badges)
       .values(data.badges.map(({ i18n: _i18n, ...b }) => b))

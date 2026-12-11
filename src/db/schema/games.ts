@@ -1,18 +1,7 @@
-import {
-  boolean,
-  integer,
-  jsonb,
-  pgEnum,
-  pgTable,
-  primaryKey,
-  text,
-  unique,
-  uuid,
-} from "drizzle-orm/pg-core";
+import { boolean, integer, jsonb, pgEnum, pgTable, text, unique } from "drizzle-orm/pg-core";
 
 import { id, timestamps } from "./_columns";
 import { translationsForKey } from "./_i18n";
-import { assets, lessons } from "./content";
 import { locales } from "./platform";
 
 /**
@@ -52,21 +41,6 @@ export const gamesI18n = translationsForKey("games_i18n", () => games.key, {
   description: text("description"),
 });
 
-export const lessonGameOverrides = pgTable(
-  "lesson_game_overrides",
-  {
-    lessonId: uuid("lesson_id")
-      .notNull()
-      .references(() => lessons.id, { onDelete: "cascade" }),
-    gameKey: text("game_key")
-      .notNull()
-      .references(() => games.key, { onDelete: "cascade", onUpdate: "cascade" }),
-    enabled: boolean("enabled"),
-    config: jsonb("config").notNull().default({}),
-  },
-  (t) => [primaryKey({ columns: [t.lessonId, t.gameKey] })],
-).enableRLS();
-
 /** Cheers and gentle misses, picked at random by weight. `{points}` and `{name}` are filled at runtime. */
 export const feedbackMessages = pgTable("feedback_messages", {
   id: id(),
@@ -77,6 +51,5 @@ export const feedbackMessages = pgTable("feedback_messages", {
     .references(() => locales.code, { onUpdate: "cascade" }),
   text: text("text").notNull(),
   weight: integer("weight").notNull().default(1),
-  soundAssetId: uuid("sound_asset_id").references(() => assets.id, { onDelete: "set null" }),
   ...timestamps(),
 }).enableRLS();

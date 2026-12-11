@@ -64,6 +64,13 @@
       "when": 1796927366735,
       "tag": "0008_issue_reports",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796965201216,
+      "tag": "0009_db_cleanup",
+      "breakpoints": true
     }
   ]
 }

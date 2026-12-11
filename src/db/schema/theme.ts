@@ -1,13 +1,4 @@
-import {
-  boolean,
-  integer,
-  pgEnum,
-  pgTable,
-  text,
-  timestamp,
-  unique,
-  uuid,
-} from "drizzle-orm/pg-core";
+import { boolean, integer, pgEnum, pgTable, text, unique, uuid } from "drizzle-orm/pg-core";
 
 import { id, timestamps } from "./_columns";
 import { translationsForKey } from "./_i18n";
@@ -34,7 +25,6 @@ export const themes = pgTable("themes", {
   mode: themeMode("mode").notNull(),
   isDefault: boolean("is_default").notNull().default(false),
   version: integer("version").notNull().default(1),
-  publishedAt: timestamp("published_at", { withTimezone: true }),
   ...timestamps(),
 }).enableRLS();
 

@@ -2,7 +2,6 @@ import { boolean, integer, jsonb, pgEnum, pgTable, primaryKey, text, timestamp, 
 
 import { id, timestamps } from "./_columns";
 import { translationsForKey } from "./_i18n";
-import { assets } from "./content";
 import { locales } from "./platform";
 
 /** admin, teacher, student. What each can do is in role_permissions. */
@@ -18,10 +17,6 @@ export const rolesI18n = translationsForKey("roles_i18n", () => roles.key, {
 export const permissions = pgTable("permissions", {
   key: text("key").primaryKey(),
 }).enableRLS();
-
-export const permissionsI18n = translationsForKey("permissions_i18n", () => permissions.key, {
-  description: text("description").notNull(),
-});
 
 export const rolePermissions = pgTable(
   "role_permissions",
@@ -61,7 +56,6 @@ export const avatars = pgTable("avatars", {
   kind: avatarKind("kind").notNull(),
   /** letter: one letter of the alphabet, drawn as the book's letter tile; icon: a key in seed/icons.json. */
   value: text("value"),
-  assetId: uuid("asset_id").references(() => assets.id, { onDelete: "cascade" }),
   /** Locked until the learner earns this badge; null = always available. */
   unlockBadgeKey: text("unlock_badge_key"),
   position: integer("position").notNull().default(0),

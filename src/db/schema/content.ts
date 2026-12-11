@@ -1,15 +1,4 @@
-import {
-  boolean,
-  index,
-  integer,
-  jsonb,
-  pgEnum,
-  pgTable,
-  text,
-  timestamp,
-  unique,
-  uuid,
-} from "drizzle-orm/pg-core";
+import { boolean, index, integer, jsonb, pgEnum, pgTable, text, timestamp, unique, uuid } from "drizzle-orm/pg-core";
 
 import { id, timestamps } from "./_columns";
 import { translationsFor, translationsForKey } from "./_i18n";
@@ -48,7 +37,6 @@ export const books = pgTable("books", {
   id: id(),
   slug: text("slug").notNull().unique(),
   edition: text("edition"),
-  coverAssetId: uuid("cover_asset_id").references(() => assets.id, { onDelete: "set null" }),
   ...timestamps(),
 }).enableRLS();
 
@@ -107,10 +95,8 @@ export const lessons = pgTable(
     position: integer("position").notNull(),
     status: contentStatus("status").notNull().default("draft"),
     version: integer("version").notNull().default(1),
-    scanAssetId: uuid("scan_asset_id").references(() => assets.id, { onDelete: "set null" }),
     /** Optional per-lesson scoring profile; null = platform default. */
     scoringProfileId: uuid("scoring_profile_id"),
-    publishedAt: timestamp("published_at", { withTimezone: true }),
     /** The printed page's header as nur-albayan-dataset records it (title, subtitle, note), drawn by public/nur. */
     nur: jsonb("nur"),
     ...timestamps(),
@@ -157,7 +143,6 @@ export const lessonSectionsI18n = translationsFor("lesson_sections_i18n", () => 
 export const cardTypes = pgTable("card_types", {
   key: text("key").primaryKey(),
   iconKey: text("icon_key").notNull(),
-  frameTokenKey: text("frame_token_key").notNull(),
   position: integer("position").notNull().default(0),
 }).enableRLS();
 
@@ -185,7 +170,6 @@ export const items = pgTable(
     /** Decorative colour the book gives this item, e.g. each alphabet letter. Not a teaching colour. */
     tintTokenKey: text("tint_token_key"),
     imageAssetId: uuid("image_asset_id").references(() => assets.id, { onDelete: "set null" }),
-    audioAssetId: uuid("audio_asset_id").references(() => assets.id, { onDelete: "set null" }),
     /** Plain text without tashkeel, for search and the mistake-bank list. */
     searchText: text("search_text").notNull(),
     /** The card as nur-albayan-dataset records it (text, colour of every letter and mark), drawn by public/nur. */
@@ -194,11 +178,6 @@ export const items = pgTable(
   },
   (t) => [unique().on(t.sectionId, t.position)],
 ).enableRLS();
-
-export const itemsI18n = translationsFor("items_i18n", () => items.id, {
-  meaning: text("meaning"),
-  transliteration: text("transliteration"),
-});
 
 /**
  * The word as the book prints it: ordered segments, each with a teaching role.
@@ -221,41 +200,6 @@ export const itemSegments = pgTable(
   },
   (t) => [unique().on(t.itemId, t.position)],
 ).enableRLS();
-
-/** Rule cards shown before and during a lesson. */
-export const rules = pgTable(
-  "rules",
-  {
-    id: id(),
-    lessonId: uuid("lesson_id")
-      .notNull()
-      .references(() => lessons.id, { onDelete: "cascade" }),
-    position: integer("position").notNull(),
-    /** Example as segments: [{ text, role }, { op: "plus" | "equals" | "arrow" | "dash" }]. */
-    example: jsonb("example").notNull().default([]),
-    ...timestamps(),
-  },
-  (t) => [unique().on(t.lessonId, t.position)],
-).enableRLS();
-
-export const rulesI18n = translationsFor("rules_i18n", () => rules.id, {
-  title: text("title").notNull(),
-  description: text("description").notNull(),
-});
-
-export const riddles = pgTable("riddles", {
-  id: id(),
-  /** Null = available on any lesson that turns riddles on. */
-  lessonId: uuid("lesson_id").references(() => lessons.id, { onDelete: "cascade" }),
-  position: integer("position").notNull(),
-  answerIndex: integer("answer_index").notNull(),
-  ...timestamps(),
-}).enableRLS();
-
-export const riddlesI18n = translationsFor("riddles_i18n", () => riddles.id, {
-  question: text("question").notNull(),
-  options: jsonb("options").$type<string[]>().notNull(),
-});
 
 /** Audit trail for editors: who changed what. */
 export const contentRevisions = pgTable("content_revisions", {

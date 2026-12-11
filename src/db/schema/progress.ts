@@ -142,17 +142,6 @@ export const xpLedger = pgTable(
   (t) => [index().on(t.studentId)],
 ).enableRLS();
 
-export const levels = pgTable("levels", {
-  key: text("key").primaryKey(),
-  position: integer("position").notNull().unique(),
-  xpThreshold: integer("xp_threshold").notNull(),
-  iconKey: text("icon_key").notNull(),
-}).enableRLS();
-
-export const levelsI18n = translationsForKey("levels_i18n", () => levels.key, {
-  name: text("name").notNull(),
-});
-
 /** Badge rules are data: { type: "lessons_completed", count: 10, minStars: 2, stageId? }. */
 export const badges = pgTable("badges", {
   key: text("key").primaryKey(),

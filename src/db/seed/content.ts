@@ -19,14 +19,6 @@ export const contentSegment = z.object({
 });
 export type ContentSegment = z.infer<typeof contentSegment>;
 
-export const ruleExamplePart = z.union([
-  z.object({ text: z.string(), role: z.string() }),
-  z.object({ op: z.enum(["plus", "equals", "arrow", "dash", "dot", "compare"]) }),
-]);
-export type RuleExamplePart =
-  | { text: string; role: string; op?: never }
-  | { op: "plus" | "equals" | "arrow" | "dash" | "dot" | "compare" };
-
 const contentItem = z.object({
   cardType: z.string(),
   script: z.enum(["naskh", "uthmani"]),
@@ -73,13 +65,6 @@ export const contentLesson = z.object({
       config: z.record(z.string(), z.unknown()).optional(),
       items: z.array(contentItem),
     }),
-  ),
-  rules: z.array(
-    z.object({ example: z.array(ruleExamplePart), i18n: i18n({ title: z.string(), description: z.string() }) }),
-  ),
-  games: z.record(
-    z.string(),
-    z.object({ enabled: z.boolean().optional(), config: z.record(z.string(), z.unknown()).optional() }),
   ),
   source: z.string().optional(),
   /** The page's header as nur-albayan-dataset records it. */
@@ -245,28 +230,6 @@ export async function runContentSeed(db: AnyDb, content: ContentSeed) {
         );
         for (let i = 0; i < segments.length; i += 1000)
           await tx.insert(s.itemSegments).values(segments.slice(i, i + 1000));
-      }
-
-      for (const [rulePos, rule] of lesson.rules.entries()) {
-        const [ruleRow] = await tx
-          .insert(s.rules)
-          .values({ lessonId: lessonRow.id, position: rulePos, example: rule.example })
-          .returning({ id: s.rules.id });
-        await tx.insert(s.rulesI18n).values(i18nRows(ruleRow.id, rule.i18n));
-      }
-
-      const overrides = Object.entries(lesson.games);
-      if (overrides.length) {
-        await tx
-          .insert(s.lessonGameOverrides)
-          .values(
-            overrides.map(([gameKey, o]) => ({
-              lessonId: lessonRow.id,
-              gameKey,
-              enabled: o.enabled ?? null,
-              config: o.config ?? {},
-            })),
-          );
       }
     }
   });

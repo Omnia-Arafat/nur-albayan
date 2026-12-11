@@ -35,14 +35,16 @@ describe("seed files", () => {
   });
 
   it("translate every registry entry into every locale", () => {
-    const entries = [...seed.semanticRoles, ...seed.cardTypes, ...seed.games, ...seed.levels, ...seed.badges, ...seed.roles.roles];
+    const entries = [...seed.semanticRoles, ...seed.cardTypes, ...seed.games, ...seed.badges, ...seed.roles.roles];
     const missing = entries.flatMap((e) => localeCodes.filter((l) => !e.i18n[l]).map((l) => `${e.key}:${l}`));
     expect(missing).toEqual([]);
   });
 
   it("have the same UI message keys in every locale", () => {
     const keysOf = (l: string) =>
-      Object.entries(seed.uiMessages[l]).flatMap(([ns, msgs]) => Object.keys(msgs).map((k) => `${ns}.${k}`)).sort();
+      Object.entries(seed.uiMessages[l])
+        .flatMap(([ns, msgs]) => Object.keys(msgs).map((k) => `${ns}.${k}`))
+        .sort();
     for (const l of localeCodes) expect(keysOf(l)).toEqual(keysOf(localeCodes[0]));
   });
 
@@ -68,29 +70,37 @@ describe("seed files", () => {
 });
 
 describe.skipIf(!hasContent)("book content", () => {
-  const content = hasContent ? loadContent() : { book: { stages: [] }, lessons: [] } as unknown as ReturnType<typeof loadContent>;
+  const content = hasContent
+    ? loadContent()
+    : ({ book: { stages: [] }, lessons: [] } as unknown as ReturnType<typeof loadContent>);
   const roles = new Set(seed.semanticRoles.map((r) => r.key));
   const cardTypes = new Set(seed.cardTypes.map((c) => c.key));
-  const games = new Set(seed.games.map((g) => g.key));
-  const items = content.lessons.flatMap((l) => l.sections.flatMap((s) => s.items.map((i) => ({ lesson: l.slug, ...i }))));
+  const items = content.lessons.flatMap((l) =>
+    l.sections.flatMap((s) => s.items.map((i) => ({ lesson: l.slug, ...i }))),
+  );
 
-  it("uses only known roles, card types and games", () => {
-    expect(items.flatMap((i) => i.segments.filter((s) => !roles.has(s.role)).map((s) => `${i.lesson}:${s.role}`))).toEqual([]);
+  it("uses only known roles and card types", () => {
+    expect(
+      items.flatMap((i) => i.segments.filter((s) => !roles.has(s.role)).map((s) => `${i.lesson}:${s.role}`)),
+    ).toEqual([]);
     expect(items.filter((i) => !cardTypes.has(i.cardType)).map((i) => i.lesson)).toEqual([]);
-    expect(content.lessons.flatMap((l) => Object.keys(l.games).filter((g) => !games.has(g)))).toEqual([]);
   });
 
   it("puts every lesson in a known stage and topic, once per page", () => {
     const stages = new Set(content.book.stages.map((s) => s.slug));
     expect(content.lessons.filter((l) => !stages.has(l.stage)).map((l) => l.slug)).toEqual([]);
     const stageOfTopic = new Map(content.book.topics.map((t) => [t.slug, t.stage]));
-    expect(content.lessons.filter((l) => stageOfTopic.get(l.topic ?? l.stage) !== l.stage).map((l) => l.slug)).toEqual([]);
+    expect(content.lessons.filter((l) => stageOfTopic.get(l.topic ?? l.stage) !== l.stage).map((l) => l.slug)).toEqual(
+      [],
+    );
     const pages = content.lessons.map((l) => l.bookPage);
     expect(new Set(pages).size).toBe(pages.length);
   });
 
   it("names a picture only with a storage-safe slug", () => {
-    expect(items.filter((i) => i.image && !/^[a-z0-9-]+$/.test(i.image)).map((i) => `${i.lesson}:${i.image}`)).toEqual([]);
+    expect(items.filter((i) => i.image && !/^[a-z0-9-]+$/.test(i.image)).map((i) => `${i.lesson}:${i.image}`)).toEqual(
+      [],
+    );
   });
 
   it("keeps markup out of the text", () => {
