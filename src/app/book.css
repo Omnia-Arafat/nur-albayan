@@ -1041,6 +1041,7 @@ html[data-offline] .nb-app{padding-bottom:110px}
 .nb-hd-score{height:38px;padding-inline:10px;gap:8px;font-size:14px}
 .nb-hd-score>span+span{padding-inline-start:8px}
 .nb-hd-lang{height:38px;min-width:38px;padding-inline:8px}
+.nb-hd-staff{padding-inline:0;width:38px}.nb-hd-staff>span{display:none}
 }
 .nb-cards-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 /* Page menu: the page card stays light (the bar has the page number); the tiles fill their column evenly,
@@ -1361,6 +1362,7 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 ol.nb-ladder{list-style:none;margin-block:0}
 .nb-cell-gap{white-space:pre}
 .nb-hd-help{padding-inline:0;width:40px}
+.nb-hd-staff{gap:6px;padding-inline:10px 14px;white-space:nowrap}
 .nb-guide-toc{margin-top:14px}
 .nb-guide-toc-list{margin:8px 0 0;padding-inline-start:24px;display:grid;gap:4px;line-height:1.7}
 .nb-guide-toc-list a{color:var(--nb-color-purple-deep);font-weight:700}

@@ -9,6 +9,7 @@ import { tokenVar } from "@/components/book/word";
 import { active, streakOf, totalStars } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
 
+import { useMe } from "./account";
 import { useApp, useT } from "./app-data";
 import { useStickyHeader } from "./sticky-header";
 import { ReportIssue } from "@/components/app/report-issue";
@@ -46,6 +47,8 @@ export function Header() {
   const days = me ? streakOf(me) : 0;
   const others = locales.filter((l) => l.code !== locale.code);
   const hideScores = useHideScores();
+  // A teacher or an admin has their dashboard one tap away from every screen.
+  const staff = useMe().me?.viewer;
 
   useEffect(() => {
     strip.current
@@ -93,6 +96,17 @@ export function Header() {
               <Icon name="candle" size={18} />
               <b className={days > 0 ? undefined : "nb-sr-only"}>{t.num(days)}</b>
             </span>
+          </Link>
+        )}
+        {staff?.staff && (
+          <Link
+            href={t.href(staff.roleKey === "admin" ? "/admin" : "/teacher")}
+            className="nb-hd-lang nb-hd-staff nb-tr-press"
+            aria-label={t(staff.roleKey === "admin" ? "staff.admin" : "staff.teacher")}
+            title={t(staff.roleKey === "admin" ? "staff.admin" : "staff.teacher")}
+          >
+            <Icon name="tools" size={20} />
+            <span aria-hidden="true">{t(staff.roleKey === "admin" ? "staff.admin" : "staff.teacher")}</span>
           </Link>
         )}
         <ReportIssue className="nb-hd-lang nb-hd-help" />

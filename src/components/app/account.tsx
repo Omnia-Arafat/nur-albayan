@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { useApp, useNumbering, useT } from "@/components/app/app-data";
@@ -357,6 +358,17 @@ export function AccountCard() {
     await fetch("/api/v1/auth/session", { method: "DELETE" });
     reload();
   };
+  // An account is a teacher's: signing in here opens the dashboard (an account made before as a learner's stays).
+  const router = useRouter();
+  const toDashboard = async () => {
+    const d = (await fetch("/api/v1/me", { cache: "no-store" })
+      .then((r) => r.json())
+      .catch(() => null)) as Me | null;
+    if (d?.viewer?.staff) {
+      router.push(t.href(d.viewer.roleKey === "admin" ? "/admin" : "/teacher"));
+      router.refresh();
+    } else reload();
+  };
   const sky = {
     "--fill": tokenVar("color.pill.sky.fill"),
     "--line": tokenVar("color.pill.sky.line"),
@@ -445,7 +457,7 @@ export function AccountCard() {
             </Link>
           )}
           {me?.methods.email ? (
-            <SignInForm methods={me.methods} onSignedIn={reload} />
+            <SignInForm methods={me.methods} next={t.href("/teacher")} onSignedIn={toDashboard} />
           ) : (
             <span className="nb-btn nb-btn-quiet" aria-disabled="true">
               {t("profile.accountSoon")}

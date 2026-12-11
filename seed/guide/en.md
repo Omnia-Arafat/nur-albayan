@@ -26,17 +26,16 @@ There are three main ways to use the platform:
 - Pages read, points, stars and the words left in the mistake bank are saved on the device.
 - The profile screen can hold several readers on one device, so brothers and sisters can share a computer or tablet, each with their own name, letter, colour, reading companion and record.
 
-### Learner with an account
-- For learners who want their progress on more than one device (a phone at home and a computer at school, say).
-- Sign in from the “Sign in” page in one of two ways:
-  - **Email account:** with a password, with a sign-in link sent by email (no password), or with a Google account.
-  - **Learner in a class:** with the class code, user name and PIN the teacher gives.
-- After signing in, the reader chooses “Keep my progress in this account”. The progress on the device moves into the account, is then saved by itself after every reading, and brings in what the teacher graded. On a new device, “Bring my progress to this device” is all it takes.
+### Learner in a class
+- For a learner their teacher has added to a class, to keep their progress on more than one device (a phone at home and a computer at school, say).
+- They sign in from the “Sign in” page by choosing **“Learner in a class”**: with the class code, user name and PIN the teacher gives.
+- After signing in, the progress on the device moves into their account by itself, is then saved after every reading, and brings in what the teacher graded. On a new device, “Bring my progress to this device” is all it takes.
 - The account keeps everything about the reader: pages and their stars, the mistake bank, badges, game points, the effort log, the words album, reading days, the placement test result, and the reader’s settings, letter and colour. The volume stays with each device.
 - A reader kept in an account takes the account’s name, which the teacher can change.
 
 ### Teacher and class
-- A space for teachers and class leaders (the teacher dashboard) to open classes, add learners and follow their progress, run grading sessions, use teaching tools on screen, the class timer and the projector board.
+- The site is made for teachers first: **whoever makes an account with an email** (a password, a sign-in link sent by email, or a Google account) has a teacher account at once. Signing in opens the **teacher dashboard**, and its button is in the top bar of every page.
+- The teacher dashboard lets teachers and class leaders open classes, add learners and follow their progress, run grading sessions, use teaching tools on screen, the class timer and the projector board.
 
 ---
 
@@ -321,7 +320,7 @@ A countdown for the whole activity, in the cards and the games, on the teacher�
 ## 10. The administrator’s dashboard
 For whoever runs the platform:
 - **Platform overview:** learners, teachers and classes, lessons read, reading accuracy and badges earned.
-- **People and roles:** switch accounts on and set their roles.
+- **People and roles:** switch accounts on and change their roles; every new account starts as a teacher, and older accounts keep their role until the administrator changes it.
 - **Reports:** what visitors sent with the “Report a problem” button, newest first, filtered by status and kind. Each report shows its number, the page it came from, who sent it (or “A visitor without an account”), their email if they gave one, the device and settings details, and the screenshot if one was attached; the administrator sets its status: new, in progress or solved.
 - **Platform settings:** the defaults for every teacher and class, the games shown on the site, the teaching tools and the class timer; with a short announcement at the top of the site, the language for a new visitor (the default, or their device’s), and the “Report a problem” button (on or off, reports per hour, and whether screenshots are accepted).
 - **Badges and levels:** badge names and conditions.

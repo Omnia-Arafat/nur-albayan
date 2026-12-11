@@ -5,7 +5,7 @@ import { eq } from "drizzle-orm";
 import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
 
-/** Emails that become admins on their first sign-in (ADMIN_EMAILS, comma separated). Everyone else starts as a student. */
+/** Emails that become admins on their first sign-in (ADMIN_EMAILS, comma separated). Everyone else starts as a teacher. */
 const adminEmails = () =>
   (process.env.ADMIN_EMAILS ?? "")
     .split(",")
@@ -18,8 +18,9 @@ const nameOf = (meta?: Record<string, unknown>) => {
 };
 
 /**
- * The profile row for a Supabase user, created on first sign-in. A teacher signs up like anyone else and an admin
- * gives them the teacher role on the people page, so nobody can make themself staff.
+ * The profile row for a Supabase user, created on first sign-in. The site is made for teachers: whoever makes an
+ * account is a teacher at once (children learn without one, or sign in with their class code). Accounts made
+ * before keep their role; the admin changes roles on the people page.
  */
 export async function ensureAccount(
   db: Db,
@@ -36,7 +37,7 @@ export async function ensureAccount(
       // Google and other providers give a name; an email-only account starts with the part before the @.
       displayName: nameOf(user.user_metadata) ?? (email.split("@")[0] || "reader"),
       locale,
-      roleKey: adminEmails().includes(email) ? "admin" : "student",
+      roleKey: adminEmails().includes(email) ? "admin" : "teacher",
     })
     .onConflictDoNothing()
     .returning();
