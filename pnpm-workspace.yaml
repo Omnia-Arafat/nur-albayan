@@ -1,3 +1,6 @@
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
+overrides:
+  # @vercel/cli-config pins an old zod (memory exhaustion advisory GHSA-mrhx-c7xc-m3w5); same major, patched.
+  "@vercel/cli-config>zod": 4.6.7
