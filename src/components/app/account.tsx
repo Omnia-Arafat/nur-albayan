@@ -458,10 +458,15 @@ export function AccountCard() {
           )}
           {me?.methods.email ? (
             <SignInForm methods={me.methods} next={t.href("/teacher")} onSignedIn={toDashboard} />
-          ) : (
+          ) : me ? (
             <span className="nb-btn nb-btn-quiet" aria-disabled="true">
               {t("profile.accountSoon")}
             </span>
+          ) : (
+            // Still asking (or the ask failed): the sign-in page, never "coming soon" for a site that has accounts.
+            <Link href={t.href("/sign-in")} className="nb-btn nb-btn-quiet nb-self-start">
+              {t("account.signInAction")}
+            </Link>
           )}
         </>
       )}

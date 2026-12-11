@@ -1287,6 +1287,7 @@
     "cards.byCardHint": "The challenge: {n} cards",
     "cards.byCardHint.one": "The challenge: one card",
     "cards.byCardHint.two": "The challenge: two cards",
+    "cards.guidanceArabic": "From the book, in Arabic.",
     "cards.guidance": "Guidance for teachers and parents",
     "cards.pageName": "Page {page}",
     "cards.pages": "{n} pages",

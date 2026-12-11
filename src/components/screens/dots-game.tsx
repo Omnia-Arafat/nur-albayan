@@ -181,7 +181,12 @@ function DotsBoard({ b }: { b: Break }) {
         score={[boxCount(g, "x"), boxCount(g, "o")]}
         rule={t("dots.rule")}
       />
-      <div className="nb-dots" style={{ "--n": n } as React.CSSProperties} role="grid" aria-label={t("break.board")}>
+      <div
+        className="nb-dots-board"
+        style={{ "--n": n } as React.CSSProperties}
+        role="grid"
+        aria-label={t("break.board")}
+      >
         {items}
         {Array.from({ length: n }, (_, r) => (
           <div key={`row${r}`} role="row" className="nb-contents">

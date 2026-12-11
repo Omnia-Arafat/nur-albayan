@@ -591,7 +591,7 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-c4-hole.win{outline:3px solid var(--nb-color-gold);outline-offset:-3px;overflow:visible}
 .nb-disc{display:block;width:100%;height:100%;border-radius:50%;background:var(--fill);border:3px solid var(--line);box-sizing:border-box}
 .nb-break-side .nb-disc{width:24px;height:24px}
-.nb-dots{display:grid;grid-template-columns:repeat(var(--n),14px minmax(0,1fr)) 14px;grid-template-rows:repeat(var(--n),14px minmax(0,1fr)) 14px;width:min(440px,100%);aspect-ratio:1;margin-inline:auto}
+.nb-dots-board{display:grid;grid-template-columns:repeat(var(--n),14px minmax(0,1fr)) 14px;grid-template-rows:repeat(var(--n),14px minmax(0,1fr)) 14px;width:min(440px,100%);aspect-ratio:1;margin-inline:auto}
 .nb-dots-dot{border-radius:50%;background:var(--nb-color-purple-deep)}
 .nb-dots-line{font:inherit;position:relative;border:0;padding:0;margin:0;background:transparent;cursor:pointer;min-width:0;min-height:0}
 .nb-dots-line::before{content:"";position:absolute;border-radius:4px;background:var(--nb-color-border)}
@@ -872,7 +872,7 @@ html[data-offline] .nb-app{padding-bottom:110px}
 .nb-cards-nav .nb-numnav-arrow{width:40px}
 .nb-cards-nav .nb-numnav-mid{padding-inline:10px;gap:6px;font-size:15px}
 .nb-cards-nav .nb-numnav-input{height:34px;font-size:18px;width:2.8em}
-.nb-cards-section-menu,.nb-cards-card-menu{flex:0 1 230px;min-width:140px}
+.nb-cards-section-menu,.nb-cards-card-menu{flex:1 1 170px;max-width:230px;min-width:120px}
 .nb-dropdown-face>b:only-child{font-size:16px;color:var(--nb-color-ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* The page box's list button: a slim chevron between the number and the next arrow. */
 .nb-numnav-list{display:flex;border-inline-start:2px solid var(--nb-color-pill-lavender-fill)}
@@ -1413,7 +1413,7 @@ ol.nb-ladder{list-style:none;margin-block:0}
 .nb-continue-band>p{flex:1;min-width:200px}
 .nb-continue-band b{font-size:20px;font-weight:900}
 @media (max-width:700px){.nb-continue-band .nb-btn{width:100%}}
-@container nb (max-width: 1180px){.nb-hd-nav{-webkit-mask-image:linear-gradient(to right,transparent,var(--nb-color-ink) 22px,var(--nb-color-ink) calc(100% - 22px),transparent);mask-image:linear-gradient(to right,transparent,var(--nb-color-ink) 22px,var(--nb-color-ink) calc(100% - 22px),transparent)}}
+@container nb (max-width: 1180px){.nb-hd-nav{-webkit-mask-image:linear-gradient(to right,transparent,var(--nb-color-ink) 36px,var(--nb-color-ink) calc(100% - 36px),transparent);mask-image:linear-gradient(to right,transparent,var(--nb-color-ink) 36px,var(--nb-color-ink) calc(100% - 36px),transparent)}}
 @container nb (max-width: 520px){.nb-hd-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.nb-hd-end{gap:6px}}
 .nb-praise-bar{align-items:center}
 .nb-praise-label{padding-inline:8px 4px;font-weight:900;font-size:14px;color:var(--nb-color-purple-deep);white-space:nowrap}
@@ -1484,3 +1484,47 @@ ol.nb-ladder{list-style:none;margin-block:0}
 .nb-setting-locked>span:last-child{display:inline-flex;align-items:center;gap:6px;font-weight:700}
 .nb-announcement{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--nb-color-pill-yellow-fill);border-block-end:2px solid var(--nb-color-pill-yellow-line);color:var(--nb-color-ink);font-weight:700}
 .nb-announcement>p{flex:1 1 auto;min-width:0;line-height:1.6}
+/* A phone: the header's mark and its buttons share one line (the language's name is the widest of them). */
+@container nb (max-width: 420px){
+.nb-header.nb-hd,.nb-hd-end{gap:4px}
+.nb-hd-end>.nb-hd-lang{min-width:36px;height:36px;padding-inline:6px;font-size:13px}
+.nb-hd-end>.nb-hd-help,.nb-hd-end>.nb-hd-staff{width:36px}
+.nb-hd-score{height:36px;padding-inline:8px;gap:6px}
+.nb-hd-score>span+span{padding-inline-start:6px}
+}
+/* A phone: "Back" in the lesson bar is its arrow alone (its name stays for a screen reader), so the page box
+   beside it keeps its room. */
+@container nb (max-width: 640px){.nb-cards-nav .nb-cards-back{width:44px;padding-inline:0}.nb-cards-back-label{display:none}}
+/* The class timer and the teaching tools float at the foot of the screen: the page ends above them. */
+:root:has(.nb-teach,.nb-timer-open) main{padding-block-end:84px}
+/* A phone's lesson bar: the first column holds "Back" alone. The page box spans two shares of the row, and
+   the menus and the timer below it span the back column too, so none of them widens it and crushes the box. */
+@container nb (max-width: 640px){
+.nb-cards-nav{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto auto auto;grid-template-areas:"home page page score report me" "menu menu menu menu menu menu" "praise praise praise praise praise praise"}
+.nb-cards-nav:has(.nb-cards-card-menu){grid-template-areas:"home page page score report me" "menu menu card card card card" "praise praise praise praise praise praise"}
+.nb-cards-nav:has(.nb-cards-timer){grid-template-areas:"home page page score report me" "menu menu card card card card" "timer timer praise praise praise praise"}
+}
+/* A word opened on a game board is scrolled into sight clear of the floating buttons. On a phone its two
+   buttons (and the ladder's) sit side by side, one row under the board instead of two. */
+.nb-wall-reveal{scroll-margin-block:16px 96px}
+@container nb (max-width: 640px){
+.nb-ladder-grade,.nb-wall-reveal>.nb-row-btns{flex-direction:row;align-items:stretch}
+.nb-ladder-grade>.nb-btn,.nb-wall-reveal>.nb-row-btns>.nb-btn{flex:1 1 0;min-width:0;font-size:18px;padding-inline:8px}
+.nb-ladder-card{gap:12px}.nb-ladder{gap:8px}.nb-rung-blank{min-height:42px}.nb-rung-no{width:38px;height:38px}
+.nb-rung{grid-template-columns:38px minmax(0,1fr)}.nb-rung:not(:last-child)::after{bottom:-8px}
+}
+/* A phone: each game in the switcher keeps its name, small under its icon; the row scrolls if it must. */
+@container nb (max-width: 640px){
+.nb-game-tabs{justify-content:flex-start}
+.nb-game-tab{flex:none;flex-direction:column;justify-content:center;gap:2px;min-width:60px;padding:4px 6px;font-size:12px;line-height:1.2}
+.nb-game-tab span:not(.nb-icon){position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+}
+/* A phone: the two sides and the score between them stay on one balanced row; a long name wraps in its own side. */
+@container nb (max-width: 640px){
+.nb-versus{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px}
+.nb-versus .nb-break-side{justify-self:center;text-align:center;white-space:normal}
+.nb-versus-score{font-size:26px;min-width:0}
+}
+/* A phone: the teaching tools (drawing, covers, the light) are for the class's big screen, so they are left
+   out here; the class timer alone keeps the corner. */
+@media (max-width: 640px){.nb-teach{display:none}.nb-timer-open{inset-inline-end:10px}}

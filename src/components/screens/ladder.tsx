@@ -147,7 +147,7 @@ export function Ladder({ from }: { from: string }) {
               </button>
             </div>
           ) : (
-            <div className="nb-row nb-row-btns nb-center">
+            <div className="nb-row nb-row-btns nb-center nb-ladder-grade">
               <button
                 type="button"
                 data-ladder-grade=""

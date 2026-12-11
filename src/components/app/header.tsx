@@ -90,11 +90,11 @@ export function Header() {
           >
             <span>
               <Icon name="star" size={18} />
-              <b className={stars > 0 ? undefined : "nb-sr-only"}>{t.num(stars)}</b>
+              <b>{t.num(stars)}</b>
             </span>
             <span>
               <Icon name="candle" size={18} />
-              <b className={days > 0 ? undefined : "nb-sr-only"}>{t.num(days)}</b>
+              <b>{t.num(days)}</b>
             </span>
           </Link>
         )}

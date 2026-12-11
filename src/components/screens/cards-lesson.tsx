@@ -269,6 +269,7 @@ export function CardsLesson({
       <h2 className="nb-h3 nb-m0">
         <Icon name="bulb" size={22} /> {t("cards.guidance")}
       </h2>
+      {locale.code !== "ar" && <p className="nb-muted nb-m0">{t("cards.guidanceArabic")}</p>}
       <div className="nb-note" dir="rtl" lang="ar">
         <NoteText text={lesson.teacherNote} />
       </div>
@@ -348,7 +349,9 @@ export function CardsLesson({
               aria-label={t("cards.backToAll")}
             >
               <Icon name="back" size={22} tone="lavender" />
-              <span aria-hidden="true">{t("cards.backBtn")}</span>
+              <span className="nb-cards-back-label" aria-hidden="true">
+                {t("cards.backBtn")}
+              </span>
             </Link>
           ) : (
             <button
@@ -358,7 +361,9 @@ export function CardsLesson({
               onClick={() => (stage === "deck" ? guard(toMenu) : setStage("menu"))}
             >
               <Icon name="back" size={22} tone="lavender" />
-              <span aria-hidden="true">{t("cards.backBtn")}</span>
+              <span className="nb-cards-back-label" aria-hidden="true">
+                {t("cards.backBtn")}
+              </span>
             </button>
           )}
           <NumberNav

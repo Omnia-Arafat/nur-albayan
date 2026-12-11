@@ -328,6 +328,15 @@ function Reveal({
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (focus) box.current?.focus();
+    // On a phone the word opens under a tall board: brought into sight, with its two buttons, wherever focus is.
+    else {
+      // Once now and again when its opening animation ends (a scaled box measures short).
+      const el = box.current;
+      const show = () => el?.scrollIntoView({ block: "nearest" });
+      show();
+      el?.addEventListener("animationend", show, { once: true });
+      return () => el?.removeEventListener("animationend", show);
+    }
   }, [focus, word.id]);
   return (
     <div

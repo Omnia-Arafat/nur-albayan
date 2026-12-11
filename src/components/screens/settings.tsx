@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-import { useT } from "@/components/app/app-data";
+import { useApp, useT } from "@/components/app/app-data";
+import { ensureProfile } from "@/components/app/profiles";
 import { useLockedSettings, useSetting } from "@/components/app/sound";
 import { Seg, Switch } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
@@ -45,7 +45,9 @@ type Option = { value: string; label: string };
 /** The learner's settings page: display and reading, the lesson and review, and sound, for the active reader. */
 export function LearnerSettings() {
   const t = useT();
-  const me = active(useDevice());
+  const { catalog } = useApp();
+  const device = useDevice();
+  const me = active(device);
   const locked = useLockedSettings();
   const [confirm, setConfirm] = useState(false);
   const [done, setDone] = useState(false);
@@ -56,9 +58,13 @@ export function LearnerSettings() {
     if (wasAsking.current && !confirm) resetBtn.current?.focus();
     wasAsking.current = confirm;
   }, [confirm]);
-  // Every change here is the learner's choice: stamped, so the newer of this device and the account wins.
+  // Every change here is the learner's choice: stamped, so the newer of this device and the account wins. A
+  // visitor with no reader yet gets one on their first change (as cards and games do), so no step comes first.
   const edit = (fn: (p: LocalProfile) => LocalProfile) =>
-    me && updateProfile(me.id, (p) => ({ ...fn(p), prefsAt: new Date().toISOString() }));
+    updateProfile((me ?? ensureProfile(device, catalog, t("profile.defaultName"))).id, (p) => ({
+      ...fn(p),
+      prefsAt: new Date().toISOString(),
+    }));
   const set = (key: string, value: unknown) => {
     setDone(false);
     edit((p) => ({ ...p, settings: { ...p.settings, [key]: value } }));
@@ -121,25 +127,12 @@ export function LearnerSettings() {
     );
   const opts = (values: string[]) => values.map((v) => ({ value: v, label: t(`option.${v}`) }));
 
-  if (!me)
-    return (
-      <main className="nb-page">
-        <section className="nb-card nb-anim-rise">
-          <h1 className="nb-h1">{t("nav.settings")}</h1>
-          <p className="nb-m0">{t("settings.noProfile")}</p>
-          <Link href={t.href("/profile")} className="nb-btn nb-btn-ok nb-w-auto nb-self-start">
-            <Icon name="profile" size={22} /> {t("nav.profile")}
-          </Link>
-        </section>
-      </main>
-    );
-
   const seconds = [...new Set([...SPEED_SECONDS, speedSeconds])].sort((a, b) => a - b);
   const volumes = [...new Set([...VOLUMES, volume])].sort((a, b) => a - b);
   return (
     <main className="nb-page">
       <section className="nb-card nb-anim-rise">
-        <h1 className="nb-h1">{t("settings.title", { name: me.name })}</h1>
+        <h1 className="nb-h1">{me ? t("settings.title", { name: me.name }) : t("nav.settings")}</h1>
         <p className="nb-muted nb-m0">{t("settings.intro")}</p>
         {locked.length > 0 && <p className="nb-muted nb-m0">{t("settings.someLocked")}</p>}
       </section>
@@ -214,7 +207,7 @@ export function LearnerSettings() {
         <p className="nb-muted nb-m0">{t("settings.resetIntro")}</p>
         {confirm ? (
           <div className="nb-band nb-band-danger">
-            <b>{t("settings.resetConfirm", { name: me.name })}</b>
+            <b>{t("settings.resetConfirm", { name: me?.name ?? "" })}</b>
             <div className="nb-row nb-row-btns">
               <button type="button" className="nb-btn nb-btn-again" onClick={reset} autoFocus>
                 {t("settings.reset")}

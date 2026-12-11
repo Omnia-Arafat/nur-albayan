@@ -57,7 +57,10 @@ export function SiteAnnouncement() {
   return (
     <aside className="nb-announcement nb-no-print" aria-label={t("announcement.label")}>
       <Icon name="flag" size={22} />
-      <p className="nb-m0">{text}</p>
+      {/* The administrator writes one text: marked with its own language, so it reads and is spoken right. */}
+      <p className="nb-m0" {...(/[\u0600-\u06ff]/.test(text) ? { lang: "ar", dir: "rtl" } : {})}>
+        {text}
+      </p>
       <button
         type="button"
         className="nb-btn nb-btn-quiet nb-w-auto"
