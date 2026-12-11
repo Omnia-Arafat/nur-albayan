@@ -236,7 +236,8 @@ export function BigWord({ segments, card, kind }: { segments: Run[]; card?: NurC
     .map((s) => s.text)
     .join("")
     .trim();
-  const long = /\s/.test(text);
+  // A word cut into cells (its letters spelled out) has gaps between the cells but is still one word on one line.
+  const long = /\s/.test(text) && !segments.some((s) => s.cellBreakAfter);
   // A whole paragraph (the reading passages of the spelling drills) is set as a block of text, not one big line.
   const para = text.length > 90;
   return (

@@ -403,6 +403,7 @@ export function CardsLesson({
             <Dropdown
               label={t("lesson.navCard")}
               className="nb-cards-card-menu"
+              title={card ? cardName(card.it.segments, card.kind) : undefined}
               trigger={
                 <b>
                   {t("cards.cardN", { n: t.num(i + 1), word: "\u0000" })

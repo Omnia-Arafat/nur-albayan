@@ -31,10 +31,14 @@ const BASE = "/nur-bayan/";
  * 32) shows each cell as a box of its own, as the old site did: the package's divider sat on the kashida that shows
  * a letter's joining form and hid it. The rule table keeps its stacked cells. On a phone the package puts two cards
  * in a line and sets a printed row in one size, so a card of three words (the drills of p. 24) shrank the whole row
- * to a small type; such a card takes the line to itself there.
+ * to a small type; such a card takes the line to itself there. On the big challenge card the cells join into one
+ * box (no gap, no border or padding between them, set by --nb-cell-* from outside), so each letter's kashida runs
+ * on into the next cell as in the word instead of stopping at a border.
  */
 const SITE_CSS = `
-:not(.nb-rule_table) > .nb-text > .nb-cell{padding:0 .22em;margin:.06em .1em;border:2px solid var(--line,currentColor);border-radius:.28em;background:var(--fill,transparent)}
+:not(.nb-rule_table) > .nb-text > .nb-cell{padding:0 .22em;margin:.06em var(--nb-cell-gap,.1em);border:2px solid var(--line,currentColor);border-radius:.28em;background:var(--fill,transparent)}
+:not(.nb-rule_table) > .nb-text > .nb-cell + .nb-cell{border-inline-start-width:var(--nb-cell-join,2px);padding-inline-start:var(--nb-cell-join-pad,.22em);border-start-start-radius:var(--nb-cell-join-r,.28em);border-end-start-radius:var(--nb-cell-join-r,.28em)}
+:not(.nb-rule_table) > .nb-text > .nb-cell:has(+ .nb-cell){border-inline-end-width:var(--nb-cell-join,2px);padding-inline-end:var(--nb-cell-join-pad,.22em);border-start-end-radius:var(--nb-cell-join-r,.28em);border-end-end-radius:var(--nb-cell-join-r,.28em)}
 .nb-card:not(.nb-rule_table):has(.nb-cell + .nb-cell){background:transparent;border-color:transparent;box-shadow:none}
 @media (max-width:640px){.nb-grid > li.nb-oneline:has(.nb-qw ~ .nb-qw ~ .nb-qw){flex-basis:100%}}
 `;

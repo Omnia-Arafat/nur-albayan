@@ -219,9 +219,12 @@ export function Dropdown({
   trigger,
   groups,
   className,
+  title,
 }: {
   label: string;
   trigger: React.ReactNode;
+  /** The whole of what the button shows, as a tooltip, when its face may be cut short. */
+  title?: string;
   groups: { title?: string; items: DropdownItem[] }[];
   className?: string;
 }) {
@@ -309,6 +312,7 @@ export function Dropdown({
         aria-expanded={open}
         aria-controls={open ? `${id}-menu` : undefined}
         aria-label={label}
+        title={title}
         onClick={() => setOpen(!open)}
       >
         <span className="nb-dropdown-face">{trigger}</span>
