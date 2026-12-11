@@ -1292,6 +1292,37 @@
       ]
     },
     {
+      "key": "mark-word",
+      "label": {
+        "ar": "تظليل كلمة",
+        "en": "Highlight a word"
+      },
+      "defaults": {
+        "fill": "color.pill.yellow.fill",
+        "line": "color.pill.yellow.line",
+        "accent": "color.ink"
+      },
+      "parts": [
+        {
+          "d": "M3.5 7.5h17a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 15V9a1.5 1.5 0 0 1 1.5-1.5z",
+          "paint": "fill",
+          "stroke": "line"
+        },
+        {
+          "d": "M6.5 12h11",
+          "paint": "none",
+          "stroke": "accent",
+          "width": 2.2
+        },
+        {
+          "d": "M5 19.5h14",
+          "paint": "none",
+          "stroke": "line",
+          "width": 2
+        }
+      ]
+    },
+    {
       "key": "album",
       "label": {
         "ar": "ألبوم",

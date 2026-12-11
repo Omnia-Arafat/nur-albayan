@@ -9,6 +9,7 @@ export const TEACH_TOOLS = [
   "laser",
   "curtain",
   "spotlight",
+  "mark",
   "eraser",
 ] as const;
 export type TeachTool = (typeof TEACH_TOOLS)[number];

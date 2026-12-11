@@ -9,6 +9,7 @@ import { useApp, useT } from "@/components/app/app-data";
 import { Companion } from "@/components/app/farida";
 import { Avatar } from "@/components/app/header";
 import { useDir, useShortcuts } from "@/components/app/keys";
+import { ReportIssue } from "@/components/app/report-issue";
 import { Celebrate } from "@/components/book/celebrate";
 import { Dropdown, Seg, Switch } from "@/components/book/controls";
 import { NumberNav } from "@/components/book/number-nav";
@@ -338,14 +339,28 @@ export function CardsLesson({
       <header className="nb-cards-bar">
         {/* A slim navbar: all pages, then previous / this page's menu / next, then score, praise and the learner. */}
         <nav className="nb-cards-nav" aria-label={t("cards.nav")}>
-          <Link
-            href={t.href("/cards")}
-            onClick={guardLink(t.href("/cards"))}
-            className="nb-cards-icon-btn nb-tr-press"
-            aria-label={t("cards.home")}
-          >
-            <Icon name="grid-3" size={22} tone="lavender" />
-          </Link>
+          {/* Back one step: from the page's menu to every lesson, from anything else to the page's menu. */}
+          {stage === "menu" ? (
+            <Link
+              href={t.href("/cards")}
+              onClick={guardLink(t.href("/cards"))}
+              className="nb-cards-icon-btn nb-cards-back nb-tr-press"
+              aria-label={t("cards.backToAll")}
+            >
+              <Icon name="back" size={22} tone="lavender" />
+              <span aria-hidden="true">{t("cards.backBtn")}</span>
+            </Link>
+          ) : (
+            <button
+              type="button"
+              className="nb-cards-icon-btn nb-cards-back nb-tr-press"
+              aria-label={t("cards.backToMenu")}
+              onClick={() => (stage === "deck" ? guard(toMenu) : setStage("menu"))}
+            >
+              <Icon name="back" size={22} tone="lavender" />
+              <span aria-hidden="true">{t("cards.backBtn")}</span>
+            </button>
+          )}
           <NumberNav
             id="nb-cards-page"
             label={t("lesson.navPage")}
@@ -449,6 +464,7 @@ export function CardsLesson({
             </span>
             <PraiseBar />
           </div>
+          <ReportIssue className="nb-cards-icon-btn nb-cards-report" />
           <Link
             href={t.href("/profile")}
             onClick={guardLink(t.href("/profile"))}
@@ -852,17 +868,42 @@ export function CardsLesson({
               )}
             </span>
           </div>
-          <div
-            key={card.it.id}
-            className="nb-bigcard nb-anim-turn"
-            data-back={cardBack ? "" : undefined}
-            data-kind={kind === "normal" ? undefined : kind}
-            style={{
-              ...pillVars(card.palette),
-              fontFamily: card.it.script === "uthmani" ? "var(--nb-font-quran)" : undefined,
-            }}
-          >
-            <BigWord segments={card.it.segments} card={card.it.card} kind={card.kind} />
+          {/* Arrows on both sides of the card move between the examples without grading them. */}
+          <div className="nb-bigcard-row">
+            <button
+              type="button"
+              className="nb-bigcard-arrow nb-tr-press"
+              aria-label={t("lesson.prevCard")}
+              title={t("lesson.prevCard")}
+              disabled={i === 0}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => toCard(i - 1)}
+            >
+              <Icon name="back" size={30} tone="lavender" />
+            </button>
+            <div
+              key={card.it.id}
+              className="nb-bigcard nb-anim-turn"
+              data-back={cardBack ? "" : undefined}
+              data-kind={kind === "normal" ? undefined : kind}
+              style={{
+                ...pillVars(card.palette),
+                fontFamily: card.it.script === "uthmani" ? "var(--nb-font-quran)" : undefined,
+              }}
+            >
+              <BigWord segments={card.it.segments} card={card.it.card} kind={card.kind} />
+            </div>
+            <button
+              type="button"
+              className="nb-bigcard-arrow nb-tr-press"
+              aria-label={t("lesson.nextCard")}
+              title={t("lesson.nextCard")}
+              disabled={i + 1 >= cards.length}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => toCard(i + 1)}
+            >
+              <Icon name="forward" size={30} tone="lavender" />
+            </button>
           </div>
           <Spell key={`spell:${card.it.id}`} segments={card.it.segments} script={card.it.script} />
           {timed && left <= 0 && (
@@ -893,11 +934,6 @@ export function CardsLesson({
               {t("lesson.again")}
             </button>
           </div>
-          {i > 0 && (
-            <button type="button" className="nb-btn nb-btn-quiet" onClick={() => toCard(i - 1)}>
-              <Icon name="back" size={20} tone="lavender" /> {t("lesson.prevCard")}
-            </button>
-          )}
         </section>
       )}
 

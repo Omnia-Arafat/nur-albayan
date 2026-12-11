@@ -11,6 +11,7 @@ import { useDevice } from "@/modules/progress/store";
 
 import { useApp, useT } from "./app-data";
 import { useStickyHeader } from "./sticky-header";
+import { ReportIssue } from "@/components/app/report-issue";
 import { SkipLink } from "@/components/app/skip-link";
 import { useSkillLevel } from "@/components/app/skill-level";
 import { useHideScores } from "@/components/app/sound";
@@ -94,6 +95,7 @@ export function Header() {
             </span>
           </Link>
         )}
+        <ReportIssue className="nb-hd-lang nb-hd-help" />
         <Link
           href={t.href("/guide")}
           className="nb-hd-lang nb-hd-help nb-tr-press"

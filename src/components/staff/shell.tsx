@@ -7,6 +7,7 @@ import { useEffect, useRef } from "react";
 import { useApp, useT } from "@/components/app/app-data";
 import { useStickyHeader } from "@/components/app/sticky-header";
 import { Icon } from "@/components/book/icon";
+import { ReportIssue } from "@/components/app/report-issue";
 import { SkipLink } from "@/components/app/skip-link";
 
 /** Menu entries name message keys, so the server can pass them without translating. */
@@ -61,6 +62,7 @@ export function StaffShell({
           </span>
         </Link>
         <div className="nb-tools">
+          <ReportIssue className="nb-hd-lang nb-hd-help" />
           <div className="nb-lang" role="group" aria-label={t("lang.label")}>
             {locales.map((l) => (
               <Link

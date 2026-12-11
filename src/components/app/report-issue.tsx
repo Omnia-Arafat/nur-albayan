@@ -12,28 +12,27 @@ import { active } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
 
 /**
- * The foot of every page: "Report a problem". It opens a small window over the page, so the reporter stays where
- * the problem is; the page, the device and the reading settings go with the report without being typed.
+ * "Report a problem": a flag button in the top bar of every screen (the site header, the lesson bar, the staff
+ * header). It opens a small window over the page, so the reporter stays where the problem is; the page, the device
+ * and the reading settings go with the report without being typed. `className` gives it the look of its bar.
  */
-export function SiteFooter() {
+export function ReportIssue({ className }: { className: string }) {
+  const t = useT();
   const path = usePathname();
   const { catalog } = useApp();
-  // The projector board fills the screen and has no foot; the administrator may switch reports off.
+  const [open, setOpen] = useState(false);
+  // The projector board fills the screen and has no bar; the administrator may switch reports off.
   if (/\/board(\/|$)/.test(path) || catalog.settings["issues.enabled"] === false) return null;
   return (
-    <footer className="nb-site-foot">
-      <ReportButton />
-    </footer>
-  );
-}
-
-function ReportButton() {
-  const t = useT();
-  const [open, setOpen] = useState(false);
-  return (
     <>
-      <button type="button" className="nb-btn nb-btn-quiet nb-report-btn" onClick={() => setOpen(true)}>
-        <Icon name="flag" /> {t("report.button")}
+      <button
+        type="button"
+        className={`${className} nb-report-btn nb-tr-press`}
+        aria-label={t("report.button")}
+        title={t("report.button")}
+        onClick={() => setOpen(true)}
+      >
+        <Icon name="flag" size={20} />
       </button>
       {open && <ReportDialog onClose={() => setOpen(false)} />}
     </>

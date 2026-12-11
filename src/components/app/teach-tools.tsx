@@ -15,8 +15,8 @@ const INKS = ["color.red", "color.blue", "color.green.deep", "color.purple.deep"
 const WIDTHS = [4, 9] as const;
 const HIGHLIGHT = 22;
 const LASER_MS = 900;
-/** The spotlight's radius in CSS pixels, small and big (the thickness button picks one). */
-const SPOT = [110, 190] as const;
+/** Room left around a lit or marked word, in CSS pixels. */
+const PAD = 6;
 /** How near an edge of a cover (CSS pixels) a grab takes that edge rather than the one facing the drag. */
 const EDGE = 28;
 /** A cover dragged thinner than this is gone: it has been pulled open. */
@@ -36,7 +36,11 @@ type Box = {
 type Text = { t: "text"; ink: string; size: number; x: number; y: number; s: string };
 /** A curtain: an opaque cover over part of the page, pulled open edge by edge. Kept with l < r and t < b. */
 type Cover = { t: "cover"; l: number; top: number; r: number; b: number };
-type Shape = Line | Box | Text | Cover;
+/** A word coloured in, like a highlighter pen over it (page coordinates). */
+type Mark = { t: "mark"; ink: string; l: number; top: number; r: number; b: number };
+/** An area of the page, in page coordinates. */
+type Area = { l: number; top: number; r: number; b: number };
+type Shape = Line | Box | Text | Cover | Mark;
 type Edge = "l" | "top" | "r" | "b";
 
 const ICON: Record<Tool, string> = {
@@ -50,12 +54,21 @@ const ICON: Record<Tool, string> = {
   laser: "laser",
   curtain: "curtain",
   spotlight: "spotlight",
+  mark: "mark-word",
   eraser: "eraser",
 };
 
 const colour = (token: string) => getComputedStyle(document.documentElement).getPropertyValue(cssVar(token)).trim();
 
 function paint(ctx: CanvasRenderingContext2D, s: Shape) {
+  if (s.t === "mark") {
+    ctx.globalAlpha = 0.38;
+    ctx.fillStyle = colour(s.ink);
+    ctx.beginPath();
+    ctx.roundRect(s.l, s.top, s.r - s.l, s.b - s.top, 8);
+    ctx.fill();
+    return;
+  }
   if (s.t === "cover") {
     const w = s.r - s.l;
     const h = s.b - s.top;
@@ -134,7 +147,7 @@ function paint(ctx: CanvasRenderingContext2D, s: Shape) {
 /** True when the point (page coordinates) is on the shape, for the eraser. */
 function hits(s: Shape, x: number, y: number, ctx: CanvasRenderingContext2D) {
   const r = 14;
-  if (s.t === "cover") return x >= s.l && x <= s.r && y >= s.top && y <= s.b;
+  if (s.t === "cover" || s.t === "mark") return x >= s.l && x <= s.r && y >= s.top && y <= s.b;
   if (s.t === "pen" || s.t === "highlighter") {
     for (let i = 0; i < s.pts.length; i += 2) if (Math.hypot(s.pts[i] - x, s.pts[i + 1] - y) < r + s.w / 2) return true;
     return false;
@@ -177,6 +190,85 @@ function edgeAt(c: Cover, x: number, y: number): Edge | null {
   return dist <= EDGE ? edge : null;
 }
 
+/** True when the element's text is one word: no space inside, and short. */
+const oneWord = (el: Element) => {
+  const text = el.textContent?.trim() ?? "";
+  return text.length > 0 && text.length <= 30 && !/\s/.test(text);
+};
+
+/**
+ * The word under a point of the screen (screen coordinates), as an area of the page with a little room around it,
+ * or null when there is no word there. The book page is drawn inside a shadow root, so the search goes into it.
+ * The drawing canvas lies over the page: it lets the point through while the search runs.
+ */
+function wordAt(x: number, y: number, canvas: HTMLCanvasElement | null): Area | null {
+  const before = canvas?.style.pointerEvents ?? "";
+  if (canvas) canvas.style.pointerEvents = "none";
+  try {
+    let el = document.elementFromPoint(x, y);
+    const roots: ShadowRoot[] = [];
+    while (el?.shadowRoot) {
+      roots.push(el.shadowRoot);
+      const inner = el.shadowRoot.elementFromPoint(x, y);
+      if (!inner || inner === el) break;
+      el = inner;
+    }
+    if (!el) return null;
+    const doc = document as Document & {
+      caretPositionFromPoint?: (
+        x: number,
+        y: number,
+        o?: { shadowRoots?: ShadowRoot[] },
+      ) => { offsetNode: Node; offset: number } | null;
+    };
+    let node: Node | null = null;
+    let at = 0;
+    const pos = doc.caretPositionFromPoint?.(x, y, { shadowRoots: roots });
+    if (pos) [node, at] = [pos.offsetNode, pos.offset];
+    else {
+      const r = document.caretRangeFromPoint?.(x, y);
+      if (r) [node, at] = [r.startContainer, r.startOffset];
+    }
+    let rect: DOMRect | null = null;
+    if (node instanceof Text) {
+      const s = node.data;
+      if (/\s/.test(s.trim())) {
+        // A run of words in one piece of text: the word is the letters around the point.
+        let a = Math.min(at, s.length);
+        let b = a;
+        while (a > 0 && !/\s/.test(s[a - 1])) a--;
+        while (b < s.length && !/\s/.test(s[b])) b++;
+        if (b > a) {
+          const range = document.createRange();
+          range.setStart(node, a);
+          range.setEnd(node, b);
+          rect = range.getBoundingClientRect();
+        }
+      } else if (node.parentElement) {
+        // A word drawn in pieces (a letter or a mark each): the largest element that still holds one word.
+        let w: Element = node.parentElement;
+        while (w.parentElement && oneWord(w.parentElement)) w = w.parentElement;
+        rect = w.getBoundingClientRect();
+      }
+    }
+    const near = (r: DOMRect) => x >= r.left - 8 && x <= r.right + 8 && y >= r.top - 8 && y <= r.bottom + 8;
+    if (!rect || !rect.width || !near(rect)) {
+      // No text found at the point: the element there, when it is small enough to be a word.
+      const r = el.getBoundingClientRect();
+      rect = oneWord(el) && r.width < window.innerWidth * 0.6 ? r : null;
+    }
+    if (!rect || !rect.width) return null;
+    return {
+      l: rect.left + window.scrollX - PAD,
+      top: rect.top + window.scrollY - PAD,
+      r: rect.right + window.scrollX + PAD,
+      b: rect.bottom + window.scrollY + PAD,
+    };
+  } finally {
+    if (canvas) canvas.style.pointerEvents = before;
+  }
+}
+
 /**
  * Teaching tools in a side bar, like a video call's annotation: a teacher or an admin writes, highlights,
  * points and marks over any screen of the site while teaching. Drawings sit on the page (they scroll with it)
@@ -198,8 +290,10 @@ export function TeachTools() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const live = useRef<Shape | null>(null);
   const laser = useRef<{ x: number; y: number; at: number }[]>([]);
-  /** Where the spotlight shines, in screen coordinates. */
-  const spot = useRef<{ x: number; y: number } | null>(null);
+  /** What the light shows (a word, or an area dragged round), in page coordinates; the rest of the screen is dimmed. */
+  const [lit, setLit] = useState<Area | null>(null);
+  /** An area being dragged round for the light: where the drag began (page and screen coordinates) and where it is. */
+  const litDrag = useRef<{ x: number; y: number; cx: number; cy: number; x2: number; y2: number } | null>(null);
   /** A cover being pulled open: which one, and the edge in hand (or the edge the drag's direction picks). */
   const pull = useRef<{ i: number; edge: Edge | null; x: number; y: number; from: Cover } | null>(null);
   const frame = useRef(0);
@@ -224,12 +318,12 @@ export function TeachTools() {
     setShapes([]);
     setPast([]);
     setTyping(null);
+    setLit(null);
   }
 
   const tools = TEACH_TOOLS.filter((x) => !view?.hidden.includes(x));
   const active = tool !== "pointer" && !tools.includes(tool as TeachTool) ? "pointer" : tool;
   const spotOn = active === "spotlight";
-  const spotR = width === WIDTHS[0] ? SPOT[0] : SPOT[1];
 
   const redraw = useCallback(() => {
     const c = canvas.current;
@@ -262,21 +356,22 @@ export function TeachTools() {
       ctx.fill();
     }
     ctx.globalAlpha = 1;
-    // The spotlight: the screen goes dark but for a circle where the pointer is.
-    if (spotOn) {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const p = spot.current ?? { x: w / 2, y: h / 2 };
+    // The light: the screen is dimmed but for the word or the area chosen (and the area being dragged round).
+    const d = litDrag.current;
+    const hole: Area | null = d
+      ? { l: Math.min(d.x, d.x2), top: Math.min(d.y, d.y2), r: Math.max(d.x, d.x2), b: Math.max(d.y, d.y2) }
+      : lit;
+    if (spotOn && hole) {
       ctx.globalAlpha = 0.78;
       ctx.fillStyle = colour("color.ink");
       ctx.beginPath();
-      ctx.rect(0, 0, w, h);
-      ctx.moveTo(p.x + spotR, p.y);
-      ctx.arc(p.x, p.y, spotR, 0, Math.PI * 2, true);
+      ctx.rect(window.scrollX, window.scrollY, w, h);
+      ctx.roundRect(hole.l, hole.top, hole.r - hole.l, hole.b - hole.top, 12);
       ctx.fill("evenodd");
       ctx.globalAlpha = 1;
     }
     if (laser.current.length) frame.current = requestAnimationFrame(() => again.current());
-  }, [shapes, spotOn, spotR]);
+  }, [shapes, spotOn, lit]);
   useEffect(() => {
     again.current = redraw;
   }, [redraw]);
@@ -339,10 +434,18 @@ export function TeachTools() {
       if (!typing) setTyping({ x: e.clientX, y: e.clientY });
       return;
     }
+    if (active === "mark") {
+      // A tap colours the word in; a tap on a coloured word takes the colour off.
+      const on = shapes.findIndex((s) => s.t === "mark" && x >= s.l && x <= s.r && y >= s.top && y <= s.b);
+      if (on >= 0) return commit(shapes.filter((_, i) => i !== on));
+      const word = wordAt(e.clientX, e.clientY, canvas.current);
+      if (word) commit([...shapes, { t: "mark", ink, ...word }]);
+      return;
+    }
     e.currentTarget.setPointerCapture(e.pointerId);
     if (active === "spotlight") {
-      spot.current = { x: e.clientX, y: e.clientY };
-      return redraw();
+      litDrag.current = { x, y, cx: e.clientX, cy: e.clientY, x2: x, y2: y };
+      return;
     }
     if (active === "curtain") {
       const i = coverAt(shapes, x, y);
@@ -365,7 +468,9 @@ export function TeachTools() {
   const move = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const { x, y } = at(e);
     if (active === "spotlight") {
-      spot.current = { x: e.clientX, y: e.clientY };
+      const d = litDrag.current;
+      if (!d || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
+      Object.assign(d, { x2: x, y2: y });
       return redraw();
     }
     if (active === "laser") {
@@ -404,6 +509,18 @@ export function TeachTools() {
     redraw();
   };
   const up = () => {
+    const d = litDrag.current;
+    if (d) {
+      // A drag lights the area dragged round (a line, an example); a tap lights the word tapped, or nothing.
+      litDrag.current = null;
+      const moved = Math.max(Math.abs(d.x2 - d.x), Math.abs(d.y2 - d.y)) > OPEN;
+      setLit(
+        moved
+          ? { l: Math.min(d.x, d.x2), top: Math.min(d.y, d.y2), r: Math.max(d.x, d.x2), b: Math.max(d.y, d.y2) }
+          : wordAt(d.cx, d.cy, canvas.current),
+      );
+      return redraw();
+    }
     const g = pull.current;
     pull.current = null;
     if (g) {

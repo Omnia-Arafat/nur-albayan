@@ -109,6 +109,8 @@ Opening any page of the book shows its menu:
 
 On pages that have rules, the menu also offers **Lesson rules**: slides that explain the page’s rule one at a time and end with a “Start the challenge” button.
 
+The lesson bar starts with a **“Back”** button: from the page’s menu it goes back to every lesson, and from any other part (the full page, the rules or the challenge) back to the page’s menu.
+
 ### First: “Full page” (reading the book)
 - The whole page appears as in the printed Nur Al-Bayan, with its letter grids, split words, tables and Qur’anic sentences.
 - The colours show the sound being taught, as in the book: the target colour for the vowel or letter of the lesson, a contrast colour for the letter compared with it, and the base colour for the other letters.
@@ -129,6 +131,7 @@ A lesson’s score never goes below zero.
 
 #### b. How grading works
 - After the learner reads the word, the adult with them presses one of two big buttons: **“Correct”** when the reading is sound, or **“Try again”** for a mistake or hesitation.
+- **Arrows:** two arrows beside the card move to the previous or next example without grading it; the keyboard’s arrow keys do the same.
 - **Teacher praise:** quick buttons that give the reader a star, a heart, a crown or a trophy.
 - **“Spell” button:** under the card, shows the word syllable by syllable, then whole, to help a child who is stuck.
 - **Reading companion:** a character the reader chooses (Farida, Maryam, Sara, Yusuf or Omar) appears to cheer them on a run of correct answers, at the end of a page and on reaching a new level.
@@ -299,7 +302,8 @@ On a lesson page, the teacher writes a note and a rating of one learner’s read
 ### Teaching tools on screen
 A side bar, for teachers and administrators only, to write and point on any page while teaching: a normal pointer, pen, highlighter, arrow, rectangle, circle, text, laser pointer and eraser, with colours, a thick line, undo and clear. It also has:
 - **Curtain:** a cover the teacher draws, then drags its edge to reveal line by line or word by word.
-- **Spotlight:** darkens the screen except where the teacher points.
+- **Light up, dim the rest:** the teacher taps a word to light it alone while the rest is dimmed, or drags round a line or a whole example to light it.
+- **Highlight a word:** a tap colours a word in the chosen colour; a second tap takes the colour off.
 - **Board mode:** the page or card full screen, for a projector.
 
 In their settings the teacher chooses which tools they see, or hides the bar altogether.
@@ -372,7 +376,7 @@ Choose the character who cheers the reader on: Farida, Maryam, Sara, Yusuf or Om
 When the administrator writes an announcement, it shows in a band at the top of every page and is read to a screen reader once. The “Hide the announcement” button hides it on this device and moves the focus to the content; it comes back only if the announcement’s text changes.
 
 ### Report a problem
-At the bottom of every page is a **“Report a problem”** button. It opens a short window:
+The top bar of every page (and the lesson bar) has a **“Report a problem”** button with a flag. It opens a short window:
 1. **Kind of problem:** wrong text or vowel marks, sound, page layout, a game that doesn’t work, screen reader, or something else.
 2. **Describe the problem:** optional, and required only with “something else”.
 3. **Your email if you want a reply:** optional.
