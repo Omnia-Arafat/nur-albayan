@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
@@ -8,7 +8,7 @@ import { ensureProfile } from "@/components/app/profiles";
 import { useScoring } from "@/components/app/sound";
 import { Seg } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
-import { Meter } from "@/components/book/parts";
+import { Meter, Num } from "@/components/book/parts";
 import { Pill, pillVars, spoken } from "@/components/book/word";
 import { earnedBadges, gameRead } from "@/modules/progress/local";
 import { updateProfile, useDevice } from "@/modules/progress/store";
@@ -69,6 +69,11 @@ export function Ladder({ from }: { from: string }) {
     });
   };
 
+  // On a tall ladder the rung the child now stands on is brought into sight after each grade.
+  useEffect(() => {
+    if (tries) document.querySelector(".nb-rung.here")?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [tries]);
+
   const steps = words.map((w, k) => ({
     w: k < climbed.length ? climbed[k] : k === climbed.length ? queue[0] : null,
     k,
@@ -105,11 +110,7 @@ export function Ladder({ from }: { from: string }) {
               const state = k < climbed.length ? "done" : k === climbed.length ? "here" : "next";
               const word = w ? spoken(w.segments) : "";
               return (
-                <li
-                  key={k}
-                  className={`nb-rung ${state}${state === "here" ? " nb-anim-pop" : ""}`}
-                  aria-current={state === "here" ? "step" : undefined}
-                >
+                <li key={k} className={`nb-rung ${state}`} aria-current={state === "here" ? "step" : undefined}>
                   <span className="nb-sr-only">{t(`ladder.rungSay.${state}`, { n: t.num(k + 1), word })}</span>
                   <span className="nb-rung-no" aria-hidden="true">
                     {state === "done" ? <Icon name="check" size={22} tone="lime" /> : <b>{t.num(k + 1)}</b>}
@@ -183,19 +184,23 @@ export function Ladder({ from }: { from: string }) {
             />
             <div className="nb-spread">
               <span className="nb-muted">{t("ladder.points")}</span>
-              <b>{t.num(points)}</b>
+              <b>
+                <Num n={points} />
+              </b>
             </div>
             <div className="nb-spread">
               <span className="nb-muted">{t("ladder.tries")}</span>
-              <b>{t.num(tries)}</b>
+              <b>
+                <Num n={tries} />
+              </b>
             </div>
           </section>
           {peakBadge && (
             <section className="nb-band nb-band-row" style={pillVars(peakBadge.fillTokenKey.split(".")[2])}>
               <Icon name={peakBadge.iconKey} size={40} tone={peakBadge.fillTokenKey.split(".")[2]} />
               <div>
-                <b>{peakBadge.name}</b>
-                <div className="nb-muted">{peakBadge.description}</div>
+                <b>{t("ladder.badgeGoal", { name: peakBadge.name })}</b>
+                <div className="nb-muted">{t("ladder.badgeHow")}</div>
               </div>
             </section>
           )}

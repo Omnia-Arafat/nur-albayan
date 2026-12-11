@@ -19,7 +19,7 @@ import { pointsFor } from "@/modules/scoring/engine";
 
 import type { NurCard } from "@/modules/content/service";
 
-import { useLesson } from "./use-lesson";
+import { useLessonLoad } from "./use-lesson";
 
 /** A word the games can show: the lesson's own drillable items, or banked mistakes. */
 export type Word = {
@@ -58,7 +58,8 @@ export function usePageMistakes(from: string) {
 
 /**
  * The words a game plays with. `ready` is false while the page's words are still loading. With ?missed=1
- * a page's game plays only the words of that page still in the mistake bank (all of them when none is).
+ * a page's game plays only the words of that page still in the mistake bank (all of them when none is,
+ * and the game says so).
  */
 export function useGameWords(from: string): { words: Word[]; ready: boolean } {
   const { words, ready } = usePageWords(from);
@@ -74,7 +75,7 @@ function usePageWords(from: string): { words: Word[]; ready: boolean } {
   const { locale } = useApp();
   const me = active(useDevice());
   const page = from === "bank" || !from ? null : Number(from);
-  const lesson = useLesson(page, locale.code);
+  const { lesson, failed } = useLessonLoad(page, locale.code);
   return useMemo(() => {
     if (from === "bank")
       return {
@@ -89,7 +90,8 @@ function usePageWords(from: string): { words: Word[]; ready: boolean } {
             }))
           : [],
       };
-    if (!lesson) return { ready: false, words: [] };
+    // A page that does not exist (or could not load) has no words: the games say so instead of waiting.
+    if (!lesson) return { ready: failed, words: [] };
     return {
       ready: true,
       words: lesson.sections.flatMap((s) =>
@@ -106,7 +108,7 @@ function usePageWords(from: string): { words: Word[]; ready: boolean } {
           })),
       ),
     };
-  }, [from, lesson, me]);
+  }, [from, lesson, failed, me]);
 }
 
 /** Grades one word on a word-wall game: scores it, keeps the points and banks a miss on this device. */
@@ -230,6 +232,11 @@ export function GameShell({
             </Link>
           )}
         </div>
+      )}
+      {onlyMissed && missed.size === 0 && /^\d+$/.test(from) && (
+        <p className="nb-note nb-m0" role="status">
+          <Icon name="flag" size={20} tone="salmon" /> {t("games.noMissedHere")}
+        </p>
       )}
       {hidden ? (
         <section className="nb-card nb-anim-rise nb-empty">

@@ -142,7 +142,10 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
               card={w.card}
               kind={w.kind}
               palette={mark === "done" ? "lime" : "yellow"}
-              size={24}
+              // A whole verse in a honeycomb cell is set smaller, so it stays inside the cell's six sides.
+              size={game === "honeycomb" && textOf(w).length > 16 ? 18 : 24}
+              // Boxes keep one height on the board: a long verse shrinks to fit its box instead of stretching the row.
+              {...(game === "boxes" || game === "curtain" ? { "data-fit-tall": "", "data-fit-min": "0.3" } : {})}
             />
           </span>
         ) : (
@@ -192,7 +195,19 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
           ) : (
             <div className={`nb-wall nb-wall-${game}`}>{board.map(cell)}</div>
           )}
-          {current && (
+          {current && (game === "boxes" || game === "curtain") && (
+            <Dialog
+              title={t("games.cellOpened", { n: t.num(board.indexOf(current) + 1) })}
+              icon={meta?.iconKey}
+              tone={pal}
+              onClose={() => {
+                setRun({ ...r, open: null });
+              }}
+            >
+              <Reveal word={current} label={textOf(current)} flip={false} focus={false} inDialog onGrade={judge} />
+            </Dialog>
+          )}
+          {current && game !== "boxes" && game !== "curtain" && (
             <Reveal
               word={current}
               label={textOf(current)}
@@ -314,6 +329,7 @@ function Reveal({
   label,
   flip,
   focus,
+  inDialog,
   onGrade,
 }: {
   word: Word;
@@ -322,11 +338,14 @@ function Reveal({
   flip: boolean;
   /** Take the focus when shown (the deck and the wheel, whose own button is disabled meanwhile). */
   focus: boolean;
+  /** Inside a window over the board: the window moves focus and nothing needs scrolling into sight. */
+  inDialog?: boolean;
   onGrade: (r: "correct" | "wrong") => void;
 }) {
   const t = useT();
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    if (inDialog) return;
     if (focus) box.current?.focus();
     // On a phone the word opens under a tall board: brought into sight, with its two buttons, wherever focus is.
     else {
@@ -337,14 +356,14 @@ function Reveal({
       el?.addEventListener("animationend", show, { once: true });
       return () => el?.removeEventListener("animationend", show);
     }
-  }, [focus, word.id]);
+  }, [focus, inDialog, word.id]);
   return (
     <div
       ref={box}
       tabIndex={-1}
       role="group"
       aria-label={label}
-      className={`nb-wall-reveal ${flip ? "nb-anim-flip" : "nb-anim-pop"}`}
+      className={`nb-wall-reveal${inDialog ? " nb-wall-reveal-dialog" : flip ? " nb-anim-flip" : " nb-anim-pop"}`}
     >
       <Pill
         segments={word.segments}
@@ -434,6 +453,8 @@ function Wheel({
     }
   };
   const r = 100;
+  // A number on the lower half of the wheel turns half round, so it never reads upside down at rest.
+  const upright = (deg: number) => (deg > 90 && deg < 270 ? deg + 180 : deg);
   const point = (deg: number, rad = r) => {
     const a = ((deg - 90) * Math.PI) / 180;
     return `${(r + rad * Math.cos(a)).toFixed(2)} ${(r + rad * Math.sin(a)).toFixed(2)}`;
@@ -472,7 +493,7 @@ function Wheel({
                 strokeWidth="1.5"
               />
               <text
-                transform={`translate(${point((i + 0.5) * slice, r * 0.68)}) rotate(${(i + 0.5) * slice})`}
+                transform={`translate(${point((i + 0.5) * slice, r * 0.68)}) rotate(${upright((i + 0.5) * slice)})`}
                 className="nb-wheel-no"
                 textAnchor="middle"
                 dominantBaseline="central"

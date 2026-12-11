@@ -547,7 +547,7 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-wall-reveal .nb-pill{max-width:100%;white-space:normal}
 /* Cards: a fanned pile. */
 .nb-deck{display:flex;flex-direction:column;align-items:center;gap:12px}
-.nb-deck-pile{position:relative;width:150px;height:110px}
+.nb-deck-pile{position:relative;width:150px;height:110px;margin-block-start:22px}
 .nb-deck-pile span{position:absolute;inset:0;border-radius:18px;background:var(--fill);border:2px solid var(--line);transform:translate(calc(var(--i) * 5px),calc(var(--i) * -5px)) rotate(calc(var(--i) * 2deg));box-shadow:0 4px 0 var(--line)}
 /* Wheel: SVG slices in the book's pill colours, a pointer above. */
 .nb-wheel-box{position:relative;overflow:hidden;width:100%;display:flex;flex-direction:column;align-items:center;gap:16px}
@@ -1112,6 +1112,13 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 .nb-wall-boxes .nb-wall-cell:not(.open):not(.done),.nb-wall-curtain .nb-wall-cell:not(.open):not(.done){flex-direction:column;gap:8px;min-height:132px}
 .nb-wall-boxes .nb-wall-no,.nb-wall-curtain .nb-wall-no{font-size:48px}
 .nb-wall-open{position:relative;z-index:1;padding:2px 12px;border-radius:999px;background:var(--nb-color-surface);border:2px solid var(--line);font-weight:800;font-size:13px}
+/* Boxes and curtains keep even rows when a long verse is read in one; the word opens in a window over the board. */
+.nb-wall-boxes .nb-wall-cell,.nb-wall-curtain .nb-wall-cell{height:132px;padding:8px}
+.nb-wall-boxes .nb-wall-cell>.nb-flex,.nb-wall-curtain .nb-wall-cell>.nb-flex{align-self:stretch;align-items:center;min-height:0}
+.nb-wall-reveal-dialog{padding:8px 0 0;background:none;border:0;border-radius:0}
+/* The honeycomb: four to a row (three rows of four); two on a phone, where a verse needs the width. */
+.nb-wall-honeycomb{grid-template-columns:repeat(4,minmax(0,1fr))}
+.nb-wall-honeycomb .nb-wall-cell{min-height:150px;padding-block:16px}
 .nb-wall-foot{display:flex;justify-content:center;padding-block-start:12px;border-block-start:2px dashed var(--nb-color-divider)}
 .nb-report-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
 .nb-report-words{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
@@ -1122,6 +1129,8 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 .nb-wall-boxes,.nb-wall-curtain{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .nb-wall-boxes .nb-wall-cell:not(.open):not(.done),.nb-wall-curtain .nb-wall-cell:not(.open):not(.done){min-height:96px}
 .nb-wall-boxes .nb-wall-no,.nb-wall-curtain .nb-wall-no{font-size:34px}
+.nb-wall-honeycomb{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nb-wall-boxes .nb-wall-cell,.nb-wall-curtain .nb-wall-cell{height:104px;padding:6px}
 }
 /* The turning wheel takes no taps: its rotated corners would cover the spin button. */
 .nb-wheel{pointer-events:none}
