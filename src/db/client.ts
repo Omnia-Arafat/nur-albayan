@@ -29,6 +29,9 @@ async function connect(): Promise<Db> {
     idleTimeoutMillis: 5000,
   });
   attachDatabasePool(pool);
+  // The pooler can be full for a moment (EMAXCONNSESSION): a new connection is tried again before giving up.
+  const { retryWhenFull } = await import("./retry");
+  retryWhenFull(pool);
   return drizzle(pool, { schema }) as unknown as Db;
 }
 
