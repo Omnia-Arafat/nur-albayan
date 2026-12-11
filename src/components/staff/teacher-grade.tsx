@@ -1,5 +1,6 @@
 "use client";
 
+import { useToolUse } from "@/components/app/usage";
 import { useMemo, useState } from "react";
 
 import { type BoardState, openBoard, useBoardSender } from "@/components/app/board";
@@ -27,6 +28,7 @@ export function TeacherGrade({
   current: string | null;
   students: { id: string; name: string; reachedPage: number | null }[];
 }) {
+  useToolUse("grade");
   const { lessons, locale, catalog } = useApp();
   const t = useT();
   const play = useSound();

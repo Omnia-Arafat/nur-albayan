@@ -5,6 +5,7 @@ import { titled } from "@/modules/i18n/title";
 import { settingsAt } from "@/modules/settings/service";
 import { LOCKED_KEY } from "@/modules/settings/shared";
 import { teachToolsFor, timerFor } from "@/modules/teach/service";
+import { getCard } from "@/modules/teachers/service";
 
 export const generateMetadata = titled("staff.settings");
 
@@ -13,10 +14,11 @@ export default async function Page({ params, searchParams }: PageProps<"/[locale
   const classes = await listClassrooms(db, viewer);
   const asked = (await searchParams).class;
   const current = classes.find((c) => c.id === asked) ?? classes[0];
-  const [settings, tools, timer] = await Promise.all([
+  const [settings, tools, timer, card] = await Promise.all([
     current ? settingsAt(db, "classroom", current.id) : Promise.resolve([]),
     teachToolsFor(db, viewer),
     timerFor(db, viewer),
+    getCard(db, viewer.profileId),
   ]);
   return (
     <TeacherSettings
@@ -26,6 +28,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[locale
       settings={settings.filter((s) => s.type !== "json" || s.key === "games.hidden" || s.key === LOCKED_KEY)}
       tools={tools}
       timer={timer}
+      card={card}
     />
   );
 }

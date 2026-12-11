@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/components/app/usage";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -122,6 +123,7 @@ export function ClassTimer() {
 
   const start = (seconds: number, how: Mode) => {
     if (seconds <= 0) return;
+    track("timer");
     write("local", LAST_KEY, { seconds, mode: how });
     setNow(Date.now());
     save({ total: seconds, mode: how, endAt: Date.now() + seconds * 1000, left: seconds, up: false });

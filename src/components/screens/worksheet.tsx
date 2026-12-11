@@ -1,5 +1,6 @@
 "use client";
 
+import { useToolUse } from "@/components/app/usage";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
@@ -35,6 +36,7 @@ const long = (w: SheetWord) => w.segments.map((s) => s.text).join("").length > 4
  * large cards to cut out.
  */
 export function Worksheet({ page, title, words }: { page: number; title: string; words: SheetWord[] }) {
+  useToolUse("worksheet");
   const t = useT();
   const { locale } = useApp();
   const me = active(useDevice());

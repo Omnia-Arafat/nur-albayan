@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/components/app/usage";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -576,6 +577,7 @@ export function TeachTools() {
   const clear = () => shapes.length && commit([]);
   const pick = (x: Tool) => {
     setTool(x);
+    if (x !== "pointer") track(`teach.${x}`);
     if (isShape(x)) setLastShape(x);
   };
   const tool3 = (x: Tool) => (

@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/components/app/usage";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -96,7 +97,14 @@ export function StudentDetail({ report }: { report: StudentReport }) {
               <Link href={t.href(`/teacher/students?class=${classroom.id}`)} className="nb-btn nb-btn-quiet">
                 <Icon name="back" size={20} tone="lavender" /> {t("report.back")}
               </Link>
-              <button type="button" className="nb-btn nb-btn-soft nb-w-auto" onClick={() => window.print()}>
+              <button
+                type="button"
+                className="nb-btn nb-btn-soft nb-w-auto"
+                onClick={() => {
+                  track("reportPrint");
+                  window.print();
+                }}
+              >
                 <Icon name="book" size={22} /> {t("report.print")}
               </button>
             </div>

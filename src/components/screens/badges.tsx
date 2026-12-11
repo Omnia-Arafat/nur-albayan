@@ -1,5 +1,6 @@
 "use client";
 
+import { useToolUse } from "@/components/app/usage";
 import { Certificates } from "@/components/app/certificates";
 import { EffortLog } from "@/components/app/effort";
 import { MyLeaderboards } from "@/components/app/leaderboard";
@@ -13,6 +14,7 @@ import { active } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
 
 export function Badges() {
+  useToolUse("badges");
   const { catalog } = useApp();
   const t = useT();
   const me = active(useDevice());

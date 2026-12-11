@@ -5,3 +5,4 @@ export * from "./games";
 export * from "./people";
 export * from "./progress";
 export * from "./issues";
+export * from "./insights";

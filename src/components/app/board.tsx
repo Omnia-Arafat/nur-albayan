@@ -1,5 +1,6 @@
 "use client";
 
+import { useToolUse } from "@/components/app/usage";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -41,6 +42,7 @@ export function useBoardSender(state: BoardState | null) {
 }
 
 export function Board() {
+  useToolUse("board");
   const t = useT();
   const [s, setS] = useState<BoardState | null>(null);
   useEffect(() => {

@@ -1,5 +1,6 @@
 "use client";
 
+import { useToolUse } from "@/components/app/usage";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
@@ -162,6 +163,7 @@ export function GameShell({
   onNewRound?: () => void;
   children: React.ReactNode;
 }) {
+  useToolUse(`game.${gameKey}`);
   const { catalog, lessons } = useApp();
   const router = useRouter();
   const me = active(useDevice());

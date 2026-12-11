@@ -1,5 +1,6 @@
 "use client";
 
+import { useToolUse } from "@/components/app/usage";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { announce } from "@/components/app/announce";
@@ -41,6 +42,7 @@ const MODES: { value: Mode; key: string; icon: string }[] = [
 ];
 
 export function Mistakes() {
+  useToolUse("mistakes");
   const { catalog, lessons } = useApp();
   const t = useT();
   const me = active(useDevice());

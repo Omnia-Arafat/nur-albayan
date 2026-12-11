@@ -1,5 +1,6 @@
 "use client";
 
+import { useToolUse } from "@/components/app/usage";
 import Link from "next/link";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
@@ -22,6 +23,7 @@ type Stage = "intro" | "loading" | "test" | "result" | "failed";
  * stars or points change (the words read count as effort, and those read right go into the album).
  */
 export function Placement() {
+  useToolUse("placement");
   const { lessons, catalog } = useApp();
   const t = useT();
   const device = useDevice();

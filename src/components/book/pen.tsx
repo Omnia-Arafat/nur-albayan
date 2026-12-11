@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/components/app/usage";
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { useT } from "@/components/app/app-data";
@@ -190,7 +191,10 @@ export function PenArea({ page, children }: { page: string; children: React.Reac
           type="button"
           className="nb-btn nb-btn-quiet nb-pen-toggle"
           aria-pressed={on}
-          onClick={() => setOn(!on)}
+          onClick={() => {
+            if (!on) track("pen");
+            setOn(!on);
+          }}
         >
           <Icon name="pen" size={22} /> {t(on ? "pen.done" : "pen.write")}
         </button>

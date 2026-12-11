@@ -1693,3 +1693,24 @@ ol.nb-ladder{list-style:none;margin-block:0}
 /* Night: the backdrop behind a window darkens the page (its ink is light at night, so a wash of ink would lighten it). */
 :root[data-theme="dark"] .nb-overlay,:root[data-theme="dark"] .nb-timer-cover{background:color-mix(in srgb,var(--nb-color-paper) 78%,transparent)}
 @media (prefers-color-scheme: dark){:root[data-theme="system"] .nb-overlay,:root[data-theme="system"] .nb-timer-cover{background:color-mix(in srgb,var(--nb-color-paper) 78%,transparent)}}
+/* Teacher cards, tool usage and messages to teachers (admin), the teacher's card form and inbox */
+.nb-teacher-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.nb-teacher-card{display:flex;flex-direction:column;gap:12px}
+.nb-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin:0}
+.nb-facts>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.nb-facts dt{font-size:13px;font-weight:800;color:var(--nb-color-ink-muted)}
+.nb-facts dd{margin:0;font-weight:800;overflow-wrap:anywhere}
+.nb-checks{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 10px}
+.nb-checks legend{margin-bottom:8px;padding:0}
+.nb-check{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:2px solid var(--nb-color-border);border-radius:999px;background:var(--nb-color-surface);font-weight:800;cursor:pointer;min-height:44px}
+.nb-check input{width:20px;height:20px;accent-color:var(--nb-color-success);margin:0}
+.nb-check:has(input:checked){border-color:var(--nb-color-success)}
+.nb-check:has(input:focus-visible){outline:3px solid var(--nb-color-purple-deep);outline-offset:2px}
+.nb-notice-button{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.nb-conditions{list-style:none;margin:0;padding:0}
+.nb-condition{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:end;padding:14px;border:2px solid var(--nb-color-border);border-radius:16px;background:var(--nb-color-surface)}
+.nb-notice-reach{margin:0;font-weight:800;font-size:18px}
+.nb-notice-row{display:flex;flex-direction:column;gap:8px;padding:14px;border:2px solid var(--nb-color-border);border-radius:16px;background:var(--nb-color-surface)}
+.nb-notice-body{white-space:pre-line;font-size:17px;line-height:1.7}
+.nb-notice-banner{position:relative;display:flex;flex-direction:row;flex-wrap:wrap;text-align:start;align-items:center;gap:12px;padding-inline-end:60px;margin-bottom:16px;border-color:var(--nb-color-pill-yellow-line)}
+.nb-notice-banner .nb-notice-body{flex:1 1 260px}

@@ -46,22 +46,25 @@ describe("seed files", () => {
       Object.entries(seed.uiMessages[l])
         .flatMap(([ns, msgs]) => Object.keys(msgs).map((k) => `${ns}.${k}`))
         .filter((k) => {
-          const base = k.match(/^(\w+)\.(.+)\.(few|many)$/);
+          const base = k.match(/^(\w+)\.(.+)\.(zero|few|many)$/);
           return !base || seed.uiMessages[l][base[1]]?.[base[2]] == null;
         })
         .sort();
     for (const l of localeCodes) expect(keysOf(l)).toEqual(keysOf(localeCodes[0]));
   });
 
-  it("give each plural form the placeholders of its plain key", () => {
+  it("give each plural form only the placeholders of its plain key", () => {
     const vars = (x: string) => [...x.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
     for (const l of localeCodes)
       for (const msgs of Object.values(seed.uiMessages[l]))
         for (const [k, v] of Object.entries(msgs)) {
-          const base = k.match(/^(.+)\.(few|many)$/)?.[1];
+          const base = k.match(/^(.+)\.(zero|few|many)$/)?.[1];
           // A key such as report.err.many with no plain report.err is a message of its own.
           if (!base || msgs[base] == null) continue;
-          expect(vars(v), `${l} ${k}`).toEqual(vars(msgs[base]));
+          // The zero form may leave the number out ("no teacher"), but never adds a name of its own.
+          const known = vars(msgs[base]);
+          expect(vars(v).filter((x) => !known.includes(x)), `${l} ${k}`).toEqual([]);
+          if (!k.endsWith(".zero")) expect(vars(v), `${l} ${k}`).toEqual(known);
         }
   });
 

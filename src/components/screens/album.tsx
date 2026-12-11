@@ -1,5 +1,6 @@
 "use client";
 
+import { useToolUse } from "@/components/app/usage";
 import { useEffect, useMemo, useState } from "react";
 
 import { useApp, useT } from "@/components/app/app-data";
@@ -22,6 +23,7 @@ const PALETTES = ["sky", "lime", "peach", "lavender", "mint", "yellow", "pink"];
  * The newest ones (this week) can be shown on their own.
  */
 export function Album() {
+  useToolUse("album");
   const { lessons } = useApp();
   const t = useT();
   const me = active(useDevice());

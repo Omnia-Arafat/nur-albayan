@@ -1,7 +1,7 @@
 /**
  * Which wording of a message fits a count. A key may carry forms beside its plain text: key.one and key.two for
  * exactly one or two ("one word", the Arabic dual), then the locale's plural category: in Arabic key.few for 3-10
- * (plural noun) and key.many for 11-99 (singular noun). Arabic 100, 101, 102... (category "other") also take the
+ * (plural noun) and key.many for 11-99 (singular noun), and key.zero for none. Arabic 100, 101, 102... (category "other") also take the
  * singular, so they reuse key.many. With no fitting form the plain key is used.
  */
 
@@ -25,7 +25,7 @@ export const pluralKey = (key: string, n: unknown, rules: Intl.PluralRules, has:
   if (!Number.isFinite(c)) return key;
   const cat = rules.select(c);
   // Only these forms count: a key such as report.kind.other is a message of its own, not a plural form.
-  const tries = [c === 1 ? "one" : c === 2 ? "two" : null, cat === "few" || cat === "many" ? cat : null];
+  const tries = [c === 1 ? "one" : c === 2 ? "two" : null, cat === "zero" || cat === "few" || cat === "many" ? cat : null];
   // Arabic 100, 101, 102... ("other") take the singular of 11-99; languages without a "many" form keep the plain key.
   if (cat === "other" && rules.resolvedOptions().pluralCategories.includes("many")) tries.push("many");
   for (const s of tries) if (s && has(`${key}.${s}`)) return `${key}.${s}`;

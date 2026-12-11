@@ -1,5 +1,6 @@
 "use client";
 
+import { useToolUse } from "@/components/app/usage";
 import Link from "next/link";
 
 import { useApp, useT } from "@/components/app/app-data";
@@ -11,6 +12,7 @@ import { useDevice } from "@/modules/progress/store";
 
 /** Pages the learner has read, weakest first, plus the way into the mistake bank. */
 export function Review() {
+  useToolUse("review");
   const { catalog, lessons } = useApp();
   const t = useT();
   const me = active(useDevice());

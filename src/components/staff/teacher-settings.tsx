@@ -1,5 +1,7 @@
 "use client";
 
+import { TeacherCardForm } from "@/components/staff/teacher-card-form";
+import type { TeacherCardInput } from "@/modules/teachers/shared";
 import Link from "next/link";
 
 import { useT } from "@/components/app/app-data";
@@ -22,12 +24,14 @@ export function TeacherSettings({
   settings,
   tools,
   timer,
+  card,
 }: {
   classes: { id: string; name: string; students: number }[];
   current: { id: string; name: string } | null;
   settings: SettingView[];
   tools: TeachToolsView;
   timer: TimerView;
+  card: TeacherCardInput;
 }) {
   const t = useT();
   return (
@@ -79,6 +83,7 @@ export function TeacherSettings({
         <TeachToolsSettings view={tools} />
         <TimerSettings view={timer} />
       </div>
+      <TeacherCardForm card={card} />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { useToolUse } from "@/components/app/usage";
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
@@ -37,6 +38,7 @@ const readSeed = () => (seedNow ||= browserDraw());
  * site's game breaks between the quizzes.
  */
 export function LetterShapes({ page }: { page: number }) {
+  useToolUse("shapes");
   const t = useT();
   const [at, setAt] = useState(0);
   const step = STEPS[at];

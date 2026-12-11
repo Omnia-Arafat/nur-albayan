@@ -1,5 +1,6 @@
 "use client";
 
+import { useToolUse } from "@/components/app/usage";
 import { Fragment } from "react";
 
 import { useT } from "@/components/app/app-data";
@@ -7,6 +8,7 @@ import type { Block, Heading, Inline, List } from "@/modules/guide/markdown";
 
 /** The user guide (seed/guide/<locale>.md), read on the server and shown here with a contents list. */
 export function Guide({ blocks, lang, dir }: { blocks: Block[]; lang: string; dir: "rtl" | "ltr" }) {
+  useToolUse("guide");
   const t = useT();
   const sections = blocks.filter((b): b is Heading => b.kind === "heading" && b.level === 2);
   const [title, ...rest] = blocks[0]?.kind === "heading" && blocks[0].level === 1 ? blocks : [null, ...blocks];

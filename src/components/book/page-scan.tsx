@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/components/app/usage";
 import { useState } from "react";
 
 import { announce } from "@/components/app/announce";
@@ -27,7 +28,10 @@ export function PageScanTile({ page }: { page: number }) {
         className="nb-cards-tile nb-cards-tile-scan nb-tr-press"
         style={pillVars("lavender")}
         aria-haspopup="dialog"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          track("scans");
+          setOpen(true);
+        }}
       >
         <span className="nb-cards-tile-icon">
           {/* eslint-disable-next-line @next/next/no-img-element */}

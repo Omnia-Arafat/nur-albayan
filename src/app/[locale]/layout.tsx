@@ -12,6 +12,7 @@ import { SiteAnnouncement } from "@/components/app/announcement";
 import { DeviceSettings } from "@/components/app/device-settings";
 import { FaridaHost } from "@/components/app/farida";
 import { OfflineSupport } from "@/components/app/offline";
+import { UsageTracker } from "@/components/app/usage";
 import { FitText } from "@/components/book/fit-text";
 import { DEVICE_KEY } from "@/modules/progress/keys";
 import { getDb } from "@/db/client";
@@ -97,6 +98,7 @@ export default async function LocaleLayout(props: LayoutProps<"/[locale]">) {
             <FitText />
             <Announcer />
             <SiteAnnouncement />
+            <UsageTracker />
             {props.children}
             <GoogleOneTap />
           </div>

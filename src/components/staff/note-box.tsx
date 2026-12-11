@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/components/app/usage";
 import { useEffect, useState } from "react";
 
 import { useApp, useT } from "@/components/app/app-data";
@@ -58,6 +59,7 @@ export function NoteBox({
   }, [classroomId, studentId, bookPage, note]);
   const changed = rating !== (saved?.rating ?? null) || body !== (saved?.body ?? "");
   const save = async () => {
+    track("notes");
     setState("saving");
     const r = await fetch(notesUrl(classroomId, studentId), {
       method: "PUT",

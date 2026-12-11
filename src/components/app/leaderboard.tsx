@@ -1,5 +1,6 @@
 "use client";
 
+import { useToolUse } from "@/components/app/usage";
 import { useEffect, useState } from "react";
 
 import { studentPoints, useApp, useT } from "@/components/app/app-data";
@@ -52,6 +53,7 @@ export function Leaderboard({ title, rows, me }: { title: string; rows: LeaderRo
 
 /** For a signed-in learner: the leaderboards of their classes that have one switched on. Nothing otherwise. */
 export function MyLeaderboards() {
+  useToolUse("leaderboard");
   const t = useT();
   const [data, setData] = useState<{ studentId: string; classes: { id: string; name: string; rows: LeaderRow[] }[] }>();
   useEffect(() => {

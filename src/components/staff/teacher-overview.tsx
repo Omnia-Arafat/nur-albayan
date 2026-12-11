@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/components/app/usage";
 import Link from "next/link";
 
 import { useT } from "@/components/app/app-data";
@@ -62,7 +63,14 @@ export function TeacherOverview({
             </div>
             <span className="nb-row nb-center-y nb-no-print">
               <ClassPicker classes={classes} current={classroom.id} />
-              <button type="button" className="nb-btn nb-btn-soft nb-w-auto" onClick={() => window.print()}>
+              <button
+                type="button"
+                className="nb-btn nb-btn-soft nb-w-auto"
+                onClick={() => {
+                  track("reportPrint");
+                  window.print();
+                }}
+              >
                 <Icon name="book" size={22} /> {t("teacher.print")}
               </button>
             </span>

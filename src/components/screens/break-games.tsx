@@ -1,5 +1,6 @@
 "use client";
 
+import { useToolUse } from "@/components/app/usage";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { announce } from "@/components/app/announce";
@@ -82,6 +83,7 @@ export const THINK_MS = 450;
 export const SIDE: Record<Player, string> = { x: "pink", o: "sky" };
 
 export function useBreak(key: string, sizesOf: (cfg: BreakConfig) => string[] = () => []) {
+  useToolUse(`game.${key}`);
   const { catalog } = useApp();
   const cfg = (catalog.games.find((g) => g.key === key)?.defaultConfig ?? {}) as BreakConfig;
   const modes = cfg.modes ?? ["computer", "teacher"];
