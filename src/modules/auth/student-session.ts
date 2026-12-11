@@ -59,6 +59,8 @@ export async function checkStudentPin(
   now = Date.now(),
 ): Promise<PinResult> {
   const key = `${input.joinCode.toUpperCase()}:${input.username.toLowerCase()}`;
+  // Misses whose lock has run out are forgotten, so the list does not grow for as long as the server runs.
+  if (misses.size > 500) for (const [k, v] of misses) if (v.until <= now) misses.delete(k);
   const m = misses.get(key);
   if (m && m.n >= MAX_MISSES && m.until > now) return { ok: false, reason: "locked" };
   const [row] = await db

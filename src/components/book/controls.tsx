@@ -136,12 +136,21 @@ export function Select<T extends string>({
     if (open) (list.current?.children[focus] as HTMLElement | undefined)?.focus();
   }, [open, focus]);
 
+  // Closing the list gives the focus back to its button: the list leaves the page, and a screen reader would
+  // otherwise be left on nothing.
   const choose = (v: T) => {
     onChange(v);
     setOpen(false);
+    button.current?.focus();
   };
   const keys = (e: React.KeyboardEvent) => {
-    if (e.key === "Escape") setOpen(false);
+    if (e.key === "Escape" && open) {
+      // Only the list closes, not a window it sits in.
+      e.stopPropagation();
+      setOpen(false);
+      button.current?.focus();
+      return;
+    }
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       if (!open) {
@@ -347,6 +356,8 @@ export function Dropdown({
                       className="nb-dropdown-item"
                       onClick={() => {
                         setOpen(false);
+                        // Back on the button first, so a choice that moves on (a new page) can still take the focus.
+                        button.current?.focus();
                         it.onSelect();
                       }}
                     >

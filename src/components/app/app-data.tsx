@@ -5,6 +5,7 @@ import { createContext, useContext, useEffect, useMemo } from "react";
 import type { Catalog } from "@/modules/catalog/service";
 import { effectiveScore } from "@/modules/scoring/engine";
 import type { LessonListItem } from "@/modules/content/service";
+import { pluralKey } from "@/modules/i18n/plural";
 import { fill, type Locale, type Messages } from "@/modules/i18n/service";
 import { active } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
@@ -55,8 +56,8 @@ export function useNumbering() {
 }
 
 /**
- * t("nav.games"), t("lesson.cardOf", { n, total }); numbers are written in the locale's digits, and a count `n` of
- * one or two picks the key.one / key.two wording where there is one.
+ * t("nav.games"), t("lesson.cardOf", { n, total }); numbers are written in the locale's digits, and a count `n`
+ * picks the key.one / key.two / key.few / key.many wording where there is one.
  */
 export function useT() {
   const { messages, locale } = useApp();
@@ -70,13 +71,9 @@ export function useT() {
     // one) is wrapped in first-strong isolates, so it does not drag the sentence's colon or numbers to the wrong side.
     const other = locale.dir === "rtl" ? /[A-Za-z]/ : /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufeff]/;
     const isolate = (x: string) => (other.test(x) ? `\u2068${x}\u2069` : x);
-    // A count of one or two may have its own wording (key.one, key.two): "one word", not "1 words"; كلمتان.
-    const form = (key: string, n: unknown) => {
-      // n may come already written in the locale's digits (t.num(x)).
-      const c = [1, 2].find((x) => n === x || n === String(x) || n === num(x));
-      const k = c === 1 ? `${key}.one` : c === 2 ? `${key}.two` : null;
-      return k && messages.app?.[k] != null ? k : key;
-    };
+    // A count picks its own wording where the key has one (key.one, key.two, key.few, key.many): see plural.ts.
+    const rules = new Intl.PluralRules(locale.code);
+    const form = (key: string, n: unknown) => pluralKey(key, n, rules, (k) => messages.app?.[k] != null);
     const t = (key: string, vars: Record<string, string | number> = {}) => {
       const v = Object.fromEntries(
         Object.entries(vars).map(([k, x]) => [k, typeof x === "number" ? num(x) : isolate(x)]),

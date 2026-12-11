@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useT } from "@/components/app/app-data";
+import { freehand } from "@/components/book/freehand";
 import { Icon } from "@/components/book/icon";
 import { tokenVar } from "@/components/book/word";
 import { TEACH_TOOLS, type TeachTool, type TeachToolsView } from "@/modules/teach/tools";
@@ -66,7 +67,7 @@ const ICON: Record<Tool, string> = {
 
 const colour = (token: string) => getComputedStyle(document.documentElement).getPropertyValue(cssVar(token)).trim();
 
-function paint(ctx: CanvasRenderingContext2D, s: Shape) {
+function paint(ctx: CanvasRenderingContext2D, s: Shape, done = true) {
   if (s.t === "mark") {
     ctx.globalAlpha = 0.38;
     ctx.fillStyle = colour(s.ink);
@@ -125,15 +126,12 @@ function paint(ctx: CanvasRenderingContext2D, s: Shape) {
     s.s.split("\n").forEach((line, i) => ctx.fillText(line, s.x, s.y + i * s.size * 1.3));
     return;
   }
-  ctx.lineWidth = s.w;
-  ctx.beginPath();
   if (s.t === "pen" || s.t === "highlighter") {
-    ctx.moveTo(s.pts[0], s.pts[1]);
-    if (s.pts.length === 2) ctx.lineTo(s.pts[0] + 0.1, s.pts[1]);
-    for (let i = 2; i < s.pts.length; i += 2) ctx.lineTo(s.pts[i], s.pts[i + 1]);
-    ctx.stroke();
+    ctx.fill(freehand(s.pts, s.w, { even: s.t === "highlighter", done }));
     return;
   }
+  ctx.lineWidth = s.w;
+  ctx.beginPath();
   const { x1, y1, x2, y2 } = s as Box;
   if (s.t === "square") ctx.strokeRect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1));
   else if (s.t === "ellipse")
@@ -350,7 +348,7 @@ export function TeachTools() {
     ctx.clearRect(0, 0, w, h);
     ctx.translate(-window.scrollX, -window.scrollY);
     for (const s of shapes) paint(ctx, s);
-    if (live.current) paint(ctx, live.current);
+    if (live.current) paint(ctx, live.current, false);
     // The laser: a short trail that fades.
     const now = performance.now();
     laser.current = laser.current.filter((p) => now - p.at < LASER_MS);

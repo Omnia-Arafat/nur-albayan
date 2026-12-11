@@ -1103,6 +1103,7 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 .nb-cards-bar .nb-meter:dir(rtl)>span{background:linear-gradient(to left,var(--nb-color-pill-green-line),var(--nb-color-gold))}
 /* Dialog (dialog.tsx): a short question with its answers stacked. */
 .nb-dialog-small{width:min(440px,100%);display:flex;flex-direction:column;gap:14px;text-align:center}
+.nb-dialog-list{display:flex;flex-direction:column;gap:14px}
 .nb-dialog-title{display:flex;align-items:center;justify-content:center;gap:10px;margin:0}
 .nb-dialog{position:relative}
 .nb-dialog-title{padding-inline:40px}

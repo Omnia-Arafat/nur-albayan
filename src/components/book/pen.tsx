@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { useT } from "@/components/app/app-data";
+import { freehand } from "@/components/book/freehand";
 import { Icon } from "@/components/book/icon";
 import { tokenVar } from "@/components/book/word";
 import { cssVar } from "@/modules/theme/css";
@@ -38,19 +39,13 @@ function store(page: string, strokes: Stroke[]) {
 
 const cssColour = (token: string) => getComputedStyle(document.documentElement).getPropertyValue(cssVar(token)).trim();
 
-function paint(ctx: CanvasRenderingContext2D, s: Stroke, w: number, h: number) {
+function paint(ctx: CanvasRenderingContext2D, s: Stroke, w: number, h: number, done = true) {
   if (s.pts.length < 2) return;
   ctx.globalCompositeOperation = s.erase ? "destination-out" : "source-over";
   // The eraser only needs an opaque colour: "destination-out" clears whatever it covers.
-  ctx.strokeStyle = cssColour(s.ink);
-  ctx.lineWidth = (s.erase ? ERASER : WIDTH) * w;
-  ctx.lineCap = "round";
-  ctx.lineJoin = "round";
-  ctx.beginPath();
-  ctx.moveTo(s.pts[0] * w, s.pts[1] * h);
-  if (s.pts.length === 2) ctx.lineTo(s.pts[0] * w + 0.1, s.pts[1] * h);
-  for (let i = 2; i < s.pts.length; i += 2) ctx.lineTo(s.pts[i] * w, s.pts[i + 1] * h);
-  ctx.stroke();
+  ctx.fillStyle = cssColour(s.ink);
+  const pts = s.pts.map((v, i) => v * (i % 2 ? h : w));
+  ctx.fill(freehand(pts, (s.erase ? ERASER : WIDTH) * w, { even: s.erase, done }));
 }
 
 /**
@@ -72,17 +67,33 @@ export function PenArea({ page, children }: { page: string; children: React.Reac
   // on to the one in class. The account's drawing wins; a drawing made here before signing in goes up once.
   const kept = useRef(false);
   const sendTimer = useRef<number | undefined>(undefined);
-  const send = (next: Stroke[]) => {
+  // The drawing waiting to be sent, so leaving the page (closing the tab, turning the page) sends it at once
+  // instead of losing it with the timer; keepalive lets that request outlive the page.
+  const pending = useRef<Stroke[] | null>(null);
+  const flush = useCallback(() => {
     window.clearTimeout(sendTimer.current);
-    sendTimer.current = window.setTimeout(() => {
-      void fetch(`/api/v1/me/pen/${page}`, {
-        method: "PUT",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ strokes: next }),
-        keepalive: true,
-      }).catch(() => {});
-    }, 800);
+    const next = pending.current;
+    if (!next) return;
+    pending.current = null;
+    void fetch(`/api/v1/me/pen/${page}`, {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ strokes: next }),
+      keepalive: true,
+    }).catch(() => {});
+  }, [page]);
+  const send = (next: Stroke[]) => {
+    pending.current = next;
+    window.clearTimeout(sendTimer.current);
+    sendTimer.current = window.setTimeout(flush, 800);
   };
+  useEffect(() => {
+    window.addEventListener("pagehide", flush);
+    return () => {
+      window.removeEventListener("pagehide", flush);
+      flush();
+    };
+  }, [flush]);
   const sendNow = useEffectEvent(send);
   useEffect(() => {
     let live = true;
@@ -121,7 +132,7 @@ export function PenArea({ page, children }: { page: string; children: React.Reac
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
     for (const s of strokes) paint(ctx, s, w, h);
-    if (drawing.current) paint(ctx, drawing.current, w, h);
+    if (drawing.current) paint(ctx, drawing.current, w, h, false);
   }, [strokes]);
 
   useEffect(() => {

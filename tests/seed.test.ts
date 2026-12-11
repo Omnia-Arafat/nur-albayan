@@ -41,11 +41,28 @@ describe("seed files", () => {
   });
 
   it("have the same UI message keys in every locale", () => {
+    // Plural forms beyond one and two (key.few, key.many) follow each language's grammar, so only some have them.
     const keysOf = (l: string) =>
       Object.entries(seed.uiMessages[l])
         .flatMap(([ns, msgs]) => Object.keys(msgs).map((k) => `${ns}.${k}`))
+        .filter((k) => {
+          const base = k.match(/^(\w+)\.(.+)\.(few|many)$/);
+          return !base || seed.uiMessages[l][base[1]]?.[base[2]] == null;
+        })
         .sort();
     for (const l of localeCodes) expect(keysOf(l)).toEqual(keysOf(localeCodes[0]));
+  });
+
+  it("give each plural form the placeholders of its plain key", () => {
+    const vars = (x: string) => [...x.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
+    for (const l of localeCodes)
+      for (const msgs of Object.values(seed.uiMessages[l]))
+        for (const [k, v] of Object.entries(msgs)) {
+          const base = k.match(/^(.+)\.(few|many)$/)?.[1];
+          // A key such as report.err.many with no plain report.err is a message of its own.
+          if (!base || msgs[base] == null) continue;
+          expect(vars(v), `${l} ${k}`).toEqual(vars(msgs[base]));
+        }
   });
 
   it("give every setting a default inside its own limits", () => {

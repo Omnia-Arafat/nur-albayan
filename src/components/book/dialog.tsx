@@ -20,6 +20,8 @@ export function Dialog({
   children,
   actions,
   large,
+  list,
+  closeKey,
 }: {
   title: string;
   icon?: string;
@@ -29,6 +31,10 @@ export function Dialog({
   actions?: React.ReactNode;
   /** A wide window (a picture to look at) instead of the small one. */
   large?: boolean;
+  /** A medium window for a long list read top to bottom (the shortcuts sheet), its text aligned to the start. */
+  list?: boolean;
+  /** One more key that closes it besides Escape ("?" toggles the shortcuts sheet). */
+  closeKey?: string;
 }) {
   const t = useT();
   const id = useId();
@@ -39,7 +45,7 @@ export function Dialog({
     return () => back?.focus?.();
   }, []);
   const keys = (e: React.KeyboardEvent) => {
-    if (e.key === "Escape") {
+    if (e.key === "Escape" || (closeKey && e.key === closeKey)) {
       e.preventDefault();
       onClose();
     }
@@ -63,7 +69,7 @@ export function Dialog({
     <div className="nb-overlay" data-nb-modal="" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div
         ref={box}
-        className={`nb-card nb-dialog ${large ? "nb-dialog-large" : "nb-dialog-small"} nb-anim-pop`}
+        className={`nb-card nb-dialog ${large ? "nb-dialog-large" : list ? "nb-dialog-list" : "nb-dialog-small"} nb-anim-pop`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={id}
