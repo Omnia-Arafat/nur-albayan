@@ -176,6 +176,7 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-toast{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:var(--nb-color-pill-lime-fill);border:2px solid var(--nb-color-pill-green-line);color:var(--nb-color-success);font-weight:900;font-size:17px}
 @container nb (max-width: 640px){
 .nb-page{padding:16px 12px 48px;gap:16px}
+:root:has(.nb-teach,.nb-timer-open) .nb-page:not(.nb-cards-play){padding-block-end:88px}
 .nb-card{padding:16px;border-radius:20px}
 .nb-h1{font-size:30px}.nb-h2{font-size:19px}
 .nb-btn{width:100%}
@@ -1502,8 +1503,8 @@ ol.nb-ladder{list-style:none;margin-block:0}
 }
 /* A phone: each game in the switcher keeps its name, small under its icon; the row scrolls if it must. */
 @container nb (max-width: 640px){
-.nb-game-tabs{justify-content:flex-start}
-.nb-game-tab{flex:none;flex-direction:column;justify-content:center;gap:2px;min-width:60px;padding:4px 6px;font-size:12px;line-height:1.2}
+.nb-game-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
+.nb-game-tab{flex:none;flex-direction:row;justify-content:center;gap:4px;min-width:0;padding:4px 6px;font-size:13px;line-height:1.2;white-space:normal;text-align:center}
 .nb-game-tab span:not(.nb-icon){position:static;width:auto;height:auto;overflow:visible;clip-path:none}
 }
 /* A phone: the two sides and the score between them stay on one balanced row; a long name wraps in its own side. */
@@ -1629,3 +1630,5 @@ ol.nb-ladder{list-style:none;margin-block:0}
 .nb-mistakes-run .nb-meter{width:100%}
 .nb-mistakes-sum{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none;font-weight:800;font-size:18px}
 .nb-mistakes-sum li{display:flex;align-items:center;gap:10px}
+/* A lone Arabic zero (a small dot) in a score or a count: larger and bolder, so it reads as a number. */
+.nb-zero{display:inline-block;font-size:1.45em;font-weight:900;line-height:.8;vertical-align:-.05em}

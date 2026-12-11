@@ -21,6 +21,7 @@ import {
   useBreak,
   useTally,
 } from "./break-games";
+import { Num } from "@/components/book/parts";
 
 /**
  * Mancala, the seed-sowing game played the world over: against the computer (easy or smart) or the teacher, with
@@ -109,7 +110,9 @@ function MancalaBoard({ b }: { b: Break }) {
       style={{ ...pillVars(SIDE[p]), gridColumn: col }}
     >
       <Seeds n={board[STORE[p]]} />
-      <b aria-hidden="true">{t.num(board[STORE[p]])}</b>
+      <b aria-hidden="true">
+        <Num n={board[STORE[p]]} />
+      </b>
       <span className="nb-sr-only">
         {p === "x"
           ? t("mancala.store.you", { k: t.num(board[6]) })
@@ -140,7 +143,9 @@ function MancalaBoard({ b }: { b: Break }) {
             onClick={() => press(i)}
           >
             <Seeds n={board[i]} />
-            <b aria-hidden="true">{t.num(board[i])}</b>
+            <b aria-hidden="true">
+              <Num n={board[i]} />
+            </b>
           </button>
         );
       })}

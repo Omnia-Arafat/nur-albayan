@@ -10,7 +10,7 @@ import { Companion } from "@/components/app/farida";
 import { useGames } from "@/components/app/games";
 import { ensureProfile } from "@/components/app/profiles";
 import { Icon } from "@/components/book/icon";
-import { Meter, Tag } from "@/components/book/parts";
+import { Meter, Num, Tag } from "@/components/book/parts";
 import { pillVars } from "@/components/book/word";
 import { earnedBadges, gameRead, openMistakes, active, scriptOfMistake } from "@/modules/progress/local";
 import { PLAYABLE } from "@/modules/games/screens";
@@ -293,11 +293,15 @@ export function RoundPanel({
       <Meter value={total ? done / total : 0} palette={palette} label={t("games.words")} />
       <div className="nb-spread">
         <span className="nb-muted">{t("ladder.points")}</span>
-        <b>{t.num(points)}</b>
+        <b>
+          <Num n={points} />
+        </b>
       </div>
       <div className="nb-spread">
         <span className="nb-muted">{t("ladder.tries")}</span>
-        <b>{t.num(tries)}</b>
+        <b>
+          <Num n={tries} />
+        </b>
       </div>
       {extra}
     </section>

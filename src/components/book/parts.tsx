@@ -1,3 +1,4 @@
+import { useT } from "@/components/app/app-data";
 import { pillVars, tokenVar } from "./word";
 
 /** The book's ribbon tag (unit, lesson, "read and observe"); colour is a token key. */
@@ -95,4 +96,13 @@ export function Dots({ n, total, label }: { n: number; total: number; label: str
       ))}
     </span>
   );
+}
+
+/**
+ * A count or a score on its own. An Arabic zero is a small dot and reads as punctuation beside a star or a colon,
+ * so a lone zero is drawn larger and bolder (still the digit, still read as zero).
+ */
+export function Num({ n }: { n: number }) {
+  const t = useT();
+  return n === 0 ? <span className="nb-zero">{t.num(0)}</span> : <>{t.num(n)}</>;
 }

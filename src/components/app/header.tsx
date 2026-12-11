@@ -16,6 +16,7 @@ import { ReportIssue } from "@/components/app/report-issue";
 import { SkipLink } from "@/components/app/skip-link";
 import { useSkillLevel } from "@/components/app/skill-level";
 import { useHideScores } from "@/components/app/sound";
+import { Num } from "@/components/book/parts";
 
 /** Sections in the header's tab strip: route, label key and icon. The profile is the avatar at the end. */
 const TABS = [
@@ -90,11 +91,15 @@ export function Header() {
           >
             <span>
               <Icon name="star" size={18} />
-              <b>{t.num(stars)}</b>
+              <b>
+                <Num n={stars} />
+              </b>
             </span>
             <span>
               <Icon name="candle" size={18} />
-              <b>{t.num(days)}</b>
+              <b>
+                <Num n={days} />
+              </b>
             </span>
           </Link>
         )}

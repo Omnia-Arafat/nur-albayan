@@ -7,6 +7,7 @@ import { announce } from "@/components/app/announce";
 import { useSound } from "@/components/app/sound";
 import { useApp, useT } from "@/components/app/app-data";
 import { Seg } from "@/components/book/controls";
+import { Num } from "@/components/book/parts";
 import { Icon } from "@/components/book/icon";
 import { Pill, pillVars, spoken } from "@/components/book/word";
 import {
@@ -275,9 +276,13 @@ export function Status({
           </span>
         ))}
         <b className="nb-versus-score">
-          <span>{t.num(score ? score[0] : tally.x)}</span>
+          <span>
+            <Num n={score ? score[0] : tally.x} />
+          </span>
           <span className="nb-muted">:</span>
-          <span>{t.num(score ? score[1] : tally.o)}</span>
+          <span>
+            <Num n={score ? score[1] : tally.o} />
+          </span>
         </b>
       </div>
       {tally.draw > 0 && <p className="nb-m0 nb-center nb-muted">{t("break.draws", { n: t.num(tally.draw) })}</p>}
@@ -772,9 +777,13 @@ function MemoryBoard({
               </span>
             ))}
             <b className="nb-versus-score">
-              <span>{t.num(pairsOf("x"))}</span>
+              <span>
+                <Num n={pairsOf("x")} />
+              </span>
               <span className="nb-muted">:</span>
-              <span>{t.num(pairsOf("o"))}</span>
+              <span>
+                <Num n={pairsOf("o")} />
+              </span>
             </b>
           </div>
           {!won && (

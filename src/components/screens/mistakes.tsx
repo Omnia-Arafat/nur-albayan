@@ -8,7 +8,7 @@ import { Companion } from "@/components/app/farida";
 import { useDir, useShortcuts } from "@/components/app/keys";
 import { useScoring, useSetting } from "@/components/app/sound";
 import { Icon } from "@/components/book/icon";
-import { Dots, Meter } from "@/components/book/parts";
+import { Dots, Meter, Num } from "@/components/book/parts";
 import { BigWord, Pill, pillVars, spoken } from "@/components/book/word";
 import {
   active,
@@ -350,7 +350,9 @@ export function Mistakes() {
             <section className="nb-card">
               <div className="nb-spread">
                 <span className="nb-muted">{t("mistakes.masteredWeek")}</span>
-                <b>{t.num(mastered)}</b>
+                <b>
+                  <Num n={mastered} />
+                </b>
               </div>
               <Meter value={target ? mastered / target : 0} palette="mint" label={t("mistakes.masteredWeek")} />
               {mastered < target && (

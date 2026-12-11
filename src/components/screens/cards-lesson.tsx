@@ -16,7 +16,7 @@ import { NumberNav } from "@/components/book/number-nav";
 import { PraiseBar } from "@/components/book/praise";
 import { Dua } from "@/components/book/dua";
 import { Icon } from "@/components/book/icon";
-import { Meter, Ribbon, Tag } from "@/components/book/parts";
+import { Meter, Num, Ribbon, Tag } from "@/components/book/parts";
 import { RuleSlideView } from "@/components/book/rule-slide";
 import { PenArea } from "@/components/book/pen";
 import { NurPageView } from "@/components/book/nur";
@@ -470,7 +470,9 @@ export function CardsLesson({
               <Icon name="star" size={18} />
               <span className="nb-cards-score-label">{t("cards.score")}</span>
               <span className="nb-sr-only">{t("a11y.sep")}</span>
-              <b>{t.num(session.points)}</b>
+              <b>
+                <Num n={session.points} />
+              </b>
             </span>
             <PraiseBar compact={inDeck} />
           </div>
