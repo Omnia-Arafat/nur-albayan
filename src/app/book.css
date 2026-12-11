@@ -375,6 +375,10 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-choice button>span{display:flex;flex-direction:column;gap:2px;line-height:1.3}.nb-choice b{font-size:16px}.nb-choice .nb-muted{font-size:13px}
 .nb-choice button[aria-checked="true"]{border-color:var(--nb-color-pill-lavender-line);background:var(--nb-color-pill-lavender-fill)}
 @container nb (max-width: 640px){
+/* A phone: three small game tiles to a row, so the break games come into sight sooner. */
+.nb-games-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nb-games-grid .nb-tile{min-height:92px;padding:8px 4px;gap:6px;font-size:13px}
+.nb-games-grid .nb-tile .big{width:46px;height:46px;border-radius:14px}
 .nb-games-tools{grid-template-columns:minmax(0,1fr)}.nb-games-tools .nb-seg{width:100%}.nb-games-tools .nb-seg button{flex:1}
 .nb-ladder{padding-inline:26px}.nb-ladder::before{inset-inline-start:4px}.nb-ladder::after{inset-inline-end:4px}
 }
@@ -1110,6 +1114,10 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 
 /* The games room (word-game.tsx): one row of game tabs, and the page-mistakes filter. */
 .nb-game-room-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+/* The page a word game plays, chosen in the game itself, and a fresh round of the same words. */
+.nb-game-source{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.nb-game-source>.nb-field,.nb-game-source>:first-child{flex:1 1 260px;min-width:0}
+.nb-game-source>.nb-btn{flex:none;min-height:48px}
 .nb-game-tabs{display:flex;gap:4px;padding:4px;border-radius:18px;background:var(--nb-color-surface);border:2px solid var(--nb-color-divider);overflow-x:auto;max-width:100%;scrollbar-width:none}
 .nb-game-tab{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding-inline:10px 12px;border-radius:14px;border:2px solid transparent;color:var(--nb-color-ink);font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
 .nb-game-tab:hover{background:var(--nb-color-paper)}
@@ -1132,6 +1140,10 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 .nb-report-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
 .nb-report-words{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 @container nb (max-width: 640px){
+.nb-game-source{flex-wrap:nowrap}
+.nb-game-source>.nb-field,.nb-game-source>:first-child{flex:1 1 auto}
+.nb-game-new{width:48px;padding:0;justify-content:center}
+.nb-game-new>span:not(.nb-icon){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .nb-game-tab span:not(.nb-icon){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .nb-game-tab{padding-inline:8px}
 .nb-game-tabs{width:100%;justify-content:space-between}

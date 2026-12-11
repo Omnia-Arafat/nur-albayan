@@ -99,7 +99,7 @@ export function Games({ page }: { page: number | null }) {
             />
           </div>
         </div>
-        <div className="nb-grid nb-grid-140">{games.filter((g) => g.kind === "wordwall").map(tile)}</div>
+        <div className="nb-grid nb-grid-140 nb-games-grid">{games.filter((g) => g.kind === "wordwall").map(tile)}</div>
       </section>
       <section className="nb-card nb-anim-rise" style={{ animationDelay: "120ms" }}>
         <div className="nb-spread">
@@ -113,7 +113,7 @@ export function Games({ page }: { page: number | null }) {
             </Tag>
           )}
         </div>
-        <div className="nb-grid nb-grid-140">{games.filter((g) => g.kind === "break").map(tile)}</div>
+        <div className="nb-grid nb-grid-140 nb-games-grid">{games.filter((g) => g.kind === "break").map(tile)}</div>
       </section>
     </main>
   );

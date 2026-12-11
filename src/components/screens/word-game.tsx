@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 
 import { useScoring, useSound } from "@/components/app/sound";
@@ -9,6 +9,7 @@ import { useApp, useT } from "@/components/app/app-data";
 import { Companion } from "@/components/app/farida";
 import { useGames } from "@/components/app/games";
 import { ensureProfile } from "@/components/app/profiles";
+import { Select } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
 import { Meter, Num, Tag } from "@/components/book/parts";
 import { pillVars } from "@/components/book/word";
@@ -151,14 +152,19 @@ export function GameShell({
   gameKey,
   from,
   tools,
+  onNewRound,
   children,
 }: {
   gameKey: string;
   from: string;
   tools?: React.ReactNode;
+  /** A word game's fresh round: the same words dealt in a new order. */
+  onNewRound?: () => void;
   children: React.ReactNode;
 }) {
-  const { catalog } = useApp();
+  const { catalog, lessons } = useApp();
+  const router = useRouter();
+  const me = active(useDevice());
   const games = useGames();
   const t = useT();
   const game = catalog.games.find((g) => g.key === gameKey);
@@ -180,6 +186,45 @@ export function GameShell({
   const tabs = game?.kind === "wordwall" ? games.filter((g) => g.kind === "wordwall" && PLAYABLE.has(g.key)) : [];
   // A teacher may hide a game for the class; a link to it shows a note instead of the board.
   const hidden = Boolean(game) && !games.some((g) => g.key === gameKey);
+  // A word game picks its page right here (or the mistake bank), without going back to the games list.
+  const bank = me ? openMistakes(me).length : 0;
+  const sources =
+    game?.kind === "wordwall"
+      ? [
+          ...lessons
+            .filter((l) => l.drillable > 0)
+            .map((l) => ({
+              value: String(l.bookPage),
+              label: t("games.sourcePage", { page: l.bookPage, title: l.title }),
+            })),
+          ...(bank ? [{ value: "bank", label: t("games.sourceBank", { n: bank }) }] : []),
+        ]
+      : [];
+  const picker = sources.length > 0 && (
+    <div className="nb-game-source">
+      <Select
+        label={t("games.source")}
+        value={sources.some((o) => o.value === from) ? from : sources[0].value}
+        onChange={(v) => {
+          const q = new URLSearchParams(query.toString());
+          q.set("from", v);
+          q.delete("missed");
+          router.replace(t.href(`/games/${gameKey}?${q.toString()}`), { scroll: false });
+        }}
+        options={sources}
+      />
+      {onNewRound && (
+        <button
+          type="button"
+          className="nb-btn nb-btn-soft nb-game-new"
+          title={t("games.newRound")}
+          onClick={onNewRound}
+        >
+          <Icon name="review" size={20} tone={pal} /> <span>{t("games.newRound")}</span>
+        </button>
+      )}
+    </div>
+  );
   return (
     <main className="nb-page nb-narrow-wide">
       <div className="nb-spread">
@@ -233,6 +278,7 @@ export function GameShell({
           )}
         </div>
       )}
+      {picker}
       {onlyMissed && missed.size === 0 && /^\d+$/.test(from) && (
         <p className="nb-note nb-m0" role="status">
           <Icon name="flag" size={20} tone="salmon" /> {t("games.noMissedHere")}

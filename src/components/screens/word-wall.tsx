@@ -172,7 +172,14 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
   };
 
   return (
-    <GameShell gameKey={game} from={from}>
+    <GameShell
+      gameKey={game}
+      from={from}
+      onNewRound={() => {
+        setReport(false);
+        setRound(round + 1);
+      }}
+    >
       <div className="nb-cols nb-wall-room">
         <section className="nb-card nb-col-main nb-anim-rise">
           <p className="nb-muted nb-center nb-m0">{t(`games.howTo.${game}`)}</p>

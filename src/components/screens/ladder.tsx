@@ -96,7 +96,7 @@ export function Ladder({ from }: { from: string }) {
     );
 
   return (
-    <GameShell gameKey="ladder" from={from} tools={tools}>
+    <GameShell gameKey="ladder" from={from} tools={tools} onNewRound={() => setRound(round + 1)}>
       <div className="nb-cols">
         <section className="nb-card nb-col-main nb-anim-rise nb-ladder-card">
           <div className={`nb-ladder-top${atPeak ? " nb-anim-pop" : ""}`} aria-hidden="true">

@@ -845,6 +845,7 @@
     "games.words": "الكلمات",
     "games.toReview": "للمراجعة",
     "games.noMissedHere": "لا أخطاء باقية من هذه الصفحة، فنلعب بكل كلماتها.",
+    "games.newRound": "جولة جديدة",
     "games.cellLabel": "افتح رقم {n}",
     "games.cellOpened": "فتحت رقم {n}",
     "games.finished": "انتهت الجولة: قرأت {n} من {total} صحيحة.",

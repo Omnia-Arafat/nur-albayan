@@ -845,6 +845,7 @@
     "games.words": "Words",
     "games.toReview": "To review",
     "games.noMissedHere": "No mistakes left from this page, so we play with all its words.",
+    "games.newRound": "New round",
     "games.cellLabel": "Open number {n}",
     "games.cellOpened": "You opened number {n}",
     "games.finished": "Round done: you read {n} of {total} right.",
