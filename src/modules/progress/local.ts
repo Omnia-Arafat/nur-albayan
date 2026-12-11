@@ -7,7 +7,6 @@ import { z } from "zod";
 
 import {
   applySession,
-  effectiveScore,
   emptyRecord,
   masteryStep,
   type ScoredAttempt,
@@ -147,8 +146,11 @@ export function streakOf(p: LocalProfile, today = new Date()): number {
 export function addEffort(p: LocalProfile, add: { seconds?: number; words?: number }, now = new Date()): LocalProfile {
   const day = dayKey(now);
   const was = p.effort[day] ?? { seconds: 0, words: 0 };
+  // Any word read (a lesson, the mistakes bank, a game) makes it a reading day, so it keeps the streak.
+  const read = (add.words ?? 0) > 0 && !p.days.includes(day);
   return {
     ...p,
+    ...(read ? { days: [...p.days, day] } : {}),
     effort: {
       ...p.effort,
       [day]: { seconds: was.seconds + (add.seconds ?? 0), words: was.words + (add.words ?? 0) },
@@ -175,20 +177,6 @@ export function effortTotals(p: LocalProfile) {
 }
 
 export const totalStars = (p: LocalProfile) => Object.values(p.records).reduce((n, r) => n + r.stars, 0);
-
-/** Points toward levels: per finished page and per star (gamification.* settings), plus the page's score. */
-export const xpOf = (p: LocalProfile, rules: ScoringRules, xp: { perLesson: number; perStar: number }) =>
-  Object.values(p.records)
-    .filter((r) => r.completedCount > 0)
-    .reduce((n, r) => n + xp.perLesson + r.stars * xp.perStar + effectiveScore(rules.repeatPolicy, r), p.gamePoints);
-
-export type Level = { key: string; position: number; xpThreshold: number; name: string };
-export function levelOf<L extends Level>(levels: L[], xp: number): { current: L; next: L | null } {
-  const sorted = [...levels].sort((a, b) => a.xpThreshold - b.xpThreshold);
-  const current = [...sorted].reverse().find((l) => xp >= l.xpThreshold) ?? sorted[0];
-  const next = sorted.find((l) => l.xpThreshold > xp) ?? null;
-  return { current, next };
-}
 
 export type CardRead = {
   itemId: string;

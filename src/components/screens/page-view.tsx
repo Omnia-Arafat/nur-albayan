@@ -1,4 +1,4 @@
-import { Pill, pillVars, Word } from "@/components/book/word";
+import { Pill, Word } from "@/components/book/word";
 import type { Item, Section } from "@/modules/content/service";
 
 /** Pill colour of an item: the section's row colours by row band, else column colours, else the palette cycle. */
@@ -81,5 +81,3 @@ export function SectionView({ section, palette }: { section: Section; palette: s
     </div>
   );
 }
-
-export const sectionStyle = (p: string) => pillVars(p);

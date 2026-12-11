@@ -42,7 +42,7 @@ There are three main ways to use the platform:
 ## 3. A map of the screen
 
 The top bar holds:
-- **Stars and streak:** all the stars earned and the number of days in a row the reader has read; tapping them opens the badges page.
+- **Stars and streak:** all the stars earned and the number of days in a row the reader has read (in a lesson, the mistakes bank or a game); tapping them opens the badges page.
 - **Language switch:** Arabic or English.
 - **Guide button:** opens this guide from any page.
 - **Reader badge:** the reader’s letter in their colour, with their level number; tapping it opens the profile.

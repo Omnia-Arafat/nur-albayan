@@ -11,7 +11,6 @@ import {
   mergeRemote,
   earnedBadges,
   finishLesson,
-  levelOf,
   masteredCount,
   newProfile,
   openMistakes,
@@ -19,7 +18,6 @@ import {
   restoreMistake,
   reviewMistake,
   streakOf,
-  xpOf,
 } from "./local";
 
 const seed = loadSeed();
@@ -62,17 +60,14 @@ describe("device progress", () => {
     expect(openMistakes(back).map((m) => m.itemId)).toEqual(["b"]);
   });
 
-  it("counts a streak through yesterday and finds the level by points", () => {
+  it("counts a streak through yesterday, with any reading day", () => {
     const p = { ...fresh, days: ["2026-10-09", "2026-10-10"] };
     expect(streakOf(p, day)).toBe(2);
-    const levels = seed.levels.map((l) => ({ ...l, name: l.key }));
-    expect(levelOf(levels, 0).current.position).toBe(1);
-    expect(levelOf(levels, 10_000).next).toBeNull();
-    expect(xpOf(fresh, rules, { perLesson: 20, perStar: 5 })).toBe(0);
-    const done = finishLesson(fresh, rules, 41, [word("a", "correct")], day).profile;
-    expect(xpOf(done, rules, { perLesson: 20, perStar: 5 })).toBe(20 + 3 * 5 + 2);
-    // Game points (word wall, ladder) count toward the level too.
-    expect(xpOf({ ...done, gamePoints: 7 }, rules, { perLesson: 20, perStar: 5 })).toBe(20 + 3 * 5 + 2 + 7);
+    // A day spent only on the mistakes bank (or a game) keeps the streak too.
+    const banked = finishLesson(fresh, rules, 41, [word("b", "wrong")], new Date(2026, 9, 10)).profile;
+    const reviewed = reviewMistake(banked, rules, "b", "correct", day);
+    expect(reviewed.days).toEqual(["2026-10-10", dayKey(day)]);
+    expect(streakOf(reviewed, day)).toBe(2);
   });
 
   it("awards badges from their data rules", () => {

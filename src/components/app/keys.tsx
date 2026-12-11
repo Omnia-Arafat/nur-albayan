@@ -8,9 +8,6 @@ import { type Action, actionOf, capsFor, type Dir, ownsKey, SHORTCUT_GROUPS } fr
 
 import { useApp, useT } from "./app-data";
 
-/** Opens the shortcut sheet from a button anywhere (the sheet itself also listens for "?"). */
-export const openShortcuts = () => window.dispatchEvent(new Event("nb:shortcuts"));
-
 export const useDir = () => useApp().locale.dir as Dir;
 
 /**

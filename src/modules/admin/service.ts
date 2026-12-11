@@ -65,7 +65,7 @@ export async function setMessage(
   return { ok: true };
 }
 
-/* ---------- badges and levels ---------- */
+/* ---------- badges ---------- */
 
 export type BadgeAdmin = {
   key: string;
@@ -75,20 +75,10 @@ export type BadgeAdmin = {
   criteria: { type: string; count?: number; minStars?: number };
   i18n: Record<string, { name: string; description: string }>;
 };
-export type LevelAdmin = {
-  key: string;
-  position: number;
-  xpThreshold: number;
-  iconKey: string;
-  i18n: Record<string, string>;
-};
-
-export async function gamification(db: Db): Promise<{ badges: BadgeAdmin[]; levels: LevelAdmin[] }> {
-  const [badges, badgeText, levels, levelText] = await Promise.all([
+export async function gamification(db: Db): Promise<{ badges: BadgeAdmin[] }> {
+  const [badges, badgeText] = await Promise.all([
     db.select().from(s.badges).orderBy(asc(s.badges.position)),
     db.select().from(s.badgesI18n),
-    db.select().from(s.levels).orderBy(asc(s.levels.position)),
-    db.select().from(s.levelsI18n),
   ]);
   return {
     badges: badges.map((b) => ({
@@ -102,10 +92,6 @@ export async function gamification(db: Db): Promise<{ badges: BadgeAdmin[]; leve
           .filter((x) => x.entityKey === b.key)
           .map((x) => [x.locale, { name: x.name, description: x.description }]),
       ),
-    })),
-    levels: levels.map((l) => ({
-      ...l,
-      i18n: Object.fromEntries(levelText.filter((x) => x.entityKey === l.key).map((x) => [x.locale, x.name])),
     })),
   };
 }
@@ -133,36 +119,6 @@ export async function updateBadge(
         });
   });
   return true;
-}
-
-/**
- * Changes a level's points threshold or its name in one locale. Thresholds must keep rising with the
- * level, and the first level always starts at zero.
- */
-export async function updateLevel(
-  db: Db,
-  key: string,
-  patch: { xpThreshold?: number; locale?: string; name?: string },
-): Promise<{ ok: true } | { ok: false; error: "unknown" | "order" }> {
-  const all = await db.select().from(s.levels).orderBy(asc(s.levels.position));
-  const i = all.findIndex((l) => l.key === key);
-  if (i < 0) return { ok: false, error: "unknown" };
-  if (patch.xpThreshold !== undefined) {
-    const below = all[i - 1]?.xpThreshold ?? -1;
-    const above = all[i + 1]?.xpThreshold ?? Infinity;
-    if ((i === 0 && patch.xpThreshold !== 0) || patch.xpThreshold <= below || patch.xpThreshold >= above)
-      return { ok: false, error: "order" };
-  }
-  await db.transaction(async (tx) => {
-    if (patch.xpThreshold !== undefined)
-      await tx.update(s.levels).set({ xpThreshold: patch.xpThreshold }).where(eq(s.levels.key, key));
-    if (patch.locale && patch.name)
-      await tx
-        .insert(s.levelsI18n)
-        .values({ entityKey: key, locale: patch.locale, name: patch.name })
-        .onConflictDoUpdate({ target: [s.levelsI18n.entityKey, s.levelsI18n.locale], set: { name: patch.name } });
-  });
-  return { ok: true };
 }
 
 /* ---------- platform numbers ---------- */

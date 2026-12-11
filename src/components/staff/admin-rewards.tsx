@@ -7,7 +7,7 @@ import { useT } from "@/components/app/app-data";
 import { Stepper, Switch } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
 import { paletteOf } from "@/components/screens/word-game";
-import type { BadgeAdmin, LevelAdmin } from "@/modules/admin/service";
+import type { BadgeAdmin } from "@/modules/admin/service";
 
 type LocaleView = { code: string; name: string; dir: "ltr" | "rtl"; isDefault: boolean };
 
@@ -38,13 +38,7 @@ function useSave() {
 }
 
 /** Badges a learner can earn, all editable data. Levels follow the book's units (modules/progress/skill). */
-export function AdminRewards({
-  data,
-  locales,
-}: {
-  data: { badges: BadgeAdmin[]; levels: LevelAdmin[] };
-  locales: LocaleView[];
-}) {
+export function AdminRewards({ data, locales }: { data: { badges: BadgeAdmin[] }; locales: LocaleView[] }) {
   const t = useT();
   return (
     <div className="nb-stack-lg">
