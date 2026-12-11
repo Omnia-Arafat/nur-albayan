@@ -802,6 +802,7 @@
     "account.sent": "We sent a sign-in link to {email}. Open it on this device.",
     "account.sendFailed": "We couldn't send the link. Check the address and try again.",
     "account.failed": "Sign-in didn't finish. Ask for a new link.",
+    "account.googleFailed": "Signing in with Google did not finish. Try the “Continue with Google” button on the sign-in page.",
     "account.emailIntro": "Write your email and we'll send you a link to sign in, no password needed.",
     "account.signedIn": "Signed in as {name}",
     "account.upload": "Save {name}'s progress to my account",

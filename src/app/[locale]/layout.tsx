@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { Announcer } from "@/components/app/announce";
 import { AppDataProvider } from "@/components/app/app-data";
 import { BookFontNotice } from "@/components/app/book-font";
+import { GoogleOneTap } from "@/components/app/google-one-tap";
 import { SiteAnnouncement } from "@/components/app/announcement";
 import { DeviceSettings } from "@/components/app/device-settings";
 import { FaridaHost } from "@/components/app/farida";
@@ -88,6 +89,7 @@ export default async function LocaleLayout(props: LayoutProps<"/[locale]">) {
             <Announcer />
             <SiteAnnouncement />
             {props.children}
+            <GoogleOneTap />
           </div>
         </AppDataProvider>
       </body>
