@@ -3,6 +3,8 @@
 import { useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 
+import { useT } from "@/components/app/app-data";
+
 import { Icon } from "./icon";
 
 /**
@@ -28,6 +30,7 @@ export function Dialog({
   /** A wide window (a picture to look at) instead of the small one. */
   large?: boolean;
 }) {
+  const t = useT();
   const id = useId();
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -72,6 +75,16 @@ export function Dialog({
         </h2>
         {children}
         {actions && <div className="nb-dialog-actions">{actions}</div>}
+        {/* Last in the order (focus first lands on the window's own buttons), drawn in the top corner. */}
+        <button
+          type="button"
+          className="nb-dialog-x"
+          aria-label={t("keys.close")}
+          title={t("keys.close")}
+          onClick={onClose}
+        >
+          <Icon name="cross" size={20} />
+        </button>
       </div>
     </div>,
     document.body,

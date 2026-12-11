@@ -175,10 +175,13 @@ function withSiteColours(nur: Nur, card: NurCard, el: Element) {
   const names = ((card.colours as [number, string, string][] | undefined) ?? [])
     .map((c) => c[2])
     .filter((c) => c.startsWith("--"));
-  if (!names.length) return nur.style;
   const css = getComputedStyle(el);
   const base = nur.style as { colours?: Record<string, string> };
   const colours = { ...base.colours };
+  // The package's plain ink is the day theme's; the letters take the theme's ink here, so they stay legible at
+  // night (a worksheet, kept in day colours, resolves it to the day ink).
+  const ink = css.getPropertyValue("--nb-color-ink").trim();
+  if (ink) colours.ink = ink;
   for (const name of names) colours[name] = css.getPropertyValue(name).trim() || "currentColor";
   return { ...base, colours };
 }

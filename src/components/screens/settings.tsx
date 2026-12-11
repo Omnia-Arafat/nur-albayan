@@ -133,7 +133,7 @@ export function LearnerSettings() {
     <main className="nb-page">
       <section className="nb-card nb-anim-rise">
         <h1 className="nb-h1">{me ? t("settings.title", { name: me.name }) : t("nav.settings")}</h1>
-        <p className="nb-muted nb-m0">{t("settings.intro")}</p>
+        <p className="nb-muted nb-m0">{t(me ? "settings.intro" : "settings.introDevice")}</p>
         {locked.length > 0 && <p className="nb-muted nb-m0">{t("settings.someLocked")}</p>}
       </section>
       <div className="nb-settings-grid">

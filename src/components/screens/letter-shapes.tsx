@@ -11,7 +11,7 @@ import { useScoring, useSetting, useSound } from "@/components/app/sound";
 import { Celebrate } from "@/components/book/celebrate";
 import { Dropdown, Seg } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
-import { Tag } from "@/components/book/parts";
+import { Num, Tag } from "@/components/book/parts";
 import { pillVars } from "@/components/book/word";
 import { PLAYABLE } from "@/modules/games/screens";
 import { addEffort, earnedBadges } from "@/modules/progress/local";
@@ -74,8 +74,7 @@ export function LetterShapes({ page }: { page: number }) {
           className="nb-shapes-jump"
           trigger={
             <span className="nb-shapes-jump-now">
-              <b>{label(step)}</b>
-              <small>{t("shapes.stepOf", { n: t.num(at + 1), total: t.num(STEPS.length) })}</small>
+              <b>{label(step)}</b> <small>{t("shapes.stepOf", { n: t.num(at + 1), total: t.num(STEPS.length) })}</small>
             </span>
           }
           groups={[
@@ -192,6 +191,12 @@ function Quiz({
   const kind = drawn === "speed" && !speedOn ? "normal" : drawn;
   const worth = rules?.cardTypes[kind];
   const answer = answers[qi];
+  // On a phone the next button lands under the fold once an answer is chosen: it is brought into sight.
+  const nextRef = useRef<HTMLButtonElement>(null);
+  const answered = Boolean(answer);
+  useEffect(() => {
+    if (answered) nextRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [answered, qi]);
 
   // Speed questions count down in tenths of a second; a right answer after the time still scores, at the late rate.
   const [tenths, setTenths] = useState(speedSeconds * 10);
@@ -325,7 +330,7 @@ function Quiz({
           {t("shapes.progress", { n: t.num(qi + 1), total: t.num(step.questions.length) })}
         </span>
         <Tag palette="yellow">
-          <Icon name="star" size={18} /> {t.num(score)}
+          <Icon name="star" size={18} /> <Num n={score} />
         </Tag>
         <span className="nb-bigcard-kind">
           {kind === "speed" && (
@@ -392,7 +397,7 @@ function Quiz({
       </p>
       {answer && (
         <div className="nb-row nb-center">
-          <button type="button" className="nb-btn nb-btn-ok nb-btn-big" onClick={nextQuestion}>
+          <button type="button" className="nb-btn nb-btn-ok nb-btn-big" ref={nextRef} onClick={nextQuestion}>
             {qi + 1 < step.questions.length ? t("shapes.nextQuestion") : t("shapes.finish")}{" "}
             <Icon name="forward" size={22} />
           </button>

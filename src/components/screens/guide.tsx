@@ -1,5 +1,7 @@
 "use client";
 
+import { Fragment } from "react";
+
 import { useT } from "@/components/app/app-data";
 import type { Block, Heading, Inline, List } from "@/modules/guide/markdown";
 
@@ -16,7 +18,9 @@ export function Guide({ blocks, lang, dir }: { blocks: Block[]; lang: string; di
         </h1>
         {sections.length > 0 && (
           <nav aria-label={t("guide.contents")} className="nb-guide-toc">
-            <h2 className="nb-h2">{t("guide.contents")}</h2>
+            <h2 className="nb-h2" id="nb-guide-contents" tabIndex={-1}>
+              {t("guide.contents")}
+            </h2>
             <ol className="nb-guide-toc-list">
               {sections.map((s) => (
                 <li key={s.id}>
@@ -30,7 +34,19 @@ export function Guide({ blocks, lang, dir }: { blocks: Block[]; lang: string; di
         )}
       </section>
       <article className="nb-card nb-guide-body">
-        {rest.map((b, i) => (b ? <BlockView key={i} block={b} /> : null))}
+        {rest.map((b, i) =>
+          b ? (
+            <Fragment key={i}>
+              {/* A long guide: before each section after the first, a way back up to the contents. */}
+              {sections.length > 0 && b.kind === "heading" && b.level === 2 && b !== sections[0] && (
+                <p className="nb-guide-up">
+                  <a href="#nb-guide-contents">↑ {t("guide.toContents")}</a>
+                </p>
+              )}
+              <BlockView block={b} />
+            </Fragment>
+          ) : null,
+        )}
       </article>
     </main>
   );

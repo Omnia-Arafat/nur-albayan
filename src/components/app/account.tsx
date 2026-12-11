@@ -87,7 +87,7 @@ export function EmailSignIn({ next }: { next?: string }) {
           {t("account.sendFailed")}
         </p>
       )}
-      <button type="submit" className="nb-btn nb-btn-soft" disabled={state === "sending"}>
+      <button type="submit" className="nb-btn nb-btn-ok" disabled={state === "sending"}>
         {state === "sending" ? t("account.sending") : t("account.send")}
       </button>
     </form>
@@ -265,7 +265,7 @@ export function StudentSignIn({ onSignedIn }: { onSignedIn: () => void }) {
         <span className="nb-label">{t("student.username")}</span>
         <input
           className="nb-input"
-          dir="ltr"
+          dir="auto"
           autoComplete="username"
           autoCapitalize="none"
           required

@@ -40,6 +40,10 @@ export async function getTheme(db: Db): Promise<Theme> {
           `@media (prefers-color-scheme: dark){${compileThemeCss(nightTokens, [], [], ':root[data-theme="system"]')}}`,
           ':root[data-theme="dark"]{color-scheme:dark}',
           '@media (prefers-color-scheme: dark){:root[data-theme="system"]{color-scheme:dark}}',
+          // A worksheet is a sheet of paper to print: it keeps the day colours at night, so its words stay legible.
+          compileThemeCss(tokens, [], roles, ':root[data-theme="dark"] .nb-sheet[data-kind]'),
+          `@media (prefers-color-scheme: dark){${compileThemeCss(tokens, [], roles, ':root[data-theme="system"] .nb-sheet[data-kind]')}}`,
+          ".nb-sheet[data-kind]{color-scheme:light;color:var(--nb-color-ink)}",
         ]
       : []),
     compileMotionCss(motion),

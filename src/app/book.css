@@ -129,7 +129,9 @@ a{color:var(--nb-color-purple-deep)}a:hover{color:var(--nb-color-purple-night)}
 /* segmented pill (book's segmented pills with grey dividers) */
 .nb-seg{display:inline-flex;align-items:stretch;min-height:48px;box-sizing:border-box;border-radius:999px;border:2px solid var(--nb-color-pill-lavender-line);background:var(--nb-color-surface);overflow:hidden;max-width:100%}
 .nb-seg button{font:inherit;font-weight:800;font-size:14px;line-height:1.2;border:0;margin:0;padding:6px 14px;background:transparent;color:var(--nb-color-purple-deep);cursor:pointer}
-.nb-seg button[aria-pressed="true"]{background:var(--nb-color-pill-lavender-fill);font-weight:900}
+.nb-seg button[aria-pressed="true"]{background:var(--nb-color-pill-lavender-fill);font-weight:900;box-shadow:inset 0 0 0 3px var(--nb-color-pill-lavender-line);border-radius:999px}
+/* The chosen option is marked by a ring and a tick too, not by a fill alone (the night fill is close to the card). */
+.nb-seg button[aria-pressed="true"]::before{content:"✓" / "";margin-inline-end:4px}
 .nb-seg button+button{border-inline-start:2px solid var(--nb-color-divider)}
 /* switch */
 .nb-switch{font:inherit;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:6px 4px;background:transparent;border:0;color:var(--nb-color-ink);font-weight:800;font-size:15px;cursor:pointer;text-align:start}
@@ -208,6 +210,8 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-dir-ltr:dir(rtl),.nb-dir-rtl:dir(ltr){display:none!important}
 textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-seg-wide{width:100%}.nb-seg-wide button{flex:1}
+/* A row of choices takes its own width in a column (no wide empty bar after its last choice). */
+.nb-seg:not(.nb-seg-wide){align-self:flex-start}
 .nb-ring{position:relative;flex:none}
 .nb-ring-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;text-align:center}
 .nb-ring-text b{font-weight:900;color:var(--nb-color-success)}.nb-ring-text .nb-muted{font-size:12px}
@@ -1100,6 +1104,10 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 /* Dialog (dialog.tsx): a short question with its answers stacked. */
 .nb-dialog-small{width:min(440px,100%);display:flex;flex-direction:column;gap:14px;text-align:center}
 .nb-dialog-title{display:flex;align-items:center;justify-content:center;gap:10px;margin:0}
+.nb-dialog{position:relative}
+.nb-dialog-title{padding-inline:40px}
+.nb-dialog-x{position:absolute;top:10px;inset-inline-end:10px;display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border-radius:50%;border:2px solid var(--nb-color-divider);background:var(--nb-color-surface);color:var(--nb-color-ink);cursor:pointer}
+.nb-dialog-x:hover{border-color:var(--nb-color-pill-lavender-line)}
 .nb-dialog-actions{display:flex;flex-direction:column;gap:8px}
 .nb-dialog-actions .nb-btn{width:100%;justify-content:center}
 @container nb (max-width: 640px){
@@ -1328,6 +1336,9 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 .nb-effort-kpis b{white-space:nowrap}
 /* Guided spelling: the syllables light one by one, then the whole word. */
 /* Placement test: the invitation on the pages list, the steps, and the result with a dot per card. */
+/* The test's card leaves room for its two buttons on a laptop screen; a long verse shrinks to fit it. */
+.nb-placement-test .nb-bigcard{min-height:0;height:clamp(200px,calc(100svh - 470px),580px);margin-block:0}
+.nb-placement-test{min-height:0}
 .nb-placement-band{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;border-radius:20px;background:var(--fill);border:2px solid var(--line);font-weight:700}
 .nb-placement-band>p{flex:1;min-width:200px}
 .nb-placement-intro,.nb-placement-result{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
@@ -1352,13 +1363,15 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 .nb-sheet-title{margin:0;font-weight:900;font-size:24px;line-height:1.5}
 .nb-sheet-fields{display:flex;flex-direction:column;gap:6px;font-weight:700}
 .nb-sheet-fields b{display:inline-block;min-inline-size:180px;border-bottom:2px dotted var(--nb-color-ink-muted);padding-inline:6px}
-.nb-sheet-table{width:100%;border-collapse:collapse}
+.nb-sheet-table{width:100%;border-collapse:collapse;table-layout:fixed}
 .nb-sheet-table th,.nb-sheet-table td{border:1.5px solid var(--nb-color-border);padding:6px 8px;text-align:center;vertical-align:middle}
 .nb-sheet-table th{font-size:14px;background:var(--nb-color-pill-sky-fill)}
 .nb-sheet-table td:first-child{inline-size:36px;font-weight:800}
 .nb-sheet-word{text-align:center}
-.nb-sheet-word .nb-pill{max-width:100%}
+.nb-sheet-word .nb-pill{max-width:100%;white-space:normal}
 .nb-sheet-table td:nth-child(3),.nb-sheet-table td:nth-child(4){inline-size:84px}
+.nb-sheet-table th:first-child{inline-size:36px}.nb-sheet-table th:nth-child(3),.nb-sheet-table th:nth-child(4){inline-size:84px}
+@container nb (max-width: 640px){.nb-sheet{padding:14px 10px}.nb-sheet-table th,.nb-sheet-table td{padding:4px}.nb-sheet-table th:first-child,.nb-sheet-table td:first-child{inline-size:26px}.nb-sheet-table th:nth-child(3),.nb-sheet-table th:nth-child(4),.nb-sheet-table td:nth-child(3),.nb-sheet-table td:nth-child(4){inline-size:62px}.nb-sheet-table th{font-size:12px}}
 .nb-sheet-box{display:inline-block;inline-size:28px;block-size:28px;border:2px solid var(--nb-color-ink);border-radius:6px}
 .nb-sheet-foot{display:flex;flex-direction:column;gap:8px;font-weight:700}
 .nb-sheet-foot p{margin:0}
@@ -1459,9 +1472,10 @@ ol.nb-ladder{list-style:none;margin-block:0}
 .nb-report-btn{cursor:pointer;font:inherit}
 .nb-cards-nav>.nb-cards-report{grid-area:report}
 .nb-report-form{display:flex;flex-direction:column;gap:14px;text-align:start}
+.nb-guide-up{margin:8px 0 0;text-align:end;font-weight:800;font-size:14px}
 .nb-report-kinds{display:flex;flex-wrap:wrap;gap:8px}
 .nb-report-kinds .nb-label{flex-basis:100%}
-.nb-report-kinds .nb-btn{flex:1 1 140px;min-height:48px}
+.nb-report-kinds .nb-btn{flex:1 1 180px;min-height:48px}
 .nb-report-kinds .nb-btn[aria-pressed="true"]{background:var(--nb-color-pill-lavender-fill);border-color:var(--nb-color-purple-deep);box-shadow:inset 0 0 0 2px var(--nb-color-purple-deep)}
 .nb-issue-filters{gap:12px}
 .nb-report-shot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -1664,3 +1678,17 @@ ol.nb-ladder{list-style:none;margin-block:0}
 .nb-mistakes-sum li{display:flex;align-items:center;gap:10px}
 /* A lone Arabic zero (a small dot) in a score or a count: larger and bolder, so it reads as a number. */
 .nb-zero{display:inline-block;font-size:1.45em;font-weight:900;line-height:.8;vertical-align:-.05em}
+/* Night: the lesson's main tile keeps its green, softened, with light text; the book's page scans are dimmed. */
+:root[data-theme="dark"] .nb-cards-tile-main{background:color-mix(in srgb,var(--nb-color-success) 38%,var(--nb-color-surface));color:var(--nb-color-ink)}
+:root[data-theme="dark"] .nb-cards-tile-main .nb-cards-tile-text small{color:var(--nb-color-ink)}
+:root[data-theme="dark"] .nb-cards-tile-main .nb-cards-tile-icon{border-color:var(--nb-color-ink)}
+:root[data-theme="dark"] .nb-scan-thumb,:root[data-theme="dark"] .nb-scan img{filter:brightness(.8)}
+@media (prefers-color-scheme: dark){
+:root[data-theme="system"] .nb-cards-tile-main{background:color-mix(in srgb,var(--nb-color-success) 38%,var(--nb-color-surface));color:var(--nb-color-ink)}
+:root[data-theme="system"] .nb-cards-tile-main .nb-cards-tile-text small{color:var(--nb-color-ink)}
+:root[data-theme="system"] .nb-cards-tile-main .nb-cards-tile-icon{border-color:var(--nb-color-ink)}
+:root[data-theme="system"] .nb-scan-thumb,:root[data-theme="system"] .nb-scan img{filter:brightness(.8)}
+}
+/* Night: the backdrop behind a window darkens the page (its ink is light at night, so a wash of ink would lighten it). */
+:root[data-theme="dark"] .nb-overlay,:root[data-theme="dark"] .nb-timer-cover{background:color-mix(in srgb,var(--nb-color-paper) 78%,transparent)}
+@media (prefers-color-scheme: dark){:root[data-theme="system"] .nb-overlay,:root[data-theme="system"] .nb-timer-cover{background:color-mix(in srgb,var(--nb-color-paper) 78%,transparent)}}

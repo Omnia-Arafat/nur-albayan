@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { useT } from "@/components/app/app-data";
@@ -55,6 +56,10 @@ export function Board() {
         <h1 className="nb-sr-only">{t("board.pageTitle")}</h1>
         <Icon name="book" size={72} tone="lavender" />
         <p className="nb-h2 nb-center">{t("board.waiting")}</p>
+        {/* Reached on its own (not opened from a lesson): a way on to the cards instead of a dead end. */}
+        <Link href={t.href("/cards")} className="nb-btn nb-btn-soft">
+          <Icon name="cards" size={22} tone="lavender" /> {t("board.toCards")}
+        </Link>
       </main>
     );
   return (

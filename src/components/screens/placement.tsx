@@ -107,7 +107,7 @@ export function Placement() {
         <section
           ref={test}
           tabIndex={-1}
-          className="nb-cards nb-cards-focus nb-anim-rise"
+          className="nb-cards nb-cards-focus nb-placement-test nb-anim-rise"
           aria-label={t("placement.title")}
         >
           <h1 className="nb-sr-only">{t("placement.title")}</h1>
@@ -152,11 +152,27 @@ export function Placement() {
               {t("lesson.again")}
             </button>
           </div>
-          {reads.length > 0 && (
-            <button type="button" className="nb-btn nb-btn-quiet" onClick={() => setReads(reads.slice(0, -1))}>
-              <Icon name="back" size={20} tone="lavender" /> {t("lesson.prevCard")}
+          <div className="nb-row nb-center nb-wrap">
+            {reads.length > 0 && (
+              <button type="button" className="nb-btn nb-btn-quiet" onClick={() => setReads(reads.slice(0, -1))}>
+                <Icon name="back" size={20} tone="lavender" /> {t("lesson.prevCard")}
+              </button>
+            )}
+            {/* A way out of the test without the browser's back button: back to its first screen. */}
+            <button
+              type="button"
+              className="nb-btn nb-btn-quiet"
+              onClick={() => {
+                setStage("intro");
+                setReads([]);
+                requestAnimationFrame(() =>
+                  document.querySelector<HTMLElement>(".nb-placement-intro .nb-btn-ok")?.focus(),
+                );
+              }}
+            >
+              <Icon name="stop" size={20} /> {t("placement.exit")}
             </button>
-          )}
+          </div>
         </section>
       )}
 
