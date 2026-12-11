@@ -10,7 +10,7 @@ import { tokenVar } from "@/components/book/word";
 import { active } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
 
-import { bringToDevice, syncProfile } from "./sync";
+import { autoLink, autoPending, bringToDevice, syncProfile } from "./sync";
 
 export type Methods = { email: boolean; local: boolean; social: string[]; student: boolean };
 
@@ -23,6 +23,8 @@ type Me = {
 export function useMe() {
   const [me, setMe] = useState<Me | null>(null);
   const [tick, setTick] = useState(0);
+  // Asked again when the active profile is kept in an account, so the page shows the account's reader.
+  const linked = active(useDevice())?.link?.studentId ?? null;
   useEffect(() => {
     let live = true;
     fetch("/api/v1/me")
@@ -32,7 +34,7 @@ export function useMe() {
     return () => {
       live = false;
     };
-  }, [tick]);
+  }, [tick, linked]);
   return { me, reload: () => setTick((n) => n + 1) };
 }
 
@@ -339,6 +341,14 @@ export function AccountCard() {
     setState(ok ? "idle" : "failed");
     reload();
   };
+  // A learner who has just signed in keeps this reader in the account without a button (see `autoLink`).
+  const auto = autoPending(me, profile);
+  useEffect(() => {
+    const job = autoLink(me, profile);
+    if (!job) return;
+    queueMicrotask(() => setState("busy"));
+    void job.then((ok) => setState(ok ? "idle" : "failed"));
+  }, [me, profile]);
   const time = new Intl.DateTimeFormat(`${locale.code}-u-nu-${nu}`, {
     dateStyle: "medium",
     timeStyle: "short",
@@ -379,6 +389,10 @@ export function AccountCard() {
             </div>
           ) : elsewhere ? (
             <p className="nb-muted nb-m0">{t("account.linkedElse", { name: profile?.name ?? "" })}</p>
+          ) : auto ? (
+            <p className="nb-muted nb-m0" role="status">
+              {t("account.uploading")}
+            </p>
           ) : profile ? (
             <>
               <p className="nb-muted nb-m0">{t("account.keepText")}</p>

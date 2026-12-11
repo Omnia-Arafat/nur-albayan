@@ -63,6 +63,39 @@ export async function syncProfile(p: LocalProfile): Promise<boolean> {
   return true;
 }
 
+/** What the site knows of the person signed in, as far as linking a device profile goes. */
+export type AccountLink = {
+  viewer: { staff: boolean } | null;
+  student: { claimedAt: string | null } | null;
+} | null;
+
+/**
+ * True when a device profile joins the signed-in account by itself: a learner (not a teacher or an admin, whose
+ * device may hold the children's profiles), a profile not yet kept in any account, and an account that has never
+ * taken a device's progress (so two different readers are never merged without asking).
+ */
+export const autoLinkable = (me: AccountLink, p: LocalProfile | null): p is LocalProfile =>
+  Boolean(me?.viewer && !me.viewer.staff && p && !p.link && !me.student?.claimedAt);
+
+/** Profiles already sent to their account by themselves on this visit, so the profile page and the sync ask once. */
+const autoSent = new Set<string>();
+/** Profiles whose sending failed (offline, say): the profile page offers its button again. */
+const autoFailed = new Set<string>();
+
+/** True while a profile that may join its account by itself has not failed to: the page says it is being kept. */
+export const autoPending = (me: AccountLink, p: LocalProfile | null) => autoLinkable(me, p) && !autoFailed.has(p.id);
+
+/** Keeps the profile in the account by itself when it may (see `autoLinkable`); null when it may not, or already did. */
+export function autoLink(me: AccountLink, p: LocalProfile | null): Promise<boolean> | null {
+  if (!autoLinkable(me, p) || autoSent.has(p.id)) return null;
+  autoSent.add(p.id);
+  const id = p.id;
+  return syncProfile(p).then((ok) => {
+    if (!ok) autoFailed.add(id);
+    return ok;
+  });
+}
+
 /** A new device profile made from the account's progress, for a learner signing in on a new device. */
 export async function bringToDevice(state: DeviceState): Promise<boolean> {
   const remote = await snapshot();
@@ -78,6 +111,17 @@ export async function bringToDevice(state: DeviceState): Promise<boolean> {
  */
 export function ProgressSync() {
   const me = active(useDevice());
+  // A learner who signs in has the reader on this device kept in the account by itself.
+  const [account, setAccount] = useState<AccountLink>(null);
+  useEffect(() => {
+    fetch("/api/v1/me", { cache: "no-store" })
+      .then((r) => (r.ok ? (r.json() as Promise<AccountLink>) : null))
+      .then(setAccount)
+      .catch(() => setAccount(null));
+  }, []);
+  useEffect(() => {
+    void autoLink(account, me);
+  }, [account, me]);
   const key = me?.link ? progressKey(me) : null;
   const owner = useRef<{ profile: string; ok: boolean } | null>(null);
   // Bumped when the connection comes back, so a save that failed offline is sent again.

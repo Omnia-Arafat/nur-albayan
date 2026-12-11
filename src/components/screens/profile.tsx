@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-import { AccountCard } from "@/components/app/account";
+import { AccountCard, useMe } from "@/components/app/account";
 import { DeviceBackupCard } from "@/components/app/backup";
 import { SaveBook } from "@/components/app/offline";
 import { useApp, useT } from "@/components/app/app-data";
@@ -48,6 +48,11 @@ export function Profile() {
     };
   }, [linked]);
   const ownName = !linked || classTeacher === null;
+  // Signed in with this reader kept in the account: the page says so instead of "saved on this device", and the
+  // backup file (for readers with no account) goes once every reader on the device is kept in an account.
+  const { me: account } = useMe();
+  const inAccount = Boolean(account?.viewer && me?.link && account.student?.id === me.link.studentId);
+  const allKept = Boolean(account?.viewer) && device.profiles.every((p) => p.link);
   const friend = useCompanion();
   const remove = () => {
     if (!me) return;
@@ -60,7 +65,9 @@ export function Profile() {
     <main className="nb-page">
       <section className="nb-card nb-anim-rise">
         <h1 className="nb-h1">{t("profile.who")}</h1>
-        <p className="nb-muted nb-m0">{t("profile.local")}</p>
+        <p className="nb-muted nb-m0">
+          {inAccount && me ? t("profile.inAccount", { name: me.name }) : t("profile.local")}
+        </p>
         <div className="nb-people">
           {device.profiles.map((p) => (
             <button
@@ -234,7 +241,7 @@ export function Profile() {
           )}
           <AccountCard />
           <SaveBook />
-          <DeviceBackupCard />
+          {!allKept && <DeviceBackupCard />}
         </aside>
       </div>
     </main>

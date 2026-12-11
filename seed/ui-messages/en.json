@@ -660,6 +660,7 @@
     "badges.locked": "Not yet earned",
     "profile.who": "Who is reading now?",
     "profile.local": "Profiles are saved on this device. No account needed.",
+    "profile.inAccount": "{name}’s progress is saved in your account by itself after every reading, and shows on any device you sign in on.",
     "profile.levelN": "Level {n}",
     "profile.add": "New reader",
     "profile.edit": "{name}'s profile",

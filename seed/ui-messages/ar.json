@@ -660,6 +660,7 @@
     "badges.locked": "لم يُفتح بعد",
     "profile.who": "من يقرأ الآن؟",
     "profile.local": "الملفات محفوظة على هذا الجهاز. لا حاجة لحساب.",
+    "profile.inAccount": "يُحفظ تقدّم {name} في حسابك تلقائياً بعد كل قراءة، ويظهر على أي جهاز تسجّل الدخول منه.",
     "profile.levelN": "المستوى {n}",
     "profile.add": "قارئ جديد",
     "profile.edit": "ملف {name}",
