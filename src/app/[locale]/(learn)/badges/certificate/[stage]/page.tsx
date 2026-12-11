@@ -1,11 +1,10 @@
 import { CertificatePage } from "@/components/screens/certificate";
-import { getDb } from "@/db/client";
-import { listLessons } from "@/modules/content/service";
 import { pageTitle } from "@/modules/i18n/title";
+import { cachedLessons } from "@/modules/site/cached";
 
 export async function generateMetadata(props: PageProps<"/[locale]/badges/certificate/[stage]">) {
   const { locale, stage } = await props.params;
-  const unit = (await listLessons(await getDb(), locale)).find((l) => l.stagePosition === Number(stage));
+  const unit = (await cachedLessons(locale)).find((l) => l.stagePosition === Number(stage));
   return pageTitle(locale, "cert.heading", {}, unit?.stageTitle ?? undefined);
 }
 

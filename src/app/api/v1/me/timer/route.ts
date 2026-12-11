@@ -4,12 +4,13 @@ import { getDb } from "@/db/client";
 import { body, guard, privateJson, problem } from "@/lib/api";
 import { getViewer } from "@/modules/auth/viewer";
 import { setSetting } from "@/modules/settings/service";
+import { cachedPlatformSettings } from "@/modules/site/cached";
 import { timerFor } from "@/modules/teach/service";
 
 /** The class timer for this person: everyone gets the site's choice, staff add their own. */
 export async function GET() {
   const db = await getDb();
-  return privateJson(await timerFor(db, await getViewer(db)));
+  return privateJson(await timerFor(db, await getViewer(db), await cachedPlatformSettings()));
 }
 
 /** A teacher's (or admin's) own choice for the timer: switch it off, or set their ready-made times. */

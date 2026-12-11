@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
+import { opening } from "@/components/app/opening";
 
 /** The site's Google client id (public). Without it, One Tap stays off and the "Sign in with Google" button is all. */
 const CLIENT = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
@@ -62,13 +63,9 @@ export function GoogleOneTap() {
   useEffect(() => {
     if (!here) return;
     let live = true;
-    fetch("/api/v1/me", { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then(
-        (d: { viewer: unknown; methods?: { social?: string[] } } | null) =>
-          live && setOffer(Boolean(d && !d.viewer && d.methods?.social?.includes("google"))),
-      )
-      .catch(() => live && setOffer(false));
+    void opening<{ viewer: unknown; methods?: { social?: string[] } }>("me", "/api/v1/me").then(
+      (d) => live && setOffer(Boolean(d && !d.viewer && d.methods?.social?.includes("google"))),
+    );
     return () => {
       live = false;
     };

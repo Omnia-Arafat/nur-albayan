@@ -9,6 +9,7 @@ import { Meter } from "@/components/book/parts";
 import { pillVars } from "@/components/book/word";
 import type { LocalProfile } from "@/modules/progress/local";
 import { type Unit, unitDone, unitsOf } from "@/modules/progress/skill";
+import { opening } from "@/components/app/opening";
 
 export type Stage = Unit;
 
@@ -77,10 +78,7 @@ function useTeacher(linked: boolean) {
   useEffect(() => {
     if (!linked) return;
     let live = true;
-    fetch("/api/v1/me", { cache: "no-store" })
-      .then((r) => (r.ok ? (r.json() as Promise<{ teacher?: string | null }>) : null))
-      .then((d) => live && setName(d?.teacher ?? null))
-      .catch(() => {});
+    void opening<{ teacher?: string | null }>("me", "/api/v1/me").then((d) => live && setName(d?.teacher ?? null));
     return () => {
       live = false;
     };

@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { body, guard, privateJson, problem } from "@/lib/api";
 import { allGames, setGameEnabled } from "@/modules/games/admin";
+import { siteChanged } from "@/modules/site/cached";
 
 export async function GET(req: Request) {
   const g = await guard("settings.platform");
@@ -15,7 +16,7 @@ export async function PUT(req: Request) {
   if (g.error) return g.error;
   const b = await body(req, z.object({ key: z.string(), enabled: z.boolean() }));
   if (b.error) return b.error;
-  return (await setGameEnabled(g.db, b.data.key, b.data.enabled))
-    ? privateJson({ ok: true, key: b.data.key, enabled: b.data.enabled })
-    : problem(404, "No such game");
+  if (!(await setGameEnabled(g.db, b.data.key, b.data.enabled))) return problem(404, "No such game");
+  siteChanged();
+  return privateJson({ ok: true, key: b.data.key, enabled: b.data.enabled });
 }

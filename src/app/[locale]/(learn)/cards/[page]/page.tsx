@@ -1,16 +1,15 @@
 import { notFound } from "next/navigation";
 
 import { CardsLesson } from "@/components/screens/cards-lesson";
-import { getDb } from "@/db/client";
 import { pageParam } from "@/lib/api";
 import { ruleSlides } from "@/modules/content/rules";
-import { getLesson, listLessons } from "@/modules/content/service";
 import { pageTitle } from "@/modules/i18n/title";
+import { cachedLesson, cachedLessons } from "@/modules/site/cached";
 
 export async function generateMetadata(props: PageProps<"/[locale]/cards/[page]">) {
   const { locale, page } = await props.params;
   const n = pageParam.safeParse(page);
-  const lesson = n.success ? (await listLessons(await getDb(), locale)).find((l) => l.bookPage === n.data) : undefined;
+  const lesson = n.success ? (await cachedLessons(locale)).find((l) => l.bookPage === n.data) : undefined;
   return pageTitle(locale, "lesson.pageTag", { page: n.success ? n.data : page }, lesson?.title);
 }
 
@@ -20,10 +19,9 @@ export default async function Page(props: PageProps<"/[locale]/cards/[page]">) {
   const { view } = await props.searchParams;
   const n = pageParam.safeParse(page);
   if (!n.success) notFound();
-  const db = await getDb();
-  const lesson = await getLesson(db, n.data, locale);
+  const [lesson, list] = await Promise.all([cachedLesson(n.data, locale), cachedLessons(locale)]);
   if (!lesson) notFound();
-  const pages = (await listLessons(db, locale)).map((l) => l.bookPage);
+  const pages = list.map((l) => l.bookPage);
   const at = pages.indexOf(lesson.bookPage);
   return (
     <CardsLesson

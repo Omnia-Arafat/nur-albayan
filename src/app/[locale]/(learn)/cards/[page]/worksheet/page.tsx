@@ -1,10 +1,9 @@
 import { notFound } from "next/navigation";
 
 import { Worksheet } from "@/components/screens/worksheet";
-import { getDb } from "@/db/client";
 import { pageParam } from "@/lib/api";
-import { getLesson } from "@/modules/content/service";
 import { pageTitle } from "@/modules/i18n/title";
+import { cachedLesson } from "@/modules/site/cached";
 
 export async function generateMetadata(props: PageProps<"/[locale]/cards/[page]/worksheet">) {
   const { locale, page } = await props.params;
@@ -17,7 +16,7 @@ export default async function Page(props: PageProps<"/[locale]/cards/[page]/work
   const { locale, page } = await props.params;
   const n = pageParam.safeParse(page);
   if (!n.success) notFound();
-  const lesson = await getLesson(await getDb(), n.data, locale);
+  const lesson = await cachedLesson(n.data, locale);
   if (!lesson) notFound();
   const seen = new Set<string>();
   const words = lesson.sections

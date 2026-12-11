@@ -2,9 +2,9 @@ import "server-only";
 
 import type { Metadata } from "next";
 
-import { getDb } from "@/db/client";
+import { cachedLocales, cachedMessages } from "@/modules/site/cached";
 
-import { fill, getLocales, getMessages } from "./service";
+import { fill } from "./service";
 
 type Vars = Record<string, string | number>;
 
@@ -14,8 +14,7 @@ type Vars = Record<string, string | number>;
  * Numbers are written in the locale's digits, as the page itself shows them.
  */
 export async function pageTitle(locale: string, key: string, vars: Vars = {}, more?: string): Promise<Metadata> {
-  const db = await getDb();
-  const [messages, locales] = await Promise.all([getMessages(db, locale), getLocales(db)]);
+  const [messages, locales] = await Promise.all([cachedMessages(locale), cachedLocales()]);
   const system = locales.find((l) => l.code === locale)?.numberingSystem ?? "latn";
   const nf = new Intl.NumberFormat(`${locale}-u-nu-${system}`, { useGrouping: false });
   const v = Object.fromEntries(Object.entries(vars).map(([k, x]) => [k, typeof x === "number" ? nf.format(x) : x]));

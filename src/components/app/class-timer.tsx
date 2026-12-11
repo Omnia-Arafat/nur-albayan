@@ -10,6 +10,7 @@ import { Dialog } from "@/components/book/dialog";
 import { Icon } from "@/components/book/icon";
 import { playCue, sounds } from "@/modules/sound/cues";
 import { TIMER_MAX, type TimerView } from "@/modules/teach/timer";
+import { opening } from "@/components/app/opening";
 
 type Mode = "alert" | "end";
 /** A timer: running until `endAt` (a clock time), or paused with `left` seconds to go. */
@@ -67,7 +68,8 @@ export function ClassTimer() {
         .then((r) => (r.ok ? (r.json() as Promise<TimerView>) : null))
         .then(setView)
         .catch(() => setView(null));
-    load();
+    // First with the page's opening request; after a change (the teacher's own times), on its own.
+    void opening<TimerView>("timer", "/api/v1/me/timer").then(setView);
     window.addEventListener("nb-timer", load);
     return () => window.removeEventListener("nb-timer", load);
   }, []);

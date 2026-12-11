@@ -16,22 +16,31 @@ import { FitText } from "@/components/book/fit-text";
 import { DEVICE_KEY } from "@/modules/progress/keys";
 import { getDb } from "@/db/client";
 import { feedbackMessages } from "@/db/schema";
-import { getCatalog } from "@/modules/catalog/service";
-import { listLessons } from "@/modules/content/service";
-import { getLocales, getMessages } from "@/modules/i18n/service";
-import { getTheme, tokenValues } from "@/modules/theme/service";
+import {
+  cachedCatalog,
+  cachedLessons,
+  cachedLocales,
+  cachedMessages,
+  cachedTheme,
+  cachedTokens,
+  kept,
+} from "@/modules/site/cached";
+
+/** The feedback lines (praise, encouragement) of one language, kept with the rest of the site's data. */
+const cachedFeedback = kept("feedback", async (code: string) =>
+  (await getDb()).select().from(feedbackMessages).where(eq(feedbackMessages.locale, code)),
+);
 
 async function load(code: string) {
-  const db = await getDb();
-  const locales = await getLocales(db);
+  const locales = await cachedLocales();
   const locale = locales.find((l) => l.code === code);
   if (!locale) notFound();
   const [messages, catalog, lessons, theme, feedback] = await Promise.all([
-    getMessages(db, code),
-    getCatalog(db, code),
-    listLessons(db, code),
-    getTheme(db),
-    db.select().from(feedbackMessages).where(eq(feedbackMessages.locale, code)),
+    cachedMessages(code),
+    cachedCatalog(code),
+    cachedLessons(code),
+    cachedTheme(),
+    cachedFeedback(code),
   ]);
   return { locale, locales, messages, catalog, lessons, theme, feedback };
 }
@@ -49,7 +58,7 @@ export async function generateMetadata(props: LayoutProps<"/[locale]">): Promise
 
 /** The browser bar takes the book's paper colour. */
 export async function generateViewport(): Promise<Viewport> {
-  const tokens = await tokenValues(await getDb());
+  const tokens = new Map(await cachedTokens());
   return { themeColor: tokens.get("color.paper") };
 }
 

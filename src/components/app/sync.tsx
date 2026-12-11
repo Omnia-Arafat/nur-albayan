@@ -12,6 +12,7 @@ import {
   progressKey,
 } from "@/modules/progress/local";
 import { updateProfile, useDevice, writeDevice } from "@/modules/progress/store";
+import { opening } from "@/components/app/opening";
 
 /** How long after the last change the profile is saved, so a lesson's reads go up together. */
 const SAVE_AFTER_MS = 2500;
@@ -114,10 +115,7 @@ export function ProgressSync() {
   // A learner who signs in has the reader on this device kept in the account by itself.
   const [account, setAccount] = useState<AccountLink>(null);
   useEffect(() => {
-    fetch("/api/v1/me", { cache: "no-store" })
-      .then((r) => (r.ok ? (r.json() as Promise<AccountLink>) : null))
-      .then(setAccount)
-      .catch(() => setAccount(null));
+    void opening<AccountLink>("me", "/api/v1/me").then(setAccount);
   }, []);
   useEffect(() => {
     void autoLink(account, me);

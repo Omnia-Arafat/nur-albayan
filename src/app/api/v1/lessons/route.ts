@@ -1,8 +1,8 @@
 import { json, localeFrom, problem } from "@/lib/api";
-import { listLessons } from "@/modules/content/service";
+import { cachedLessons } from "@/modules/site/cached";
 
 export async function GET(req: Request) {
-  const { db, locale } = await localeFrom(req);
+  const { locale } = await localeFrom(req);
   if (!locale) return problem(404, "Unknown locale");
-  return json({ lessons: await listLessons(db, locale) });
+  return json({ lessons: await cachedLessons(locale) });
 }

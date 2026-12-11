@@ -1,7 +1,6 @@
-import { getDb } from "@/db/client";
 import { json } from "@/lib/api";
-import { getLocales } from "@/modules/i18n/service";
+import { cachedLocales } from "@/modules/site/cached";
 
 export async function GET() {
-  return json({ locales: await getLocales(await getDb()) });
+  return json({ locales: await cachedLocales() });
 }

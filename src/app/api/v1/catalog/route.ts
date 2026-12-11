@@ -1,8 +1,8 @@
 import { json, localeFrom, problem } from "@/lib/api";
-import { getCatalog } from "@/modules/catalog/service";
+import { cachedCatalog } from "@/modules/site/cached";
 
 export async function GET(req: Request) {
-  const { db, locale } = await localeFrom(req);
+  const { locale } = await localeFrom(req);
   if (!locale) return problem(404, "Unknown locale");
-  return json(await getCatalog(db, locale));
+  return json(await cachedCatalog(locale));
 }

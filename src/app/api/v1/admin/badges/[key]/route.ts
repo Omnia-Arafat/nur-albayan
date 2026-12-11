@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { body, guard, privateJson, problem } from "@/lib/api";
 import { updateBadge } from "@/modules/admin/service";
+import { siteChanged } from "@/modules/site/cached";
 
 const patch = z.object({
   enabled: z.boolean().optional(),
@@ -16,7 +17,7 @@ export async function PATCH(req: Request, ctx: RouteContext<"/api/v1/admin/badge
   if (g.error) return g.error;
   const b = await body(req, patch);
   if (b.error) return b.error;
-  return (await updateBadge(g.db, (await ctx.params).key, b.data))
-    ? privateJson({ ok: true })
-    : problem(404, "No such badge");
+  if (!(await updateBadge(g.db, (await ctx.params).key, b.data))) return problem(404, "No such badge");
+  siteChanged();
+  return privateJson({ ok: true });
 }

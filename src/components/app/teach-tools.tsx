@@ -8,6 +8,7 @@ import { Icon } from "@/components/book/icon";
 import { tokenVar } from "@/components/book/word";
 import { TEACH_TOOLS, type TeachTool, type TeachToolsView } from "@/modules/teach/tools";
 import { cssVar } from "@/modules/theme/css";
+import { opening } from "@/components/app/opening";
 
 /** Ink colours, as theme tokens. */
 const INKS = ["color.red", "color.blue", "color.green.deep", "color.purple.deep", "color.yellow", "color.ink"] as const;
@@ -306,7 +307,8 @@ export function TeachTools() {
         .then((r) => (r.ok ? (r.json() as Promise<TeachToolsView>) : null))
         .then(setView)
         .catch(() => setView(null));
-    load();
+    // First with the page's opening request; after a change (the teacher's own choice), on its own.
+    void opening<TeachToolsView>("teachTools", "/api/v1/me/teach-tools").then(setView);
     window.addEventListener("nb-teach-tools", load);
     return () => window.removeEventListener("nb-teach-tools", load);
   }, []);

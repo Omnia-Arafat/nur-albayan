@@ -16,6 +16,7 @@ import type { LocalProfile } from "@/modules/progress/local";
 import { skillLevelOf, unitsOf } from "@/modules/progress/skill";
 import { updateProfile, useDevice, writeDevice } from "@/modules/progress/store";
 import { CHARACTERS, characterImage, COMPANION_SETTING } from "@/modules/characters";
+import { opening } from "@/components/app/opening";
 
 export function Profile() {
   const { catalog, lessons } = useApp();
@@ -39,10 +40,9 @@ export function Profile() {
   useEffect(() => {
     if (!linked) return;
     let live = true;
-    fetch("/api/v1/me", { cache: "no-store" })
-      .then((r) => (r.ok ? (r.json() as Promise<{ student?: unknown; teacher?: string | null }>) : null))
-      .then((d) => live && d?.student && setClassTeacher(d.teacher ?? null))
-      .catch(() => {});
+    void opening<{ student?: unknown; teacher?: string | null }>("me", "/api/v1/me").then(
+      (d) => live && d?.student && setClassTeacher(d.teacher ?? null),
+    );
     return () => {
       live = false;
     };

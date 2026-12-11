@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { useApp, useNumbering, useT } from "@/components/app/app-data";
 import { Seg } from "@/components/book/controls";
@@ -10,6 +10,7 @@ import { Icon } from "@/components/book/icon";
 import { tokenVar } from "@/components/book/word";
 import { active } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
+import { opening } from "@/components/app/opening";
 
 import { autoLink, autoPending, bringToDevice, syncProfile } from "./sync";
 
@@ -26,12 +27,17 @@ export function useMe() {
   const [tick, setTick] = useState(0);
   // Asked again when the active profile is kept in an account, so the page shows the account's reader.
   const linked = active(useDevice())?.link?.studentId ?? null;
+  // The first ask shares the page's opening request; a reload or a newly kept profile asks on its own.
+  const first = useRef(true);
   useEffect(() => {
     let live = true;
-    fetch("/api/v1/me")
-      .then((r) => r.json())
-      .then((d: Me) => live && setMe(d))
-      .catch(() => live && setMe(null));
+    const ask = first.current
+      ? opening<Me>("me", "/api/v1/me")
+      : fetch("/api/v1/me", { cache: "no-store" })
+          .then((r) => (r.ok ? (r.json() as Promise<Me>) : null))
+          .catch(() => null);
+    first.current = false;
+    void ask.then((d) => live && setMe(d));
     return () => {
       live = false;
     };

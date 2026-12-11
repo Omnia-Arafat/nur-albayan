@@ -4,6 +4,9 @@ import type { Db } from "@/db/client";
 import type { Viewer } from "@/modules/auth/viewer";
 import { settingsAt } from "@/modules/settings/service";
 
+/** The platform's settings rows, as settingsAt gives them; a caller may pass ones it already holds (kept). */
+type SiteRows = Awaited<ReturnType<typeof settingsAt>>;
+
 import { TIMER_ENABLED, TIMER_PRESETS, type TimerView } from "./timer";
 import { TEACH_BOARD, TEACH_ENABLED, TEACH_HIDDEN, type TeachToolsView } from "./tools";
 
@@ -21,8 +24,8 @@ const ownRows = (db: Db, viewer: Viewer | null) =>
  * shows for everyone, visitors included, unless the site (or, for staff, they) switch it off; a tool is left
  * out if either hides it.
  */
-export async function teachToolsFor(db: Db, viewer: Viewer | null): Promise<TeachToolsView> {
-  const [site, own] = await Promise.all([settingsAt(db, "platform", null), ownRows(db, viewer)]);
+export async function teachToolsFor(db: Db, viewer: Viewer | null, siteRows?: SiteRows): Promise<TeachToolsView> {
+  const [site, own] = await Promise.all([siteRows ?? settingsAt(db, "platform", null), ownRows(db, viewer)]);
   const at = (rows: typeof site, key: string) => rows.find((r) => r.key === key)?.value;
   const siteEnabled = at(site, TEACH_ENABLED) !== false;
   const siteHidden = list(at(site, TEACH_HIDDEN));
@@ -43,8 +46,8 @@ export async function teachToolsFor(db: Db, viewer: Viewer | null): Promise<Teac
  * The class timer as one person sees it: on for everyone, visitors included, unless the site (or, for staff,
  * they) switch it off; a staff member's own ready-made times when they have set them, else the site's.
  */
-export async function timerFor(db: Db, viewer: Viewer | null): Promise<TimerView> {
-  const [site, own] = await Promise.all([settingsAt(db, "platform", null), ownRows(db, viewer)]);
+export async function timerFor(db: Db, viewer: Viewer | null, siteRows?: SiteRows): Promise<TimerView> {
+  const [site, own] = await Promise.all([siteRows ?? settingsAt(db, "platform", null), ownRows(db, viewer)]);
   const row = (rows: typeof site, key: string) => rows.find((r) => r.key === key);
   const siteEnabled = row(site, TIMER_ENABLED)?.value !== false;
   const times = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is number => Number.isInteger(x)) : []);

@@ -3,7 +3,7 @@ import "server-only";
 import { z } from "zod";
 
 import { getDb } from "@/db/client";
-import { getLocales } from "@/modules/i18n/service";
+import { cachedLocales } from "@/modules/site/cached";
 
 /**
  * JSON response with the API's cache headers. Content changes only when an editor publishes.
@@ -26,7 +26,7 @@ export const problem = (status: number, title: string, detail?: unknown) =>
 /** ?locale= checked against the enabled locales; missing means the default locale. */
 export async function localeFrom(req: Request) {
   const db = await getDb();
-  const all = await getLocales(db);
+  const all = await cachedLocales();
   const asked = new URL(req.url).searchParams.get("locale");
   const found = asked ? all.find((l) => l.code === asked) : all.find((l) => l.isDefault);
   return { db, locale: found?.code ?? null, locales: all };
@@ -53,5 +53,8 @@ export async function body<T>(req: Request, schema: z.ZodType<T>) {
   const parsed = schema.safeParse(await req.json().catch(() => undefined));
   return parsed.success
     ? ({ data: parsed.data, error: null } as const)
-    : ({ data: null, error: problem(400, "Invalid body", z.flattenError(parsed.error as z.ZodError).fieldErrors) } as const);
+    : ({
+        data: null,
+        error: problem(400, "Invalid body", z.flattenError(parsed.error as z.ZodError).fieldErrors),
+      } as const);
 }

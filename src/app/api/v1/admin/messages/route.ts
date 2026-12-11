@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { body, guard, privateJson, problem } from "@/lib/api";
 import { messageTable, setMessage } from "@/modules/admin/service";
+import { siteChanged } from "@/modules/site/cached";
 
 export async function GET() {
   const g = await guard("i18n.edit");
@@ -23,7 +24,10 @@ export async function PUT(req: Request) {
   const b = await body(req, text);
   if (b.error) return b.error;
   const out = await setMessage(g.db, b.data);
-  if (out.ok) return privateJson(out);
+  if (out.ok) {
+    siteChanged();
+    return privateJson(out);
+  }
   return out.error === "unknown"
     ? problem(404, "No such text")
     : problem(400, "Placeholders differ", { reason: out.error });

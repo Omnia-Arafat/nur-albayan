@@ -2,6 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 
+import { opening } from "@/components/app/opening";
+
 /** Where the browser keeps the last class settings it was sent, so they still apply offline. */
 const KEY = "nur-albayan.class-settings.v1";
 
@@ -32,12 +34,11 @@ function write(next: Values) {
   listeners.forEach((l) => l());
 }
 
-/** Asks the server once per visit; a failed request (offline) keeps the last copy. */
+/** Asks the server once per visit (with the page's opening request); a failed request (offline) keeps the last copy. */
 export function refreshClassSettings() {
-  fetch("/api/v1/me/class-settings", { cache: "no-store" })
-    .then((r) => (r.ok ? (r.json() as Promise<{ settings: Values }>) : null))
-    .then((d) => d && write(d.settings ?? EMPTY))
-    .catch(() => {});
+  void opening<{ settings: Values }>("classSettings", "/api/v1/me/class-settings").then(
+    (d) => d && write(d.settings ?? EMPTY),
+  );
 }
 
 const subscribe = (l: () => void) => {
