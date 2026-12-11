@@ -4,15 +4,12 @@ import { getDb } from "@/db/client";
 import { body, guard, privateJson, problem } from "@/lib/api";
 import { getViewer } from "@/modules/auth/viewer";
 import { setSetting } from "@/modules/settings/service";
-import { isStaff, teachToolsFor } from "@/modules/teach/service";
+import { teachToolsFor } from "@/modules/teach/service";
 
-/** The teaching tools side bar for the signed-in person: off for anyone who is not staff. */
+/** The teaching tools side bar for this person: everyone gets the site's choice, staff add their own. */
 export async function GET() {
   const db = await getDb();
-  const viewer = await getViewer(db);
-  if (!viewer || !isStaff(viewer))
-    return privateJson({ enabled: false, hidden: [], siteHidden: [], siteEnabled: true, mine: [] });
-  return privateJson(await teachToolsFor(db, viewer));
+  return privateJson(await teachToolsFor(db, await getViewer(db)));
 }
 
 /** A teacher's (or admin's) own choice for the side bar: switch it off, or hide some of its tools. */

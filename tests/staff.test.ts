@@ -223,13 +223,15 @@ describe("uploading device progress to an account", () => {
     const teacher = { profileId: teacherId, displayName: "T", roleKey: "teacher", permissions: ["reports.view"] };
     const student = { ...teacher, roleKey: "student", permissions: [] };
     expect(await teachToolsFor(db, teacher)).toMatchObject({ enabled: true, hidden: [], siteEnabled: true });
-    expect((await teachToolsFor(db, student)).enabled).toBe(false);
+    expect((await teachToolsFor(db, student)).enabled).toBe(true);
+    expect((await teachToolsFor(db, null)).enabled).toBe(true);
     expect((await setSetting(db, "teacher", teacherId, "teach.toolsHidden", ["laser", "nope"])).ok).toBe(false);
     expect((await setSetting(db, "teacher", teacherId, "teach.toolsHidden", ["laser", "laser"])).ok).toBe(true);
     expect((await setSetting(db, "platform", null, "teach.toolsHidden", ["text"])).ok).toBe(true);
     expect(await teachToolsFor(db, teacher)).toMatchObject({ hidden: ["text", "laser"], siteHidden: ["text"] });
     await setSetting(db, "platform", null, "teach.toolsEnabled", false);
     expect(await teachToolsFor(db, teacher)).toMatchObject({ enabled: false, siteEnabled: false });
+    expect((await teachToolsFor(db, null)).enabled).toBe(false);
     await setSetting(db, "platform", null, "teach.toolsEnabled", true);
     await setSetting(db, "teacher", teacherId, "teach.toolsEnabled", false);
     expect((await teachToolsFor(db, teacher)).enabled).toBe(false);

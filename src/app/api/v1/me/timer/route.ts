@@ -4,14 +4,12 @@ import { getDb } from "@/db/client";
 import { body, guard, privateJson, problem } from "@/lib/api";
 import { getViewer } from "@/modules/auth/viewer";
 import { setSetting } from "@/modules/settings/service";
-import { isStaff, timerFor } from "@/modules/teach/service";
+import { timerFor } from "@/modules/teach/service";
 
-/** The class timer for the signed-in person: off for anyone who is not staff. */
+/** The class timer for this person: everyone gets the site's choice, staff add their own. */
 export async function GET() {
   const db = await getDb();
-  const viewer = await getViewer(db);
-  if (!viewer || !isStaff(viewer)) return privateJson({ enabled: false, presets: [], siteEnabled: true, mine: [] });
-  return privateJson(await timerFor(db, viewer));
+  return privateJson(await timerFor(db, await getViewer(db)));
 }
 
 /** A teacher's (or admin's) own choice for the timer: switch it off, or set their ready-made times. */
