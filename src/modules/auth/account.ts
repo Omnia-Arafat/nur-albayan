@@ -5,7 +5,7 @@ import { eq } from "drizzle-orm";
 import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
 
-/** Emails that become admins on their first sign-in (ADMIN_EMAILS, comma separated). Everyone else starts as a teacher. */
+/** Emails that become admins on their first sign-in, once confirmed (ADMIN_EMAILS, comma separated). Everyone else starts as a teacher. */
 const adminEmails = () =>
   (process.env.ADMIN_EMAILS ?? "")
     .split(",")
@@ -24,7 +24,12 @@ const nameOf = (meta?: Record<string, unknown>) => {
  */
 export async function ensureAccount(
   db: Db,
-  user: { id: string; email?: string | null; user_metadata?: Record<string, unknown> },
+  user: {
+    id: string;
+    email?: string | null;
+    email_confirmed_at?: string | null;
+    user_metadata?: Record<string, unknown>;
+  },
   locale: string,
 ) {
   const [found] = await db.select().from(s.profiles).where(eq(s.profiles.id, user.id));
@@ -37,7 +42,9 @@ export async function ensureAccount(
       // Google and other providers give a name; an email-only account starts with the part before the @.
       displayName: nameOf(user.user_metadata) ?? (email.split("@")[0] || "reader"),
       locale,
-      roleKey: adminEmails().includes(email) ? "admin" : "teacher",
+      // Admin only for an address its owner has confirmed (a Google sign-in comes confirmed), so a sign-up
+      // with someone else's address in ADMIN_EMAILS never gets the admin role.
+      roleKey: user.email_confirmed_at && adminEmails().includes(email) ? "admin" : "teacher",
     })
     .onConflictDoNothing()
     .returning();

@@ -44,7 +44,7 @@ export async function POST(req: Request) {
     db,
     { ...b.data, image: p.screenshots ? b.data.image : undefined },
     viewer,
-    senderKey(ip, req.headers.get("user-agent") ?? ""),
+    senderKey(ip),
     p.perHour,
   );
   if (out.ok) return privateJson({ number: out.number }, 201);

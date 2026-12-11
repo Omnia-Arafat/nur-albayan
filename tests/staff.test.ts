@@ -23,6 +23,7 @@ const { saveNote, studentNotes } = await import("@/modules/classroom/notes");
 const { claimDeviceProgress } = await import("@/modules/progress/claim");
 const { newProfile } = await import("@/modules/progress/local");
 const { teachToolsFor } = await import("@/modules/teach/service");
+const { ensureAccount } = await import("@/modules/auth/account");
 
 const seed = loadSeed();
 let db: Db;
@@ -235,5 +236,26 @@ describe("uploading device progress to an account", () => {
     await setSetting(db, "platform", null, "teach.toolsEnabled", true);
     await setSetting(db, "teacher", teacherId, "teach.toolsEnabled", false);
     expect((await teachToolsFor(db, teacher)).enabled).toBe(false);
+  });
+});
+
+describe("new accounts", () => {
+  it("make an admin only of a confirmed address in ADMIN_EMAILS", async () => {
+    vi.stubEnv("ADMIN_EMAILS", "head@school.example");
+    const unconfirmed = await ensureAccount(db, { id: crypto.randomUUID(), email: "head@school.example" }, "ar");
+    expect(unconfirmed.roleKey).toBe("teacher");
+    const confirmed = await ensureAccount(
+      db,
+      { id: crypto.randomUUID(), email: "Head@School.example", email_confirmed_at: "2026-12-11T00:00:00Z" },
+      "ar",
+    );
+    expect(confirmed.roleKey).toBe("admin");
+    const other = await ensureAccount(
+      db,
+      { id: crypto.randomUUID(), email: "someone@school.example", email_confirmed_at: "2026-12-11T00:00:00Z" },
+      "ar",
+    );
+    expect(other.roleKey).toBe("teacher");
+    vi.unstubAllEnvs();
   });
 });

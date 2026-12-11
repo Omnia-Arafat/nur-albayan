@@ -10,9 +10,11 @@ import type { Viewer } from "@/modules/auth/viewer";
 import { isJpeg, saveImage } from "./images";
 import { type IssueInput, type IssueStatus, MAX_IMAGE_BYTES, REPORTS_PER_HOUR } from "./shared";
 
-/** A hash of the sender's address and browser: enough to cap a flood, without keeping either. */
-export const senderKey = (ip: string, agent: string) =>
-  createHash("sha256").update(`${ip}|${agent}`).digest("hex").slice(0, 32);
+/**
+ * A hash of the sender's address: enough to cap a flood, without keeping it. Not the browser name: a sender
+ * sets that freely, so changing it would start a new count.
+ */
+export const senderKey = (ip: string) => createHash("sha256").update(ip).digest("hex").slice(0, 32);
 
 export type Created = { ok: true; number: number } | { ok: false; error: "busy" | "image" };
 

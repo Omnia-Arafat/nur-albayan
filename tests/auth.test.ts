@@ -10,7 +10,17 @@ afterEach(() => {
 describe("sign-in redirects", () => {
   it("only keeps paths on this site", () => {
     expect(safePath("/ar/teacher")).toBe("/ar/teacher");
-    for (const bad of ["//evil.example", "/\\evil.example", "https://evil.example", "", null, undefined])
+    for (const bad of [
+      "//evil.example",
+      "/\\evil.example",
+      "/\t/evil.example",
+      "/\n/evil.example",
+      "/\r/evil.example",
+      "https://evil.example",
+      "",
+      null,
+      undefined,
+    ])
       expect(safePath(bad)).toBeUndefined();
   });
 
