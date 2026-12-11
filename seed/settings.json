@@ -308,18 +308,6 @@
     "position": 1
   },
   {
-    "key": "lesson.spellButton",
-    "type": "boolean",
-    "defaultValue": true,
-    "group": "lesson",
-    "allowedScopes": [
-      "platform",
-      "teacher",
-      "classroom"
-    ],
-    "position": 7
-  },
-  {
     "key": "teach.boardEnabled",
     "type": "boolean",
     "defaultValue": true,

@@ -9,7 +9,6 @@ import { useDir, useShortcuts } from "@/components/app/keys";
 import { useScoring, useSetting } from "@/components/app/sound";
 import { Icon } from "@/components/book/icon";
 import { Dots, Meter } from "@/components/book/parts";
-import { Spell } from "@/components/book/spell";
 import { BigWord, Pill, pillVars, spoken } from "@/components/book/word";
 import {
   active,
@@ -134,7 +133,6 @@ export function Mistakes() {
               >
                 <BigWord segments={w.segments} card={w.card} />
               </div>
-              <Spell key={`spell:${w.itemId}:${miss ?? ""}`} segments={w.segments} script={scriptOfMistake(w)} />
               <p className="nb-muted nb-center">{t("lesson.readAloud")}</p>
               <div className="nb-row nb-row-btns nb-center">
                 <button

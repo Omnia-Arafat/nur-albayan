@@ -132,7 +132,6 @@ A lesson’s score never goes below zero.
 - After the learner reads the word, the adult with them presses one of two big buttons: **“Correct”** when the reading is sound, or **“Try again”** for a mistake or hesitation.
 - **Arrows:** two arrows beside the card move to the previous or next example without grading it; the keyboard’s arrow keys do the same.
 - **Teacher praise:** quick buttons that give the reader a star, a heart, a crown or a trophy.
-- **“Spell” button:** under the card, shows the word syllable by syllable, then whole, to help a child who is stuck.
 - **Reading companion:** a character the reader chooses (Farida, Maryam, Sara, Yusuf or Omar) appears to cheer them on a run of correct answers, at the end of a page and on reaching a new level.
 - **Cheering sounds:** a soft success tone with every correct reading.
 - **Card list:** jump to any card in the challenge.
@@ -144,7 +143,6 @@ The teacher (or the administrator, for the whole site) shapes the card session f
 - **Shuffle cards:** mix the words instead of keeping the page’s order, so the child cannot lean on where a word sits on the page.
 - **No penalty for mistakes:** stops points being taken off, to spare beginners and strugglers.
 - **Speed challenge countdown:** on or off, and its seconds. A reader can also switch it off, or give it more seconds, in their own settings if they need more time or use a screen reader.
-- **“Spell” button:** shown or hidden.
 - **Game breaks:** on or off.
 
 #### d. Game breaks
@@ -281,7 +279,7 @@ The teacher dashboard has what a teacher needs to run classes:
 
 ### Teacher settings
 The **Settings** page in the teacher’s menu:
-- **The chosen class’s settings:** grouped into the lesson (the speed countdown and its seconds, session length, shuffling, no penalty, how mistakes are reviewed, the “Spell” button, and how many right reads in a row take a word out of the mistake bank), display, sound, games (game breaks and the games shown to the class), and points and levels (the leaderboard and hiding points).
+- **The chosen class’s settings:** grouped into the lesson (the speed countdown and its seconds, session length, shuffling, no penalty, how mistakes are reviewed, and how many right reads in a row take a word out of the mistake bank), display, sound, games (game breaks and the games shown to the class), and points and levels (the leaderboard and hiding points).
 - **Locked settings:** the teacher locks any of the reader’s settings, and every learner in the class gets it as set, without changing it for themselves.
 - **Teaching tools and the class timer:** the teacher’s own, following them into every class.
 

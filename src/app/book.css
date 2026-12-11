@@ -1296,16 +1296,6 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 .nb-effort-kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 .nb-effort-kpis b{white-space:nowrap}
 /* Guided spelling: the syllables light one by one, then the whole word. */
-.nb-spell-box{display:flex;flex-direction:column;align-items:center;gap:10px}
-.nb-spell{display:flex;flex-direction:column;align-items:center;gap:10px;font-family:var(--nb-font-naskh)}
-.nb-spell-parts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0}
-.nb-spell-part{font-weight:700;font-size:40px;line-height:1.6;padding:2px 14px 0;min-width:56px;text-align:center;border-radius:16px;background:var(--nb-color-surface);border:2px dashed var(--line);filter:grayscale(1);transition:filter .2s,transform .2s}
-.nb-spell-part[data-state="done"]{filter:none}
-.nb-spell-part[data-state="now"]{filter:none;background:var(--fill);border-style:solid;transform:scale(1.12)}
-.nb-spell-whole{font-weight:700;font-size:44px;line-height:1.6;padding:2px 22px 0;border-radius:18px;border:2px solid var(--line);background:var(--nb-color-surface);filter:grayscale(1);transition:filter .2s}
-.nb-spell-whole[data-state="now"]{filter:none;background:var(--fill)}
-@media (max-width:560px){.nb-spell-part{font-size:30px}.nb-spell-whole{font-size:34px}}
-@media (prefers-reduced-motion:reduce){.nb-spell-part,.nb-spell-whole{transition:none}.nb-spell-part[data-state="now"]{transform:none}}
 /* Placement test: the invitation on the pages list, the steps, and the result with a dot per card. */
 .nb-placement-band{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;border-radius:20px;background:var(--fill);border:2px solid var(--line);font-weight:700}
 .nb-placement-band>p{flex:1;min-width:200px}
@@ -1323,8 +1313,6 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 :root[data-board] .nb-cards-page>.nb-card{padding:8px;border:0;box-shadow:none}
 :root[data-board] .nb-cards-focus{min-height:calc(100svh - 90px)}
 :root[data-board] .nb-bigcard{width:min(100%,1400px);min-height:62vh;font-size:calc(clamp(120px,15vw,260px) * var(--nb-text-scale,1))}
-:root[data-board] .nb-spell-part{font-size:64px}
-:root[data-board] .nb-spell-whole{font-size:72px}
 /* Worksheet: a table to grade or cards to cut, made for paper. */
 .nb-sheet-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .nb-sheet{padding:24px;border-radius:20px;background:var(--nb-color-surface);border:2px solid var(--nb-color-border);display:flex;flex-direction:column;gap:16px}
@@ -1353,7 +1341,6 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 .nb-sheet-table tr,.nb-sheet-cut li{break-inside:avoid}
 .nb-sheet-cut{grid-template-columns:repeat(3,1fr)}
 }
-.nb-spell-gap{margin-inline-start:18px}
 .nb-sr-only{position:absolute!important;inset-inline-start:0;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 .nb-skip{position:absolute;inset-inline-start:12px;top:12px;z-index:1000;padding:10px 16px;border-radius:12px;background:var(--nb-color-surface);color:var(--nb-color-ink);border:2px solid var(--nb-color-ink);font-weight:700}
 /* Hidden until focused, by clipping rather than moving it up: something above the header (the announcement) would show it. */

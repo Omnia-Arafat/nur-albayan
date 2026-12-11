@@ -34,6 +34,7 @@ const RETIRED = new Set([
   "lesson.repeatPolicy",
   "games.defaultMode",
   "games.defaultDifficulty",
+  "lesson.spellButton",
 ]);
 
 /** The stored definitions, plus any shipped one the database lacks, less the retired ones. */
