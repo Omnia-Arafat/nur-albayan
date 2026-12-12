@@ -1,16 +1,47 @@
 import { createServerClient } from "@supabase/ssr";
+import { ipAddress } from "@vercel/functions";
 import { type NextRequest, NextResponse } from "next/server";
 
+import { createLimiter, kindOf } from "@/lib/rate-limit";
+
+import arSeed from "../seed/ui-messages/ar.json";
+import enSeed from "../seed/ui-messages/en.json";
+
+const limiter = createLimiter();
+const KEY = "error.rateLimited";
+const tooMany = `${(arSeed.app as Record<string, string>)[KEY]}\n${(enSeed.app as Record<string, string>)[KEY]}\n`;
+
+/** Where a signed-in person can be, so the Supabase session is kept fresh there (staff areas, profile, sign-in, API). */
+const SESSION = /^\/(?:[^/]+\/(?:teacher|admin)(?:\/|$)|[^/]+\/(?:profile|sign-in)$|api\/v1\/)/;
+
 /**
- * Keeps a Supabase session fresh: when the access token has expired, the refreshed cookies are written here,
- * because pages (Server Components) can read cookies but not set them. Does nothing until Supabase is configured,
- * and only runs where a signed-in person can be (staff areas, the profile page, sign-in and the API).
+ * Two jobs before a page or an API call runs:
+ * - Slows scrapers down: a request with no User-Agent at all is refused, and each client IP gets a generous number
+ *   of requests a minute (see `LIMITS`), after which it is told to wait (429 with Retry-After). Search engines and
+ *   every other browser are treated alike; nothing is blocked by its User-Agent's name.
+ * - Keeps a Supabase session fresh: when the access token has expired, the refreshed cookies are written here,
+ *   because pages (Server Components) can read cookies but not set them. Does nothing until Supabase is configured.
  */
 export async function proxy(request: NextRequest) {
+  const path = request.nextUrl.pathname;
+  if (!request.headers.get("user-agent")) return new NextResponse(null, { status: 403 });
+  const client = ipAddress(request) ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  const verdict = limiter.hit(client, kindOf(path));
+  if (!verdict.ok)
+    return new NextResponse(tooMany, {
+      status: 429,
+      headers: {
+        "retry-after": String(verdict.retryAfter),
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "no-store",
+      },
+    });
+
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   let response = NextResponse.next({ request });
-  if (!url || !key || !request.cookies.getAll().some((c) => c.name.startsWith("sb-"))) return response;
+  if (!url || !key || !SESSION.test(path) || !request.cookies.getAll().some((c) => c.name.startsWith("sb-")))
+    return response;
   const supabase = createServerClient(url, key, {
     cookies: {
       getAll: () => request.cookies.getAll(),
@@ -26,11 +57,8 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
+  // Pages and the API; never the build's own files, pictures, fonts or other files with an extension.
   matcher: [
-    "/:locale/teacher/:path*",
-    "/:locale/admin/:path*",
-    "/:locale/profile",
-    "/:locale/sign-in",
-    "/api/v1/:path*",
+    "/((?!_next/|book-pages/|brand/|characters/|fonts/|nur-bayan/|app-icon|favicon|sw\\.js|.*\\.[a-z0-9]+$).*)",
   ],
 };

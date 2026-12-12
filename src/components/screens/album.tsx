@@ -9,6 +9,7 @@ import { Seg } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
 import { Tag } from "@/components/book/parts";
 import { Pill } from "@/components/book/word";
+import { WORDS_PER_ASK } from "@/lib/rate-limit";
 import type { Word } from "@/modules/content/service";
 import { active, dayKey } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
@@ -39,17 +40,20 @@ export function Album() {
   useEffect(() => {
     if (!ask) return;
     let live = true;
-    fetch("/api/v1/words", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ ids: ask.split(",") }),
-    })
-      .then((r) => (r.ok ? (r.json() as Promise<{ words: Word[] }>) : null))
-      .then((d) => {
-        if (!live || !d) return;
-        setWords((was) => new Map([...was, ...d.words.map((w) => [w.id, w] as const)]));
-      })
-      .catch(() => {});
+    // The server gives at most WORDS_PER_ASK words a request, so a big album is asked for page by page.
+    const all = ask.split(",");
+    (async () => {
+      for (let i = 0; i < all.length && live; i += WORDS_PER_ASK) {
+        const r = await fetch("/api/v1/words", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ ids: all.slice(i, i + WORDS_PER_ASK) }),
+        });
+        if (!r.ok) return;
+        const d = (await r.json()) as { words: Word[] };
+        if (live) setWords((was) => new Map([...was, ...d.words.map((w) => [w.id, w] as const)]));
+      }
+    })().catch(() => {});
     return () => {
       live = false;
     };
