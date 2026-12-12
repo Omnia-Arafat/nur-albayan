@@ -1,15 +1,21 @@
 import { and, eq, isNull } from "drizzle-orm";
+import { cookies } from "next/headers";
 import { z } from "zod";
 
 import { getDb } from "@/db/client";
 import * as s from "@/db/schema";
 import { body, guard, privateJson, problem } from "@/lib/api";
 import { meFor } from "@/modules/auth/me";
+import { renewedStudentToken, STUDENT_COOKIE, studentCookie } from "@/modules/auth/student-session";
 import { getViewer } from "@/modules/auth/viewer";
 
 /** Who is signed in (if anyone) and which sign-in methods this site offers. */
 export async function GET() {
   const db = await getDb();
+  // A class student's session renews itself while they keep using the site.
+  const jar = await cookies();
+  const renewed = renewedStudentToken(jar.get(STUDENT_COOKIE)?.value);
+  if (renewed) jar.set(STUDENT_COOKIE, renewed.value, studentCookie(renewed.maxAge));
   return privateJson(await meFor(db, await getViewer(db)));
 }
 

@@ -45,6 +45,22 @@ export function readStudentToken(token: string | undefined, now = Date.now()): s
   return want.length === got.length && timingSafeEqual(want, got) && /^[0-9a-f-]{36}$/.test(id) ? id : null;
 }
 
+/** A fresh token once a valid one has under half its life left: a student who keeps coming back stays signed in. */
+export function renewedStudentToken(token: string | undefined, now = Date.now()) {
+  const id = readStudentToken(token, now);
+  if (!id || Number(token!.split(".")[1]) - now > (DAYS / 2) * 864e5) return null;
+  return studentToken(id, now);
+}
+
+/** How the student cookie is set, at sign-in and on renewal. */
+export const studentCookie = (maxAge: number) => ({
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: "lax" as const,
+  path: "/",
+  maxAge,
+});
+
 // Wrong PINs per class and username: a short lock after a few misses. Counted in the database (pin_misses), so
 // every server sees the same misses and a cold start does not forget them.
 const MAX_MISSES = 5;

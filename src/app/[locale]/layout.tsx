@@ -137,5 +137,5 @@ const BOOK_FONT_WAIT_MS = 15000;
 /** The inline script that sets data-theme from the active device profile, else the platform default. */
 function themeBoot(platform: unknown) {
   const fallback = JSON.stringify(typeof platform === "string" ? platform : "light");
-  return `try{var d=JSON.parse(localStorage.getItem(${JSON.stringify(DEVICE_KEY)})||"{}"),p=(d.profiles||[]).find(function(x){return x.id===d.activeId})||{},m=(p.settings||{})["display.themeMode"]||${fallback};document.documentElement.dataset.theme=m==="dark"||m==="system"?m:"light"}catch(e){}`;
+  return `try{var d=JSON.parse(localStorage.getItem(${JSON.stringify(DEVICE_KEY)})||"{}"),p=(d.profiles||[]).find(function(x){return x.id===d.activeId})||{},m=(p.settings||{})["display.themeMode"]||${fallback};document.documentElement.dataset.theme=m==="dark"?"dark":"light"}catch(e){}`;
 }

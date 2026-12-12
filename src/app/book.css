@@ -1758,15 +1758,8 @@ ol.nb-ladder{list-style:none;margin-block:0}
 :root[data-theme="dark"] .nb-cards-tile-main .nb-cards-tile-text small{color:var(--nb-color-ink)}
 :root[data-theme="dark"] .nb-cards-tile-main .nb-cards-tile-icon{border-color:var(--nb-color-ink)}
 :root[data-theme="dark"] .nb-scan-thumb,:root[data-theme="dark"] .nb-scan img{filter:brightness(.8)}
-@media (prefers-color-scheme: dark){
-:root[data-theme="system"] .nb-cards-tile-main{background:color-mix(in srgb,var(--nb-color-success) 38%,var(--nb-color-surface));color:var(--nb-color-ink)}
-:root[data-theme="system"] .nb-cards-tile-main .nb-cards-tile-text small{color:var(--nb-color-ink)}
-:root[data-theme="system"] .nb-cards-tile-main .nb-cards-tile-icon{border-color:var(--nb-color-ink)}
-:root[data-theme="system"] .nb-scan-thumb,:root[data-theme="system"] .nb-scan img{filter:brightness(.8)}
-}
 /* Night: the backdrop behind a window darkens the page (its ink is light at night, so a wash of ink would lighten it). */
 :root[data-theme="dark"] .nb-overlay,:root[data-theme="dark"] .nb-timer-cover{background:color-mix(in srgb,var(--nb-color-paper) 78%,transparent)}
-@media (prefers-color-scheme: dark){:root[data-theme="system"] .nb-overlay,:root[data-theme="system"] .nb-timer-cover{background:color-mix(in srgb,var(--nb-color-paper) 78%,transparent)}}
 /* Teacher cards, tool usage and messages to teachers (admin), the teacher's card form and inbox */
 .nb-teacher-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .nb-teacher-card{display:flex;flex-direction:column;gap:12px}

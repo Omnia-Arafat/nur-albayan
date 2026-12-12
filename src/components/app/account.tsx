@@ -137,7 +137,8 @@ function PasswordSignIn({ next, onSignedIn }: { next?: string; onSignedIn: () =>
           className="nb-input"
           type="email"
           dir="ltr"
-          autoComplete="email"
+          name="email"
+          autoComplete="username"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -149,6 +150,7 @@ function PasswordSignIn({ next, onSignedIn }: { next?: string; onSignedIn: () =>
           className="nb-input"
           type="password"
           dir="ltr"
+          name="password"
           autoComplete={mode === "signIn" ? "current-password" : "new-password"}
           minLength={8}
           maxLength={72}
@@ -252,6 +254,7 @@ export function StudentSignIn({ onSignedIn }: { onSignedIn: () => void }) {
         <input
           className="nb-input nb-input-code"
           dir="ltr"
+          name="classCode"
           autoComplete="off"
           autoCapitalize="characters"
           required
@@ -266,6 +269,7 @@ export function StudentSignIn({ onSignedIn }: { onSignedIn: () => void }) {
         <input
           className="nb-input"
           dir="auto"
+          name="username"
           autoComplete="username"
           autoCapitalize="none"
           required
@@ -281,6 +285,7 @@ export function StudentSignIn({ onSignedIn }: { onSignedIn: () => void }) {
           type="password"
           inputMode="numeric"
           dir="ltr"
+          name="pin"
           autoComplete="current-password"
           required
           minLength={4}

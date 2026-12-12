@@ -19,7 +19,7 @@ export function DeviceSettings() {
     const root = document.documentElement;
     root.dataset.colours = colours ? "on" : "off";
     root.dataset.motion = lessMotion ? "less" : "full";
-    root.dataset.theme = theme === "dark" || theme === "system" ? theme : "light";
+    root.dataset.theme = theme === "dark" ? "dark" : "light";
     root.dataset.fontScale = fontScale === "large" || fontScale === "xlarge" ? fontScale : "normal";
     root.dataset.spacing = spacing === "wide" ? "wide" : "normal";
     root.dataset.contrast = highContrast ? "high" : "normal";

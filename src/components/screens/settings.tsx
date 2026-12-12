@@ -141,10 +141,9 @@ export function LearnerSettings() {
           <h2 className="nb-h2" id="nb-set-display">
             {t("settings.groupDisplay")}
           </h2>
-          {choice("display.themeMode", t("profile.theme"), themeMode, [
+          {choice("display.themeMode", t("profile.theme"), themeMode === "dark" ? "dark" : "light", [
             { value: "light", label: t("profile.themeLight") },
             { value: "dark", label: t("profile.themeDark") },
-            { value: "system", label: t("profile.themeSystem") },
           ])}
           {choice("display.fontScale", t("setting.display.fontScale"), fontScale, opts(["normal", "large", "xlarge"]))}
           {choice("display.spacing", t("setting.display.spacing"), spacing, opts(["normal", "wide"]))}

@@ -3,7 +3,13 @@ import { z } from "zod";
 
 import { getDb } from "@/db/client";
 import { body, privateJson, problem } from "@/lib/api";
-import { checkStudentPin, STUDENT_COOKIE, studentSignInReady, studentToken } from "@/modules/auth/student-session";
+import {
+  checkStudentPin,
+  STUDENT_COOKIE,
+  studentCookie,
+  studentSignInReady,
+  studentToken,
+} from "@/modules/auth/student-session";
 
 /** A class student signs in with the class code, their username and PIN (no email). */
 export async function POST(req: Request) {
@@ -20,12 +26,6 @@ export async function POST(req: Request) {
   const r = await checkStudentPin(await getDb(), b.data);
   if (!r.ok) return problem(r.reason === "locked" ? 429 : 401, "Sign-in failed", { reason: r.reason });
   const token = studentToken(r.studentId);
-  (await cookies()).set(STUDENT_COOKIE, token.value, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    maxAge: token.maxAge,
-  });
+  (await cookies()).set(STUDENT_COOKIE, token.value, studentCookie(token.maxAge));
   return privateJson({ ok: true });
 }
