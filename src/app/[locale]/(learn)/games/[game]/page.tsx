@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 
-import { ConnectFour, MemoryMatch, TicTacToe } from "@/components/screens/break-games";
+import { ConnectFour, TicTacToe } from "@/components/screens/break-games";
+import { MemoryMatch } from "@/components/screens/memory-game";
 import { DotsAndBoxes } from "@/components/screens/dots-game";
 import { MancalaGame } from "@/components/screens/mancala-game";
 import { RewardHunt } from "@/components/screens/reward-hunt";

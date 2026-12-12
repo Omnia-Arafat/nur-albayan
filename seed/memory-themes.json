@@ -1,0 +1,1154 @@
+{
+  "note": "Memory-match picture themes. Pictures are Fluent Emoji Flat (Microsoft, MIT) in public/memory/<icon>.svg; shapes are drawn in code, numbers and letters are text.",
+  "groups": [
+    {
+      "key": "food",
+      "themes": [
+        "fruits",
+        "vegetables",
+        "sweets"
+      ]
+    },
+    {
+      "key": "nature",
+      "themes": [
+        "ocean",
+        "weather",
+        "plants",
+        "seasons"
+      ]
+    },
+    {
+      "key": "things",
+      "themes": [
+        "vehicles",
+        "sports",
+        "school",
+        "house"
+      ]
+    },
+    {
+      "key": "learning",
+      "themes": [
+        "shapes",
+        "colors",
+        "numbers",
+        "letters"
+      ]
+    },
+    {
+      "key": "animals",
+      "themes": [
+        "seaAnimals",
+        "farm"
+      ]
+    }
+  ],
+  "themes": {
+    "fruits": {
+      "cover": "red-apple",
+      "items": [
+        {
+          "key": "red-apple",
+          "icon": "red-apple",
+          "ar": "تفاحة",
+          "en": "Apple"
+        },
+        {
+          "key": "banana",
+          "icon": "banana",
+          "ar": "موزة",
+          "en": "Banana"
+        },
+        {
+          "key": "grapes",
+          "icon": "grapes",
+          "ar": "عنب",
+          "en": "Grapes"
+        },
+        {
+          "key": "watermelon",
+          "icon": "watermelon",
+          "ar": "بطيخة",
+          "en": "Watermelon"
+        },
+        {
+          "key": "strawberry",
+          "icon": "strawberry",
+          "ar": "فراولة",
+          "en": "Strawberry"
+        },
+        {
+          "key": "cherries",
+          "icon": "cherries",
+          "ar": "كرز",
+          "en": "Cherries"
+        },
+        {
+          "key": "lemon",
+          "icon": "lemon",
+          "ar": "ليمونة",
+          "en": "Lemon"
+        },
+        {
+          "key": "pineapple",
+          "icon": "pineapple",
+          "ar": "أناناس",
+          "en": "Pineapple"
+        },
+        {
+          "key": "peach",
+          "icon": "peach",
+          "ar": "خوخة",
+          "en": "Peach"
+        },
+        {
+          "key": "pear",
+          "icon": "pear",
+          "ar": "كمثرى",
+          "en": "Pear"
+        }
+      ]
+    },
+    "vegetables": {
+      "cover": "carrot",
+      "items": [
+        {
+          "key": "carrot",
+          "icon": "carrot",
+          "ar": "جزرة",
+          "en": "Carrot"
+        },
+        {
+          "key": "broccoli",
+          "icon": "broccoli",
+          "ar": "بروكلي",
+          "en": "Broccoli"
+        },
+        {
+          "key": "tomato",
+          "icon": "tomato",
+          "ar": "طماطم",
+          "en": "Tomato"
+        },
+        {
+          "key": "potato",
+          "icon": "potato",
+          "ar": "بطاطس",
+          "en": "Potato"
+        },
+        {
+          "key": "ear-of-corn",
+          "icon": "ear-of-corn",
+          "ar": "ذرة",
+          "en": "Corn"
+        },
+        {
+          "key": "cucumber",
+          "icon": "cucumber",
+          "ar": "خيارة",
+          "en": "Cucumber"
+        },
+        {
+          "key": "eggplant",
+          "icon": "eggplant",
+          "ar": "باذنجانة",
+          "en": "Eggplant"
+        },
+        {
+          "key": "hot-pepper",
+          "icon": "hot-pepper",
+          "ar": "فلفل حار",
+          "en": "Hot pepper"
+        },
+        {
+          "key": "onion",
+          "icon": "onion",
+          "ar": "بصلة",
+          "en": "Onion"
+        },
+        {
+          "key": "bell-pepper",
+          "icon": "bell-pepper",
+          "ar": "فلفل رومي",
+          "en": "Bell pepper"
+        }
+      ]
+    },
+    "sweets": {
+      "cover": "lollipop",
+      "items": [
+        {
+          "key": "lollipop",
+          "icon": "lollipop",
+          "ar": "مصاصة",
+          "en": "Lollipop"
+        },
+        {
+          "key": "candy",
+          "icon": "candy",
+          "ar": "حلوى",
+          "en": "Candy"
+        },
+        {
+          "key": "cookie",
+          "icon": "cookie",
+          "ar": "بسكويتة",
+          "en": "Cookie"
+        },
+        {
+          "key": "doughnut",
+          "icon": "doughnut",
+          "ar": "دونات",
+          "en": "Doughnut"
+        },
+        {
+          "key": "cupcake",
+          "icon": "cupcake",
+          "ar": "كب كيك",
+          "en": "Cupcake"
+        },
+        {
+          "key": "birthday-cake",
+          "icon": "birthday-cake",
+          "ar": "كعكة",
+          "en": "Cake"
+        },
+        {
+          "key": "chocolate-bar",
+          "icon": "chocolate-bar",
+          "ar": "شوكولاتة",
+          "en": "Chocolate"
+        },
+        {
+          "key": "soft-ice-cream",
+          "icon": "soft-ice-cream",
+          "ar": "آيس كريم",
+          "en": "Ice cream"
+        },
+        {
+          "key": "honey-pot",
+          "icon": "honey-pot",
+          "ar": "عسل",
+          "en": "Honey"
+        },
+        {
+          "key": "shortcake",
+          "icon": "shortcake",
+          "ar": "قطعة كيك",
+          "en": "Slice of cake"
+        }
+      ]
+    },
+    "ocean": {
+      "cover": "water-wave",
+      "items": [
+        {
+          "key": "water-wave",
+          "icon": "water-wave",
+          "ar": "موجة",
+          "en": "Wave"
+        },
+        {
+          "key": "spiral-shell",
+          "icon": "spiral-shell",
+          "ar": "صدفة",
+          "en": "Shell"
+        },
+        {
+          "key": "desert-island",
+          "icon": "desert-island",
+          "ar": "جزيرة",
+          "en": "Island"
+        },
+        {
+          "key": "sailboat",
+          "icon": "sailboat",
+          "ar": "مركب شراعي",
+          "en": "Sailboat"
+        },
+        {
+          "key": "anchor",
+          "icon": "anchor",
+          "ar": "مرساة",
+          "en": "Anchor"
+        },
+        {
+          "key": "beach-with-umbrella",
+          "icon": "beach-with-umbrella",
+          "ar": "شاطئ",
+          "en": "Beach"
+        },
+        {
+          "key": "ship",
+          "icon": "ship",
+          "ar": "سفينة",
+          "en": "Ship"
+        },
+        {
+          "key": "canoe",
+          "icon": "canoe",
+          "ar": "قارب",
+          "en": "Canoe"
+        },
+        {
+          "key": "sunrise",
+          "icon": "sunrise",
+          "ar": "شروق",
+          "en": "Sunrise"
+        },
+        {
+          "key": "coral",
+          "icon": "coral",
+          "ar": "مرجان",
+          "en": "Coral"
+        }
+      ]
+    },
+    "weather": {
+      "cover": "sun",
+      "items": [
+        {
+          "key": "sun",
+          "icon": "sun",
+          "ar": "شمس",
+          "en": "Sun"
+        },
+        {
+          "key": "cloud",
+          "icon": "cloud",
+          "ar": "سحابة",
+          "en": "Cloud"
+        },
+        {
+          "key": "cloud-with-rain",
+          "icon": "cloud-with-rain",
+          "ar": "مطر",
+          "en": "Rain"
+        },
+        {
+          "key": "cloud-with-lightning",
+          "icon": "cloud-with-lightning",
+          "ar": "برق",
+          "en": "Lightning"
+        },
+        {
+          "key": "snowflake",
+          "icon": "snowflake",
+          "ar": "ثلج",
+          "en": "Snow"
+        },
+        {
+          "key": "rainbow",
+          "icon": "rainbow",
+          "ar": "قوس قزح",
+          "en": "Rainbow"
+        },
+        {
+          "key": "tornado",
+          "icon": "tornado",
+          "ar": "إعصار",
+          "en": "Tornado"
+        },
+        {
+          "key": "umbrella-with-rain-drops",
+          "icon": "umbrella-with-rain-drops",
+          "ar": "مظلة",
+          "en": "Umbrella"
+        },
+        {
+          "key": "sun-behind-cloud",
+          "icon": "sun-behind-cloud",
+          "ar": "غائم جزئيًا",
+          "en": "Partly cloudy"
+        },
+        {
+          "key": "fog",
+          "icon": "fog",
+          "ar": "ضباب",
+          "en": "Fog"
+        }
+      ]
+    },
+    "plants": {
+      "cover": "deciduous-tree",
+      "items": [
+        {
+          "key": "deciduous-tree",
+          "icon": "deciduous-tree",
+          "ar": "شجرة",
+          "en": "Tree"
+        },
+        {
+          "key": "evergreen-tree",
+          "icon": "evergreen-tree",
+          "ar": "صنوبرة",
+          "en": "Pine tree"
+        },
+        {
+          "key": "palm-tree",
+          "icon": "palm-tree",
+          "ar": "نخلة",
+          "en": "Palm tree"
+        },
+        {
+          "key": "cactus",
+          "icon": "cactus",
+          "ar": "صبار",
+          "en": "Cactus"
+        },
+        {
+          "key": "sunflower",
+          "icon": "sunflower",
+          "ar": "عباد الشمس",
+          "en": "Sunflower"
+        },
+        {
+          "key": "tulip",
+          "icon": "tulip",
+          "ar": "توليب",
+          "en": "Tulip"
+        },
+        {
+          "key": "rose",
+          "icon": "rose",
+          "ar": "وردة",
+          "en": "Rose"
+        },
+        {
+          "key": "seedling",
+          "icon": "seedling",
+          "ar": "نبتة",
+          "en": "Seedling"
+        },
+        {
+          "key": "herb",
+          "icon": "herb",
+          "ar": "عشب",
+          "en": "Herb"
+        },
+        {
+          "key": "four-leaf-clover",
+          "icon": "four-leaf-clover",
+          "ar": "برسيم",
+          "en": "Clover"
+        }
+      ]
+    },
+    "seasons": {
+      "cover": "snowman",
+      "items": [
+        {
+          "key": "snowman",
+          "icon": "snowman",
+          "ar": "رجل الثلج",
+          "en": "Snowman"
+        },
+        {
+          "key": "sun-with-face",
+          "icon": "sun-with-face",
+          "ar": "شمس الصيف",
+          "en": "Summer sun"
+        },
+        {
+          "key": "fallen-leaf",
+          "icon": "fallen-leaf",
+          "ar": "ورقة خريف",
+          "en": "Autumn leaf"
+        },
+        {
+          "key": "cherry-blossom",
+          "icon": "cherry-blossom",
+          "ar": "زهرة الربيع",
+          "en": "Spring blossom"
+        },
+        {
+          "key": "maple-leaf",
+          "icon": "maple-leaf",
+          "ar": "ورقة قيقب",
+          "en": "Maple leaf"
+        },
+        {
+          "key": "closed-umbrella",
+          "icon": "closed-umbrella",
+          "ar": "مظلة مغلقة",
+          "en": "Closed umbrella"
+        },
+        {
+          "key": "scarf",
+          "icon": "scarf",
+          "ar": "وشاح",
+          "en": "Scarf"
+        },
+        {
+          "key": "gloves",
+          "icon": "gloves",
+          "ar": "قفازات",
+          "en": "Gloves"
+        },
+        {
+          "key": "blossom",
+          "icon": "blossom",
+          "ar": "زهرة",
+          "en": "Flower"
+        },
+        {
+          "key": "snowman-without-snow",
+          "icon": "snowman-without-snow",
+          "ar": "رجل ثلج صغير",
+          "en": "Little snowman"
+        }
+      ]
+    },
+    "vehicles": {
+      "cover": "automobile",
+      "items": [
+        {
+          "key": "automobile",
+          "icon": "automobile",
+          "ar": "سيارة",
+          "en": "Car"
+        },
+        {
+          "key": "bus",
+          "icon": "bus",
+          "ar": "حافلة",
+          "en": "Bus"
+        },
+        {
+          "key": "bicycle",
+          "icon": "bicycle",
+          "ar": "دراجة",
+          "en": "Bicycle"
+        },
+        {
+          "key": "airplane",
+          "icon": "airplane",
+          "ar": "طائرة",
+          "en": "Airplane"
+        },
+        {
+          "key": "rocket",
+          "icon": "rocket",
+          "ar": "صاروخ",
+          "en": "Rocket"
+        },
+        {
+          "key": "ship",
+          "icon": "ship",
+          "ar": "سفينة",
+          "en": "Ship"
+        },
+        {
+          "key": "locomotive",
+          "icon": "locomotive",
+          "ar": "قطار",
+          "en": "Train"
+        },
+        {
+          "key": "fire-engine",
+          "icon": "fire-engine",
+          "ar": "سيارة إطفاء",
+          "en": "Fire engine"
+        },
+        {
+          "key": "ambulance",
+          "icon": "ambulance",
+          "ar": "إسعاف",
+          "en": "Ambulance"
+        },
+        {
+          "key": "helicopter",
+          "icon": "helicopter",
+          "ar": "مروحية",
+          "en": "Helicopter"
+        }
+      ]
+    },
+    "sports": {
+      "cover": "soccer-ball",
+      "items": [
+        {
+          "key": "soccer-ball",
+          "icon": "soccer-ball",
+          "ar": "كرة قدم",
+          "en": "Football"
+        },
+        {
+          "key": "basketball",
+          "icon": "basketball",
+          "ar": "كرة سلة",
+          "en": "Basketball"
+        },
+        {
+          "key": "tennis",
+          "icon": "tennis",
+          "ar": "كرة تنس",
+          "en": "Tennis ball"
+        },
+        {
+          "key": "volleyball",
+          "icon": "volleyball",
+          "ar": "كرة طائرة",
+          "en": "Volleyball"
+        },
+        {
+          "key": "baseball",
+          "icon": "baseball",
+          "ar": "كرة بيسبول",
+          "en": "Baseball"
+        },
+        {
+          "key": "ping-pong",
+          "icon": "ping-pong",
+          "ar": "تنس طاولة",
+          "en": "Table tennis"
+        },
+        {
+          "key": "badminton",
+          "icon": "badminton",
+          "ar": "ريشة",
+          "en": "Badminton"
+        },
+        {
+          "key": "bowling",
+          "icon": "bowling",
+          "ar": "بولينج",
+          "en": "Bowling"
+        },
+        {
+          "key": "trophy",
+          "icon": "trophy",
+          "ar": "كأس",
+          "en": "Trophy"
+        },
+        {
+          "key": "sports-medal",
+          "icon": "sports-medal",
+          "ar": "ميدالية",
+          "en": "Medal"
+        }
+      ]
+    },
+    "school": {
+      "cover": "pencil",
+      "items": [
+        {
+          "key": "pencil",
+          "icon": "pencil",
+          "ar": "قلم رصاص",
+          "en": "Pencil"
+        },
+        {
+          "key": "books",
+          "icon": "books",
+          "ar": "كتب",
+          "en": "Books"
+        },
+        {
+          "key": "backpack",
+          "icon": "backpack",
+          "ar": "حقيبة",
+          "en": "School bag"
+        },
+        {
+          "key": "straight-ruler",
+          "icon": "straight-ruler",
+          "ar": "مسطرة",
+          "en": "Ruler"
+        },
+        {
+          "key": "scissors",
+          "icon": "scissors",
+          "ar": "مقص",
+          "en": "Scissors"
+        },
+        {
+          "key": "crayon",
+          "icon": "crayon",
+          "ar": "تلوين",
+          "en": "Crayon"
+        },
+        {
+          "key": "notebook",
+          "icon": "notebook",
+          "ar": "كراسة",
+          "en": "Notebook"
+        },
+        {
+          "key": "paperclip",
+          "icon": "paperclip",
+          "ar": "مشبك",
+          "en": "Paperclip"
+        },
+        {
+          "key": "triangular-ruler",
+          "icon": "triangular-ruler",
+          "ar": "مثلث",
+          "en": "Set square"
+        },
+        {
+          "key": "globe-showing-europe-africa",
+          "icon": "globe-showing-europe-africa",
+          "ar": "كرة أرضية",
+          "en": "Globe"
+        }
+      ]
+    },
+    "house": {
+      "cover": "bed",
+      "items": [
+        {
+          "key": "bed",
+          "icon": "bed",
+          "ar": "سرير",
+          "en": "Bed"
+        },
+        {
+          "key": "chair",
+          "icon": "chair",
+          "ar": "كرسي",
+          "en": "Chair"
+        },
+        {
+          "key": "couch-and-lamp",
+          "icon": "couch-and-lamp",
+          "ar": "أريكة",
+          "en": "Sofa"
+        },
+        {
+          "key": "door",
+          "icon": "door",
+          "ar": "باب",
+          "en": "Door"
+        },
+        {
+          "key": "window",
+          "icon": "window",
+          "ar": "نافذة",
+          "en": "Window"
+        },
+        {
+          "key": "light-bulb",
+          "icon": "light-bulb",
+          "ar": "مصباح",
+          "en": "Light bulb"
+        },
+        {
+          "key": "key",
+          "icon": "key",
+          "ar": "مفتاح",
+          "en": "Key"
+        },
+        {
+          "key": "teapot",
+          "icon": "teapot",
+          "ar": "إبريق",
+          "en": "Teapot"
+        },
+        {
+          "key": "broom",
+          "icon": "broom",
+          "ar": "مكنسة",
+          "en": "Broom"
+        },
+        {
+          "key": "basket",
+          "icon": "basket",
+          "ar": "سلة",
+          "en": "Basket"
+        }
+      ]
+    },
+    "seaAnimals": {
+      "cover": "fish",
+      "items": [
+        {
+          "key": "fish",
+          "icon": "fish",
+          "ar": "سمكة",
+          "en": "Fish"
+        },
+        {
+          "key": "tropical-fish",
+          "icon": "tropical-fish",
+          "ar": "سمكة ملونة",
+          "en": "Tropical fish"
+        },
+        {
+          "key": "blowfish",
+          "icon": "blowfish",
+          "ar": "سمكة منتفخة",
+          "en": "Pufferfish"
+        },
+        {
+          "key": "octopus",
+          "icon": "octopus",
+          "ar": "أخطبوط",
+          "en": "Octopus"
+        },
+        {
+          "key": "crab",
+          "icon": "crab",
+          "ar": "سلطعون",
+          "en": "Crab"
+        },
+        {
+          "key": "shrimp",
+          "icon": "shrimp",
+          "ar": "جمبري",
+          "en": "Shrimp"
+        },
+        {
+          "key": "dolphin",
+          "icon": "dolphin",
+          "ar": "دلفين",
+          "en": "Dolphin"
+        },
+        {
+          "key": "spouting-whale",
+          "icon": "spouting-whale",
+          "ar": "حوت",
+          "en": "Whale"
+        },
+        {
+          "key": "turtle",
+          "icon": "turtle",
+          "ar": "سلحفاة",
+          "en": "Turtle"
+        },
+        {
+          "key": "seal",
+          "icon": "seal",
+          "ar": "فقمة",
+          "en": "Seal"
+        }
+      ]
+    },
+    "farm": {
+      "cover": "cow",
+      "items": [
+        {
+          "key": "cow",
+          "icon": "cow",
+          "ar": "بقرة",
+          "en": "Cow"
+        },
+        {
+          "key": "horse",
+          "icon": "horse",
+          "ar": "حصان",
+          "en": "Horse"
+        },
+        {
+          "key": "ewe",
+          "icon": "ewe",
+          "ar": "خروف",
+          "en": "Sheep"
+        },
+        {
+          "key": "goat",
+          "icon": "goat",
+          "ar": "ماعز",
+          "en": "Goat"
+        },
+        {
+          "key": "chicken",
+          "icon": "chicken",
+          "ar": "دجاجة",
+          "en": "Hen"
+        },
+        {
+          "key": "rooster",
+          "icon": "rooster",
+          "ar": "ديك",
+          "en": "Rooster"
+        },
+        {
+          "key": "duck",
+          "icon": "duck",
+          "ar": "بطة",
+          "en": "Duck"
+        },
+        {
+          "key": "rabbit",
+          "icon": "rabbit",
+          "ar": "أرنب",
+          "en": "Rabbit"
+        },
+        {
+          "key": "cat",
+          "icon": "cat",
+          "ar": "قطة",
+          "en": "Cat"
+        },
+        {
+          "key": "dog",
+          "icon": "dog",
+          "ar": "كلب",
+          "en": "Dog"
+        }
+      ]
+    },
+    "shapes": {
+      "cover": "circle",
+      "items": [
+        {
+          "key": "circle",
+          "shape": "circle",
+          "ar": "دائرة",
+          "en": "Circle"
+        },
+        {
+          "key": "square",
+          "shape": "square",
+          "ar": "مربع",
+          "en": "Square"
+        },
+        {
+          "key": "triangle",
+          "shape": "triangle",
+          "ar": "مثلث",
+          "en": "Triangle"
+        },
+        {
+          "key": "star",
+          "shape": "star",
+          "ar": "نجمة",
+          "en": "Star"
+        },
+        {
+          "key": "heart",
+          "shape": "heart",
+          "ar": "قلب",
+          "en": "Heart"
+        },
+        {
+          "key": "diamond",
+          "shape": "diamond",
+          "ar": "معين",
+          "en": "Diamond"
+        },
+        {
+          "key": "hexagon",
+          "shape": "hexagon",
+          "ar": "سداسي",
+          "en": "Hexagon"
+        },
+        {
+          "key": "oval",
+          "shape": "oval",
+          "ar": "بيضاوي",
+          "en": "Oval"
+        },
+        {
+          "key": "rectangle",
+          "shape": "rectangle",
+          "ar": "مستطيل",
+          "en": "Rectangle"
+        },
+        {
+          "key": "crescent",
+          "shape": "crescent",
+          "ar": "هلال",
+          "en": "Crescent"
+        }
+      ]
+    },
+    "colors": {
+      "cover": "red-circle",
+      "items": [
+        {
+          "key": "red-circle",
+          "icon": "red-circle",
+          "ar": "أحمر",
+          "en": "Red"
+        },
+        {
+          "key": "orange-circle",
+          "icon": "orange-circle",
+          "ar": "برتقالي",
+          "en": "Orange"
+        },
+        {
+          "key": "yellow-circle",
+          "icon": "yellow-circle",
+          "ar": "أصفر",
+          "en": "Yellow"
+        },
+        {
+          "key": "green-circle",
+          "icon": "green-circle",
+          "ar": "أخضر",
+          "en": "Green"
+        },
+        {
+          "key": "blue-circle",
+          "icon": "blue-circle",
+          "ar": "أزرق",
+          "en": "Blue"
+        },
+        {
+          "key": "purple-circle",
+          "icon": "purple-circle",
+          "ar": "بنفسجي",
+          "en": "Purple"
+        },
+        {
+          "key": "brown-circle",
+          "icon": "brown-circle",
+          "ar": "بني",
+          "en": "Brown"
+        },
+        {
+          "key": "black-circle",
+          "icon": "black-circle",
+          "ar": "أسود",
+          "en": "Black"
+        },
+        {
+          "key": "white-circle",
+          "icon": "white-circle",
+          "ar": "أبيض",
+          "en": "White"
+        },
+        {
+          "key": "red-heart",
+          "icon": "red-heart",
+          "ar": "قلب أحمر",
+          "en": "Red heart"
+        }
+      ]
+    },
+    "numbers": {
+      "cover": "1",
+      "items": [
+        {
+          "key": "1",
+          "glyph": "1",
+          "ar": "واحد",
+          "en": "One"
+        },
+        {
+          "key": "2",
+          "glyph": "2",
+          "ar": "اثنان",
+          "en": "Two"
+        },
+        {
+          "key": "3",
+          "glyph": "3",
+          "ar": "ثلاثة",
+          "en": "Three"
+        },
+        {
+          "key": "4",
+          "glyph": "4",
+          "ar": "أربعة",
+          "en": "Four"
+        },
+        {
+          "key": "5",
+          "glyph": "5",
+          "ar": "خمسة",
+          "en": "Five"
+        },
+        {
+          "key": "6",
+          "glyph": "6",
+          "ar": "ستة",
+          "en": "Six"
+        },
+        {
+          "key": "7",
+          "glyph": "7",
+          "ar": "سبعة",
+          "en": "Seven"
+        },
+        {
+          "key": "8",
+          "glyph": "8",
+          "ar": "ثمانية",
+          "en": "Eight"
+        },
+        {
+          "key": "9",
+          "glyph": "9",
+          "ar": "تسعة",
+          "en": "Nine"
+        },
+        {
+          "key": "10",
+          "glyph": "10",
+          "ar": "عشرة",
+          "en": "Ten"
+        }
+      ]
+    },
+    "letters": {
+      "cover": "alif",
+      "items": [
+        {
+          "key": "alif",
+          "glyph": "ا",
+          "ar": "ألف",
+          "en": "Alif"
+        },
+        {
+          "key": "ba",
+          "glyph": "ب",
+          "ar": "باء",
+          "en": "Ba"
+        },
+        {
+          "key": "ta",
+          "glyph": "ت",
+          "ar": "تاء",
+          "en": "Ta"
+        },
+        {
+          "key": "tha",
+          "glyph": "ث",
+          "ar": "ثاء",
+          "en": "Tha"
+        },
+        {
+          "key": "jim",
+          "glyph": "ج",
+          "ar": "جيم",
+          "en": "Jim"
+        },
+        {
+          "key": "ha",
+          "glyph": "ح",
+          "ar": "حاء",
+          "en": "Ha"
+        },
+        {
+          "key": "kha",
+          "glyph": "خ",
+          "ar": "خاء",
+          "en": "Kha"
+        },
+        {
+          "key": "dal",
+          "glyph": "د",
+          "ar": "دال",
+          "en": "Dal"
+        },
+        {
+          "key": "ra",
+          "glyph": "ر",
+          "ar": "راء",
+          "en": "Ra"
+        },
+        {
+          "key": "sin",
+          "glyph": "س",
+          "ar": "سين",
+          "en": "Sin"
+        }
+      ]
+    }
+  }
+}

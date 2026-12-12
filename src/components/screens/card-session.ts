@@ -14,7 +14,8 @@ import { skillLevelOf, unitsOf } from "@/modules/progress/skill";
 import { updateProfile, useDevice } from "@/modules/progress/store";
 import { summarize } from "@/modules/scoring/engine";
 
-import { ConnectFour, MemoryMatch, TicTacToe } from "./break-games";
+import { ConnectFour, TicTacToe } from "./break-games";
+import { MemoryMatch } from "./memory-game";
 import { DotsAndBoxes } from "./dots-game";
 import { MancalaGame } from "./mancala-game";
 import { RockPaperScissors } from "./rps-game";
