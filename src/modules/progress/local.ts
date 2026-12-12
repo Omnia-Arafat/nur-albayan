@@ -64,6 +64,8 @@ export const localProfile = z.object({
   placement: z.object({ at: z.string(), start: z.number(), right: z.number(), total: z.number() }).optional(),
   /** Points won in games (word wall, ladder); they count toward the level like lesson points. */
   gamePoints: z.number().default(0),
+  /** Best round score in the treasure and fishing games, by game and page ("treasure:5"). Kept on the device. */
+  gameBest: z.record(z.string(), z.number()).default({}),
   /**
    * A page read in short sessions (setting lesson.sessionLength): how many of its cards are read so far and
    * those reads. The page counts as read (record, stars, levels) only once every card is covered.

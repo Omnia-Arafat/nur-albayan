@@ -507,5 +507,21 @@
       "platform"
     ],
     "position": 2
+  },
+  {
+    "key": "games.rewardMode",
+    "type": "enum",
+    "defaultValue": "random",
+    "group": "games",
+    "allowedScopes": [
+      "platform",
+      "teacher",
+      "classroom"
+    ],
+    "position": 8,
+    "options": [
+      "random",
+      "fixed"
+    ]
   }
 ]

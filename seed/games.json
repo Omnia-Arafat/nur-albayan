@@ -338,5 +338,39 @@
         "name": "Honeycomb"
       }
     }
+  },
+  {
+    "key": "treasure",
+    "kind": "wordwall",
+    "position": 17,
+    "iconKey": "chest",
+    "fillTokenKey": "color.pill.yellow.fill",
+    "enabled": true,
+    "defaultConfig": {},
+    "i18n": {
+      "ar": {
+        "name": "صناديق الكنز"
+      },
+      "en": {
+        "name": "Treasure chests"
+      }
+    }
+  },
+  {
+    "key": "fishing",
+    "kind": "wordwall",
+    "position": 18,
+    "iconKey": "fish",
+    "fillTokenKey": "color.pill.sky.fill",
+    "enabled": true,
+    "defaultConfig": {},
+    "i18n": {
+      "ar": {
+        "name": "صيد السمك"
+      },
+      "en": {
+        "name": "Fishing"
+      }
+    }
   }
 ]

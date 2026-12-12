@@ -1729,6 +1729,114 @@
           "width": 2
         }
       ]
+    },
+    {
+      "key": "chest",
+      "label": {
+        "ar": "صندوق كنز",
+        "en": "Treasure chest"
+      },
+      "defaults": {
+        "fill": "color.pill.peach.fill",
+        "line": "color.pill.peach.line",
+        "accent": "color.red"
+      },
+      "parts": [
+        {
+          "d": "M4 11.5V9.8C4 7 7.6 5 12 5s8 2 8 4.8v1.7z",
+          "paint": "fill",
+          "stroke": "line"
+        },
+        {
+          "d": "M4 11.5h16v6.8a1.7 1.7 0 0 1-1.7 1.7H5.7A1.7 1.7 0 0 1 4 18.3z",
+          "paint": "fill",
+          "stroke": "line"
+        },
+        {
+          "d": "M10.6 10.4h2.8v3.4h-2.8z",
+          "paint": "paper",
+          "stroke": "line",
+          "width": 1.4
+        },
+        {
+          "d": "M12 12.2h.1",
+          "paint": "none",
+          "stroke": "accent",
+          "width": 2.2
+        }
+      ]
+    },
+    {
+      "key": "chest-open",
+      "label": {
+        "ar": "صندوق مفتوح",
+        "en": "Open chest"
+      },
+      "defaults": {
+        "fill": "color.pill.yellow.fill",
+        "line": "color.pill.yellow.line",
+        "accent": "color.red"
+      },
+      "parts": [
+        {
+          "d": "M5 8.2L6.4 3.6h11.2L19 8.2z",
+          "paint": "fill",
+          "stroke": "line"
+        },
+        {
+          "d": "M8.4 11h.1M12 10.2h.1M15.6 11h.1",
+          "paint": "none",
+          "stroke": "accent",
+          "width": 3
+        },
+        {
+          "d": "M4 12h16v6.3a1.7 1.7 0 0 1-1.7 1.7H5.7A1.7 1.7 0 0 1 4 18.3z",
+          "paint": "fill",
+          "stroke": "line"
+        },
+        {
+          "d": "M4 15.2h16",
+          "paint": "none",
+          "stroke": "line",
+          "width": 1.4
+        }
+      ]
+    },
+    {
+      "key": "fish",
+      "label": {
+        "ar": "سمكة",
+        "en": "Fish"
+      },
+      "defaults": {
+        "fill": "color.pill.sky.fill",
+        "line": "color.pill.sky.line",
+        "accent": "color.red"
+      },
+      "parts": [
+        {
+          "d": "M2.8 12c3.2-5.2 10.4-5.6 14.4 0-4 5.6-11.2 5.2-14.4 0z",
+          "paint": "fill",
+          "stroke": "line"
+        },
+        {
+          "d": "M17.2 12l4-3.4v6.8z",
+          "paint": "fill",
+          "stroke": "line"
+        },
+        {
+          "d": "M11.4 9.2c.8 1.8.8 3.8 0 5.6",
+          "paint": "none",
+          "stroke": "line",
+          "width": 1.3
+        },
+        {
+          "d": "M6.8 11.3h.1",
+          "paint": "none",
+          "stroke": "accent",
+          "width": 2.4
+        }
+      ]
     }
   ]
 }

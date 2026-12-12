@@ -582,6 +582,16 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-rps-reveal{display:flex;align-items:center;justify-content:center;gap:18px}
 .nb-rps-hand{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 18px;border-radius:18px;background:var(--fill);border:2px solid var(--line)}
 .nb-rps-vs{font-size:2rem;color:var(--nb-color-purple-deep)}
+/* Treasure chests and fishing: a row of chests (or a pond) with one slot per word, then the word to read. */
+.nb-hunt-row{list-style:none;margin:0;padding:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;border-radius:18px;background:var(--fill);border:2px dashed var(--line)}
+.nb-hunt-fishing{background:var(--nb-color-pill-sky-fill)}
+.nb-hunt-slot{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--nb-color-surface);border:2px solid var(--line);opacity:.75}
+.nb-hunt-slot.here{opacity:1;outline:3px solid var(--nb-color-purple-deep);outline-offset:2px}
+.nb-hunt-slot.got{opacity:1}
+.nb-hunt-slot.missed{opacity:.45;border-style:dashed}
+.nb-hunt-points{position:absolute;inset-block-start:-9px;inset-inline-end:-6px;padding:0 5px;border-radius:999px;font-size:12px;font-weight:700;background:var(--nb-color-surface);border:1.5px solid var(--line);color:var(--nb-color-ink)}
+.nb-hunt-said{min-height:1.6em;font-weight:700}
+.nb-hunt-word{display:flex;justify-content:center;padding:8px 0}
 /* Question mode: a word to read before the child moves; the board waits under it. */
 .nb-break-question{display:flex;flex-direction:column;gap:12px;padding:16px;border:2px solid var(--nb-color-pill-lavender-line);border-radius:18px;background:var(--nb-color-pill-lavender-fill)}
 .nb-break-side{display:inline-flex;align-items:center;gap:8px;height:44px;box-sizing:border-box;padding-inline:10px 14px;border-radius:999px;border:2px solid var(--nb-color-border);background:var(--nb-color-surface);font-weight:800}

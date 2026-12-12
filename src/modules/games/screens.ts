@@ -1,3 +1,5 @@
+import { REWARD_GAMES } from "./rewards";
+
 /** Word-wall games that share one board (components/screens/word-wall.tsx). */
 export const WALL_GAMES = ["boxes", "curtain", "tiles", "honeycomb", "cards", "wheel"] as const;
 export type WallGame = (typeof WALL_GAMES)[number];
@@ -14,4 +16,5 @@ export const PLAYABLE: ReadonlySet<string> = new Set([
   "teacherSays",
   "rps",
   ...WALL_GAMES,
+  ...REWARD_GAMES,
 ]);

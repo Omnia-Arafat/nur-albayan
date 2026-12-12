@@ -3,11 +3,13 @@ import { notFound, redirect } from "next/navigation";
 import { ConnectFour, MemoryMatch, TicTacToe } from "@/components/screens/break-games";
 import { DotsAndBoxes } from "@/components/screens/dots-game";
 import { MancalaGame } from "@/components/screens/mancala-game";
+import { RewardHunt } from "@/components/screens/reward-hunt";
 import { RockPaperScissors } from "@/components/screens/rps-game";
 import { TeacherSays } from "@/components/screens/teacher-says";
 import { WordSearch } from "@/components/screens/wordsearch-game";
 import { Ladder } from "@/components/screens/ladder";
 import { WordWall } from "@/components/screens/word-wall";
+import { REWARD_GAMES } from "@/modules/games/rewards";
 import { PLAYABLE, WALL_GAMES } from "@/modules/games/screens";
 import { pageTitle } from "@/modules/i18n/title";
 import { cachedCatalog } from "@/modules/site/cached";
@@ -29,6 +31,9 @@ const SCREENS: Record<string, (p: { from: string }) => React.ReactNode> = {
   mancala: MancalaGame,
   teacherSays: TeacherSays,
   rps: RockPaperScissors,
+  ...Object.fromEntries(
+    REWARD_GAMES.map((g) => [g, ({ from }: { from: string }) => <RewardHunt game={g} from={from} />]),
+  ),
   ...Object.fromEntries(WALL_GAMES.map((g) => [g, ({ from }: { from: string }) => <WordWall game={g} from={from} />])),
 };
 

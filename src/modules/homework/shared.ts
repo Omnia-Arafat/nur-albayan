@@ -1,12 +1,13 @@
 import { z } from "zod";
 
+import { REWARD_GAMES } from "@/modules/games/rewards";
 import { WALL_GAMES } from "@/modules/games/screens";
 
 /** A calendar day, YYYY-MM-DD. */
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
 /** What a homework asks for: the page's challenge, or one of the word games played on all the page's words. */
-export const HOMEWORK_GAMES = ["challenge", "ladder", ...WALL_GAMES] as const;
+export const HOMEWORK_GAMES = ["challenge", "ladder", ...WALL_GAMES, ...REWARD_GAMES] as const;
 export type HomeworkGame = (typeof HOMEWORK_GAMES)[number];
 
 /** What the teacher types to set one page as homework for one learner. */
