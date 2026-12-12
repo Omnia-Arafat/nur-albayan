@@ -136,14 +136,23 @@ const SAVED = (path: string) => `nur-albayan.teach.${path}`;
 function loadShapes(path: string): Shape[] {
   try {
     const v: unknown = JSON.parse(window.localStorage.getItem(SAVED(path)) ?? "[]");
-    return Array.isArray(v) ? (v as Shape[]) : [];
+    // Only entries that look like shapes: a damaged or older entry is dropped rather than breaking the drawing.
+    const kinds = ["pen", "highlighter", "arrow", "square", "ellipse", "text", "cover", "mark"];
+    return Array.isArray(v)
+      ? (v.filter((x) => x && typeof x === "object" && kinds.includes((x as { t?: unknown }).t as string)) as Shape[])
+      : [];
   } catch {
     return [];
   }
 }
 function saveShapes(path: string, shapes: Shape[]) {
   try {
-    if (shapes.length) window.localStorage.setItem(SAVED(path), JSON.stringify(shapes));
+    if (shapes.length)
+      window.localStorage.setItem(
+        SAVED(path),
+        // Two decimals is far finer than a pixel and keeps long pen strokes small in the store.
+        JSON.stringify(shapes, (_, x) => (typeof x === "number" ? Math.round(x * 100) / 100 : x)),
+      );
     else window.localStorage.removeItem(SAVED(path));
   } catch {
     // Private mode or a full store: the drawings stay for this visit only.
