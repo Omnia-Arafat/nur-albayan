@@ -13,7 +13,6 @@ import { useMe } from "./account";
 import { useApp, useT } from "./app-data";
 import { useStickyHeader } from "./sticky-header";
 import { ReportIssue } from "@/components/app/report-issue";
-import { SkipLink } from "@/components/app/skip-link";
 import { useSkillLevel } from "@/components/app/skill-level";
 import { useHideScores } from "@/components/app/sound";
 import { Num } from "@/components/book/parts";
@@ -59,7 +58,6 @@ export function Header() {
 
   return (
     <header className="nb-header nb-hd" role="banner" ref={bar}>
-      <SkipLink />
       <Link href={t.href("/cards")} className="nb-hd-brand" aria-label={t("brand.name")}>
         <span className="nb-hd-logo">
           <Icon name="book" size={26} />
@@ -87,7 +85,7 @@ export function Header() {
           <Link
             href={t.href("/badges")}
             className="nb-hd-score nb-tr-press"
-            aria-label={`${t.num(stars)} ${t("stats.stars")}, ${t.num(days)} ${t("stats.days")}`}
+            aria-label={`${t.num(stars)} ${t("stats.stars")}${t("a11y.sep")}${t.num(days)} ${t("stats.days")}`}
           >
             <span>
               <Icon name="star" size={18} />

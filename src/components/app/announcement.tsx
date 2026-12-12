@@ -1,15 +1,13 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 
-import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
 import { Icon } from "@/components/book/icon";
 
-/** Where the browser keeps the announcement it hid and the one it has already said aloud. */
+/** Where the browser keeps the announcement it hid. */
 const HIDDEN = "nur-albayan.announcement.hidden";
-const SAID = "nur-albayan.announcement.said";
 
 const listeners = new Set<() => void>();
 const read = (key: string) => {
@@ -34,7 +32,8 @@ const subscribe = (l: () => void) => {
 
 /**
  * The site's announcement (site.announcement), set by the administrator: a band above every page until the
- * visitor hides it. A screen reader hears it once per browser; a new text shows and is said again.
+ * visitor hides it. It is the page's first content after the skip link, so a screen reader reads it there, once
+ * (it is not also announced, which made it heard twice).
  */
 export function SiteAnnouncement() {
   const { catalog } = useApp();
@@ -48,11 +47,6 @@ export function SiteAnnouncement() {
     () => "",
   );
   const show = Boolean(text) && hidden !== text && !/\/board(\/|$)/.test(path);
-  useEffect(() => {
-    if (!show || read(SAID) === text) return;
-    announce(`${t("announcement.label")}: ${text}`);
-    write(SAID, text);
-  }, [show, text, t]);
   if (!show) return null;
   return (
     <aside className="nb-announcement nb-no-print" aria-label={t("announcement.label")}>

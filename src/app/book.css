@@ -147,7 +147,7 @@ a{color:var(--nb-color-purple-deep)}a:hover{color:var(--nb-color-purple-night)}
 .nb-menu{background:var(--nb-color-surface);border:2px solid var(--nb-color-pill-lavender-line);border-radius:16px;box-shadow:var(--nb-shadow-card);padding:6px;display:flex;flex-direction:column;gap:2px;max-height:220px;overflow:auto}
 .nb-menu button{font:inherit;text-align:start;min-height:44px;padding-inline:12px;border:0;border-radius:10px;background:transparent;font-weight:800;font-size:15px;color:var(--nb-color-ink);cursor:pointer;display:flex;align-items:center;gap:8px}
 .nb-menu button[aria-selected="true"]{background:var(--nb-color-pill-lavender-fill);color:var(--nb-color-purple-deep)}
-.nb-input{font:inherit;width:100%;min-height:48px;box-sizing:border-box;padding-inline:14px;border-radius:14px;border:2px solid var(--nb-color-border);background:var(--nb-color-surface);color:var(--nb-color-ink);font-weight:800;font-size:16px}
+.nb-input{font:inherit;width:100%;min-height:48px;box-sizing:border-box;padding-inline:14px;border-radius:14px;border:2px solid var(--nb-color-ink-muted);background:var(--nb-color-surface);color:var(--nb-color-ink);font-weight:800;font-size:16px}
 .nb-input:focus{outline:3px solid var(--nb-color-purple-deep);outline-offset:2px}
 .nb-label{font-weight:800;font-size:14px;color:var(--nb-color-ink-muted)}
 /* meters */
@@ -1757,3 +1757,8 @@ ol.nb-ladder{list-style:none;margin-block:0}
 .nb-students-panel h2:focus{outline:none}
 .nb-students-panel h2:focus-visible{outline:3px solid var(--nb-color-pill-lavender-line);outline-offset:4px;border-radius:8px}
 .nb-stack-sm{display:flex;flex-direction:column;gap:8px}
+/* Narrow screens: the sections wrap to a second row instead of scrolling sideways, so none (such as "My badges")
+   is hidden past the edge. */
+@container nb (max-width: 1180px){.nb-hd-nav{flex-wrap:wrap;justify-content:center;overflow:visible;row-gap:4px;-webkit-mask-image:none;mask-image:none}}
+@container nb (max-width: 640px){.nb-hd-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.nb-hd-tab{justify-content:center;gap:4px;padding-inline:4px;min-width:0;height:auto;min-height:38px;font-size:13px;line-height:1.2;text-align:center;white-space:normal}}
+.nb-pill-face{display:contents}

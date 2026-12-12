@@ -320,11 +320,18 @@ export function Dropdown({
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={open ? `${id}-menu` : undefined}
-        aria-label={label}
+        // The name says what is shown first, then what the menu is for ("Full page, Section"), so the words a
+        // sighted user sees and says are in it.
+        aria-labelledby={`${id}-face ${id}-label`}
         title={title}
         onClick={() => setOpen(!open)}
       >
-        <span className="nb-dropdown-face">{trigger}</span>
+        <span hidden id={`${id}-label`}>
+          {label}
+        </span>
+        <span className="nb-dropdown-face" id={`${id}-face`}>
+          {trigger}
+        </span>
         <span className="chev" aria-hidden="true" />
       </button>
       {open &&

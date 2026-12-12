@@ -16,9 +16,10 @@ export default function LearnLayout({ children }: LayoutProps<"/[locale]">) {
       <ProgressSync />
       <EffortClock />
       <ShortcutsHelp />
+      {children}
+      {/* The teacher's tools float at the bottom of the screen: after the page in reading and Tab order too. */}
       <TeachTools />
       <ClassTimer />
-      {children}
     </>
   );
 }

@@ -384,7 +384,10 @@ export function AccountCard() {
     <section className="nb-band nb-anim-rise nb-account" style={sky}>
       <div className="nb-row">
         <Icon name="profile" size={36} tone="sky" />
-        <b>{me?.viewer ? t("account.signedIn", { name: me.viewer.name }) : t("profile.account")}</b>
+        {/* A heading like the profile's other sections, so a screen reader can jump to it. */}
+        <h2 className="nb-h3 nb-m0">
+          {me?.viewer ? t("account.signedIn", { name: me.viewer.name }) : t("profile.account")}
+        </h2>
       </div>
       {me?.viewer ? (
         <>

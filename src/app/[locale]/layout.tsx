@@ -9,6 +9,7 @@ import { AppDataProvider } from "@/components/app/app-data";
 import { BookFontNotice } from "@/components/app/book-font";
 import { GoogleOneTap } from "@/components/app/google-one-tap";
 import { SiteAnnouncement } from "@/components/app/announcement";
+import { SkipLink } from "@/components/app/skip-link";
 import { DeviceSettings } from "@/components/app/device-settings";
 import { FaridaHost } from "@/components/app/farida";
 import { OfflineSupport } from "@/components/app/offline";
@@ -97,6 +98,8 @@ export default async function LocaleLayout(props: LayoutProps<"/[locale]">) {
             <FaridaHost />
             <FitText />
             <Announcer />
+            {/* The first Tab stop on every page, before the announcement band and the header. */}
+            <SkipLink />
             <SiteAnnouncement />
             <UsageTracker />
             {props.children}

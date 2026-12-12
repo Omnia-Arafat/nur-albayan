@@ -67,9 +67,9 @@ export function DeviceBackupCard() {
           ref={file}
           type="file"
           accept="application/json,.json"
-          className="nb-sr"
-          tabIndex={-1}
-          aria-hidden="true"
+          // Out of the page entirely (not just unseen): the "Restore from a file" button opens it, and a screen
+          // reader no longer finds a second, nameless button here.
+          hidden
           onChange={(e) => void restore(e.target.files?.[0])}
         />
       </div>

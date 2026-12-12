@@ -103,7 +103,7 @@ export function Games({ page }: { page: number | null }) {
       </section>
       <section className="nb-card nb-anim-rise" style={{ animationDelay: "120ms" }}>
         <div className="nb-spread">
-          <div>
+          <div className="nb-grow">
             <h2 className="nb-h2">{t("games.breaks")}</h2>
             <p className="nb-muted nb-m0">{t("games.breaksAbout")}</p>
           </div>

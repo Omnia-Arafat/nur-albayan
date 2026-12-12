@@ -210,19 +210,24 @@ export function Pill({
       {...rest}
       {...(as === "button" ? { type: "button" as const } : {})}
       className={`nb-pill${as === "button" ? " nb-tr-press" : ""}${strip?.length ? " nb-pill-strip" : ""} ${className}`}
-      aria-label={rest["aria-label"] ?? spoken(segments)}
+      // A button is named by its label; a plain pill says its word once as hidden text, with the drawing hidden,
+      // so a screen reader does not read both the label and the word inside.
+      aria-label={as === "button" ? (rest["aria-label"] ?? spoken(segments)) : undefined}
       style={style}
     >
-      {strip?.length && !card ? (
-        <span className="nb-strip" dir="rtl" lang="ar">
-          {strip.map((c, k) => (
-            <span key={k} className="nb-strip-cell" style={{ color: tokenVar(`color.${c.colour}`) }}>
-              {c.text}
-            </span>
-          ))}
-        </span>
-      ) : null}
-      <Word segments={segments} marks={marks} tint={tint} card={card} kind={kind} />
+      {as !== "button" && <span className="nb-sr-only">{rest["aria-label"] ?? spoken(segments)}</span>}
+      <span className="nb-pill-face" aria-hidden={as === "button" ? undefined : true}>
+        {strip?.length && !card ? (
+          <span className="nb-strip" dir="rtl" lang="ar">
+            {strip.map((c, k) => (
+              <span key={k} className="nb-strip-cell" style={{ color: tokenVar(`color.${c.colour}`) }}>
+                {c.text}
+              </span>
+            ))}
+          </span>
+        ) : null}
+        <Word segments={segments} marks={marks} tint={tint} card={card} kind={kind} />
+      </span>
     </Tag>
   );
 }

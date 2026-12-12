@@ -8,7 +8,6 @@ import { useApp, useT } from "@/components/app/app-data";
 import { useStickyHeader } from "@/components/app/sticky-header";
 import { Icon } from "@/components/book/icon";
 import { ReportIssue } from "@/components/app/report-issue";
-import { SkipLink } from "@/components/app/skip-link";
 
 /** Menu entries name message keys, so the server can pass them without translating. */
 export type NavEntry = { group: string } | { path: string; label: string; icon: string };
@@ -51,7 +50,6 @@ export function StaffShell({
   return (
     <>
       <header className="nb-header nb-staff-header" role="banner" ref={bar}>
-        <SkipLink />
         <Link href={t.href("/cards")} className="nb-brand" style={{ textDecoration: "none" }}>
           <span className="nb-logo">
             <Icon name="book" size={30} />
