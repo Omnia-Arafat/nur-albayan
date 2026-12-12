@@ -62,10 +62,13 @@ export async function getCatalog(db: Db, locale: string) {
       ...games.map((g) => ({ ...g, name: name(gamesI18n, g.key, locale, fb)?.name ?? g.key })),
       ...shippedMissing(new Set(gameKeys.map((g) => g.key)), locale, fb),
     ].sort((a, b) => a.position - b.position),
-    badges: badges.map((b) => {
-      const t = name(badgesI18n, b.key, locale, fb);
-      return { ...b, name: t?.name ?? b.key, description: t?.description ?? "" };
-    }),
+    // Days in a row are no longer counted or shown, so a badge for them can't be earned and is left out.
+    badges: badges
+      .filter((b) => (b.criteria as { type?: string } | null)?.type !== "streak_days")
+      .map((b) => {
+        const t = name(badgesI18n, b.key, locale, fb);
+        return { ...b, name: t?.name ?? b.key, description: t?.description ?? "" };
+      }),
     avatars: avatars.map(({ id, kind, value, unlockBadgeKey }) => ({ id, kind, value, unlockBadgeKey })),
     avatarColors: colors.map((c) => c.tokenKey),
     cardTypes: cardTypes.map((c) => ({ ...c, label: name(cardTypesI18n, c.key, locale, fb)?.label ?? c.key })),

@@ -12,7 +12,7 @@ import { Icon } from "@/components/book/icon";
 import { Meter, Ribbon, Ring, Tag } from "@/components/book/parts";
 import { Pill, pillVars } from "@/components/book/word";
 import type { Lesson } from "@/modules/content/service";
-import { type CardRead, type LocalProfile, scriptOfMistake, streakOf } from "@/modules/progress/local";
+import { type CardRead, type LocalProfile, scriptOfMistake } from "@/modules/progress/local";
 import type { SessionSummary } from "@/modules/scoring/engine";
 
 export type ResultData = {
@@ -114,11 +114,6 @@ export function Result({
                 {t.num(summary.correct)} / {t.num(data.total)}
               </b>
               <span>{t("result.correct")}</span>
-            </div>
-            <div className="nb-stat-box" style={pillVars("salmon")}>
-              <Icon name="candle" size={30} />
-              <b>{t.num(streakOf(profile))}</b>
-              <span>{t("result.streak")}</span>
             </div>
             <div className="nb-stat-box" style={pillVars("lavender")}>
               <Icon name="level" size={30} tone="lavender" />

@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 
 import { Icon } from "@/components/book/icon";
 import { tokenVar } from "@/components/book/word";
-import { active, streakOf, totalStars } from "@/modules/progress/local";
+import { active, totalStars } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
 
 import { useMe } from "./account";
@@ -44,7 +44,6 @@ export function Header() {
   const me = active(device);
   const level = useSkillLevel(me).current;
   const stars = me ? totalStars(me) : 0;
-  const days = me ? streakOf(me) : 0;
   const others = locales.filter((l) => l.code !== locale.code);
   const hideScores = useHideScores();
   // A teacher or an admin has their dashboard one tap away from every screen.
@@ -85,18 +84,12 @@ export function Header() {
           <Link
             href={t.href("/badges")}
             className="nb-hd-score nb-tr-press"
-            aria-label={`${t.num(stars)} ${t("stats.stars")}${t("a11y.sep")}${t.num(days)} ${t("stats.days")}`}
+            aria-label={`${t.num(stars)} ${t("stats.stars")}`}
           >
             <span>
               <Icon name="star" size={18} />
               <b>
                 <Num n={stars} />
-              </b>
-            </span>
-            <span>
-              <Icon name="candle" size={18} />
-              <b>
-                <Num n={days} />
               </b>
             </span>
           </Link>

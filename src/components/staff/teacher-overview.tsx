@@ -103,7 +103,6 @@ export function TeacherOverview({
                     <th>{t("teacher.colStudent")}</th>
                     <th>{t("teacher.colReached")}</th>
                     <th>{t("teacher.colAccuracy")}</th>
-                    <th>{t("teacher.colStreak")}</th>
                     <th>{t("teacher.colBank")}</th>
                   </tr>
                 </thead>
@@ -139,7 +138,6 @@ export function TeacherOverview({
                           </span>
                         )}
                       </td>
-                      <td data-label={t("teacher.colStreak")}>{t.num(st.streak)}</td>
                       <td data-label={t("teacher.colBank")}>
                         <Tag palette={st.bankCount > 8 ? "salmon" : "gray"}>{t.num(st.bankCount)}</Tag>
                       </td>

@@ -78,7 +78,6 @@ export function StudentDetail({ report }: { report: StudentReport }) {
       label: "report.accuracy",
     },
     { icon: "star", pal: "yellow", value: t.num(points), label: "report.points" },
-    { icon: "candle", pal: "salmon", value: t.num(student.streak), label: "report.streak" },
     { icon: "box", pal: "pink", value: t.num(report.bank.length), label: "report.bank" },
     { icon: "crown", pal: "lavender", value: t.num(report.mastered), label: "report.mastered" },
     { icon: "timer", pal: "peach", value: duration(t, report.effort.seconds), label: "report.readingTime" },

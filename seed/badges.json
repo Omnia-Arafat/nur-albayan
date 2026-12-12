@@ -61,26 +61,6 @@
     }
   },
   {
-    "key": "streak-7",
-    "criteria": {
-      "type": "streak_days",
-      "count": 7
-    },
-    "iconKey": "candle",
-    "fillTokenKey": "color.pill.peach.fill",
-    "position": 3,
-    "i18n": {
-      "ar": {
-        "name": "أسبوع متواصل",
-        "description": "قرأت سبعة أيام متتالية"
-      },
-      "en": {
-        "name": "Full week",
-        "description": "Read seven days in a row"
-      }
-    }
-  },
-  {
     "key": "mistakes-mastered-20",
     "criteria": {
       "type": "words_mastered",
