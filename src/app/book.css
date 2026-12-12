@@ -920,16 +920,12 @@ html[data-offline] .nb-app{padding-bottom:110px}
 .nb-cards-me .nb-avatar{width:36px;height:36px;font-size:16px}
 .nb-cards-score{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding-inline:12px;border-radius:999px;background:var(--nb-color-pill-lime-fill);border:2px solid var(--nb-color-pill-green-line);font-weight:800;font-size:14px;color:var(--nb-color-ink);white-space:nowrap}
 .nb-cards-score b{font-size:20px;color:var(--nb-color-success)}
-.nb-praise-bar{display:inline-flex;gap:4px;padding:3px;border-radius:999px;background:var(--nb-color-paper);border:2px solid var(--nb-color-border)}
-.nb-praise-btn{display:flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border-radius:50%;background:var(--fill);border:2px solid var(--line);cursor:pointer;transition:transform .12s ease}
-.nb-praise-btn:hover{transform:scale(1.1)}
 @container nb (max-width: 640px){
 .nb-cards-bar{top:4px;padding:6px;border-radius:18px}
 .nb-cards-nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;grid-template-areas:"home page score report me" "menu menu praise praise praise";gap:6px}
 .nb-cards-nav:has(.nb-cards-card-menu){grid-template-areas:"home page score report me" "menu card card card card" "praise praise praise praise praise"}
 .nb-cards-card-menu{grid-area:card}
 .nb-cards-section-menu,.nb-cards-card-menu{min-width:0}
-.nb-cards-nav:has(.nb-cards-card-menu) .nb-praise-bar{justify-self:center}
 .nb-cards-nav>.nb-cards-icon-btn{grid-area:home}
 .nb-cards-nav .nb-numnav{grid-area:page;justify-self:start;max-width:100%;height:42px}
 .nb-cards-nav .nb-numnav-arrow{width:34px}
@@ -940,10 +936,8 @@ html[data-offline] .nb-app{padding-bottom:110px}
 .nb-cards-tools{display:contents}
 .nb-cards-score{grid-area:score;justify-self:end;padding-inline:8px;min-height:38px;gap:4px}
 .nb-cards-score-label,.nb-cards-nav .nb-numnav-mid>span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.nb-cards-tools .nb-praise-bar{grid-area:praise;justify-self:end}
 .nb-cards-me{grid-area:me;align-self:center}
 .nb-cards-icon-btn{width:40px;height:40px}
-.nb-praise-btn{width:36px;height:36px}
 }
 
 /* Dropdown (controls.tsx): a menu button whose face is a title and a line, and a floating card of items. */
@@ -1462,9 +1456,7 @@ ol.nb-ladder{list-style:none;margin-block:0}
 @media (max-width:700px){.nb-continue-band .nb-btn{width:100%}}
 @container nb (max-width: 1180px){.nb-hd-nav{-webkit-mask-image:linear-gradient(to right,transparent,var(--nb-color-ink) 36px,var(--nb-color-ink) calc(100% - 36px),transparent);mask-image:linear-gradient(to right,transparent,var(--nb-color-ink) 36px,var(--nb-color-ink) calc(100% - 36px),transparent)}}
 @container nb (max-width: 520px){.nb-hd-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.nb-hd-end{gap:6px}}
-.nb-praise-bar{align-items:center}
-.nb-praise-label{padding-inline:8px 4px;font-weight:900;font-size:14px;color:var(--nb-color-purple-deep);white-space:nowrap}
-@container nb (max-width: 640px){.nb-cards-nav{grid-template-areas:"home page score report me" "menu menu menu menu menu" "praise praise praise praise praise"}.nb-cards-tools .nb-praise-bar{justify-self:center}}
+@container nb (max-width: 640px){.nb-cards-nav{grid-template-areas:"home page score report me" "menu menu menu menu menu" "praise praise praise praise praise"}}
 .nb-ws{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;width:min(460px,100%);margin-inline:auto}
 .nb-ws-cell{font:inherit;font-size:clamp(20px,5vw,30px);font-weight:700;aspect-ratio:1;min-width:0;padding:0;border-radius:10px;border:2px solid var(--nb-color-border);background:var(--nb-color-surface);color:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .nb-ws-cell:hover{border-color:var(--nb-color-pill-lavender-line)}

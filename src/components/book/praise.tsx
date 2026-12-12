@@ -18,11 +18,11 @@ const PRAISE = [
 ] as const;
 
 /**
- * Four round buttons for praising the learner on the spot (star, heart, crown, trophy), as on the original
- * pages. A tap plays the fanfare, pops the icon big over the page and fills the
+ * One "Reward" button whose menu praises the learner on the spot (star, heart, crown, trophy), as on the original
+ * pages. A choice plays the fanfare, pops the icon big over the page and fills the
  * screen with confetti. It gives no points: it is encouragement, not a grade.
  */
-export function PraiseBar({ compact = false }: { compact?: boolean }) {
+export function PraiseBar() {
   const t = useT();
   const play = useSound();
   const [shown, setShown] = useState<{ n: number; i: number } | null>(null);
@@ -34,48 +34,26 @@ export function PraiseBar({ compact = false }: { compact?: boolean }) {
   const now = shown ? PRAISE[shown.i] : null;
   return (
     <>
-      {compact ? (
-        // In the challenge the four praises fold into one "Reward" button, so the bar stays on one line.
-        <Dropdown
-          label={t("cards.praise")}
-          className="nb-praise-menu"
-          trigger={
-            <b>
-              <Icon name="star" size={22} /> {t("cards.praiseLabel")}
-            </b>
-          }
-          groups={[
-            {
-              items: PRAISE.map((p, i) => ({
-                key: p.icon,
-                label: t(p.key),
-                icon: <Icon name={p.icon} size={24} />,
-                onSelect: () => praise(i),
-              })),
-            },
-          ]}
-        />
-      ) : (
-        <div className="nb-praise-bar" role="toolbar" aria-label={t("cards.praise")}>
-          {/* A visible name, so the round buttons read as buttons to tap, not as badges. */}
-          <span className="nb-praise-label" aria-hidden="true">
-            {t("cards.praiseLabel")}
-          </span>
-          {PRAISE.map((p, i) => (
-            <button
-              key={p.icon}
-              type="button"
-              className="nb-praise-btn nb-tr-press"
-              style={pillVars(p.palette)}
-              aria-label={t(p.key)}
-              title={t(p.key)}
-              onClick={() => praise(i)}
-            >
-              <Icon name={p.icon} size={26} />
-            </button>
-          ))}
-        </div>
-      )}
+      {/* One "Reward" button in every view; its menu holds the four praises, so the bar stays short. */}
+      <Dropdown
+        label={t("cards.praise")}
+        className="nb-praise-menu"
+        trigger={
+          <b>
+            <Icon name="star" size={22} /> {t("cards.praiseLabel")}
+          </b>
+        }
+        groups={[
+          {
+            items: PRAISE.map((p, i) => ({
+              key: p.icon,
+              label: t(p.key),
+              icon: <Icon name={p.icon} size={24} />,
+              onSelect: () => praise(i),
+            })),
+          },
+        ]}
+      />
       {shown && now && (
         <>
           {celebrate && <Celebrate burst={1000 + shown.n} big />}

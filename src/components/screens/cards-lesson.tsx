@@ -452,7 +452,7 @@ export function CardsLesson({
                 <Num n={session.points} />
               </b>
             </span>
-            <PraiseBar compact={inDeck} />
+            <PraiseBar />
           </div>
           <ReportIssue className="nb-cards-icon-btn nb-cards-report" />
           <Link
