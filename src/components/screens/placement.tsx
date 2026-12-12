@@ -6,7 +6,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
-import { useDir, useGradeKeys } from "@/components/app/keys";
+import { useDir, useGradeKeys, GradePair } from "@/components/app/keys";
 import { ariaKeys } from "@/modules/keyboard/keys";
 import { ensureProfile } from "@/components/app/profiles";
 import { Icon } from "@/components/book/icon";
@@ -141,25 +141,31 @@ export function Placement() {
           </div>
           <p className="nb-muted nb-center">{t("lesson.readAloud")}</p>
           <div className="nb-focus-btns">
-            <button
-              type="button"
-              className="nb-btn nb-btn-ok nb-btn-big"
-              aria-keyshortcuts={ariaKeys("grade.right", dir)}
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={() => grade(true)}
-            >
-              <Icon name="check" size={26} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
-              {t("lesson.right")}
-            </button>
-            <button
-              type="button"
-              className="nb-btn nb-btn-again nb-btn-big"
-              aria-keyshortcuts={ariaKeys("grade.wrong", dir)}
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={() => grade(false)}
-            >
-              {t("lesson.again")}
-            </button>
+            <GradePair
+              right={
+                <button
+                  type="button"
+                  className="nb-btn nb-btn-ok nb-btn-big"
+                  aria-keyshortcuts={ariaKeys("grade.right", dir)}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => grade(true)}
+                >
+                  <Icon name="check" size={26} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
+                  {t("lesson.right")}
+                </button>
+              }
+              wrong={
+                <button
+                  type="button"
+                  className="nb-btn nb-btn-again nb-btn-big"
+                  aria-keyshortcuts={ariaKeys("grade.wrong", dir)}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => grade(false)}
+                >
+                  {t("lesson.again")}
+                </button>
+              }
+            />
           </div>
           <div className="nb-row nb-center nb-wrap">
             {reads.length > 0 && (

@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
-import { useDir, useGradeKeys } from "@/components/app/keys";
+import { useDir, useGradeKeys, GradePair } from "@/components/app/keys";
 import { ensureProfile } from "@/components/app/profiles";
 import { useSetting, useSound } from "@/components/app/sound";
 import { Icon } from "@/components/book/icon";
@@ -147,25 +147,31 @@ export function RewardHunt({ game, from }: { game: RewardGame; from: string }) {
                 />
               </div>
               <div className="nb-row nb-row-btns nb-center">
-                <button
-                  type="button"
-                  data-hunt-grade=""
-                  className="nb-btn nb-btn-ok nb-btn-big"
-                  aria-keyshortcuts={ariaKeys("grade.right", dir)}
-                  onClick={() => grade("correct")}
-                >
-                  <Icon name="check" size={24} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
-                  {t("lesson.right")}
-                </button>
-                <button
-                  type="button"
-                  className="nb-btn nb-btn-again nb-btn-big"
-                  aria-keyshortcuts={ariaKeys("grade.wrong", dir)}
-                  onClick={() => grade("wrong")}
-                >
-                  <Icon name="review" size={24} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
-                  {t("lesson.again")}
-                </button>
+                <GradePair
+                  right={
+                    <button
+                      type="button"
+                      data-hunt-grade=""
+                      className="nb-btn nb-btn-ok nb-btn-big"
+                      aria-keyshortcuts={ariaKeys("grade.right", dir)}
+                      onClick={() => grade("correct")}
+                    >
+                      <Icon name="check" size={24} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
+                      {t("lesson.right")}
+                    </button>
+                  }
+                  wrong={
+                    <button
+                      type="button"
+                      className="nb-btn nb-btn-again nb-btn-big"
+                      aria-keyshortcuts={ariaKeys("grade.wrong", dir)}
+                      onClick={() => grade("wrong")}
+                    >
+                      <Icon name="review" size={24} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
+                      {t("lesson.again")}
+                    </button>
+                  }
+                />
               </div>
             </>
           ) : (

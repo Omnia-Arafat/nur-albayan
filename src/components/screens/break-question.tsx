@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { announce } from "@/components/app/announce";
 import { useT } from "@/components/app/app-data";
-import { useDir, useGradeKeys } from "@/components/app/keys";
+import { useDir, useGradeKeys, GradePair } from "@/components/app/keys";
 import { ariaKeys } from "@/modules/keyboard/keys";
 import { useSetting, useSound } from "@/components/app/sound";
 import { Icon } from "@/components/book/icon";
@@ -116,24 +116,30 @@ export function Question({ q, board }: { q: ReturnType<typeof useQuestion>; boar
         <Pill segments={w.segments} script={w.script} card={w.card} palette="yellow" size={56} />
       </div>
       <div className="nb-row nb-center nb-wrap">
-        <button
-          ref={right}
-          type="button"
-          className="nb-btn nb-btn-ok nb-btn-big"
-          aria-keyshortcuts={ariaKeys("grade.right", dir)}
-          onClick={() => done(true)}
-        >
-          <Icon name="check" size={26} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
-          {t("break.q.right")}
-        </button>
-        <button
-          type="button"
-          className="nb-btn nb-btn-again nb-btn-big"
-          aria-keyshortcuts={ariaKeys("grade.wrong", dir)}
-          onClick={() => done(false)}
-        >
-          {t("break.q.wrong")}
-        </button>
+        <GradePair
+          right={
+            <button
+              ref={right}
+              type="button"
+              className="nb-btn nb-btn-ok nb-btn-big"
+              aria-keyshortcuts={ariaKeys("grade.right", dir)}
+              onClick={() => done(true)}
+            >
+              <Icon name="check" size={26} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
+              {t("break.q.right")}
+            </button>
+          }
+          wrong={
+            <button
+              type="button"
+              className="nb-btn nb-btn-again nb-btn-big"
+              aria-keyshortcuts={ariaKeys("grade.wrong", dir)}
+              onClick={() => done(false)}
+            >
+              {t("break.q.wrong")}
+            </button>
+          }
+        />
       </div>
     </section>
   );

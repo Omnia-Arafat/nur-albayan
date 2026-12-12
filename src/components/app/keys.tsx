@@ -45,6 +45,25 @@ export function useGradeKeys(right?: () => void, wrong?: () => void, inModal = f
   useShortcuts(right && wrong ? { "grade.right": right, "grade.wrong": wrong } : {}, undefined, inModal);
 }
 
+/**
+ * A "right" and a "wrong" grade button, with the right one (the green main button) on the right in both languages:
+ * first in the markup for Arabic, last for English. The order is set in the markup, not with CSS, so what the eye
+ * sees, the Tab order and a screen reader all agree.
+ */
+export function GradePair({ right, wrong }: { right: React.ReactNode; wrong: React.ReactNode }) {
+  return useDir() === "rtl" ? (
+    <>
+      {right}
+      {wrong}
+    </>
+  ) : (
+    <>
+      {wrong}
+      {right}
+    </>
+  );
+}
+
 /** A key cap, as printed in the shortcut sheet and hints. */
 export function Kbd({ children }: { children: React.ReactNode }) {
   return <kbd className="nb-kbd">{children}</kbd>;

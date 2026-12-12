@@ -6,7 +6,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
 import { Companion } from "@/components/app/farida";
-import { useDir, useShortcuts } from "@/components/app/keys";
+import { useDir, useShortcuts, GradePair } from "@/components/app/keys";
 import { useScoring, useSetting } from "@/components/app/sound";
 import { Icon } from "@/components/book/icon";
 import { Dots, Meter, Num } from "@/components/book/parts";
@@ -172,25 +172,31 @@ export function Mistakes() {
               </div>
               <p className="nb-muted nb-center">{t("lesson.readAloud")}</p>
               <div className="nb-row nb-row-btns nb-center">
-                <button
-                  type="button"
-                  className="nb-btn nb-btn-ok nb-btn-big"
-                  aria-keyshortcuts={ariaKeys("cards.right", dir)}
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => grade("correct")}
-                >
-                  <Icon name="check" size={26} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
-                  {t("lesson.right")}
-                </button>
-                <button
-                  type="button"
-                  className="nb-btn nb-btn-again nb-btn-big"
-                  aria-keyshortcuts={ariaKeys("cards.again", dir)}
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => grade("wrong")}
-                >
-                  {t("lesson.again")}
-                </button>
+                <GradePair
+                  right={
+                    <button
+                      type="button"
+                      className="nb-btn nb-btn-ok nb-btn-big"
+                      aria-keyshortcuts={ariaKeys("cards.right", dir)}
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => grade("correct")}
+                    >
+                      <Icon name="check" size={26} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
+                      {t("lesson.right")}
+                    </button>
+                  }
+                  wrong={
+                    <button
+                      type="button"
+                      className="nb-btn nb-btn-again nb-btn-big"
+                      aria-keyshortcuts={ariaKeys("cards.again", dir)}
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => grade("wrong")}
+                    >
+                      {t("lesson.again")}
+                    </button>
+                  }
+                />
               </div>
               {won && (
                 <p className="nb-band nb-center nb-anim-pop" role="status" style={pillVars("yellow")}>

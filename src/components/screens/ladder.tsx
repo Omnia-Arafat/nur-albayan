@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
-import { useDir, useGradeKeys } from "@/components/app/keys";
+import { useDir, useGradeKeys, GradePair } from "@/components/app/keys";
 import { ariaKeys } from "@/modules/keyboard/keys";
 import { Avatar } from "@/components/app/header";
 import { ensureProfile } from "@/components/app/profiles";
@@ -187,26 +187,32 @@ export function Ladder({ from }: { from: string }) {
             </div>
           ) : (
             <div className="nb-row nb-row-btns nb-center nb-ladder-grade">
-              <button
-                type="button"
-                data-ladder-grade=""
-                className="nb-btn nb-btn-ok nb-btn-big"
-                aria-keyshortcuts={ariaKeys("grade.right", dir)}
-                disabled={!queue.length}
-                onClick={() => grade("correct")}
-              >
-                <Icon name="check" size={24} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
-                {t("lesson.right")}
-              </button>
-              <button
-                type="button"
-                className="nb-btn nb-btn-again nb-btn-big"
-                aria-keyshortcuts={ariaKeys("grade.wrong", dir)}
-                disabled={!queue.length}
-                onClick={() => grade("wrong")}
-              >
-                {t("lesson.again")}
-              </button>
+              <GradePair
+                right={
+                  <button
+                    type="button"
+                    data-ladder-grade=""
+                    className="nb-btn nb-btn-ok nb-btn-big"
+                    aria-keyshortcuts={ariaKeys("grade.right", dir)}
+                    disabled={!queue.length}
+                    onClick={() => grade("correct")}
+                  >
+                    <Icon name="check" size={24} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
+                    {t("lesson.right")}
+                  </button>
+                }
+                wrong={
+                  <button
+                    type="button"
+                    className="nb-btn nb-btn-again nb-btn-big"
+                    aria-keyshortcuts={ariaKeys("grade.wrong", dir)}
+                    disabled={!queue.length}
+                    onClick={() => grade("wrong")}
+                  >
+                    {t("lesson.again")}
+                  </button>
+                }
+              />
             </div>
           )}
         </section>

@@ -4,7 +4,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { announce } from "@/components/app/announce";
 import { useT } from "@/components/app/app-data";
-import { useDir, useGradeKeys } from "@/components/app/keys";
+import { useDir, useGradeKeys, GradePair } from "@/components/app/keys";
 import { useSetting, useSound } from "@/components/app/sound";
 import { useToolUse } from "@/components/app/usage";
 import { Icon } from "@/components/book/icon";
@@ -153,26 +153,32 @@ export function TeacherSays({ from, embedded }: { from: string; embedded?: boole
             </div>
             <p className="nb-sr-only">{t("teacherSays.tally", { n: t.num(right), k: t.num(caught) })}</p>
             <div className="nb-row nb-center nb-wrap">
-              <button
-                ref={rightBtn}
-                type="button"
-                className="nb-btn nb-btn-ok nb-btn-big"
-                aria-keyshortcuts={ariaKeys("grade.right", dir)}
-                aria-disabled={!running || undefined}
-                onClick={() => mark(true)}
-              >
-                <Icon name="check" size={26} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
-                {t("teacherSays.right")}
-              </button>
-              <button
-                type="button"
-                className="nb-btn nb-btn-again nb-btn-big"
-                aria-keyshortcuts={ariaKeys("grade.wrong", dir)}
-                aria-disabled={!running || undefined}
-                onClick={() => mark(false)}
-              >
-                {t("teacherSays.caught")}
-              </button>
+              <GradePair
+                right={
+                  <button
+                    ref={rightBtn}
+                    type="button"
+                    className="nb-btn nb-btn-ok nb-btn-big"
+                    aria-keyshortcuts={ariaKeys("grade.right", dir)}
+                    aria-disabled={!running || undefined}
+                    onClick={() => mark(true)}
+                  >
+                    <Icon name="check" size={26} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
+                    {t("teacherSays.right")}
+                  </button>
+                }
+                wrong={
+                  <button
+                    type="button"
+                    className="nb-btn nb-btn-again nb-btn-big"
+                    aria-keyshortcuts={ariaKeys("grade.wrong", dir)}
+                    aria-disabled={!running || undefined}
+                    onClick={() => mark(false)}
+                  >
+                    {t("teacherSays.caught")}
+                  </button>
+                }
+              />
             </div>
             <div className="nb-row nb-center nb-wrap">
               <button type="button" className="nb-btn nb-btn-soft" onClick={pause}>

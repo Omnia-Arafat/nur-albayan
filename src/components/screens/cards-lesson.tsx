@@ -8,7 +8,7 @@ import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
 import { Companion } from "@/components/app/farida";
 import { Avatar } from "@/components/app/header";
-import { useDir, useShortcuts } from "@/components/app/keys";
+import { useDir, useShortcuts, GradePair } from "@/components/app/keys";
 import { ReportIssue } from "@/components/app/report-issue";
 import { Celebrate } from "@/components/book/celebrate";
 import { Dropdown, Seg, Switch } from "@/components/book/controls";
@@ -818,25 +818,31 @@ export function CardsLesson({
                 <BigWord segments={drillCard.it.segments} card={drillCard.it.card} kind={drillCard.kind} />
               </div>
               <div className="nb-focus-btns">
-                <button
-                  type="button"
-                  className="nb-btn nb-btn-ok nb-btn-big"
-                  aria-keyshortcuts={ariaKeys("cards.right", dir)}
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => drillGrade("correct")}
-                >
-                  <Icon name="check" size={26} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
-                  {t("lesson.right")}
-                </button>
-                <button
-                  type="button"
-                  className="nb-btn nb-btn-again nb-btn-big"
-                  aria-keyshortcuts={ariaKeys("cards.again", dir)}
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => drillGrade("wrong")}
-                >
-                  {t("lesson.again")}
-                </button>
+                <GradePair
+                  right={
+                    <button
+                      type="button"
+                      className="nb-btn nb-btn-ok nb-btn-big"
+                      aria-keyshortcuts={ariaKeys("cards.right", dir)}
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => drillGrade("correct")}
+                    >
+                      <Icon name="check" size={26} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
+                      {t("lesson.right")}
+                    </button>
+                  }
+                  wrong={
+                    <button
+                      type="button"
+                      className="nb-btn nb-btn-again nb-btn-big"
+                      aria-keyshortcuts={ariaKeys("cards.again", dir)}
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => drillGrade("wrong")}
+                    >
+                      {t("lesson.again")}
+                    </button>
+                  }
+                />
               </div>
             </>
           ) : (
@@ -949,25 +955,31 @@ export function CardsLesson({
           </div>
           {celebrate && burst > 0 && <Celebrate burst={burst} />}
           <div className="nb-focus-btns">
-            <button
-              type="button"
-              className="nb-btn nb-btn-ok nb-btn-big"
-              aria-keyshortcuts={ariaKeys("cards.right", dir)}
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={() => grade("correct")}
-            >
-              <Icon name="check" size={26} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
-              {t("lesson.right")}
-            </button>
-            <button
-              type="button"
-              className="nb-btn nb-btn-again nb-btn-big"
-              aria-keyshortcuts={ariaKeys("cards.again", dir)}
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={() => grade("wrong")}
-            >
-              {t("lesson.again")}
-            </button>
+            <GradePair
+              right={
+                <button
+                  type="button"
+                  className="nb-btn nb-btn-ok nb-btn-big"
+                  aria-keyshortcuts={ariaKeys("cards.right", dir)}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => grade("correct")}
+                >
+                  <Icon name="check" size={26} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
+                  {t("lesson.right")}
+                </button>
+              }
+              wrong={
+                <button
+                  type="button"
+                  className="nb-btn nb-btn-again nb-btn-big"
+                  aria-keyshortcuts={ariaKeys("cards.again", dir)}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => grade("wrong")}
+                >
+                  {t("lesson.again")}
+                </button>
+              }
+            />
           </div>
         </section>
       )}

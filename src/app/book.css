@@ -178,7 +178,7 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-toast{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:var(--nb-color-pill-lime-fill);border:2px solid var(--nb-color-pill-green-line);color:var(--nb-color-success);font-weight:900;font-size:17px}
 @container nb (max-width: 640px){
 .nb-page{padding:16px 12px 48px;gap:16px}
-:root:has(.nb-teach,.nb-timer-open) .nb-page:not(.nb-cards-play){padding-block-end:88px}
+:root:has(.nb-teach,.nb-timer-open,.nb-timer) .nb-page:not(.nb-cards-play){padding-block-end:88px}
 .nb-card{padding:16px;border-radius:20px}
 .nb-h1{font-size:30px}.nb-h2{font-size:19px}
 .nb-btn{width:100%}
@@ -1335,14 +1335,14 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 
 /* The class timer: a button by the teaching tools, then a clock at the foot of the screen while it runs. */
 .nb-timer-open{position:fixed;inset-inline-end:calc(70px + max(env(safe-area-inset-left),env(safe-area-inset-right)));bottom:calc(14px + env(safe-area-inset-bottom));z-index:80;display:flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:16px;background:var(--nb-color-pill-sky-fill);border:3px solid var(--nb-color-pill-sky-line);box-shadow:var(--nb-shadow-soft);cursor:pointer}
-.nb-timer{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 14px;border-radius:999px;background:var(--nb-color-surface);border:3px solid var(--nb-color-pill-sky-line);box-shadow:var(--nb-shadow-soft);font-family:var(--nb-font-ui)}
+.nb-timer{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));inset-inline-end:calc(70px + max(env(safe-area-inset-left),env(safe-area-inset-right)));z-index:80;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 14px;border-radius:999px;background:var(--nb-color-surface);border:3px solid var(--nb-color-pill-sky-line);box-shadow:var(--nb-shadow-soft);font-family:var(--nb-font-ui)}
 .nb-timer-time{font-weight:900;font-size:34px;line-height:1;font-variant-numeric:tabular-nums;color:var(--nb-color-ink);min-width:3.2ch;text-align:center}
 .nb-timer[data-state="paused"] .nb-timer-time{color:var(--nb-color-ink-muted)}
 .nb-timer[data-state="end"],.nb-timer[data-state="up"]{border-color:var(--nb-color-danger)}
 .nb-timer[data-state="end"] .nb-timer-time,.nb-timer[data-state="up"] .nb-timer-time,.nb-timer-up{color:var(--nb-color-danger)}
 .nb-timer[data-state="end"] .nb-timer-time{animation:nb-timer-beat 1s ease-in-out infinite}
 .nb-timer[data-state="up"]{animation:nb-timer-beat .8s ease-in-out 4}
-@keyframes nb-timer-beat{50%{transform:translateX(-50%) scale(1.06)}}
+@keyframes nb-timer-beat{50%{transform:scale(1.06)}}
 .nb-timer[data-state="end"] .nb-timer-time{animation-name:nb-timer-pulse}
 @keyframes nb-timer-pulse{50%{opacity:.55}}
 .nb-timer-up{font-size:20px;font-weight:900;white-space:nowrap}
@@ -1358,7 +1358,7 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 .nb-timer-chip-x:disabled{opacity:.3;cursor:default}
 @media (max-width:640px){
 .nb-timer-open{inset-inline-end:58px;width:44px;height:44px;border-radius:14px}
-.nb-timer{bottom:66px;gap:6px;padding:4px 6px 4px 10px}
+.nb-timer{bottom:calc(10px + env(safe-area-inset-bottom));inset-inline-end:calc(58px + max(env(safe-area-inset-left),env(safe-area-inset-right)));gap:6px;padding:4px 6px 4px 10px}
 .nb-timer-time{font-size:26px}
 .nb-timer-btn{min-width:34px;height:34px}
 }
@@ -1605,7 +1605,7 @@ ol.nb-ladder{list-style:none;margin-block:0}
    beside it keeps its room. */
 @container nb (max-width: 640px){.nb-cards-nav .nb-cards-back{width:44px;padding-inline:0}.nb-cards-back-label{display:none}}
 /* The class timer and the teaching tools float at the foot of the screen: the page ends above them. */
-:root:has(.nb-teach,.nb-timer-open) main{padding-block-end:84px}
+:root:has(.nb-teach,.nb-timer-open,.nb-timer) main{padding-block-end:84px}
 /* A phone's lesson bar: the first column holds "Back" alone. The page box spans two shares of the row, and
    the menus and the timer below it span the back column too, so none of them widens it and crushes the box. */
 @container nb (max-width: 640px){
@@ -1641,7 +1641,7 @@ ol.nb-ladder{list-style:none;margin-block:0}
 .nb-cards-lesson{width:100%}
 :root:has(.nb-cards-play) .nb-announcement{display:none}
 .nb-page.nb-cards-play{height:100svh;min-height:420px;padding-block:8px;gap:8px}
-:root:has(.nb-teach,.nb-timer-open) main.nb-cards-play{padding-block-end:8px}
+:root:has(.nb-teach,.nb-timer-open,.nb-timer) main.nb-cards-play{padding-block-end:8px}
 .nb-cards-play .nb-cards-bar{position:relative;top:0;flex:none;padding-block:5px 9px}
 .nb-cards-play .nb-cards-nav{flex-wrap:nowrap}
 .nb-cards-play .nb-cards-card-menu{flex:1 1 220px;max-width:440px;min-width:0}
@@ -1717,7 +1717,7 @@ ol.nb-ladder{list-style:none;margin-block:0}
 .nb-teach[data-open] .nb-teach-group{flex-direction:row}
 .nb-teach[data-open] .nb-teach-sep{width:2px;height:28px;align-self:center}
 .nb-teach[data-open] .nb-teach-inks{flex:none;grid-template-columns:repeat(3,18px);align-content:center}
-:root:has(.nb-teach[data-open]) .nb-timer-open{bottom:calc(66px + env(safe-area-inset-bottom));inset-inline-end:6px}
+:root:has(.nb-teach[data-open]) .nb-timer-open,:root:has(.nb-teach[data-open]) .nb-timer{bottom:calc(66px + env(safe-area-inset-bottom));inset-inline-end:calc(6px + max(env(safe-area-inset-left),env(safe-area-inset-right)))}
 :root:has(.nb-teach[data-open]) main{padding-block-end:120px}
 :root:has(.nb-teach[data-open]) main.nb-cards-play{padding-block-end:62px}
 :root:has(.nb-teach[data-open]) .nb-cards-play .nb-focus-btns{margin-inline-end:0}
@@ -1825,3 +1825,18 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 @media (max-width:640px){.nb-teach:not([data-open]),.nb-timer-open{transition:transform .2s ease}:root[data-scroll-down] .nb-teach:not([data-open]):not(:focus-within),:root[data-scroll-down] .nb-timer-open:not(:focus-visible){transform:translateY(calc(100% + 24px + env(safe-area-inset-bottom)))}}
 @media (prefers-reduced-motion:reduce){.nb-teach,.nb-timer-open{transition:none}}
 [data-motion="less"] .nb-teach,[data-motion="less"] .nb-timer-open{transition:none}
+/* The running class timer sits in the corner by the teaching tools, never over the middle of the screen: the
+   challenge's buttons and the game boards make room for it, and it stays in sight while the page scrolls. */
+.nb-timer-time{font-size:30px}
+.nb-timer-btn{min-width:36px;height:36px}
+:root:has(.nb-timer) .nb-cards-play{--nb-float-room:320px}
+@media (max-width:640px){
+.nb-timer-time{font-size:24px}
+.nb-timer-btn{min-width:32px;height:32px}
+/* On a phone the challenge ends above a strip for the timer and the tools' button, so neither covers its buttons. */
+:root:has(.nb-timer) main.nb-cards-play{padding-block-end:calc(62px + env(safe-area-inset-bottom))}
+:root:has(.nb-timer) .nb-cards-play .nb-focus-btns{margin-inline-end:0}
+:root:has(.nb-timer):has(.nb-teach[data-open]) main.nb-cards-play{padding-block-end:calc(120px + env(safe-area-inset-bottom))}
+:root:has(.nb-timer) main:not(.nb-cards-play){padding-block-end:140px}
+}
+@container nb (max-width: 640px){:root:has(.nb-timer) .nb-cards-play{--nb-float-room:0px}}
