@@ -17,6 +17,7 @@ export function SignIn({
   denied,
   failed,
   asStudent,
+  next,
 }: {
   asStudent: boolean;
   local: boolean;
@@ -24,6 +25,8 @@ export function SignIn({
   failed: boolean;
   people: { id: string; name: string; roleKey: string }[];
   denied: boolean;
+  /** Where the visitor was going when a section closed to visitors sent them here; they go back after signing in. */
+  next?: string;
 }) {
   const t = useT();
   const router = useRouter();
@@ -38,13 +41,13 @@ export function SignIn({
     });
     setBusy(null);
     if (r.ok) {
-      router.push(t.href(p.roleKey === "admin" ? "/admin" : "/teacher"));
+      router.push(next ?? t.href(p.roleKey === "admin" ? "/admin" : "/teacher"));
       router.refresh();
     }
   };
   return (
     <main className="nb-page nb-narrow nb-sign-in">
-      <Link href={t.href("/cards")} className="nb-brand nb-self-start" style={{ textDecoration: "none" }}>
+      <Link href={t.href("/")} className="nb-brand nb-self-start" style={{ textDecoration: "none" }}>
         <span className="nb-logo">
           <Icon name="book" size={30} />
         </span>
@@ -65,21 +68,26 @@ export function SignIn({
             ]}
           />
         )}
+        {next && !denied && (
+          <p className="nb-band nb-m0" role="status">
+            {t("signIn.needed")}
+          </p>
+        )}
         {denied && <p className="nb-band nb-band-danger nb-m0">{t("signIn.denied")}</p>}
         {failed && <p className="nb-band nb-band-danger nb-m0">{t("account.failed")}</p>}
         {who === "student" ? (
           <StudentSignIn
             onSignedIn={() => {
-              router.push(t.href("/profile"));
+              router.push(next ?? t.href("/profile"));
               router.refresh();
             }}
           />
         ) : (
           <SignInForm
             methods={methods}
-            next={t.href("/teacher")}
+            next={next ?? t.href("/teacher")}
             onSignedIn={() => {
-              router.push(t.href("/teacher"));
+              router.push(next ?? t.href("/teacher"));
               router.refresh();
             }}
           />

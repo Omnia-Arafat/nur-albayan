@@ -2063,6 +2063,11 @@
     "games.saidWrong": "{word}: one to review. {n} left.",
     "games.streak": "{n} right in a row!",
     "games.progress": "{n} of {total} read",
-    "games.playMissed": "Play the words you missed ({n})"
+    "games.playMissed": "Play the words you missed ({n})",
+    "setting.group.guests": "Visitors who are not signed in",
+    "setting.guests.games": "Visitors who are not signed in can play the games",
+    "setting.guests.lessons": "Visitors who are not signed in can open the book's pages, lessons, review, mistakes bank and placement test (the list of pages always shows)",
+    "setting.guests.other": "Visitors who are not signed in can open the other screens: my words album, badges, settings and the board",
+    "signIn.needed": "Sign in first to open this page. You will be taken back to it after signing in."
   }
 }

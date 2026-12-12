@@ -32,6 +32,7 @@ export const GROUP_ORDER = [
   "teach",
   "timer",
   "site",
+  "guests",
   "issues",
 ];
 

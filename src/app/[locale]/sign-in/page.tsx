@@ -4,7 +4,7 @@ import { SignIn } from "@/components/staff/sign-in";
 import { getDb } from "@/db/client";
 import * as s from "@/db/schema";
 import { supabaseConfigured } from "@/lib/supabase/server";
-import { socialProviders } from "@/modules/auth/redirect";
+import { safePath, socialProviders } from "@/modules/auth/redirect";
 import { studentSignInReady } from "@/modules/auth/student-session";
 import { localSignIn } from "@/modules/auth/viewer";
 import { titled } from "@/modules/i18n/title";
@@ -12,7 +12,7 @@ import { titled } from "@/modules/i18n/title";
 export const generateMetadata = titled("signIn.title");
 
 export default async function Page({ searchParams }: PageProps<"/[locale]/sign-in">) {
-  const { denied, failed, as } = await searchParams;
+  const { denied, failed, as, next } = await searchParams;
   const local = localSignIn();
   const db = await getDb();
   const people = local
@@ -34,6 +34,7 @@ export default async function Page({ searchParams }: PageProps<"/[locale]/sign-i
       people={people}
       denied={Boolean(denied)}
       failed={Boolean(failed)}
+      next={safePath(typeof next === "string" ? next : undefined)}
     />
   );
 }

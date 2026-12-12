@@ -3,6 +3,7 @@ import { ipAddress } from "@vercel/functions";
 import { type NextRequest, NextResponse } from "next/server";
 
 import { createLimiter, kindOf } from "@/lib/rate-limit";
+import { PATH_HEADER } from "@/modules/auth/guest-gate-path";
 
 import arSeed from "../seed/ui-messages/ar.json";
 import enSeed from "../seed/ui-messages/en.json";
@@ -39,6 +40,9 @@ export async function proxy(request: NextRequest) {
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  // The page's own path, so a section closed to visitors can send them to sign in and then back here. Always
+  // overwritten, so a client can't send its own.
+  request.headers.set(PATH_HEADER, path + request.nextUrl.search);
   let response = NextResponse.next({ request });
   if (!url || !key || !SESSION.test(path) || !request.cookies.getAll().some((c) => c.name.startsWith("sb-")))
     return response;

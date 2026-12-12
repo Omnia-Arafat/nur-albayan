@@ -523,5 +523,35 @@
       "random",
       "fixed"
     ]
+  },
+  {
+    "key": "guests.games",
+    "type": "boolean",
+    "defaultValue": true,
+    "group": "guests",
+    "allowedScopes": [
+      "platform"
+    ],
+    "position": 0
+  },
+  {
+    "key": "guests.lessons",
+    "type": "boolean",
+    "defaultValue": true,
+    "group": "guests",
+    "allowedScopes": [
+      "platform"
+    ],
+    "position": 1
+  },
+  {
+    "key": "guests.other",
+    "type": "boolean",
+    "defaultValue": true,
+    "group": "guests",
+    "allowedScopes": [
+      "platform"
+    ],
+    "position": 2
   }
 ]
