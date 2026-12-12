@@ -55,13 +55,32 @@ export function Board() {
   if (!s)
     return (
       <main className="nb-board nb-board-wait">
-        <h1 className="nb-sr-only">{t("board.pageTitle")}</h1>
-        <Icon name="book" size={72} tone="lavender" />
-        <p className="nb-h2 nb-center">{t("board.waiting")}</p>
-        {/* Reached on its own (not opened from a lesson): a way on to the cards instead of a dead end. */}
-        <Link href={t.href("/cards")} className="nb-btn nb-btn-soft">
-          <Icon name="cards" size={22} tone="lavender" /> {t("board.toCards")}
-        </Link>
+        <section className="nb-card nb-board-guide nb-anim-rise" aria-labelledby="nb-board-heading">
+          <div className="nb-board-guide-head">
+            <Icon name="book" size={56} tone="lavender" />
+            <h1 id="nb-board-heading" className="nb-h1 nb-m0">
+              {t("board.pageTitle")}
+            </h1>
+            <p className="nb-muted nb-m0">{t("board.subtitle")}</p>
+          </div>
+          <ol className="nb-board-steps" aria-label={t("board.stepsLabel")}>
+            <li>{t("board.step1")}</li>
+            <li>{t("board.step2")}</li>
+            <li>{t("board.step3")}</li>
+          </ol>
+          <p className="nb-board-status nb-m0" role="status">
+            {t("board.waiting")}
+          </p>
+          <div className="nb-row nb-row-btns nb-center">
+            <a href={t.href("/cards")} target="_blank" rel="noreferrer" className="nb-btn nb-btn-ok">
+              <Icon name="cards" size={22} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
+              {t("board.openCardsTab")}
+            </a>
+            <Link href={t.href("/cards")} className="nb-btn nb-btn-soft">
+              <Icon name="back" size={20} tone="lavender" /> {t("board.toCards")}
+            </Link>
+          </div>
+        </section>
       </main>
     );
   return (

@@ -91,7 +91,7 @@ async function toJpeg(file: File): Promise<string | null> {
   return null;
 }
 
-function ReportDialog({ onClose }: { onClose: () => void }) {
+export function ReportDialog({ onClose }: { onClose: () => void }) {
   const t = useT();
   const context = useContext();
   const [kind, setKind] = useState<IssueKind | null>(null);
