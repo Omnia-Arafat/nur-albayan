@@ -1840,3 +1840,9 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 :root:has(.nb-timer) main:not(.nb-cards-play){padding-block-end:140px}
 }
 @container nb (max-width: 640px){:root:has(.nb-timer) .nb-cards-play{--nb-float-room:0px}}
+/* A card or page nur-bayan will draw (NurText, NurPageView): the site's own drawing stays hidden, its space kept, until the drawing
+   replaces it, so a word is not shown in the browser's font first and then redrawn. If the package is slow, or no
+   script runs, the site's drawing shows after 4s; NurText shows it at once when the package cannot draw the card. */
+.nur-bayan[data-nur="wait"]>.nb-runs,.nb-nur-wait[data-nur="wait"]{visibility:hidden}
+:root[data-book-font="ready"] :is(.nur-bayan[data-nur="wait"]>.nb-runs,.nb-nur-wait[data-nur="wait"]){animation:nb-nur-wait 0s linear 4s forwards}
+@keyframes nb-nur-wait{to{visibility:visible}}
