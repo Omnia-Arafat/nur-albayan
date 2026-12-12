@@ -45,6 +45,33 @@
     "position": 0
   },
   {
+    "key": "games.questionMode",
+    "type": "boolean",
+    "defaultValue": false,
+    "group": "games",
+    "allowedScopes": [
+      "platform",
+      "teacher",
+      "classroom"
+    ],
+    "position": 5
+  },
+  {
+    "key": "games.questionEvery",
+    "type": "integer",
+    "defaultValue": 1,
+    "group": "games",
+    "allowedScopes": [
+      "platform",
+      "teacher",
+      "classroom"
+    ],
+    "position": 6,
+    "min": 1,
+    "max": 5,
+    "step": 1
+  },
+  {
     "key": "games.breakPositions",
     "type": "json",
     "defaultValue": [

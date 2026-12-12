@@ -570,6 +570,8 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 /* ---------- breaks: tic-tac-toe, Connect 4, memory ---------- */
 .nb-break-card{align-items:stretch;gap:18px}
 .nb-break-status{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+/* Question mode: a word to read before the child moves; the board waits under it. */
+.nb-break-question{display:flex;flex-direction:column;gap:12px;padding:16px;border:2px solid var(--nb-color-pill-lavender-line);border-radius:18px;background:var(--nb-color-pill-lavender-fill)}
 .nb-break-side{display:inline-flex;align-items:center;gap:8px;height:44px;box-sizing:border-box;padding-inline:10px 14px;border-radius:999px;border:2px solid var(--nb-color-border);background:var(--nb-color-surface);font-weight:800}
 .nb-break-side.on{border-color:var(--line);background:var(--fill)}
 .nb-versus{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}

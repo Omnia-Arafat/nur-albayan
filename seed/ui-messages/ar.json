@@ -1983,6 +1983,15 @@
     "settings.secondsN.few": "{n} ثوانٍ",
     "notFound.title": "الصفحة غير موجودة",
     "notFound.text": "لعل الرابط قديم أو فيه خطأ. ارجع إلى البطاقات وتابع القراءة.",
-    "error.rateLimited": "طلبات كثيرة في وقت قصير. انتظر قليلًا ثم حاول مرة أخرى."
+    "error.rateLimited": "طلبات كثيرة في وقت قصير. انتظر قليلًا ثم حاول مرة أخرى.",
+    "setting.games.questionMode": "سؤال قبل الحركة في ألعاب الاستراحة (إكس-أو، أربعة في صف، المربعات، المنقلة)",
+    "setting.games.questionEvery": "عدد الحركات لكل سؤال",
+    "break.q.title": "سؤال قبل حركتك",
+    "break.q.read": "اقرأ هذه الكلمة بصوت مسموع",
+    "break.q.ask": "سؤال قبل حركتك. اقرأ الكلمة: {word}",
+    "break.q.right": "صحيح",
+    "break.q.wrong": "خطأ",
+    "break.q.rightSaid": "صحيح! العب حركتك",
+    "break.q.wrongSaid": "خطأ، فاتتك هذه الحركة"
   }
 }

@@ -25,6 +25,7 @@ import {
   xoResult,
 } from "@/modules/games/boards";
 
+import { Question, useQuestion } from "./break-question";
 import { GameShell, NoWords, shuffled, useGameWords } from "./word-game";
 
 /**
@@ -405,7 +406,7 @@ export function TicTacToe({ from, embedded }: { from: string; embedded?: boolean
   return (
     <Frame embedded={embedded} gameKey="xo" from={from}>
       {b.started ? (
-        <XoBoard key={b.size} b={b} />
+        <XoBoard key={b.size} b={b} from={from} />
       ) : (
         <Setup b={b} rule={t("break.goal", { k: t.num(Number(b.size) === 3 ? 3 : 4) })} sizeLabel={label} />
       )}
@@ -414,7 +415,7 @@ export function TicTacToe({ from, embedded }: { from: string; embedded?: boolean
 }
 
 /** One board size: a new size starts a fresh board and score. */
-function XoBoard({ b }: { b: Break }) {
+function XoBoard({ b, from }: { b: Break; from: string }) {
   const t = useT();
   const sound = useSound();
   const size = Number(b.size) || 3;
@@ -431,6 +432,8 @@ function XoBoard({ b }: { b: Break }) {
   const result = xoResult(board, k);
   const tally = useTally(`${b.mode}:${b.level}`, game, result);
   const computerTurn = b.mode === "computer" && turn === "o" && !result;
+  const q = useQuestion({ from, turn, result, game, step: board, skip: () => setTurn("o") });
+  const asking = Boolean(q.word);
   const where = (i: number) => t("break.at", { r: t.num(Math.floor(i / size) + 1), c: t.num((i % size) + 1) });
   const sideName = (p: Player) => (p === "x" ? t("break.you") : t(`break.side.${b.mode}`));
   /** Put a mark down; a soft tap unless the move ends the round (the round's own sound plays then). */
@@ -455,7 +458,7 @@ function XoBoard({ b }: { b: Break }) {
   }, [computerTurn, board, b.level, k]);
 
   const play = (i: number) => {
-    if (board[i] || result || computerTurn) return;
+    if (board[i] || result || computerTurn || asking) return;
     setBoard(place(board, i, turn));
     setTurn(turn === "x" ? "o" : "x");
   };
@@ -503,6 +506,7 @@ function XoBoard({ b }: { b: Break }) {
         rule={t("break.goal", { k: t.num(k) })}
         line={line.length ? t("break.winLine", { cells: line.map(where).join(t("a11y.sep")) }) : undefined}
       />
+      <Question q={q} board={() => document.querySelector(".nb-break-card")} />
       {/* A grid of rows: the cells keep focus after a move (aria-disabled, not disabled), so a reader never drops
           back to the top of the page. */}
       <div
@@ -517,7 +521,7 @@ function XoBoard({ b }: { b: Break }) {
           <div key={r} role="row" className="nb-contents">
             {board.slice(r * size, r * size + size).map((c, col) => {
               const i = r * size + col;
-              const off = Boolean(c) || Boolean(result) || computerTurn;
+              const off = Boolean(c) || Boolean(result) || computerTurn || asking;
               const won = line.includes(i);
               return (
                 <button
@@ -576,7 +580,7 @@ export function ConnectFour({ from, embedded }: { from: string; embedded?: boole
   return (
     <Frame embedded={embedded} gameKey="connect4" from={from}>
       {b.started ? (
-        <C4Board key={b.size} b={b} />
+        <C4Board key={b.size} b={b} from={from} />
       ) : (
         <Setup b={b} rule={t("break.goal", { k: t.num(4) })} sizeLabel={label} />
       )}
@@ -585,7 +589,7 @@ export function ConnectFour({ from, embedded }: { from: string; embedded?: boole
 }
 
 /** One board size: a new size starts a fresh board and score. */
-function C4Board({ b }: { b: Break }) {
+function C4Board({ b, from }: { b: Break; from: string }) {
   const t = useT();
   const sound = useSound();
   const [rows, colCount] = b.size.split("x").map(Number);
@@ -600,6 +604,8 @@ function C4Board({ b }: { b: Break }) {
   const result = c4Result(grid);
   const tally = useTally(`${b.mode}:${b.level}`, game, result);
   const computerTurn = b.mode === "computer" && turn === "o" && !result;
+  const q = useQuestion({ from, turn, result, game, step: grid, skip: () => setTurn("o") });
+  const asking = Boolean(q.word);
   const sideName = (p: Player) => (p === "x" ? t("break.you") : t(`break.side.${b.mode}`));
   /** A hole in words: its column, and its row counted from the bottom (where the discs land). */
   const where = (i: number) =>
@@ -639,7 +645,7 @@ function C4Board({ b }: { b: Break }) {
   }, [computerTurn, grid, b.level]);
 
   const play = (col: number) => {
-    if (result || computerTurn || landing(grid, col) < 0) return;
+    if (result || computerTurn || asking || landing(grid, col) < 0) return;
     put(col, turn);
   };
   const again = () => {
@@ -663,6 +669,7 @@ function C4Board({ b }: { b: Break }) {
         rule={t("break.goal", { k: t.num(4) })}
         line={line.length ? t("break.winLine", { cells: line.map(where).join(t("a11y.sep")) }) : undefined}
       />
+      <Question q={q} board={() => document.querySelector(".nb-break-card")} />
       {/* Columns run in the reading direction, so column 1 is where a reader of the page starts. They stay
             focusable when full or between turns (aria-disabled), so a move never drops the reader's place. */}
       <div
@@ -680,7 +687,7 @@ function C4Board({ b }: { b: Break }) {
             }}
             type="button"
             className="nb-c4-col nb-tr-press"
-            aria-disabled={Boolean(result) || computerTurn || landing(grid, col) < 0 || undefined}
+            aria-disabled={Boolean(result) || computerTurn || asking || landing(grid, col) < 0 || undefined}
             aria-label={columnLabel(col)}
             onClick={() => play(col)}
           >

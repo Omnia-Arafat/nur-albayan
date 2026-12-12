@@ -32,6 +32,7 @@ import {
   useBreak,
   useTally,
 } from "./break-games";
+import { Question, useQuestion } from "./break-question";
 import { Num } from "@/components/book/parts";
 
 /**
@@ -48,7 +49,11 @@ export function MancalaGame({ from, embedded }: { from: string; embedded?: boole
   const label = (v: string) => t("mancala.size", { n: t.num(Number(v)) });
   return (
     <Frame embedded={embedded} gameKey="mancala" from={from}>
-      {b.started ? <MancalaBoard key={b.size} b={b} /> : <Setup b={b} rule={t("mancala.rule")} sizeLabel={label} />}
+      {b.started ? (
+        <MancalaBoard key={b.size} b={b} from={from} />
+      ) : (
+        <Setup b={b} rule={t("mancala.rule")} sizeLabel={label} />
+      )}
     </Frame>
   );
 }
@@ -60,7 +65,7 @@ const pitNumber = (i: number) => (i < 7 ? i + 1 : i - 6);
 const SEED_MS = 150;
 const TAKE_MS = 420;
 
-function MancalaBoard({ b }: { b: Break }) {
+function MancalaBoard({ b, from }: { b: Break; from: string }) {
   const t = useT();
   const sound = useSound();
   const seeds = Number(b.size) || 3;
@@ -79,6 +84,8 @@ function MancalaBoard({ b }: { b: Break }) {
   const result = mancalaResult(board);
   const tally = useTally(`${b.mode}:${b.level}`, game, result);
   const computerTurn = b.mode === "computer" && turn === "o" && !result;
+  const q = useQuestion({ from, turn, result, game, step: board, skip: () => setTurn("o") });
+  const asking = Boolean(q.word);
   const view = shown?.b ?? board;
   const name = (p: Player) => (p === "x" ? t("break.you") : t(`break.side.${b.mode}`));
 
@@ -180,7 +187,7 @@ function MancalaBoard({ b }: { b: Break }) {
       aria-label={p === "x" ? t("mancala.row.you") : t("mancala.row", { name: name(p) })}
     >
       {pitsOf(p).map((i) => {
-        const off = Boolean(result) || computerTurn || busy || turn !== p || !board[i];
+        const off = Boolean(result) || computerTurn || asking || busy || turn !== p || !board[i];
         return (
           <button
             key={i}
@@ -221,6 +228,7 @@ function MancalaBoard({ b }: { b: Break }) {
         score={[board[6], board[13]]}
         rule={t("mancala.rule")}
       />
+      <Question q={q} board={() => document.querySelector(".nb-break-card")} />
       <div className="nb-mancala" aria-label={t("break.board")} role="group">
         {store("o", 1)}
         {row("o")}

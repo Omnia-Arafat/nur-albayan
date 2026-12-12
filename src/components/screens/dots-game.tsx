@@ -21,6 +21,7 @@ import {
   useBreak,
   useTally,
 } from "./break-games";
+import { Question, useQuestion } from "./break-question";
 
 /**
  * Dots and Boxes, as children draw it on paper: join two dots each turn; whoever closes a box owns it and goes
@@ -36,7 +37,11 @@ export function DotsAndBoxes({ from, embedded }: { from: string; embedded?: bool
   const label = (v: string) => t("break.size.square", { n: t.num(Number(v)) });
   return (
     <Frame embedded={embedded} gameKey="dots" from={from}>
-      {b.started ? <DotsBoard key={b.size} b={b} /> : <Setup b={b} rule={t("dots.rule")} sizeLabel={label} />}
+      {b.started ? (
+        <DotsBoard key={b.size} b={b} from={from} />
+      ) : (
+        <Setup b={b} rule={t("dots.rule")} sizeLabel={label} />
+      )}
     </Frame>
   );
 }
@@ -44,7 +49,7 @@ export function DotsAndBoxes({ from, embedded }: { from: string; embedded?: bool
 const SIDE_NAMES = ["top", "bottom", "start", "end"] as const;
 const Dot = ({ p }: { p: Player }) => <span className="nb-disc" style={pillVars(SIDE[p])} aria-hidden="true" />;
 
-function DotsBoard({ b }: { b: Break }) {
+function DotsBoard({ b, from }: { b: Break; from: string }) {
   const t = useT();
   const sound = useSound();
   const n = Number(b.size) || 3;
@@ -60,6 +65,8 @@ function DotsBoard({ b }: { b: Break }) {
   const result = dotsResult(g);
   const tally = useTally(`${b.mode}:${b.level}`, game, result);
   const computerTurn = b.mode === "computer" && turn === "o" && !result;
+  const q = useQuestion({ from, turn, result, game, step: g, skip: () => setTurn("o") });
+  const asking = Boolean(q.word);
   const sideName = (p: Player) => (p === "x" ? t("break.you") : t(`break.side.${b.mode}`));
   const where = (i: number) => t("break.at", { r: t.num(Math.floor(i / n) + 1), c: t.num((i % n) + 1) });
 
@@ -141,7 +148,7 @@ function DotsBoard({ b }: { b: Break }) {
     const done = sidesOf(r, c).filter((l) => g.lines[l]).length;
     return t("dots.box.open", { at: where(i), n: t.num(done), all: t.num(4) });
   };
-  const off = Boolean(result) || computerTurn;
+  const off = Boolean(result) || computerTurn || asking;
   // Grid tracks: a thin one for each row and column of dots, a wide one for each row and column of boxes.
   const cell = (row: number, col: number) => ({ gridRow: row + 1, gridColumn: col + 1 });
   const items: React.ReactNode[] = [];
@@ -181,6 +188,7 @@ function DotsBoard({ b }: { b: Break }) {
         score={[boxCount(g, "x"), boxCount(g, "o")]}
         rule={t("dots.rule")}
       />
+      <Question q={q} board={() => document.querySelector(".nb-break-card")} />
       <div
         className="nb-dots-board"
         // The side to play lends its colour to the free sides, so the one under the mouse shows whose it would be.
