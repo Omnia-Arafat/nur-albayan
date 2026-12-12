@@ -137,10 +137,11 @@ export function NurText({
     let live = true;
     const card: NurCard | string = typeof key === "string" && key.startsWith("{") ? JSON.parse(key) : key;
     loadNur().then(async (nur) => {
-      if (!nur) return;
-      const found = await cardOf(nur, card, kind);
+      const found = nur && (await cardOf(nur, card, kind));
       const el = host.current;
-      if (!found || !el || !live) return;
+      if (!el || !live) return;
+      // Not drawn by the package after all: show the site's own drawing now instead of waiting out the CSS delay.
+      if (!nur || !found) return void (el.dataset.nur = "fallback");
       const root = el.shadowRoot ?? el.attachShadow({ mode: "open" });
       const sheet = document.createElement("style");
       sheet.textContent = nur.css + SITE_CSS;
@@ -161,7 +162,9 @@ export function NurText({
     };
   }, [key, kind, cuesOn]);
   return (
-    <span ref={host} className="nur-bayan" dir="rtl" lang="ar">
+    // data-nur="wait" keeps the site's drawing hidden (its space kept) until the package draws the card, so a word
+    // is not first shown in the browser's font and then redrawn; book.css shows it anyway after a few seconds.
+    <span ref={host} className="nur-bayan" dir="rtl" lang="ar" data-nur="wait">
       {children}
     </span>
   );
@@ -205,6 +208,8 @@ export function NurPageView({ page, children }: { page: NurPage; children?: Reac
   const slot = useRef<HTMLDivElement>(null);
   // The page number now drawn; the site's rendering shows while another page is on its way.
   const [drawn, setDrawn] = useState<number | null>(null);
+  // The package could not load: the site's page shows at once instead of after the CSS delay.
+  const [failed, setFailed] = useState(false);
   const t = useT();
   const cuesOn = useCuesOn();
   const describe = useEffectEvent((card: NurCard) => cueWords(t, card));
@@ -238,7 +243,9 @@ export function NurPageView({ page, children }: { page: NurPage; children?: Reac
     slot.current?.replaceChildren();
     loadNur().then(async (nur) => {
       const el = slot.current;
-      if (!nur || !el || !live) return;
+      if (!live) return;
+      if (!nur) return setFailed(true);
+      if (!el) return;
       await loadPage(nur, page.page);
       const drawing = await nur.api.page(page.page);
       if (!live) return;
@@ -255,7 +262,12 @@ export function NurPageView({ page, children }: { page: NurPage; children?: Reac
   return (
     <div className="nb-page-host" dir="rtl" lang="ar">
       <div ref={slot} />
-      {drawn !== page.page && children}
+      {/* Hidden (its space kept) until the drawing replaces it, as in NurText; book.css shows it after a few seconds. */}
+      {drawn !== page.page && (
+        <div className="nb-nur-wait" data-nur={failed ? "fallback" : "wait"}>
+          {children}
+        </div>
+      )}
     </div>
   );
 }

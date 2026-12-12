@@ -1741,7 +1741,10 @@ try {
     svg.style.width = width / upem + "em";
     svg.style.height = (ascender - descender) / upem + "em";
     svg.style.verticalAlign = descender / upem + "em";
-    for (const g of glyphs) {
+    // Site fix (scripts/book/nur-bayan-patch.ts): letters in reading order, then the marks over them.
+    const isMark = (g) => /\p{M}/u.test(text[g.cl] || "");
+    const painted = [...glyphs].sort((a, b) => isMark(a) - isMark(b) || a.cl - b.cl);
+    for (const g of painted) {
       const d = glyphPath(f, g.gid);
       if (!d) continue;
       const path = document.createElementNS(SVG, "path");
