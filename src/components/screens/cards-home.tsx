@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useSyncExternalStore } from "react";
 
 import { useApp, useT } from "@/components/app/app-data";
 import { pageScan } from "@/modules/book/page-image";
@@ -11,6 +12,37 @@ import { active, openMistakes } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
 
 import { bookMap, isDone } from "./journey";
+
+// The units this browser has folded away, by stage position (a JSON list); none on a first visit, so all open.
+const FOLDED = "nur-albayan.cards.folded";
+const listeners = new Set<() => void>();
+const readFolded = () => {
+  try {
+    return window.localStorage.getItem(FOLDED) ?? "";
+  } catch {
+    return "";
+  }
+};
+const writeFolded = (positions: number[]) => {
+  try {
+    window.localStorage.setItem(FOLDED, JSON.stringify(positions));
+  } catch {
+    // Private mode: the units open again on the next visit, which is harmless.
+  }
+  listeners.forEach((l) => l());
+};
+const subscribe = (l: () => void) => {
+  listeners.add(l);
+  return () => listeners.delete(l);
+};
+const parseFolded = (raw: string): number[] => {
+  try {
+    const v: unknown = JSON.parse(raw || "[]");
+    return Array.isArray(v) ? v.filter((x): x is number => typeof x === "number") : [];
+  } catch {
+    return [];
+  }
+};
 
 /**
  * The site's front page: every page of the book, stage by stage, each one a row named by its page number that
@@ -30,6 +62,14 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
   const next = started
     ? (all.slice(lastDone + 1).find((p) => !isDone(me, p.bookPage)) ?? all.find((p) => !isDone(me, p.bookPage)))
     : undefined;
+  const foldedRaw = useSyncExternalStore(subscribe, readFolded, () => "");
+  const folded = new Set(parseFolded(foldedRaw));
+  const toggle = (position: number) => {
+    const nextSet = new Set(folded);
+    if (nextSet.has(position)) nextSet.delete(position);
+    else nextSet.add(position);
+    writeFolded([...nextSet]);
+  };
 
   return (
     <main className="nb-page nb-cards-home">
@@ -106,20 +146,45 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
         </ol>
       </section>
 
+      <div className="nb-row nb-fold-all">
+        <button type="button" className="nb-btn nb-btn-soft nb-w-auto" onClick={() => writeFolded([])}>
+          {t("cards.expandAll")}
+        </button>
+        <button
+          type="button"
+          className="nb-btn nb-btn-soft nb-w-auto"
+          onClick={() => writeFolded(stages.map((st) => st.position))}
+        >
+          {t("cards.collapseAll")}
+        </button>
+      </div>
+
       {stages.map((st, si) => {
         const pal = catalog.palette[si % catalog.palette.length] ?? "yellow";
         const pages = st.units.flatMap((u) => u.pages);
+        const open = !folded.has(st.position);
+        const list = `nb-cards-list-${st.position}`;
         return (
           <section key={st.position} className="nb-cards-stage" aria-labelledby={`nb-cards-stage-${st.position}`}>
             <div className="nb-row">
               <Ribbon colour={st.tagToken ?? "color.purple.deep"} aria-hidden="true">
                 {t.num(st.position)}
               </Ribbon>
+              {/* Each unit folds away behind its heading's button, which says whether it is open. */}
               <h2 id={`nb-cards-stage-${st.position}`} className="nb-stage-title">
-                {st.title}
+                <button
+                  type="button"
+                  className="nb-fold"
+                  aria-expanded={open}
+                  aria-controls={list}
+                  onClick={() => toggle(st.position)}
+                >
+                  {st.title}
+                  <span className="nb-fold-chev" aria-hidden="true" />
+                </button>
               </h2>
             </div>
-            <ol className="nb-cards-list">
+            <ol className="nb-cards-list" id={list} hidden={!open}>
               {pages.map((p, n) => {
                 const record = me?.records[String(p.bookPage)];
                 const done = isDone(me, p.bookPage);
