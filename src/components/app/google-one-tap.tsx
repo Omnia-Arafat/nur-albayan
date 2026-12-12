@@ -10,8 +10,8 @@ import { opening } from "@/components/app/opening";
 /** The site's Google client id (public). Without it, One Tap stays off and the "Sign in with Google" button is all. */
 const CLIENT = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
 const SCRIPT = "https://accounts.google.com/gsi/client";
-/** Where One Tap is offered: the book's first page, the sign-in page and the profile; never while reading or playing. */
-const PAGES = [/^\/cards\/?$/, /^\/sign-in\/?$/, /^\/profile\/?$/];
+/** The sign-in page: after a choice there the visitor goes on (to `next` or the dashboard); anywhere else they stay. */
+const SIGN_IN = /^\/sign-in\/?$/;
 
 type OneTap = {
   initialize: (o: Record<string, unknown>) => void;
@@ -46,9 +46,10 @@ async function makeNonce() {
 }
 
 /**
- * "Continue as …" with Google (One Tap) for a visitor who is not signed in, on a few pages only. Google decides
- * whether its window shows (a Google account open in the browser, not dismissed lately). A choice signs in and
- * opens the dashboard; an account made this way is a teacher's, like any new account. Renders nothing.
+ * "Continue as …" with Google (One Tap) for a visitor who is not signed in, on every page. Google decides whether its
+ * window shows (a Google account open in the browser, not dismissed lately). A choice signs in; on the sign-in page it
+ * then opens the dashboard (or the page the visitor was headed to), elsewhere the page just refreshes. An account made
+ * this way is a teacher's, like any new account. Renders nothing.
  */
 export function GoogleOneTap() {
   const t = useT();
@@ -56,7 +57,8 @@ export function GoogleOneTap() {
   const path = usePathname();
   const router = useRouter();
   const rest = path.replace(new RegExp(`^/${locale.code}`), "") || "/";
-  const here = Boolean(CLIENT) && PAGES.some((p) => p.test(rest));
+  const here = Boolean(CLIENT);
+  const onSignIn = SIGN_IN.test(rest);
   const [offer, setOffer] = useState(false);
 
   // Only for a visitor not signed in, on a site where Google sign-in is on.
@@ -92,11 +94,22 @@ export function GoogleOneTap() {
           const r = await fetch("/api/v1/auth/google", {
             method: "POST",
             headers: { "content-type": "application/json" },
-            body: JSON.stringify({ credential, nonce: nonce.raw, locale: locale.code }),
+            body: JSON.stringify({
+              credential,
+              nonce: nonce.raw,
+              locale: locale.code,
+            }),
           }).catch(() => null);
           const d = r?.ok ? ((await r.json()) as { roleKey: string | null }) : null;
           if (!d) return announce(t("account.googleFailed"));
-          router.push(t.href(d.roleKey === "admin" ? "/admin" : d.roleKey === "teacher" ? "/teacher" : "/profile"));
+          // On the sign-in page, go where the visitor was headed (a same-site path) or to the dashboard; elsewhere stay put.
+          const next = onSignIn ? new URLSearchParams(window.location.search).get("next") : null;
+          if (onSignIn)
+            router.push(
+              next?.startsWith("/") && !next.startsWith("//")
+                ? next
+                : t.href(d.roleKey === "admin" ? "/admin" : d.roleKey === "teacher" ? "/teacher" : "/profile"),
+            );
           router.refresh();
         },
       });
@@ -108,7 +121,7 @@ export function GoogleOneTap() {
     };
     // The texts and the router do not change what is offered.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [here, offer, locale.code]);
+  }, [here, offer, locale.code, onSignIn]);
 
   return null;
 }
