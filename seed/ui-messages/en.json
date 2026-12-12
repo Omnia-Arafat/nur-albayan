@@ -1890,6 +1890,12 @@
     "notices.fromAdmin": "A message from the site",
     "notices.inbox": "Messages",
     "notices.inboxIntro": "Messages to you from the site, newest first.",
-    "notices.inboxEmpty": "No messages yet."
+    "notices.inboxEmpty": "No messages yet.",
+    "teacher.pickStudent": "Students in this class",
+    "teacher.pickPrompt": "Choose a student",
+    "teacher.addOption": "+ Add student",
+    "teacher.added": "{name} was added to the class.",
+    "teacher.removed": "{name} was removed from the class.",
+    "teacher.pickHint": "Choose a student from the list to open their report, move them or remove them, or choose “Add student”."
   }
 }

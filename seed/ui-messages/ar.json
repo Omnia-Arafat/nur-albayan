@@ -1929,6 +1929,12 @@
     "notices.inboxIntro": "رسائل إدارة الموقع إليك، الأحدث أولًا.",
     "notices.inboxEmpty": "لا رسائل بعد.",
     "teachers.intro.many": "{n} معلمًا. ما كتبه كل معلم عن تدريسه، وما يحسبه الموقع: فصوله وطلابه وساعاته وآخر يوم له على الموقع.",
-    "notices.reach.zero": "لن تصل إلى أي معلم من {total}"
+    "notices.reach.zero": "لن تصل إلى أي معلم من {total}",
+    "teacher.pickStudent": "طلاب الفصل",
+    "teacher.pickPrompt": "اختر طالبًا",
+    "teacher.addOption": "+ إضافة طالب",
+    "teacher.added": "أُضيف {name} إلى الفصل.",
+    "teacher.removed": "أُزيل {name} من الفصل.",
+    "teacher.pickHint": "اختر من القائمة طالبًا لترى تقريره أو تنقله أو تزيله، أو اختر «إضافة طالب»."
   }
 }

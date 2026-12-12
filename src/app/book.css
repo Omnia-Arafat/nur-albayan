@@ -1751,3 +1751,9 @@ ol.nb-ladder{list-style:none;margin-block:0}
 /* The pen line through a winning row, drawn over the board (motion "stroke"). */
 .nb-strike{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}
 .nb-strike line{stroke:var(--nb-color-gold);stroke-width:9;stroke-linecap:round;stroke-dasharray:1;opacity:.9}
+/* The students page: one combo box, then the part chosen (a student's options or the add form) under it. */
+.nb-students{max-width:720px}
+.nb-students-panel{display:flex;flex-direction:column;gap:14px;padding-top:16px;border-top:2px dashed var(--nb-color-divider)}
+.nb-students-panel h2:focus{outline:none}
+.nb-students-panel h2:focus-visible{outline:3px solid var(--nb-color-pill-lavender-line);outline-offset:4px;border-radius:8px}
+.nb-stack-sm{display:flex;flex-direction:column;gap:8px}
