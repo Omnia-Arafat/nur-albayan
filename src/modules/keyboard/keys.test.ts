@@ -26,6 +26,13 @@ describe("keyboard shortcuts", () => {
     expect(actionOf(press("Home"), "rtl", [...listening])).toBeNull();
   });
 
+  it("answers B and F by letter or by the key's place, as on an Arabic keyboard", () => {
+    expect(actionOf(press("b"), "rtl", ["praise", "fullscreen"])).toBe("praise");
+    expect(actionOf(press("F"), "ltr", ["praise", "fullscreen"])).toBe("fullscreen");
+    expect(actionOf({ ...press("\u0628"), code: "KeyF" }, "rtl", ["fullscreen"])).toBe("fullscreen");
+    expect(actionOf({ ...press("x"), code: "KeyB" }, "rtl", ["fullscreen"])).toBeNull();
+  });
+
   it("leaves modifier chords to the browser", () => {
     expect(actionOf(press("ArrowLeft", { altKey: true }), "rtl", ["book.next"])).toBeNull();
     expect(actionOf(press("g", { ctrlKey: true }), "rtl", ["book.goto"])).toBeNull();

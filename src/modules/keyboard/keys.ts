@@ -20,6 +20,8 @@ export type Action =
   | "rps.rock"
   | "rps.paper"
   | "rps.scissors"
+  | "praise"
+  | "fullscreen"
   | "help";
 
 export type Dir = "rtl" | "ltr";
@@ -43,8 +45,18 @@ const FIXED: Record<Exclude<Action, "book.next" | "book.prev">, string[]> = {
   "rps.rock": ["7"],
   "rps.paper": ["8"],
   "rps.scissors": ["9"],
+  // B opens the teacher's Reward menu, F puts the whole site in full screen and back (Esc leaves it too, as the
+  // browser does). Neither letter is a teaching tool's (v p h a r o t l c s m e).
+  praise: ["b", "B"],
+  fullscreen: ["f", "F"],
   help: ["?"],
 };
+
+/**
+ * Letter shortcuts also answer to their key's place on the keyboard (KeyboardEvent.code), so they work while
+ * the keyboard is switched to Arabic, where the same key types another letter.
+ */
+const CODE: Partial<Record<Action, string>> = { "book.goto": "KeyG", praise: "KeyB", fullscreen: "KeyF" };
 
 /** The keys (KeyboardEvent.key values) that trigger an action in a reading direction. */
 export function keysFor(action: Action, dir: Dir): string[] {
@@ -65,6 +77,8 @@ const CAP: Record<string, string> = {
   " ": "Space",
   Backspace: "⌫",
   g: "G",
+  b: "B",
+  f: "F",
 };
 
 export const capOf = (key: string) => CAP[key] ?? key;
@@ -77,12 +91,12 @@ export const ariaKeys = (action: Action, dir: Dir) => keysFor(action, dir)[0];
 
 /** The action a key press stands for, among the ones a screen listens to; modifier chords are left to the browser. */
 export function actionOf(
-  e: { key: string; ctrlKey: boolean; metaKey: boolean; altKey: boolean },
+  e: { key: string; code?: string; ctrlKey: boolean; metaKey: boolean; altKey: boolean },
   dir: Dir,
   listening: Action[],
 ): Action | null {
   if (e.ctrlKey || e.metaKey || e.altKey) return null;
-  return listening.find((a) => keysFor(a, dir).includes(e.key)) ?? null;
+  return listening.find((a) => keysFor(a, dir).includes(e.key) || (e.code && CODE[a] === e.code)) ?? null;
 }
 
 /** Keys that controls handle themselves while they have focus (typing, choosing, pressing). */
@@ -122,6 +136,8 @@ export const SHORTCUT_GROUPS: { title: string; rows: { label: string; actions: A
       { label: "keys.gradeRight", actions: ["grade.right"] },
       { label: "keys.gradeWrong", actions: ["grade.wrong"] },
       { label: "keys.rps", actions: ["rps.rock", "rps.paper", "rps.scissors"] },
+      { label: "keys.praise", actions: ["praise"] },
+      { label: "keys.fullscreen", actions: ["fullscreen"] },
       { label: "keys.help", actions: ["help"] },
     ],
   },

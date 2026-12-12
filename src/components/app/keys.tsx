@@ -5,6 +5,7 @@ import { useEffect, useEffectEvent, useState } from "react";
 import { Dialog } from "@/components/book/dialog";
 import { type Action, actionOf, capsFor, type Dir, ownsKey, SHORTCUT_GROUPS } from "@/modules/keyboard/keys";
 
+import { announce } from "./announce";
 import { useApp, useT } from "./app-data";
 
 export const useDir = () => useApp().locale.dir as Dir;
@@ -61,12 +62,30 @@ export function Caps({ action }: { action: Action }) {
   );
 }
 
+/**
+ * F: the whole site in full screen, or back (Esc also leaves, as the browser does). The new state is said aloud,
+ * since nothing on the page itself changes for a screen reader.
+ */
+function toggleFullscreen() {
+  const root = document.documentElement;
+  if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+  else root.requestFullscreen?.().catch(() => {});
+}
+
 /** The sheet listing every shortcut: "?" opens it, Escape, "?" again or a close button closes it. */
 export function ShortcutsHelp() {
   const t = useT();
   const [open, setOpen] = useState(false);
 
-  useShortcuts({ help: () => setOpen(true) });
+  useShortcuts({ help: () => setOpen(true), fullscreen: toggleFullscreen });
+  const said = useEffectEvent(() =>
+    announce(t(document.fullscreenElement ? "keys.fullscreenOn" : "keys.fullscreenOff")),
+  );
+  useEffect(() => {
+    const say = () => said();
+    document.addEventListener("fullscreenchange", say);
+    return () => document.removeEventListener("fullscreenchange", say);
+  }, []);
   useEffect(() => {
     const show = () => setOpen(true);
     window.addEventListener("nb:shortcuts", show);

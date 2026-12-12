@@ -229,9 +229,12 @@ export function Dropdown({
   groups,
   className,
   title,
+  keyshortcuts,
 }: {
   label: string;
   trigger: React.ReactNode;
+  /** aria-keyshortcuts for the button, when a shortcut opens the menu. */
+  keyshortcuts?: string;
   /** The whole of what the button shows, as a tooltip, when its face may be cut short. */
   title?: string;
   groups: { title?: string; items: DropdownItem[] }[];
@@ -324,6 +327,7 @@ export function Dropdown({
         // sighted user sees and says are in it.
         aria-labelledby={`${id}-face ${id}-label`}
         title={title}
+        aria-keyshortcuts={keyshortcuts}
         onClick={() => setOpen(!open)}
       >
         <span hidden id={`${id}-label`}>
