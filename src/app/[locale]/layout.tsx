@@ -58,10 +58,14 @@ export async function generateMetadata(props: LayoutProps<"/[locale]">): Promise
   };
 }
 
-/** The browser bar takes the book's paper colour. */
+/**
+ * The browser bar takes the book's paper colour. The page fills the whole screen on iPhone and iPad
+ * (viewport-fit=cover), so env(safe-area-inset-*) is set; every bar or button fixed at an edge keeps clear of the
+ * notch and the home bar with it (book.css).
+ */
 export async function generateViewport(): Promise<Viewport> {
   const tokens = new Map(await cachedTokens());
-  return { themeColor: tokens.get("color.paper") };
+  return { themeColor: tokens.get("color.paper"), viewportFit: "cover" };
 }
 
 export default async function LocaleLayout(props: LayoutProps<"/[locale]">) {

@@ -44,3 +44,6 @@ next-env.d.ts
 
 # local database (pnpm db:local)
 .data
+
+# screenshots made while checking pages
+gx/

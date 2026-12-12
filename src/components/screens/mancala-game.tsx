@@ -97,7 +97,9 @@ function MancalaBoard({ b, from }: { b: Break; from: string }) {
     // Seed by seed, then the captured pits flash, then the board settles; the reader hears it all at the end.
     const steps = sowSteps(board, who, pit);
     const at = (ms: number, f: () => void) => timers.current.push(setTimeout(f, ms));
-    steps.forEach((step, k) => at(k * SEED_MS, () => setShown(step)));
+    // The first seed shows at once, so a quick second tap finds the move already under way.
+    setShown(steps[0]);
+    steps.slice(1).forEach((step, k) => at((k + 1) * SEED_MS, () => setShown(step)));
     let end = steps.length * SEED_MS;
     if (r.took) {
       const final = steps[steps.length - 1];

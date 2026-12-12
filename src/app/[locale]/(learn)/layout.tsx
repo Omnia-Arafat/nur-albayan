@@ -2,6 +2,7 @@ import { Header } from "@/components/app/header";
 import { ShortcutsHelp } from "@/components/app/keys";
 import { ClassTimer } from "@/components/app/class-timer";
 import { EffortClock } from "@/components/app/effort-clock";
+import { ScrollRoom } from "@/components/app/scroll-room";
 import { ProgressSync } from "@/components/app/sync";
 import { TeachTools } from "@/components/app/teach-tools";
 
@@ -20,6 +21,7 @@ export default function LearnLayout({ children }: LayoutProps<"/[locale]">) {
       {/* The teacher's tools float at the bottom of the screen: after the page in reading and Tab order too. */}
       <TeachTools />
       <ClassTimer />
+      <ScrollRoom />
     </>
   );
 }

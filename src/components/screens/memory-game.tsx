@@ -169,7 +169,7 @@ function ThemePicker({ theme, onTheme, hasWords }: { theme: string; onTheme: (k:
       </div>
       {hasWords && <div className="nb-theme-row">{tile(WORDS_THEME)}</div>}
       {THEME_GROUPS.map((g) => (
-        <div key={g.key} className="nb-stack-sm">
+        <div key={g.key} className="nb-stack-sm nb-theme-set">
           <h3 className="nb-theme-group">{t(`memory.group.${g.key}`)}</h3>
           <div className="nb-theme-row">{g.themes.map(tile)}</div>
         </div>

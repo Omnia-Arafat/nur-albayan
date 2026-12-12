@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import {
   active,
@@ -130,6 +130,32 @@ export function ProgressSync() {
     return () => window.removeEventListener("online", on);
   }, []);
 
+  // The change waiting to go up, so leaving the page (closing the tab, switching app on a phone) sends it at once
+  // instead of losing it with the timer. Taken before sending, so it goes up only once.
+  const pending = useRef<{ profile: LocalProfile; studentId: string } | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const flush = useCallback(() => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = null;
+    const next = pending.current;
+    pending.current = null;
+    if (!next) return;
+    void upload(next.profile).then((id) => {
+      if (id === next.studentId) markSaved(next.profile.id, next.profile, id);
+    });
+  }, []);
+  useEffect(() => {
+    // iOS Safari does not always fire pagehide, so the page going out of sight sends it too.
+    const hidden = () => document.visibilityState === "hidden" && flush();
+    window.addEventListener("pagehide", flush);
+    document.addEventListener("visibilitychange", hidden);
+    return () => {
+      window.removeEventListener("pagehide", flush);
+      document.removeEventListener("visibilitychange", hidden);
+      flush();
+    };
+  }, [flush]);
+
   useEffect(() => {
     if (!me?.link || owner.current?.profile === me.id) return;
     owner.current = { profile: me.id, ok: false };
@@ -149,13 +175,9 @@ export function ProgressSync() {
       });
       return;
     }
-    const studentId = me.link.studentId;
-    const timer = setTimeout(() => {
-      void upload(me).then((id) => {
-        if (id === studentId) markSaved(me.id, me, id);
-      });
-    }, SAVE_AFTER_MS);
-    return () => clearTimeout(timer);
+    pending.current = { profile: me, studentId: me.link.studentId };
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(flush, SAVE_AFTER_MS);
     // Save when the progress changes, not when only the sync bookkeeping does.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, back]);
