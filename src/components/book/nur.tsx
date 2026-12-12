@@ -33,7 +33,10 @@ const BASE = "/nur-bayan/";
  * in a line and sets a printed row in one size, so a card of three words (the drills of p. 24) shrank the whole row
  * to a small type; such a card takes the line to itself there. On the big challenge card the cells join into one
  * box (no gap, no border or padding between them, set by --nb-cell-* from outside), so each letter's kashida runs
- * on into the next cell as in the word instead of stopping at a border.
+ * on into the next cell as in the word instead of stopping at a border. A card drawn in place of its skeleton
+ * (.nb-word-pop on the host, see settle) pops its words in, as "reveal" in seed/motion.json does for a whole page; the
+ * keyframes live here because the words are inside the shadow root, and book.css swaps them for a plain fade
+ * (--nb-word-pop) when motion is reduced.
  */
 const SITE_CSS = `
 :not(.nb-rule_table) > .nb-text > .nb-cell{padding:0 .22em;margin:.06em var(--nb-cell-gap,.1em);border:2px solid var(--line,currentColor);border-radius:.28em;background:var(--fill,transparent)}
@@ -41,6 +44,11 @@ const SITE_CSS = `
 :not(.nb-rule_table) > .nb-text > .nb-cell:has(+ .nb-cell){border-inline-end-width:var(--nb-cell-join,2px);padding-inline-end:var(--nb-cell-join-pad,.22em);border-start-end-radius:var(--nb-cell-join-r,.28em);border-end-end-radius:var(--nb-cell-join-r,.28em)}
 .nb-card:not(.nb-rule_table):has(.nb-cell + .nb-cell){background:transparent;border-color:transparent;box-shadow:none}
 @media (max-width:640px){.nb-grid > li.nb-oneline:has(.nb-qw ~ .nb-qw ~ .nb-qw){flex-basis:100%}}
+:host(.nb-word-pop) .nb-qw{animation:var(--nb-word-pop,nb-word-pop) var(--nb-motion-normal,.3s) var(--nb-easing-standard,ease) backwards}
+:host(.nb-word-pop) .nb-qw:nth-of-type(2){animation-delay:60ms}
+:host(.nb-word-pop) .nb-qw:nth-of-type(n+3){animation-delay:120ms}
+@keyframes nb-word-pop{0%{transform:translateY(.08em) scale(.7);opacity:0}60%{transform:translateY(-.02em) scale(1.07);opacity:1}100%{transform:none;opacity:1}}
+@keyframes nb-word-fade{from{opacity:0}}
 `;
 let loading: Promise<Nur | null> | null = null;
 
@@ -101,6 +109,20 @@ export function loadNur(): Promise<Nur | null> {
  * viewer. `children` is the site's rendering, shown until the drawing is ready; the shadow root (with no slot)
  * then replaces it, and screen readers read the card's text from inside it.
  */
+/** How long the skeleton waits for the package before the site's own drawing shows instead. */
+const SLOW_MS = 4000;
+
+/**
+ * Ends a card's or page's skeleton: "drawn" when the package's drawing took its place (it pops in, the first time
+ * only), "fallback" when the site's own drawing shows instead.
+ */
+function settle(el: HTMLElement, state: "drawn" | "fallback") {
+  if (el.dataset.nur !== "wait") return;
+  el.dataset.nur = state;
+  el.classList.remove("nb-anim-shimmer");
+  if (state === "drawn") el.classList.add("nb-word-pop");
+}
+
 /** The colour cues setting (see colour-cues.ts). */
 const useCuesOn = () => useSetting<boolean>("display.colourCues", false) === true;
 
@@ -136,12 +158,14 @@ export function NurText({
   useEffect(() => {
     let live = true;
     const card: NurCard | string = typeof key === "string" && key.startsWith("{") ? JSON.parse(key) : key;
+    const slow = setTimeout(() => host.current && settle(host.current, "fallback"), SLOW_MS);
     loadNur().then(async (nur) => {
       const found = nur && (await cardOf(nur, card, kind));
       const el = host.current;
       if (!el || !live) return;
-      // Not drawn by the package after all: show the site's own drawing now instead of waiting out the CSS delay.
-      if (!nur || !found) return void (el.dataset.nur = "fallback");
+      clearTimeout(slow);
+      // Not drawn by the package after all: the site's own drawing shows.
+      if (!nur || !found) return settle(el, "fallback");
       const root = el.shadowRoot ?? el.attachShadow({ mode: "open" });
       const sheet = document.createElement("style");
       sheet.textContent = nur.css + SITE_CSS;
@@ -152,6 +176,7 @@ export function NurText({
         nur.api.cardText(found.card, withSiteColours(nur, found.card, el), found.kind),
       );
       root.replaceChildren(sheet, box);
+      settle(el, "drawn");
       if (cuesOn) {
         addCues(box);
         sayCues(box, describe(found.card));
@@ -159,12 +184,14 @@ export function NurText({
     });
     return () => {
       live = false;
+      clearTimeout(slow);
     };
   }, [key, kind, cuesOn]);
   return (
-    // data-nur="wait" keeps the site's drawing hidden (its space kept) until the package draws the card, so a word
-    // is not first shown in the browser's font and then redrawn; book.css shows it anyway after a few seconds.
-    <span ref={host} className="nur-bayan" dir="rtl" lang="ar" data-nur="wait">
+    // While data-nur="wait" the site's drawing is hidden (its space kept) under a shimmering skeleton, so a word is
+    // not first shown in the browser's font and then redrawn; settle() ends it. The classes are then changed here,
+    // not by React, which leaves an unchanged className alone.
+    <span ref={host} className="nur-bayan nb-anim-shimmer" dir="rtl" lang="ar" data-nur="wait">
       {children}
     </span>
   );
@@ -208,8 +235,8 @@ export function NurPageView({ page, children }: { page: NurPage; children?: Reac
   const slot = useRef<HTMLDivElement>(null);
   // The page number now drawn; the site's rendering shows while another page is on its way.
   const [drawn, setDrawn] = useState<number | null>(null);
-  // The package could not load: the site's page shows at once instead of after the CSS delay.
-  const [failed, setFailed] = useState(false);
+  // The page whose drawing failed or is slow: the site's own page shows instead of the skeleton.
+  const [lateFor, setLateFor] = useState<number | null>(null);
   const t = useT();
   const cuesOn = useCuesOn();
   const describe = useEffectEvent((card: NurCard) => cueWords(t, card));
@@ -241,30 +268,40 @@ export function NurPageView({ page, children }: { page: NurPage; children?: Reac
   useEffect(() => {
     let live = true;
     slot.current?.replaceChildren();
+    const slow = setTimeout(() => setLateFor(page.page), SLOW_MS);
     loadNur().then(async (nur) => {
       const el = slot.current;
       if (!live) return;
-      if (!nur) return setFailed(true);
+      if (!nur) return setLateFor(page.page);
       if (!el) return;
       await loadPage(nur, page.page);
       const drawing = await nur.api.page(page.page);
       if (!live) return;
+      clearTimeout(slow);
       const site = document.createElement("style");
       site.textContent = SITE_CSS;
       drawing.shadowRoot?.append(site);
       el.replaceChildren(drawing);
+      // The drawn page pops in, again for each new page.
+      el.classList.remove("nb-anim-reveal");
+      void el.offsetWidth;
+      el.classList.add("nb-anim-reveal");
       setDrawn(page.page);
     });
     return () => {
       live = false;
+      clearTimeout(slow);
     };
   }, [page.page]);
   return (
     <div className="nb-page-host" dir="rtl" lang="ar">
       <div ref={slot} />
-      {/* Hidden (its space kept) until the drawing replaces it, as in NurText; book.css shows it after a few seconds. */}
+      {/* Hidden under a skeleton (its space kept) until the drawing replaces it, as in NurText. */}
       {drawn !== page.page && (
-        <div className="nb-nur-wait" data-nur={failed ? "fallback" : "wait"}>
+        <div
+          className={`nb-nur-wait${lateFor === page.page ? "" : " nb-anim-shimmer"}`}
+          data-nur={lateFor === page.page ? "fallback" : "wait"}
+        >
           {children}
         </div>
       )}
