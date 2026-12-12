@@ -896,7 +896,7 @@
     "student.locked": "Too many tries. Wait five minutes, then try again.",
     "student.link": "In a class? Sign in with the class code",
     "signIn.heading": "Sign in to your account",
-    "signIn.lead": "Learning needs no account. An account is a teacher’s: it opens the teacher dashboard at once, to make classes, add students and grade them.",
+    "signIn.lead": "Accounts are for teachers. Learning needs no account.",
     "signIn.who": "Who is signing in?",
     "signIn.who.account": "Email account",
     "signIn.who.student": "Class student",
@@ -2071,6 +2071,10 @@
     "keys.praise": "Reward (praise) menu",
     "keys.fullscreen": "Full screen on / off",
     "keys.fullscreenOn": "Full screen",
-    "keys.fullscreenOff": "Left full screen"
+    "keys.fullscreenOff": "Left full screen",
+    "signIn.who.toStudent": "Student in a class? Sign in with the class code",
+    "signIn.who.toAccount": "Teacher? Sign in with email",
+    "account.way.toLink": "Email me a sign-in link instead",
+    "account.way.toPassword": "Use a password instead"
   }
 }
