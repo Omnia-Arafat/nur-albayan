@@ -35,6 +35,7 @@ import { hasShapes } from "@/modules/shapes/shapes";
 
 import { useCardSession, useLessonSetting } from "./card-session";
 import { NoteText, SectionView } from "./page-view";
+import { HomeworkAssign } from "./homework-assign";
 import { Result } from "./result";
 
 type Stage = "menu" | "page" | "rules" | "deck";
@@ -56,6 +57,7 @@ export function CardsLesson({
   prev,
   next,
   startOnPage = false,
+  homework,
 }: {
   lesson: Lesson;
   /** Open on the full page instead of the menu (a shared page link). */
@@ -64,6 +66,8 @@ export function CardsLesson({
   slides: RuleSlide[];
   prev: number | null;
   next: number | null;
+  /** Opened from a homework link: only this page and its challenge, for a learner with no account. */
+  homework?: { token: string; student: string };
 }) {
   const { catalog, lessons, locale } = useApp();
   const t = useT();
@@ -72,8 +76,12 @@ export function CardsLesson({
   const me = active(useDevice());
   const setting = useLessonSetting();
   // A page with no words to read (an introduction) opens on the page itself.
+  // A homework has no menu: the page itself is its home, with the challenge one button away.
+  const home: Stage = homework ? "page" : "menu";
   const [stage, setStage] = useState<Stage>(() =>
-    !startOnPage && lesson.sections.some((x) => x.kind !== "rule_definition" && x.items.some((it) => it.isDrillable))
+    !homework &&
+    !startOnPage &&
+    lesson.sections.some((x) => x.kind !== "rule_definition" && x.items.some((it) => it.isDrillable))
       ? "menu"
       : "page",
   );
@@ -140,6 +148,16 @@ export function CardsLesson({
     return () => window.removeEventListener("beforeunload", stay);
   }, [busy]);
 
+  // A homework is done the first time its challenge ends with a result; the teacher sees when.
+  const doneSent = useRef(false);
+  useEffect(() => {
+    if (!homework || !result || doneSent.current) return;
+    doneSent.current = true;
+    void fetch(`/api/v1/homework/${homework.token}/done`, { method: "POST" }).catch(() => {
+      doneSent.current = false;
+    });
+  }, [homework, result]);
+
   // The class timer ran out and the teacher asked for the activity to end: the challenge ends with what was read.
   const timeUp = useRef<() => void>(() => {});
   useEffect(() => {
@@ -148,7 +166,7 @@ export function CardsLesson({
       if (reads.length) session.finishEarly();
       else {
         session.restart();
-        setStage("menu");
+        setStage(home);
       }
     };
   });
@@ -207,7 +225,7 @@ export function CardsLesson({
   };
   const toMenu = () => {
     session.restart();
-    setStage("menu");
+    setStage(home);
   };
 
   type Section = "menu" | "page" | "rules" | "deck" | "games";
@@ -294,7 +312,7 @@ export function CardsLesson({
             }
           : stage === "page"
             ? {
-                "cards.back": () => setStage("menu"),
+                "cards.back": () => setStage(home),
                 "book.next": () => next !== null && router.push(t.href(`/cards/${next}`)),
                 "book.prev": () => prev !== null && router.push(t.href(`/cards/${prev}`)),
               }
@@ -302,7 +320,7 @@ export function CardsLesson({
               ? {
                   "book.next": () => (rule + 1 < rules.length ? setRule(rule + 1) : start()),
                   "book.prev": () => setRule(Math.max(0, rule - 1)),
-                  "cards.back": () => setStage("menu"),
+                  "cards.back": () => setStage(home),
                 }
               : {
                   "book.next": () => next !== null && router.push(t.href(`/cards/${next}`)),
@@ -321,7 +339,14 @@ export function CardsLesson({
     return (
       <>
         {celebrate && <Celebrate burst={-1} big />}
-        <Result lesson={lesson} data={result} next={next} onAgain={start} base="/cards" />
+        <Result
+          lesson={lesson}
+          data={result}
+          next={homework ? null : next}
+          onAgain={start}
+          base="/cards"
+          homework={Boolean(homework)}
+        />
       </>
     );
 
@@ -340,7 +365,7 @@ export function CardsLesson({
         {/* A slim navbar: back, then previous / page box / next, then (in the challenge) the card menu, score, praise, report and the learner. */}
         <nav className="nb-cards-nav" aria-label={t("cards.nav")}>
           {/* Back one step: from the page's menu to every lesson, from anything else to the page's menu. */}
-          {stage === "menu" ? (
+          {homework && stage === "page" ? null : stage === "menu" ? (
             <Link
               href={t.href("/cards")}
               onClick={guardLink(t.href("/cards"))}
@@ -356,8 +381,8 @@ export function CardsLesson({
             <button
               type="button"
               className="nb-cards-icon-btn nb-cards-back nb-tr-press"
-              aria-label={t("cards.backToMenu")}
-              onClick={() => (stage === "deck" ? guard(toMenu) : setStage("menu"))}
+              aria-label={t(homework ? "homework.backToPage" : "cards.backToMenu")}
+              onClick={() => (stage === "deck" ? guard(toMenu) : setStage(home))}
             >
               <Icon name="back" size={22} tone="lavender" />
               <span className="nb-cards-back-label" aria-hidden="true">
@@ -365,17 +390,19 @@ export function CardsLesson({
               </span>
             </button>
           )}
-          <NumberNav
-            id="nb-cards-page"
-            label={t("lesson.navPage")}
-            value={lesson.bookPage}
-            total={t("lesson.navOf", { total: pages.at(-1)?.bookPage ?? lesson.bookPage })}
-            onGo={(n) => guard(() => openPage(n))}
-            onPrev={prev !== null ? () => guard(() => router.push(t.href(`/cards/${prev}`))) : null}
-            onNext={next !== null ? () => guard(() => router.push(t.href(`/cards/${next}`))) : null}
-            prevLabel={t("lesson.prev")}
-            nextLabel={t("lesson.next")}
-          />
+          {!homework && (
+            <NumberNav
+              id="nb-cards-page"
+              label={t("lesson.navPage")}
+              value={lesson.bookPage}
+              total={t("lesson.navOf", { total: pages.at(-1)?.bookPage ?? lesson.bookPage })}
+              onGo={(n) => guard(() => openPage(n))}
+              onPrev={prev !== null ? () => guard(() => router.push(t.href(`/cards/${prev}`))) : null}
+              onNext={next !== null ? () => guard(() => router.push(t.href(`/cards/${next}`))) : null}
+              prevLabel={t("lesson.prev")}
+              nextLabel={t("lesson.next")}
+            />
+          )}
           {/* No section menu here: the page's own menu lists the same choices, and back returns to it. */}
           {inDeck && (
             <Dropdown
@@ -427,18 +454,23 @@ export function CardsLesson({
                   })),
                 },
                 // The lesson's other sections (its menu, the full page, the games), so the bar keeps one menu.
-                {
-                  title: t("cards.section"),
-                  items: sections
-                    .filter((x) => x.value !== "deck")
-                    .map((x) => ({
-                      key: `section-${x.value}`,
-                      label: x.label,
-                      hint: x.hint,
-                      icon: <Icon name={x.icon} size={22} />,
-                      onSelect: () => guard(() => goSection(x.value)),
-                    })),
-                },
+                // A homework has only its page and challenge: back returns to the page.
+                ...(homework
+                  ? []
+                  : [
+                      {
+                        title: t("cards.section"),
+                        items: sections
+                          .filter((x) => x.value !== "deck")
+                          .map((x) => ({
+                            key: `section-${x.value}`,
+                            label: x.label,
+                            hint: x.hint,
+                            icon: <Icon name={x.icon} size={22} />,
+                            onSelect: () => guard(() => goSection(x.value)),
+                          })),
+                      },
+                    ]),
               ]}
             />
           )}
@@ -452,18 +484,20 @@ export function CardsLesson({
                 <Num n={session.points} />
               </b>
             </span>
-            <PraiseBar />
+            {!homework && <PraiseBar />}
           </div>
-          <ReportIssue className="nb-cards-icon-btn nb-cards-report" />
-          <Link
-            href={t.href("/profile")}
-            onClick={guardLink(t.href("/profile"))}
-            className="nb-cards-me nb-tr-press"
-            aria-label={me?.name ?? t("profile.chip")}
-            title={me?.name ?? t("profile.chip")}
-          >
-            <Avatar profile={me} />
-          </Link>
+          {!homework && <ReportIssue className="nb-cards-icon-btn nb-cards-report" />}
+          {!homework && (
+            <Link
+              href={t.href("/profile")}
+              onClick={guardLink(t.href("/profile"))}
+              className="nb-cards-me nb-tr-press"
+              aria-label={me?.name ?? t("profile.chip")}
+              title={me?.name ?? t("profile.chip")}
+            >
+              <Avatar profile={me} />
+            </Link>
+          )}
         </nav>
         {stage === "deck" && cards.length > 0 && (
           <Meter
@@ -600,6 +634,7 @@ export function CardsLesson({
               </span>
               <Switch label={t("cards.breaks")} checked={breaksOn} onChange={setBreaksOn} />
             </div>
+            <HomeworkAssign bookPage={lesson.bookPage} />
           </div>
         </section>
       )}
@@ -607,10 +642,25 @@ export function CardsLesson({
       {stage === "page" && (
         <section className="nb-cards-page nb-anim-rise" aria-label={t("lesson.pageTag", { page: lesson.bookPage })}>
           <div className="nb-card">
-            <Dua />
+            {homework && (
+              <div className="nb-homework-head">
+                <p className="nb-m0">
+                  <b>{t("homework.for", { name: homework.student })}</b>
+                  <br />
+                  {t("homework.howTo")}
+                </p>
+                {cards.length > 0 && (
+                  <button type="button" className="nb-btn nb-btn-ok nb-w-auto" onClick={start}>
+                    <Icon name="flag" size={22} colours={{ fill: "color.surface", line: "color.surface" }} />
+                    {t("homework.start")}
+                  </button>
+                )}
+              </div>
+            )}
+            {!homework && <Dua />}
             <div className="nb-spread">
               <PageNumber page={lesson.bookPage} />
-              <ShareButton page={lesson.bookPage} />
+              {!homework && <ShareButton page={lesson.bookPage} />}
             </div>
             {/* The printed page reads right to left whatever the app's language. */}
             <PenArea key={lesson.bookPage} page={String(lesson.bookPage)}>

@@ -8,6 +8,7 @@ const NAV: NavEntry[] = [
   { path: "/teacher/students", label: "staff.students", icon: "profile" },
   { path: "/teacher/grade", label: "staff.grade", icon: "check" },
   { path: "/teacher/classes", label: "staff.classes", icon: "grid-3" },
+  { path: "/teacher/homework", label: "staff.homework", icon: "certificate" },
   { path: "/teacher/messages", label: "staff.messages", icon: "bulb" },
   { path: "/teacher/settings", label: "staff.settings", icon: "settings" },
 ];

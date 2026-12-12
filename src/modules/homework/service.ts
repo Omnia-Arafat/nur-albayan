@@ -1,0 +1,57 @@
+import "server-only";
+
+import { randomBytes } from "node:crypto";
+
+import { and, desc, eq, isNull } from "drizzle-orm";
+
+import type { Db } from "@/db/client";
+import * as s from "@/db/schema";
+
+import type { HomeworkInput, HomeworkRow } from "./shared";
+
+/** A link secret no one can guess: 16 random bytes in URL-safe base64 (22 characters). */
+const newToken = () => randomBytes(16).toString("base64url");
+
+const row = (h: typeof s.homework.$inferSelect): HomeworkRow => ({
+  token: h.token,
+  studentName: h.studentName,
+  bookPage: h.bookPage,
+  dueOn: h.dueOn,
+  doneAt: h.doneAt?.toISOString() ?? null,
+  createdAt: h.createdAt.toISOString(),
+});
+
+export async function createHomework(db: Db, teacherProfileId: string, input: HomeworkInput) {
+  const [h] = await db
+    .insert(s.homework)
+    .values({ ...input, teacherProfileId, token: newToken() })
+    .returning();
+  return row(h);
+}
+
+/** Every homework a teacher set, newest first. */
+export async function homeworkOf(db: Db, teacherProfileId: string) {
+  const all = await db
+    .select()
+    .from(s.homework)
+    .where(eq(s.homework.teacherProfileId, teacherProfileId))
+    .orderBy(desc(s.homework.createdAt));
+  return all.map(row);
+}
+
+/** The homework a link opens, or null for a token that is not one. */
+export async function homeworkByToken(db: Db, token: string) {
+  if (!/^[A-Za-z0-9_-]{16,64}$/.test(token)) return null;
+  const [h] = await db.select().from(s.homework).where(eq(s.homework.token, token));
+  return h ? row(h) : null;
+}
+
+/** Marks the homework done the first time its challenge is finished; later finishes keep the first time. */
+export async function markHomeworkDone(db: Db, token: string) {
+  const [h] = await db
+    .update(s.homework)
+    .set({ doneAt: new Date() })
+    .where(and(eq(s.homework.token, token), isNull(s.homework.doneAt)))
+    .returning({ token: s.homework.token });
+  return Boolean(h) || Boolean(await homeworkByToken(db, token));
+}

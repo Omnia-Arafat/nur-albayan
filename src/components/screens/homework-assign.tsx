@@ -1,0 +1,136 @@
+"use client";
+
+import { useEffect, useId, useState } from "react";
+
+import { useApp, useT } from "@/components/app/app-data";
+import { opening } from "@/components/app/opening";
+import { Icon } from "@/components/book/icon";
+import { homeworkPath, localDay, type HomeworkRow } from "@/modules/homework/shared";
+
+/** A week from today, the due day a teacher most often picks. */
+const inAWeek = () => localDay(new Date(Date.now() + 7 * 86_400_000));
+
+/** Copies a link, saying whether it worked. */
+export async function copyLink(url: string) {
+  try {
+    await navigator.clipboard.writeText(url);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * "Assign as homework", on a page's menu for teachers: the learner's name and a due day give one link to this one
+ * page. The link is said in a status line with a button to copy it.
+ */
+export function HomeworkAssign({ bookPage }: { bookPage: number }) {
+  const t = useT();
+  const { locale } = useApp();
+  const id = useId();
+  const [staff, setStaff] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState("");
+  const [due, setDue] = useState(inAWeek);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [made, setMade] = useState<{ name: string; url: string } | null>(null);
+  const [copied, setCopied] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    let live = true;
+    void opening<{ viewer?: { staff?: boolean } | null }>("me", "/api/v1/me").then(
+      (m) => live && setStaff(Boolean(m?.viewer?.staff)),
+    );
+    return () => {
+      live = false;
+    };
+  }, []);
+  if (!staff) return null;
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim()) return setError(t("homework.needName"));
+    setBusy(true);
+    setError("");
+    setCopied(null);
+    const res = await fetch("/api/v1/homework", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ studentName: name.trim(), bookPage, dueOn: due }),
+    }).catch(() => null);
+    setBusy(false);
+    if (!res?.ok) return setError(t("homework.failed"));
+    const h = (await res.json()) as HomeworkRow;
+    setMade({ name: h.studentName, url: window.location.origin + homeworkPath(locale.code, h.token) });
+    setName("");
+  };
+
+  return (
+    <div className="nb-homework-assign">
+      <button
+        type="button"
+        className="nb-btn nb-btn-soft nb-w-auto"
+        aria-expanded={open}
+        aria-controls={`${id}-form`}
+        onClick={() => setOpen(!open)}
+      >
+        <Icon name="certificate" size={22} /> {t("homework.assign")}
+      </button>
+      <div id={`${id}-form`} hidden={!open}>
+        <form className="nb-stack-sm" onSubmit={submit} noValidate>
+          <label className="nb-field">
+            <span className="nb-label">{t("homework.studentName")}</span>
+            <input
+              className="nb-input"
+              value={name}
+              maxLength={80}
+              autoComplete="off"
+              required
+              aria-invalid={error === t("homework.needName") || undefined}
+              onChange={(e) => setName(e.target.value)}
+            />
+          </label>
+          <label className="nb-field">
+            <span className="nb-label">{t("homework.dueOn")}</span>
+            <input
+              className="nb-input"
+              type="date"
+              value={due}
+              min={localDay()}
+              required
+              onChange={(e) => setDue(e.target.value)}
+            />
+          </label>
+          {error && (
+            <p className="nb-error nb-m0" role="alert">
+              {error}
+            </p>
+          )}
+          <button type="submit" className="nb-btn nb-btn-ok nb-w-auto" disabled={busy}>
+            {t("homework.create")}
+          </button>
+        </form>
+        <div role="status" className="nb-homework-made">
+          {made && (
+            <>
+              <p className="nb-m0">{t("homework.made", { name: made.name, page: t.num(bookPage) })}</p>
+              <label className="nb-field">
+                <span className="nb-label">{t("homework.link")}</span>
+                <input className="nb-input" dir="ltr" readOnly value={made.url} onFocus={(e) => e.target.select()} />
+              </label>
+              <button
+                type="button"
+                className="nb-btn nb-btn-soft nb-w-auto"
+                onClick={async () => setCopied(await copyLink(made.url))}
+              >
+                {t("homework.copy")}
+              </button>
+              {copied !== null && <p className="nb-m0">{t(copied ? "homework.copied" : "homework.copyFailed")}</p>}
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

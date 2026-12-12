@@ -31,6 +31,7 @@ export function Result({
   next,
   onAgain,
   base = "/cards",
+  homework = false,
 }: {
   lesson: Lesson;
   data: ResultData;
@@ -38,6 +39,8 @@ export function Result({
   onAgain: () => void;
   /** Where the next page opens. */
   base?: string;
+  /** Ended from a homework link: it was recorded as done, and nothing links away from the page. */
+  homework?: boolean;
 }) {
   const { catalog } = useApp();
   const t = useT();
@@ -187,6 +190,7 @@ export function Result({
         </section>
       )}
 
+      {homework && <p className="nb-homework-done nb-m0">{t("homework.doneNote")}</p>}
       <div className="nb-row nb-row-btns nb-center">
         {next !== null && (
           <Link
@@ -197,7 +201,7 @@ export function Result({
             {t("result.next", { page: next })} <Icon name="forward" size={22} />
           </Link>
         )}
-        {missed.length > 0 && (
+        {missed.length > 0 && !homework && (
           <Link href={t.href("/mistakes")} className="nb-btn nb-btn-soft">
             <Icon name="box" size={24} /> {t("result.reviewWords")}
           </Link>
@@ -205,7 +209,7 @@ export function Result({
         <button type="button" className="nb-btn nb-btn-soft" onClick={onAgain}>
           <Icon name="review" size={24} /> {t("result.again")}
         </button>
-        {lesson.sections.some((x) => x.items.some((i) => i.isDrillable)) && (
+        {!homework && lesson.sections.some((x) => x.items.some((i) => i.isDrillable)) && (
           <Link href={t.href(`/games?page=${lesson.bookPage}`)} className="nb-btn nb-btn-quiet">
             <Icon name="cards" size={24} /> {t("result.break")}
           </Link>
