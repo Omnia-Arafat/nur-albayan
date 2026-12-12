@@ -2072,6 +2072,17 @@
     "keys.praise": "Reward (praise) menu",
     "keys.fullscreen": "Full screen on / off",
     "keys.fullscreenOn": "Full screen",
-    "keys.fullscreenOff": "Left full screen"
+    "keys.fullscreenOff": "Left full screen",
+    "nav.progress": "My progress",
+    "nav.groupPractice": "Practice",
+    "nav.groupAchievements": "Achievements",
+    "nav.more": "More",
+    "timer.drag": "Drag to move the timer, or double-click to reset its place",
+    "board.subtitle": "A clean display window for students while you share your screen, with no grading buttons or scores.",
+    "board.stepsLabel": "How to use the class board",
+    "board.step1": "Share only this window with your student (on Zoom or a classroom screen).",
+    "board.step2": "Open the cards or a grading session in a second window for yourself.",
+    "board.step3": "Every word you open there shows up here large and clear automatically.",
+    "board.openCardsTab": "Open cards in a new tab"
   }
 }

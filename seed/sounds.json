@@ -102,6 +102,15 @@
         }
       ]
     },
+    "tick": {
+      "wave": "sine",
+      "notes": [
+        {
+          "hz": 880,
+          "ms": 38
+        }
+      ]
+    },
     "timeup": {
       "wave": "triangle",
       "notes": [
