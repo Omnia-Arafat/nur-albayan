@@ -570,6 +570,11 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 /* ---------- breaks: tic-tac-toe, Connect 4, memory ---------- */
 .nb-break-card{align-items:stretch;gap:18px}
 .nb-break-status{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+/* Teacher Says: the clock large, red in its last ten seconds. */
+.nb-says{display:flex;flex-direction:column;gap:16px}
+.nb-says-rule{font-size:1.25rem;font-weight:700}
+.nb-says-clock{display:flex;align-items:center;justify-content:center;gap:10px;font-size:3rem;font-variant-numeric:tabular-nums;color:var(--nb-color-purple-deep)}
+.nb-says-clock-end{color:var(--nb-color-red)}
 /* Question mode: a word to read before the child moves; the board waits under it. */
 .nb-break-question{display:flex;flex-direction:column;gap:12px;padding:16px;border:2px solid var(--nb-color-pill-lavender-line);border-radius:18px;background:var(--nb-color-pill-lavender-fill)}
 .nb-break-side{display:inline-flex;align-items:center;gap:8px;height:44px;box-sizing:border-box;padding-inline:10px 14px;border-radius:999px;border:2px solid var(--nb-color-border);background:var(--nb-color-surface);font-weight:800}

@@ -159,6 +159,23 @@
     }
   },
   {
+    "key": "teacherSays",
+    "kind": "break",
+    "position": 6,
+    "iconKey": "hand",
+    "fillTokenKey": "color.pill.peach.fill",
+    "enabled": true,
+    "defaultConfig": {},
+    "i18n": {
+      "ar": {
+        "name": "المعلم يقول"
+      },
+      "en": {
+        "name": "Teacher Says"
+      }
+    }
+  },
+  {
     "key": "boxes",
     "kind": "wordwall",
     "position": 10,

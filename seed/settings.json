@@ -72,6 +72,21 @@
     "step": 1
   },
   {
+    "key": "games.teacherSaysSeconds",
+    "type": "integer",
+    "defaultValue": 120,
+    "group": "games",
+    "allowedScopes": [
+      "platform",
+      "teacher",
+      "classroom"
+    ],
+    "position": 7,
+    "min": 30,
+    "max": 300,
+    "step": 30
+  },
+  {
     "key": "games.breakPositions",
     "type": "json",
     "defaultValue": [

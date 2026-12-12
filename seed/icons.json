@@ -878,6 +878,31 @@
       ]
     },
     {
+      "key": "hand",
+      "label": {
+        "ar": "يد مرفوعة",
+        "en": "Raised hand"
+      },
+      "defaults": {
+        "fill": "color.pill.peach.fill",
+        "line": "color.pill.peach.line",
+        "accent": "color.red"
+      },
+      "parts": [
+        {
+          "d": "M8.2 12.6V6.4a1.3 1.3 0 0 1 2.6 0v4.8V4.8a1.3 1.3 0 0 1 2.6 0v6.4V5.6a1.3 1.3 0 0 1 2.6 0v6.8l.6-1.6a1.3 1.3 0 0 1 2.4 1l-1.8 4.8a5.6 5.6 0 0 1-5.3 3.6h-.6a4.9 4.9 0 0 1-4.9-4.9v-4.1a1.3 1.3 0 0 1 2.6 0z",
+          "paint": "fill",
+          "stroke": "line"
+        },
+        {
+          "d": "M4.2 6.2l1.6 1M3.6 10h1.8",
+          "paint": "none",
+          "stroke": "accent",
+          "width": 1.6
+        }
+      ]
+    },
+    {
       "key": "pen",
       "label": {
         "ar": "قلم",
