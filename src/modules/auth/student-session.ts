@@ -1,8 +1,8 @@
 import "server-only";
 
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, gt, lt, sql } from "drizzle-orm";
 
 import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
@@ -45,10 +45,14 @@ export function readStudentToken(token: string | undefined, now = Date.now()): s
   return want.length === got.length && timingSafeEqual(want, got) && /^[0-9a-f-]{36}$/.test(id) ? id : null;
 }
 
-// Wrong PINs per class and username: a short lock after a few misses, per server instance.
-const misses = new Map<string, { n: number; until: number }>();
+// Wrong PINs per class and username: a short lock after a few misses. Counted in the database (pin_misses), so
+// every server sees the same misses and a cold start does not forget them.
 const MAX_MISSES = 5;
 const LOCK_MS = 5 * 60_000;
+
+/** The row's key: a hash, so the table never holds a class code or a username. */
+const missKey = (joinCode: string, username: string) =>
+  createHash("sha256").update(`${joinCode.toUpperCase()}:${username.toLowerCase()}`).digest("hex").slice(0, 40);
 
 export type PinResult = { ok: true; studentId: string } | { ok: false; reason: "wrong" | "locked" };
 
@@ -58,11 +62,13 @@ export async function checkStudentPin(
   input: { joinCode: string; username: string; pin: string },
   now = Date.now(),
 ): Promise<PinResult> {
-  const key = `${input.joinCode.toUpperCase()}:${input.username.toLowerCase()}`;
-  // Misses whose lock has run out are forgotten, so the list does not grow for as long as the server runs.
-  if (misses.size > 500) for (const [k, v] of misses) if (v.until <= now) misses.delete(k);
-  const m = misses.get(key);
-  if (m && m.n >= MAX_MISSES && m.until > now) return { ok: false, reason: "locked" };
+  const key = missKey(input.joinCode, input.username);
+  const at = new Date(now);
+  const [m] = await db
+    .select({ misses: s.pinMisses.misses })
+    .from(s.pinMisses)
+    .where(and(eq(s.pinMisses.key, key), gt(s.pinMisses.lockedUntil, at)));
+  if (m && m.misses >= MAX_MISSES) return { ok: false, reason: "locked" };
   const [row] = await db
     .select({ id: s.students.id, pinHash: s.students.pinHash })
     .from(s.students)
@@ -75,10 +81,23 @@ export async function checkStudentPin(
       ),
     );
   if (row?.pinHash && checkPin(input.pin, row.pinHash)) {
-    misses.delete(key);
+    await db.delete(s.pinMisses).where(eq(s.pinMisses.key, key));
     return { ok: true, studentId: row.id };
   }
-  const n = (m && m.until > now ? m.n : 0) + 1;
-  misses.set(key, { n, until: now + LOCK_MS });
-  return { ok: false, reason: n >= MAX_MISSES ? "locked" : "wrong" };
+  // One statement, so two tries at the same moment on two servers both count: a lock that has run out starts again
+  // from one. Rows whose lock has run out are cleared, so the table stays small.
+  const until = new Date(now + LOCK_MS);
+  const [hit] = await db
+    .insert(s.pinMisses)
+    .values({ key, misses: 1, lockedUntil: until })
+    .onConflictDoUpdate({
+      target: s.pinMisses.key,
+      set: {
+        misses: sql`case when ${s.pinMisses.lockedUntil} > ${at} then ${s.pinMisses.misses} + 1 else 1 end`,
+        lockedUntil: until,
+      },
+    })
+    .returning({ misses: s.pinMisses.misses });
+  await db.delete(s.pinMisses).where(lt(s.pinMisses.lockedUntil, at));
+  return { ok: false, reason: (hit?.misses ?? 1) >= MAX_MISSES ? "locked" : "wrong" };
 }

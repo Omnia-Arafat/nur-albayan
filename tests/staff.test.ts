@@ -24,6 +24,7 @@ const { claimDeviceProgress } = await import("@/modules/progress/claim");
 const { newProfile } = await import("@/modules/progress/local");
 const { teachToolsFor } = await import("@/modules/teach/service");
 const { ensureAccount } = await import("@/modules/auth/account");
+const { checkStudentPin } = await import("@/modules/auth/student-session");
 
 const seed = loadSeed();
 let db: Db;
@@ -257,5 +258,22 @@ describe("new accounts", () => {
     );
     expect(other.roleKey).toBe("teacher");
     vi.unstubAllEnvs();
+  });
+});
+
+describe("student PIN lock", () => {
+  it("locks after five misses in the database, for every server, and lets go when the lock runs out", async () => {
+    const t0 = Date.UTC(2026, 11, 12, 10);
+    const tryPin = (pin: string, at: number) => checkStudentPin(db, { joinCode: "test01", username: "S1", pin }, at);
+    for (let k = 1; k <= 4; k++) expect(await tryPin("0000", t0 + k)).toEqual({ ok: false, reason: "wrong" });
+    expect(await tryPin("0000", t0 + 5)).toEqual({ ok: false, reason: "locked" });
+    // Even the right PIN waits while locked.
+    expect(await tryPin("1234", t0 + 6)).toEqual({ ok: false, reason: "locked" });
+    const rows = await db.select().from(s.pinMisses);
+    expect(rows).toHaveLength(1);
+    expect(rows[0].key).not.toContain("s1");
+    // Five minutes later the lock is over; the right PIN signs in and clears the row.
+    expect(await tryPin("1234", t0 + 5 * 60_000 + 10)).toEqual({ ok: true, studentId });
+    expect(await db.select().from(s.pinMisses)).toHaveLength(0);
   });
 });
