@@ -6,6 +6,8 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
+import { useDir, useGradeKeys } from "@/components/app/keys";
+import { ariaKeys } from "@/modules/keyboard/keys";
 import { ensureProfile } from "@/components/app/profiles";
 import { Icon } from "@/components/book/icon";
 import { Meter, Tag } from "@/components/book/parts";
@@ -62,6 +64,9 @@ export function Placement() {
   };
 
   const w = words[reads.length];
+  const dir = useDir();
+  const testing = stage === "test" && Boolean(w);
+  useGradeKeys(testing ? () => grade(true) : undefined, testing ? () => grade(false) : undefined);
   const right = reads.filter((r) => r.right).length;
   const startLesson = lessons.find((l) => l.bookPage === start);
 
@@ -139,6 +144,7 @@ export function Placement() {
             <button
               type="button"
               className="nb-btn nb-btn-ok nb-btn-big"
+              aria-keyshortcuts={ariaKeys("grade.right", dir)}
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => grade(true)}
             >
@@ -148,6 +154,7 @@ export function Placement() {
             <button
               type="button"
               className="nb-btn nb-btn-again nb-btn-big"
+              aria-keyshortcuts={ariaKeys("grade.wrong", dir)}
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => grade(false)}
             >

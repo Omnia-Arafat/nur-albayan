@@ -4,6 +4,8 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
+import { useDir, useGradeKeys } from "@/components/app/keys";
+import { ariaKeys } from "@/modules/keyboard/keys";
 import { Avatar } from "@/components/app/header";
 import { ensureProfile } from "@/components/app/profiles";
 import { useScoring } from "@/components/app/sound";
@@ -56,6 +58,7 @@ export function Ladder({ from }: { from: string }) {
   }, [climbed.length, atPeak, key]);
   const pal = game?.fillTokenKey.split(".")[2] ?? "peach";
 
+  const dir = useDir();
   const grade = (result: "correct" | "wrong") => {
     if (!rules || !queue.length) return;
     const reachedPeak = result === "correct" && climbed.length + 1 === words.length;
@@ -88,6 +91,8 @@ export function Ladder({ from }: { from: string }) {
       return { ...next, badges: [...new Set([...p.badges, ...earnedBadges(next, catalog.badges)])] };
     });
   };
+  const grading = !atPeak && queue.length > 0;
+  useGradeKeys(grading ? () => grade("correct") : undefined, grading ? () => grade("wrong") : undefined);
 
   // On a tall ladder the rung the child now stands on is brought into sight after each grade.
   useEffect(() => {
@@ -180,6 +185,7 @@ export function Ladder({ from }: { from: string }) {
                 type="button"
                 data-ladder-grade=""
                 className="nb-btn nb-btn-ok nb-btn-big"
+                aria-keyshortcuts={ariaKeys("grade.right", dir)}
                 disabled={!queue.length}
                 onClick={() => grade("correct")}
               >
@@ -189,6 +195,7 @@ export function Ladder({ from }: { from: string }) {
               <button
                 type="button"
                 className="nb-btn nb-btn-again nb-btn-big"
+                aria-keyshortcuts={ariaKeys("grade.wrong", dir)}
                 disabled={!queue.length}
                 onClick={() => grade("wrong")}
               >

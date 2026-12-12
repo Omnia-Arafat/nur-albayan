@@ -15,6 +15,8 @@ export type Action =
   | "cards.right"
   | "cards.again"
   | "cards.back"
+  | "grade.right"
+  | "grade.wrong"
   | "help";
 
 export type Dir = "rtl" | "ltr";
@@ -30,6 +32,10 @@ const FIXED: Record<Exclude<Action, "book.next" | "book.prev">, string[]> = {
   "cards.right": ["Enter", " ", "1"],
   "cards.again": ["Backspace", "2"],
   "cards.back": ["Escape"],
+  // Everywhere else a teacher marks a read (the games, the question before a move, the placement test): 1 and 2,
+  // the same keys as on the cards, so a teacher sharing the screen keeps one habit.
+  "grade.right": ["1"],
+  "grade.wrong": ["2"],
   help: ["?"],
 };
 
@@ -105,6 +111,10 @@ export const SHORTCUT_GROUPS: { title: string; rows: { label: string; actions: A
   },
   {
     title: "keys.group.everywhere",
-    rows: [{ label: "keys.help", actions: ["help"] }],
+    rows: [
+      { label: "keys.gradeRight", actions: ["grade.right"] },
+      { label: "keys.gradeWrong", actions: ["grade.wrong"] },
+      { label: "keys.help", actions: ["help"] },
+    ],
   },
 ];

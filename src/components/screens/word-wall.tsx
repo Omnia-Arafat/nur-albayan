@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { announce } from "@/components/app/announce";
 
 import { useApp, useT } from "@/components/app/app-data";
+import { useDir, useGradeKeys } from "@/components/app/keys";
+import { ariaKeys } from "@/modules/keyboard/keys";
 import { Dialog } from "@/components/book/dialog";
 import { Icon } from "@/components/book/icon";
 import { Pill, pillVars, spoken } from "@/components/book/word";
@@ -354,6 +356,12 @@ function Reveal({
   onGrade: (r: "correct" | "wrong") => void;
 }) {
   const t = useT();
+  const dir = useDir();
+  useGradeKeys(
+    () => onGrade("correct"),
+    () => onGrade("wrong"),
+    inDialog,
+  );
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (inDialog) return;
@@ -385,10 +393,20 @@ function Reveal({
         size={40}
       />
       <div className="nb-row nb-row-btns nb-center">
-        <button type="button" className="nb-btn nb-btn-ok nb-btn-big" onClick={() => onGrade("correct")}>
+        <button
+          type="button"
+          className="nb-btn nb-btn-ok nb-btn-big"
+          aria-keyshortcuts={ariaKeys("grade.right", dir)}
+          onClick={() => onGrade("correct")}
+        >
           <Icon name="check" size={24} colours={{ fill: "color.surface", line: "color.surface" }} /> {t("lesson.right")}
         </button>
-        <button type="button" className="nb-btn nb-btn-again nb-btn-big" onClick={() => onGrade("wrong")}>
+        <button
+          type="button"
+          className="nb-btn nb-btn-again nb-btn-big"
+          aria-keyshortcuts={ariaKeys("grade.wrong", dir)}
+          onClick={() => onGrade("wrong")}
+        >
           {t("lesson.again")}
         </button>
       </div>

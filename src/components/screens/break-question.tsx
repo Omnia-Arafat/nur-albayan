@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 
 import { announce } from "@/components/app/announce";
 import { useT } from "@/components/app/app-data";
+import { useDir, useGradeKeys } from "@/components/app/keys";
+import { ariaKeys } from "@/modules/keyboard/keys";
 import { useSetting, useSound } from "@/components/app/sound";
 import { Icon } from "@/components/book/icon";
 import { Pill, spoken } from "@/components/book/word";
@@ -94,7 +96,7 @@ export function Question({ q, board }: { q: ReturnType<typeof useQuestion>; boar
     announce(t("break.q.ask", { word: said }));
     right.current?.focus();
   }, [said, t]);
-  if (!w) return null;
+  const dir = useDir();
   const done = (ok: boolean) => {
     play(ok ? "correct" : "again");
     announce(t(ok ? "break.q.rightSaid" : "break.q.wrongSaid"));
@@ -102,6 +104,8 @@ export function Question({ q, board }: { q: ReturnType<typeof useQuestion>; boar
     // Back to the board: its cell, column or pit that takes Tab.
     requestAnimationFrame(() => board()?.querySelector<HTMLElement>('[tabindex="0"], button:not([disabled])')?.focus());
   };
+  useGradeKeys(w ? () => done(true) : undefined, w ? () => done(false) : undefined);
+  if (!w) return null;
   return (
     <section className="nb-break-question nb-anim-pop" aria-labelledby="nb-break-q-title">
       <h3 id="nb-break-q-title" className="nb-h3 nb-m0 nb-center">
@@ -112,11 +116,22 @@ export function Question({ q, board }: { q: ReturnType<typeof useQuestion>; boar
         <Pill segments={w.segments} script={w.script} card={w.card} palette="yellow" size={56} />
       </div>
       <div className="nb-row nb-center nb-wrap">
-        <button ref={right} type="button" className="nb-btn nb-btn-ok nb-btn-big" onClick={() => done(true)}>
+        <button
+          ref={right}
+          type="button"
+          className="nb-btn nb-btn-ok nb-btn-big"
+          aria-keyshortcuts={ariaKeys("grade.right", dir)}
+          onClick={() => done(true)}
+        >
           <Icon name="check" size={26} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
           {t("break.q.right")}
         </button>
-        <button type="button" className="nb-btn nb-btn-again nb-btn-big" onClick={() => done(false)}>
+        <button
+          type="button"
+          className="nb-btn nb-btn-again nb-btn-big"
+          aria-keyshortcuts={ariaKeys("grade.wrong", dir)}
+          onClick={() => done(false)}
+        >
           {t("break.q.wrong")}
         </button>
       </div>

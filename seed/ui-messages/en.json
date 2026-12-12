@@ -1952,6 +1952,8 @@
     "break.q.right": "Correct",
     "break.q.wrong": "Wrong",
     "break.q.rightSaid": "Correct! Make your move",
-    "break.q.wrongSaid": "Wrong, you lose this move"
+    "break.q.wrongSaid": "Wrong, you lose this move",
+    "keys.gradeRight": "Correct in the games, the question before a move and the placement test",
+    "keys.gradeWrong": "Wrong in the games, the question before a move and the placement test"
   }
 }

@@ -14,10 +14,16 @@ export const useDir = () => useApp().locale.dir as Dir;
  * stay with that control, and nothing fires while a modal sheet is open. `when` can hold the keys back,
  * for example while the reader is scrolled out of sight.
  */
-export function useShortcuts(handlers: Partial<Record<Action, () => void>>, when?: () => boolean) {
+export function useShortcuts(
+  handlers: Partial<Record<Action, () => void>>,
+  when?: () => boolean,
+  /** The handlers belong to a sheet that is open itself (a word shown in a dialog): they run inside it. */
+  inModal = false,
+) {
   const dir = useDir();
   const onKey = useEffectEvent((e: KeyboardEvent) => {
-    if (e.defaultPrevented || document.querySelector("[data-nb-modal]")) return;
+    const modal = document.querySelector("[data-nb-modal]");
+    if (e.defaultPrevented || (modal && !(inModal && modal.contains(document.activeElement)))) return;
     const action = actionOf(e, dir, Object.keys(handlers) as Action[]);
     if (!action || ownsKey(e.target, e.key) || (when && !when())) return;
     e.preventDefault();
@@ -28,6 +34,14 @@ export function useShortcuts(handlers: Partial<Record<Action, () => void>>, when
     window.addEventListener("keydown", listen);
     return () => window.removeEventListener("keydown", listen);
   }, []);
+}
+
+/**
+ * 1 marks a read right and 2 wrong, wherever a teacher marks one (pass nothing while there is nothing to mark).
+ * Give the two buttons aria-keyshortcuts from `ariaKeys("grade.right" | "grade.wrong", dir)`.
+ */
+export function useGradeKeys(right?: () => void, wrong?: () => void, inModal = false) {
+  useShortcuts(right && wrong ? { "grade.right": right, "grade.wrong": wrong } : {}, undefined, inModal);
 }
 
 /** A key cap, as printed in the shortcut sheet and hints. */
