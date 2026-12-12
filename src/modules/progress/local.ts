@@ -14,6 +14,7 @@ import {
   summarize,
 } from "@/modules/scoring/engine";
 import { scriptOf } from "@/modules/book/text";
+import { mergeBest } from "@/modules/games/rewards";
 import type { ScoringRules } from "@/modules/scoring/profile";
 
 const record = z.object({
@@ -64,7 +65,7 @@ export const localProfile = z.object({
   placement: z.object({ at: z.string(), start: z.number(), right: z.number(), total: z.number() }).optional(),
   /** Points won in games (word wall, ladder); they count toward the level like lesson points. */
   gamePoints: z.number().default(0),
-  /** Best round score in the treasure and fishing games, by game and page ("treasure:5"). Kept on the device. */
+  /** Best round score in the treasure and fishing games, by game and page ("treasure:5"). A sync keeps the higher score of each. */
   gameBest: z.record(z.string(), z.number()).default({}),
   /**
    * A page read in short sessions (setting lesson.sessionLength): how many of its cards are read so far and
@@ -468,6 +469,7 @@ export function mergeRemote(local: LocalProfile, remote: LocalProfile): LocalPro
     mistakes,
     badges: [...new Set([...local.badges, ...remote.badges])],
     days: [...new Set([...local.days, ...remote.days])].sort(),
+    gameBest: mergeBest(local.gameBest ?? {}, remote.gameBest ?? {}),
     pagesByDay,
     effort,
     album,

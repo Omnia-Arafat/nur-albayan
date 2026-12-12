@@ -31,3 +31,30 @@ describe("treasure and fishing rewards", () => {
     expect(bestKey("treasure", "5")).toBe("treasure:5");
   });
 });
+
+describe("best scores in the account", () => {
+  it("keeps only well-formed keys and whole scores in range", async () => {
+    const { cleanBest } = await import("@/modules/games/rewards");
+    expect(
+      cleanBest({
+        "treasure:5": 120,
+        "fishing:bank": 40,
+        "xo:5": 9,
+        "treasure:0": 9,
+        "fishing:12": -1,
+        "treasure:7": 2.5,
+        "fishing:8": "30",
+        "treasure:9": 1e9,
+      }),
+    ).toEqual({ "treasure:5": 120, "fishing:bank": 40 });
+  });
+
+  it("keeps the higher score of each game and page", async () => {
+    const { mergeBest } = await import("@/modules/games/rewards");
+    expect(mergeBest({ "treasure:5": 100, "fishing:5": 30 }, { "treasure:5": 80, "fishing:6": 50 })).toEqual({
+      "treasure:5": 100,
+      "fishing:5": 30,
+      "fishing:6": 50,
+    });
+  });
+});

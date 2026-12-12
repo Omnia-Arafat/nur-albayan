@@ -1,0 +1,1 @@
+ALTER TABLE "students" ADD COLUMN "game_best" jsonb DEFAULT '{}'::jsonb NOT NULL;

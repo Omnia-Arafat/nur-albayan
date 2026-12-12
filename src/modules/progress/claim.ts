@@ -2,6 +2,7 @@ import "server-only";
 
 import { and, asc, eq, gte, inArray, isNotNull, sql, sum } from "drizzle-orm";
 
+import { cleanBest, mergeBest } from "@/modules/games/rewards";
 import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
 
@@ -198,7 +199,7 @@ export async function claimDeviceProgress(
     // The learner's own choices. Settings, picture and colour follow the side changed last; the name stays the
     // account's. The placement test keeps its latest run, the ladder its highest climb.
     const [now] = await tx
-      .select({ prefsAt: s.students.prefsChangedAt, placement: s.students.placement })
+      .select({ prefsAt: s.students.prefsChangedAt, placement: s.students.placement, gameBest: s.students.gameBest })
       .from(s.students)
       .where(eq(s.students.id, student.id));
     const changed: Partial<typeof s.students.$inferInsert> = {};
@@ -222,6 +223,10 @@ export async function claimDeviceProgress(
     }
     if (device.placement && (!now?.placement || device.placement.at > now.placement.at))
       changed.placement = device.placement;
+    // Treasure and fishing: each game and page keeps the higher of the two best scores.
+    const had = cleanBest(now?.gameBest);
+    const best = mergeBest(had, cleanBest(device.gameBest));
+    if (Object.entries(best).some(([k, v]) => had[k] !== v)) changed.gameBest = best;
     if (Object.keys(changed).length) await tx.update(s.students).set(changed).where(eq(s.students.id, student.id));
     if (device.peaks > 0)
       await tx
@@ -313,6 +318,7 @@ export async function progressSnapshot(db: Db, studentId: string, today = new Da
     prefsAt: st.prefsChangedAt?.toISOString(),
     placement: st.placement ?? undefined,
     peaks: st.ladderPeaks,
+    gameBest: cleanBest(st.gameBest),
     pagesByDay: Object.fromEntries(effort.filter((e) => e.pages > 0).map((e) => [e.day, e.pages])),
     createdAt: st.createdAt.toISOString(),
     records: Object.fromEntries(

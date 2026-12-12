@@ -41,6 +41,12 @@ describe("account sync", () => {
     expect(m.gamePoints).toBe(5);
   });
 
+  it("keeps the higher treasure and fishing best of each page from either side", () => {
+    const local = { ...base, gameBest: { "treasure:5": 120, "fishing:5": 30 } };
+    const remote = { ...base, gameBest: { "treasure:5": 90, "fishing:6": 45 } };
+    expect(mergeRemote(local, remote).gameBest).toEqual({ "treasure:5": 120, "fishing:5": 30, "fishing:6": 45 });
+  });
+
   it("drops a page or word the account held last time but no longer has", () => {
     const synced = linkedTo({ ...base, records: { "41": rec(10, 1) }, mistakes: { w: miss("w", 1) } }, "s1", day);
     const local = { ...synced, records: { ...synced.records, "43": rec(5, 1) } };

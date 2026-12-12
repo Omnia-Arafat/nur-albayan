@@ -100,6 +100,8 @@ export const students = pgTable("students", {
   placement: jsonb("placement").$type<{ at: string; start: number; right: number; total: number }>(),
   /** The highest rung count reached in the ladder game (the ladder badge counts these). */
   ladderPeaks: integer("ladder_peaks").notNull().default(0),
+  /** Best round score in the treasure and fishing games, by game and page ("treasure:5"); each key keeps its highest. */
+  gameBest: jsonb("game_best").$type<Record<string, number>>().notNull().default({}),
   ...timestamps(),
 }).enableRLS();
 
