@@ -7,7 +7,7 @@ import { and, desc, eq, isNull } from "drizzle-orm";
 import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
 
-import type { HomeworkInput, HomeworkRow } from "./shared";
+import { HOMEWORK_GAMES, type HomeworkGame, type HomeworkInput, type HomeworkRow } from "./shared";
 
 /** A link secret no one can guess: 16 random bytes in URL-safe base64 (22 characters). */
 const newToken = () => randomBytes(16).toString("base64url");
@@ -16,6 +16,7 @@ const row = (h: typeof s.homework.$inferSelect): HomeworkRow => ({
   token: h.token,
   studentName: h.studentName,
   bookPage: h.bookPage,
+  game: (HOMEWORK_GAMES as readonly string[]).includes(h.game) ? (h.game as HomeworkGame) : "challenge",
   dueOn: h.dueOn,
   doneAt: h.doneAt?.toISOString() ?? null,
   createdAt: h.createdAt.toISOString(),

@@ -2040,6 +2040,10 @@
     "rps.next": "الجولة التالية",
     "rps.endWin": "أنت الفائز!",
     "rps.endLose": "الفائز: {name}",
-    "rps.endDraw": "تعادل في النهاية"
+    "rps.endDraw": "تعادل في النهاية",
+    "homework.game": "ماذا يلعب",
+    "homework.gameChallenge": "تحدّي الصفحة",
+    "homework.gameHowTo": "اقرأ كل كلمات الصفحة في هذه اللعبة، وحين تنهيها يُحسب الواجب منجزًا ويراه معلمك.",
+    "homework.colGame": "اللعبة"
   }
 }

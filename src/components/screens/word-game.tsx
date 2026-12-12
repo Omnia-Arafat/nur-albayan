@@ -21,6 +21,7 @@ import { pointsFor } from "@/modules/scoring/engine";
 
 import type { NurCard } from "@/modules/content/service";
 
+import { HomeworkHead, useHomework } from "./homework-context";
 import { useLessonLoad } from "./use-lesson";
 
 /** A word the games can show: the lesson's own drillable items, or banked mistakes. */
@@ -171,6 +172,8 @@ export function GameShell({
   const t = useT();
   const game = catalog.games.find((g) => g.key === gameKey);
   const pal = paletteOf(game?.fillTokenKey);
+  // Played from a homework link: just this page's game, with nothing that leads away from it.
+  const homework = Boolean(useHomework());
   const query = useSearchParams();
   const missed = usePageMistakes(from);
   const onlyMissed = query.get("missed") === "1";
@@ -185,13 +188,14 @@ export function GameShell({
     return t.href(`/games/${to}?${q.toString()}`);
   };
   // The word games share one tab row, so a child can switch game without leaving the room.
-  const tabs = game?.kind === "wordwall" ? games.filter((g) => g.kind === "wordwall" && PLAYABLE.has(g.key)) : [];
+  const tabs =
+    game?.kind === "wordwall" && !homework ? games.filter((g) => g.kind === "wordwall" && PLAYABLE.has(g.key)) : [];
   // A teacher may hide a game for the class; a link to it shows a note instead of the board.
-  const hidden = Boolean(game) && !games.some((g) => g.key === gameKey);
+  const hidden = !homework && Boolean(game) && !games.some((g) => g.key === gameKey);
   // A word game picks its page right here (or the mistake bank), without going back to the games list.
   const bank = me ? openMistakes(me).length : 0;
   const sources =
-    game?.kind === "wordwall"
+    game?.kind === "wordwall" && !homework
       ? [
           ...lessons
             .filter((l) => l.drillable > 0)
@@ -230,9 +234,13 @@ export function GameShell({
   return (
     <main className="nb-page nb-narrow-wide">
       <div className="nb-spread">
-        <Link href={t.href(`/games${/^\d+$/.test(from) ? `?page=${from}` : ""}`)} className="nb-btn nb-btn-quiet">
-          <Icon name="back" size={20} tone="lavender" /> {t("nav.games")}
-        </Link>
+        {homework ? (
+          <HomeworkHead />
+        ) : (
+          <Link href={t.href(`/games${/^\d+$/.test(from) ? `?page=${from}` : ""}`)} className="nb-btn nb-btn-quiet">
+            <Icon name="back" size={20} tone="lavender" /> {t("nav.games")}
+          </Link>
+        )}
         {/* The game's name is the page's heading (shown as its tag). */}
         {game && <h1 className="nb-sr-only">{game.name}</h1>}
         <div className="nb-row">
@@ -244,7 +252,7 @@ export function GameShell({
           {tools}
         </div>
       </div>
-      {(tabs.length > 1 || missed.size > 0) && (
+      {!homework && (tabs.length > 1 || missed.size > 0) && (
         <div className="nb-game-room-bar">
           {tabs.length > 1 && (
             <nav className="nb-game-tabs" aria-label={t("games.switch")}>

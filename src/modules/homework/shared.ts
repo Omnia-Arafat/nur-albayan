@@ -1,13 +1,20 @@
 import { z } from "zod";
 
+import { WALL_GAMES } from "@/modules/games/screens";
+
 /** A calendar day, YYYY-MM-DD. */
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+
+/** What a homework asks for: the page's challenge, or one of the word games played on all the page's words. */
+export const HOMEWORK_GAMES = ["challenge", "ladder", ...WALL_GAMES] as const;
+export type HomeworkGame = (typeof HOMEWORK_GAMES)[number];
 
 /** What the teacher types to set one page as homework for one learner. */
 export const homeworkInput = z.object({
   studentName: z.string().trim().min(1).max(80),
   bookPage: z.number().int().positive().max(999),
   dueOn: day,
+  game: z.enum(HOMEWORK_GAMES).default("challenge"),
 });
 export type HomeworkInput = z.infer<typeof homeworkInput>;
 
@@ -16,6 +23,7 @@ export type HomeworkRow = {
   token: string;
   studentName: string;
   bookPage: number;
+  game: HomeworkGame;
   dueOn: string;
   doneAt: string | null;
   createdAt: string;

@@ -17,7 +17,9 @@ const noop = () => () => {};
  */
 export function TeacherHomework({ rows }: { rows: HomeworkRow[] }) {
   const t = useT();
-  const { locale } = useApp();
+  const { locale, catalog } = useApp();
+  const gameName = (g: HomeworkRow["game"]) =>
+    g === "challenge" ? t("homework.gameChallenge") : (catalog.games.find((x) => x.key === g)?.name ?? g);
   const nu = useNumbering();
   // "Late" depends on the teacher's own day, known only in the browser (the server may be in another time zone).
   const today = useSyncExternalStore(noop, localDay, () => null);
@@ -50,6 +52,7 @@ export function TeacherHomework({ rows }: { rows: HomeworkRow[] }) {
                 <tr>
                   <th scope="col">{t("homework.colStudent")}</th>
                   <th scope="col">{t("homework.colPage")}</th>
+                  <th scope="col">{t("homework.colGame")}</th>
                   <th scope="col">{t("homework.colDue")}</th>
                   <th scope="col">{t("homework.colStatus")}</th>
                   <th scope="col">{t("homework.colLink")}</th>
@@ -66,6 +69,7 @@ export function TeacherHomework({ rows }: { rows: HomeworkRow[] }) {
                           {t("cards.pageName", { page: t.num(h.bookPage) })}
                         </Link>
                       </td>
+                      <td data-label={t("homework.colGame")}>{gameName(h.game)}</td>
                       <td data-label={t("homework.colDue")}>{dayName(h.dueOn)}</td>
                       <td data-label={t("homework.colStatus")}>
                         <Tag palette={TONE[status]}>{t(`homework.status.${status}`)}</Tag>

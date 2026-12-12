@@ -5,7 +5,8 @@ import { useEffect, useId, useState } from "react";
 import { useApp, useT } from "@/components/app/app-data";
 import { opening } from "@/components/app/opening";
 import { Icon } from "@/components/book/icon";
-import { homeworkPath, localDay, type HomeworkRow } from "@/modules/homework/shared";
+import { Select } from "@/components/book/controls";
+import { HOMEWORK_GAMES, homeworkPath, localDay, type HomeworkGame, type HomeworkRow } from "@/modules/homework/shared";
 
 /** A week from today, the due day a teacher most often picks. */
 const inAWeek = () => localDay(new Date(Date.now() + 7 * 86_400_000));
@@ -26,12 +27,13 @@ export async function copyLink(url: string) {
  */
 export function HomeworkAssign({ bookPage }: { bookPage: number }) {
   const t = useT();
-  const { locale } = useApp();
+  const { locale, catalog } = useApp();
   const id = useId();
   const [staff, setStaff] = useState(false);
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [due, setDue] = useState(inAWeek);
+  const [game, setGame] = useState<HomeworkGame>("challenge");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [made, setMade] = useState<{ name: string; url: string } | null>(null);
@@ -47,6 +49,8 @@ export function HomeworkAssign({ bookPage }: { bookPage: number }) {
     };
   }, []);
   if (!staff) return null;
+  const gameName = (g: HomeworkGame) =>
+    g === "challenge" ? t("homework.gameChallenge") : (catalog.games.find((x) => x.key === g)?.name ?? g);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -57,7 +61,7 @@ export function HomeworkAssign({ bookPage }: { bookPage: number }) {
     const res = await fetch("/api/v1/homework", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ studentName: name.trim(), bookPage, dueOn: due }),
+      body: JSON.stringify({ studentName: name.trim(), bookPage, dueOn: due, game }),
     }).catch(() => null);
     setBusy(false);
     if (!res?.ok) return setError(t("homework.failed"));
@@ -102,6 +106,12 @@ export function HomeworkAssign({ bookPage }: { bookPage: number }) {
               onChange={(e) => setDue(e.target.value)}
             />
           </label>
+          <Select
+            label={t("homework.game")}
+            value={game}
+            onChange={(v) => setGame(v as HomeworkGame)}
+            options={HOMEWORK_GAMES.map((g) => ({ value: g, label: gameName(g) }))}
+          />
           {error && (
             <p className="nb-error nb-m0" role="alert">
               {error}

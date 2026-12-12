@@ -12,6 +12,7 @@ import { Icon } from "@/components/book/icon";
 import { Pill, pillVars, spoken } from "@/components/book/word";
 import type { WallGame } from "@/modules/games/screens";
 
+import { HomeworkDoneNote, useHomework, useHomeworkDone } from "./homework-context";
 import {
   GameShell,
   NoWords,
@@ -39,7 +40,11 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
   const { words, ready } = useGameWords(from);
   const meta = catalog.games.find((g) => g.key === game);
   const pal = paletteOf(meta?.fillTokenKey);
-  const size = (meta?.defaultConfig as { boardSize?: number } | undefined)?.boardSize ?? words.length;
+  // A homework plays every word of its page; the room plays the game's board size.
+  const homework = useHomework();
+  const size = homework
+    ? words.length
+    : ((meta?.defaultConfig as { boardSize?: number } | undefined)?.boardSize ?? words.length);
   const [round, setRound] = useState(1);
   const board = shuffled(words, round).slice(0, size);
   const key = `${round}:${board.map((w) => w.id).join(",")}`;
@@ -57,6 +62,8 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
   // A new board starts a new round (state reset during render, not in an effect).
   if (run.key !== key) setRun(fresh());
   const r = run.key === key ? run : fresh();
+  const finished = game === "cards" ? r.deck.length === 0 : board.every((w) => r.marks[w.id]);
+  useHomeworkDone(ready && board.length > 0 && finished);
 
   if (!ready || !words.length)
     return (
@@ -69,7 +76,6 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
   const current = r.open ? byId.get(r.open) : undefined;
   const done = board.filter((w) => r.marks[w.id] === "done").length;
   const review = board.filter((w) => r.marks[w.id] === "review").length;
-  const finished = game === "cards" ? r.deck.length === 0 : board.every((w) => r.marks[w.id]);
 
   const textOf = (w: Word) => spoken(w.segments);
   /**
@@ -230,6 +236,7 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
             <div className="nb-band nb-center nb-anim-pop" style={pillVars("lime")}>
               <Icon name="crown" size={40} />
               <b>{t("games.finished", { n: t.num(done), total: t.num(board.length) })}</b>
+              <HomeworkDoneNote finished />
               <button
                 type="button"
                 data-wall-again=""

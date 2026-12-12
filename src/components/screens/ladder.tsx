@@ -17,6 +17,7 @@ import { active, earnedBadges, gameRead } from "@/modules/progress/local";
 import { updateProfile, useDevice } from "@/modules/progress/store";
 import { pointsFor } from "@/modules/scoring/engine";
 
+import { HomeworkDoneNote, useHomework, useHomeworkDone } from "./homework-context";
 import { GameShell, NoWords, shuffled, useGameWords, type Word } from "./word-game";
 
 export function Ladder({ from }: { from: string }) {
@@ -28,15 +29,19 @@ export function Ladder({ from }: { from: string }) {
   const [rungs, setRungs] = useState(cfg.defaultRungs ?? 5);
   const [round, setRound] = useState(1);
   const { words: pool, ready } = useGameWords(from);
-  const words = useMemo(() => shuffled(pool, round).slice(0, rungs), [pool, round, rungs]);
+  // A homework climbs every word of its page.
+  const homework = useHomework();
+  const height = homework ? pool.length : rungs;
+  const words = useMemo(() => shuffled(pool, round).slice(0, height), [pool, round, height]);
   // A new set of words starts a new climb (state reset during render, not in an effect).
-  const key = `${rungs}:${words.map((w) => w.id).join(",")}`;
+  const key = `${height}:${words.map((w) => w.id).join(",")}`;
   const fresh = () => ({ key, queue: words, climbed: [] as Word[], points: 0, tries: 0 });
   const [run, setRun] = useState(fresh);
   if (run.key !== key) setRun(fresh());
   const { queue, climbed, points, tries } = run.key === key ? run : fresh();
   const rules = useScoring();
   const atPeak = words.length > 0 && climbed.length === words.length;
+  useHomeworkDone(atPeak);
   const me = active(device);
   const ladder = useRef<HTMLOListElement>(null);
   const climber = useRef<HTMLSpanElement>(null);
@@ -105,7 +110,7 @@ export function Ladder({ from }: { from: string }) {
   }));
   const peakBadge = catalog.badges.find((b) => (b.criteria as { type?: string }).type === "ladder_peaks");
 
-  const tools = cfg.rungOptions && (
+  const tools = !homework && cfg.rungOptions && (
     <Seg
       label={t("ladder.rung")}
       value={String(rungs)}
@@ -167,6 +172,7 @@ export function Ladder({ from }: { from: string }) {
           <p className="nb-muted nb-center nb-m0">{t("ladder.howTo")}</p>
           {atPeak ? (
             <div className="nb-row nb-row-btns nb-center">
+              <HomeworkDoneNote finished />
               <button
                 type="button"
                 data-ladder-again=""

@@ -1,0 +1,1 @@
+ALTER TABLE "homework" ADD COLUMN "game" text DEFAULT 'challenge' NOT NULL;

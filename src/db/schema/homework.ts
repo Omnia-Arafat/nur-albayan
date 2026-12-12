@@ -5,7 +5,7 @@ import { profiles } from "./people";
 
 /**
  * Homework: one book page set for one learner, who opens it from a link with no account. The link's token is the
- * only key; the learner is known by the name the teacher typed. It is done when the page's challenge is finished.
+ * only key; the learner is known by the name the teacher typed. It is done when the page's challenge (or the word game the teacher chose) is finished.
  */
 export const homework = pgTable(
   "homework",
@@ -18,6 +18,8 @@ export const homework = pgTable(
       .references(() => profiles.id, { onDelete: "cascade" }),
     studentName: text("student_name").notNull(),
     bookPage: integer("book_page").notNull(),
+    /** What the learner plays on the page: its challenge, or one of the word games (ladder, boxes, wheel…). */
+    game: text("game").notNull().default("challenge"),
     /** The last day to do it (the teacher's calendar day); after it, an undone homework is late. */
     dueOn: date("due_on").notNull(),
     doneAt: timestamp("done_at", { withTimezone: true }),

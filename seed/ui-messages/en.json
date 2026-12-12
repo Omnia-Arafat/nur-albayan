@@ -2000,6 +2000,10 @@
     "rps.next": "Next round",
     "rps.endWin": "You are the winner!",
     "rps.endLose": "The winner: {name}",
-    "rps.endDraw": "A draw in the end"
+    "rps.endDraw": "A draw in the end",
+    "homework.game": "What to play",
+    "homework.gameChallenge": "The page's challenge",
+    "homework.gameHowTo": "Read every word of the page in this game; when you finish it, your teacher sees the homework is done.",
+    "homework.colGame": "Game"
   }
 }

@@ -17,4 +17,12 @@ describe("homework status", () => {
     expect(homeworkInput.safeParse({ studentName: "x", bookPage: 3, dueOn: "12/12/2026" }).success).toBe(false);
     expect(homeworkInput.safeParse({ studentName: "x", bookPage: 3, dueOn: "2026-12-12" }).success).toBe(true);
   });
+
+  it("takes the page's challenge by default, or one of the word games", () => {
+    const base = { studentName: "x", bookPage: 3, dueOn: "2026-12-12" };
+    expect(homeworkInput.parse(base).game).toBe("challenge");
+    expect(homeworkInput.parse({ ...base, game: "ladder" }).game).toBe("ladder");
+    expect(homeworkInput.parse({ ...base, game: "wheel" }).game).toBe("wheel");
+    expect(homeworkInput.safeParse({ ...base, game: "xo" }).success).toBe(false);
+  });
 });
