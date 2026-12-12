@@ -71,14 +71,15 @@
     },
     {
       "key": "turn",
-      "use": "The next card or slide sliding in from the side the reading goes to (back: from the other side), so a child sees that something changed. --nb-turn picks the side.",
+      "use": "The next card or slide swinging in from the side the reading goes to (back: from the other side), overshooting a little and settling, so a child sees that something changed. --nb-turn picks the side.",
       "duration": "motion.normal",
       "easing": "easing.standard",
       "iterations": "1",
       "fill": "backwards",
       "frames": {
-        "0%": "transform:translateX(calc(var(--nb-turn, 1) * 48px)) scale(.97);opacity:0",
-        "100%": "transform:translateX(0) scale(1);opacity:1"
+        "0%": "transform:translateX(calc(var(--nb-turn, 1) * 56px)) rotate(calc(var(--nb-turn, 1) * 3deg)) scale(.94);opacity:0",
+        "65%": "transform:translateX(calc(var(--nb-turn, 1) * -6px)) rotate(calc(var(--nb-turn, 1) * -0.6deg)) scale(1.01);opacity:1",
+        "100%": "transform:translateX(0) rotate(0) scale(1);opacity:1"
       },
       "reduced": {
         "0%": "opacity:0",
@@ -395,6 +396,35 @@
       "reduced": {
         "0%": "opacity:0",
         "100%": "opacity:1"
+      }
+    },
+    {
+      "key": "reveal",
+      "use": "A book word appearing once it is drawn (in place of its loading skeleton): it pops up with a small bounce",
+      "duration": "motion.normal",
+      "easing": "easing.standard",
+      "iterations": "1",
+      "fill": "backwards",
+      "frames": {
+        "0%": "transform:translateY(10px) scale(.7);opacity:0",
+        "60%": "transform:translateY(-3px) scale(1.07);opacity:1",
+        "100%": "transform:translateY(0) scale(1);opacity:1"
+      },
+      "reduced": {
+        "0%": "opacity:0",
+        "100%": "opacity:1"
+      }
+    },
+    {
+      "key": "shimmer",
+      "use": "The skeleton of a word or page still loading: a soft light sweeping across it",
+      "duration": "motion.loop.short",
+      "easing": "easing.gentle",
+      "iterations": "infinite",
+      "fill": "none",
+      "frames": {
+        "0%": "background-position:100% 0",
+        "100%": "background-position:-100% 0"
       }
     }
   ],
