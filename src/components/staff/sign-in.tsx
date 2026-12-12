@@ -6,7 +6,6 @@ import { useState } from "react";
 
 import { type Methods, SignInForm, StudentSignIn } from "@/components/app/account";
 import { useT } from "@/components/app/app-data";
-import { Seg } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
 
 /** Staff sign-in. On the local database it lists the sample accounts; with Supabase it offers email (password or link) and any social providers. */
@@ -55,23 +54,12 @@ export function SignIn({
       </Link>
       <section className="nb-card nb-anim-rise">
         <h1 className="nb-h1">{t("signIn.heading")}</h1>
-        <p className="nb-sub">{t("signIn.lead")}</p>
-        {methods.student && (
-          <Seg
-            label={t("signIn.who")}
-            wide
-            value={who}
-            onChange={setWho}
-            options={[
-              { value: "account", label: t("signIn.who.account") },
-              { value: "student", label: t("signIn.who.student") },
-            ]}
-          />
-        )}
-        {next && !denied && (
+        {next && !denied ? (
           <p className="nb-band nb-m0" role="status">
             {t("signIn.needed")}
           </p>
+        ) : (
+          who === "account" && <p className="nb-sub">{t("signIn.lead")}</p>
         )}
         {denied && <p className="nb-band nb-band-danger nb-m0">{t("signIn.denied")}</p>}
         {failed && <p className="nb-band nb-band-danger nb-m0">{t("account.failed")}</p>}
@@ -116,6 +104,15 @@ export function SignIn({
           </>
         ) : (
           who === "account" && !methods.email && <p className="nb-muted nb-m0">{t("signIn.soon")}</p>
+        )}
+        {methods.student && (
+          <button
+            type="button"
+            className="nb-btn nb-btn-quiet nb-self-start"
+            onClick={() => setWho(who === "account" ? "student" : "account")}
+          >
+            {t(who === "account" ? "signIn.who.toStudent" : "signIn.who.toAccount")}
+          </button>
         )}
         <Link href={t.href("/cards")} className="nb-btn nb-btn-quiet nb-self-start">
           {t("staff.toApp")}
