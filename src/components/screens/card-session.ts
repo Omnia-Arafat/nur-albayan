@@ -17,6 +17,7 @@ import { summarize } from "@/modules/scoring/engine";
 import { ConnectFour, MemoryMatch, TicTacToe } from "./break-games";
 import { DotsAndBoxes } from "./dots-game";
 import { MancalaGame } from "./mancala-game";
+import { RockPaperScissors } from "./rps-game";
 import { TeacherSays } from "./teacher-says";
 import { WordSearch } from "./wordsearch-game";
 import { paletteOf } from "./page-view";
@@ -32,6 +33,7 @@ export const BREAKS: Record<string, (p: { from: string; embedded?: boolean }) =>
   wordsearch: WordSearch,
   mancala: MancalaGame,
   teacherSays: TeacherSays,
+  rps: RockPaperScissors,
 };
 
 /** Pick a cheer by weight. */

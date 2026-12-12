@@ -12,5 +12,6 @@ export const PLAYABLE: ReadonlySet<string> = new Set([
   "wordsearch",
   "mancala",
   "teacherSays",
+  "rps",
   ...WALL_GAMES,
 ]);

@@ -17,6 +17,9 @@ export type Action =
   | "cards.back"
   | "grade.right"
   | "grade.wrong"
+  | "rps.rock"
+  | "rps.paper"
+  | "rps.scissors"
   | "help";
 
 export type Dir = "rtl" | "ltr";
@@ -36,6 +39,10 @@ const FIXED: Record<Exclude<Action, "book.next" | "book.prev">, string[]> = {
   // the same keys as on the cards, so a teacher sharing the screen keeps one habit.
   "grade.right": ["1"],
   "grade.wrong": ["2"],
+  // Rock, paper, scissors: three keys side by side that no other shortcut uses (also on a number pad).
+  "rps.rock": ["7"],
+  "rps.paper": ["8"],
+  "rps.scissors": ["9"],
   help: ["?"],
 };
 
@@ -114,6 +121,7 @@ export const SHORTCUT_GROUPS: { title: string; rows: { label: string; actions: A
     rows: [
       { label: "keys.gradeRight", actions: ["grade.right"] },
       { label: "keys.gradeWrong", actions: ["grade.wrong"] },
+      { label: "keys.rps", actions: ["rps.rock", "rps.paper", "rps.scissors"] },
       { label: "keys.help", actions: ["help"] },
     ],
   },

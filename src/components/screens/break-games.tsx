@@ -49,6 +49,8 @@ type BreakConfig = {
   boards?: string[];
   /** Memory: the numbers of pairs offered. */
   pairsOptions?: number[];
+  /** Rock, paper, scissors: the numbers of rounds offered. */
+  rounds?: number[];
 };
 
 /** On its own page a break has the games frame; inside a lesson it is just the board and its tools. */
@@ -124,14 +126,30 @@ export type Break = ReturnType<typeof useBreak>;
  * The start screen of a board game: the rule in one line, a big button for each opponent (the most common choice
  * is one press away), and the settings folded under one button, with what they are now in a line above it.
  */
-export function Setup({ b, rule, sizeLabel }: { b: Break; rule: string; sizeLabel: (v: string) => string }) {
+export function Setup({
+  b,
+  rule,
+  sizeLabel,
+  sizeTitle,
+  levels = true,
+  starter = true,
+}: {
+  b: Break;
+  rule: string;
+  sizeLabel: (v: string) => string;
+  /** What the size choice is called, when not a board size (the number of rounds, say). */
+  sizeTitle?: string;
+  /** Whether the computer's level and who starts are offered (a game of chance has neither). */
+  levels?: boolean;
+  starter?: boolean;
+}) {
   const t = useT();
   const [open, setOpen] = useState(false);
   // Who starts only matters with two sides.
-  const duo = b.modes.some((m) => m !== "solo");
+  const duo = starter && b.modes.some((m) => m !== "solo");
   const summary = [
-    b.modes.includes("computer") && t("break.summary.level", { v: t(`break.level.${b.level}`) }),
-    b.sizes.length > 1 && t("break.summary.size", { v: sizeLabel(b.size) }),
+    levels && b.modes.includes("computer") && t("break.summary.level", { v: t(`break.level.${b.level}`) }),
+    b.sizes.length > 1 && (sizeTitle ? sizeLabel(b.size) : t("break.summary.size", { v: sizeLabel(b.size) })),
     duo && t("break.summary.starter", { v: t(`break.starter.${b.starter}`) }),
   ].filter(Boolean);
   return (
@@ -165,7 +183,7 @@ export function Setup({ b, rule, sizeLabel }: { b: Break; rule: string; sizeLabe
       </button>
       {open && (
         <div className="nb-row nb-center nb-wrap nb-break-settings">
-          {b.modes.includes("computer") && (
+          {levels && b.modes.includes("computer") && (
             <Seg
               label={t("break.level")}
               value={b.level}
@@ -175,7 +193,7 @@ export function Setup({ b, rule, sizeLabel }: { b: Break; rule: string; sizeLabe
           )}
           {b.sizes.length > 1 && (
             <Seg
-              label={t("break.size")}
+              label={sizeTitle ?? t("break.size")}
               value={b.size}
               onChange={b.setSize}
               options={b.sizes.map((v) => ({ value: v, label: sizeLabel(v) }))}
