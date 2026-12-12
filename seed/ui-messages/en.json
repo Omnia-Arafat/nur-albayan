@@ -2058,6 +2058,11 @@
     "memory.theme.numbers": "Numbers",
     "memory.theme.letters": "Arabic letters",
     "memory.theme.seaAnimals": "Sea animals",
-    "memory.theme.farm": "Farm animals"
+    "memory.theme.farm": "Farm animals",
+    "games.saidRight": "{word}: right. {n} left.",
+    "games.saidWrong": "{word}: one to review. {n} left.",
+    "games.streak": "{n} right in a row!",
+    "games.progress": "{n} of {total} read",
+    "games.playMissed": "Play the words you missed ({n})"
   }
 }

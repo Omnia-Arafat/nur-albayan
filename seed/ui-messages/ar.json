@@ -2098,6 +2098,11 @@
     "memory.theme.numbers": "أرقام",
     "memory.theme.letters": "حروف عربية",
     "memory.theme.seaAnimals": "حيوانات بحرية",
-    "memory.theme.farm": "حيوانات المزرعة"
+    "memory.theme.farm": "حيوانات المزرعة",
+    "games.saidRight": "{word}: صحيح. بقي {n}.",
+    "games.saidWrong": "{word}: نراجعها لاحقًا. بقي {n}.",
+    "games.streak": "{n} صحيحة متتالية!",
+    "games.progress": "قرأت {n} من {total}",
+    "games.playMissed": "العب الكلمات التي أخطأت فيها ({n})"
   }
 }

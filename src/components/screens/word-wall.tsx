@@ -1,14 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 
 import { announce } from "@/components/app/announce";
 
 import { useApp, useT } from "@/components/app/app-data";
 import { useDir, useGradeKeys } from "@/components/app/keys";
 import { ariaKeys } from "@/modules/keyboard/keys";
+import { Celebrate } from "@/components/book/celebrate";
 import { Dialog } from "@/components/book/dialog";
 import { Icon } from "@/components/book/icon";
+import { Meter } from "@/components/book/parts";
 import { Pill, pillVars, spoken } from "@/components/book/word";
 import type { WallGame } from "@/modules/games/screens";
 
@@ -42,6 +45,8 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
   const pal = paletteOf(meta?.fillTokenKey);
   // A homework plays every word of its page; the room plays the game's board size.
   const homework = useHomework();
+  const router = useRouter();
+  const query = useSearchParams();
   const size = homework
     ? words.length
     : ((meta?.defaultConfig as { boardSize?: number } | undefined)?.boardSize ?? words.length);
@@ -56,6 +61,8 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
     turn: 0,
     points: 0,
     tries: 0,
+    /** Right reads in a row, for a small cheer now and then (a miss starts it again, with no fuss). */
+    streak: 0,
   });
   const [run, setRun] = useState(fresh);
   const [report, setReport] = useState(false);
@@ -78,6 +85,8 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
   const review = board.filter((w) => r.marks[w.id] === "review").length;
 
   const textOf = (w: Word) => spoken(w.segments);
+  // Words read so far (right or to review), for the bar over the board.
+  const read = game === "cards" ? board.length - r.deck.length : board.filter((w) => r.marks[w.id]).length;
   /**
    * Where a reader's focus goes once the grading buttons are gone: back to the board (the same cell if it is
    * still to read, else the next one), the deck or the wheel, or the "play again" button at the end.
@@ -109,16 +118,24 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
   const judge = (result: "correct" | "wrong") => {
     if (!current) return;
     const points = grade(current, result);
-    const deck = game === "cards" ? r.deck.filter((id) => id !== current.id) : r.deck;
-    setRun({
-      ...r,
-      open: null,
-      marks: { ...r.marks, [current.id]: result === "correct" ? "done" : "review" },
-      // In the deck a missed card goes back under the others.
-      deck: game === "cards" && result === "wrong" ? [...deck, current.id] : deck,
-      points: r.points + points,
-      tries: r.tries + 1,
-    });
+    const kept = game === "cards" ? r.deck.filter((id) => id !== current.id) : r.deck;
+    const marks = { ...r.marks, [current.id]: result === "correct" ? ("done" as const) : ("review" as const) };
+    // In the deck a missed card goes back under the others.
+    const deck = game === "cards" && result === "wrong" ? [...kept, current.id] : kept;
+    const streak = result === "correct" ? r.streak + 1 : 0;
+    const left = game === "cards" ? deck.length : board.filter((w) => !marks[w.id]).length;
+    // How the word was read and how many are left, said aloud (the cell or deck keeps focus); a run of right
+    // reads gets a word of cheer at 3, 5 and every 5 after.
+    const cheer = streak >= 3 && (streak === 3 || streak % 5 === 0);
+    announce(
+      [
+        t(result === "correct" ? "games.saidRight" : "games.saidWrong", { word: textOf(current), n: t.num(left) }),
+        cheer && t("games.streak", { n: t.num(streak) }),
+      ]
+        .filter(Boolean)
+        .join(" "),
+    );
+    setRun({ ...r, open: null, marks, deck, points: r.points + points, tries: r.tries + 1, streak });
     refocus(current.id);
   };
 
@@ -191,6 +208,21 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
       <div className="nb-cols nb-wall-room">
         <section className="nb-card nb-col-main nb-anim-rise">
           <p className="nb-muted nb-center nb-m0">{t(`games.howTo.${game}`)}</p>
+          <div className="nb-wall-progress">
+            <Meter
+              value={board.length ? read / board.length : 0}
+              palette={pal}
+              label={t("games.progress", { n: t.num(read), total: t.num(board.length) })}
+            />
+            <span className="nb-wall-progress-text" aria-hidden="true">
+              {t("games.progress", { n: t.num(read), total: t.num(board.length) })}
+            </span>
+            {r.streak >= 3 && (
+              <span className="nb-wall-streak nb-anim-pop" aria-hidden="true">
+                <Icon name="star" size={18} tone="yellow" /> {t("games.streak", { n: t.num(r.streak) })}
+              </span>
+            )}
+          </div>
           {game === "cards" ? (
             <Deck
               left={r.deck.length}
@@ -234,6 +266,7 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
           )}
           {finished && !current && (
             <div className="nb-band nb-center nb-anim-pop" style={pillVars("lime")}>
+              <Celebrate burst={round} />
               <Icon name="crown" size={40} />
               <b>{t("games.finished", { n: t.num(done), total: t.num(board.length) })}</b>
               <HomeworkDoneNote finished />
@@ -248,6 +281,23 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
               >
                 {t("ladder.again")}
               </button>
+              {/* The words read wrong this round are in the mistake bank: one press plays just those. */}
+              {review > 0 && !homework && /^\d+$/.test(from) && (
+                <button
+                  type="button"
+                  className="nb-btn nb-btn-soft nb-btn-big"
+                  onClick={() => {
+                    const q = new URLSearchParams(query.toString());
+                    q.set("from", from);
+                    q.set("missed", "1");
+                    router.replace(t.href(`/games/${game}?${q.toString()}`), { scroll: false });
+                    setRound(round + 1);
+                    refocus(null);
+                  }}
+                >
+                  <Icon name="flag" size={22} tone="salmon" /> {t("games.playMissed", { n: t.num(review) })}
+                </button>
+              )}
             </div>
           )}
           <div className="nb-wall-foot">
