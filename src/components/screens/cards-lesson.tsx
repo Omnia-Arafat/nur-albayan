@@ -211,7 +211,6 @@ export function CardsLesson({
   };
 
   type Section = "menu" | "page" | "rules" | "deck" | "games";
-  const section: Section = stage;
   const sections: { value: Section; label: string; icon: string; hint?: string }[] = [
     { value: "menu", label: t("cards.menu"), icon: "grid-3" },
     { value: "page", label: t("cards.fullPage"), icon: "book", hint: t("cards.fullPageHint") },
@@ -239,7 +238,6 @@ export function CardsLesson({
       ? [{ value: "games" as const, label: t("lesson.wordGames"), icon: "wheel", hint: t("cards.gamesHint") }]
       : []),
   ];
-  const here = sections.find((x) => x.value === section) ?? sections[0];
   const inDeck = stage === "deck" && !session.onBreak && cards.length > 0;
   const goSection = (v: Section) => {
     if (v === "games") router.push(t.href(`/games?page=${lesson.bookPage}`));
@@ -339,7 +337,7 @@ export function CardsLesson({
       )}
       {/* The lesson bar: back to every lesson, score, learner, the page box and (in the challenge) the card box. */}
       <header className="nb-cards-bar">
-        {/* A slim navbar: all pages, then previous / this page's menu / next, then score, praise and the learner. */}
+        {/* A slim navbar: back, then previous / page box / next, then (in the challenge) the card menu, score, praise, report and the learner. */}
         <nav className="nb-cards-nav" aria-label={t("cards.nav")}>
           {/* Back one step: from the page's menu to every lesson, from anything else to the page's menu. */}
           {stage === "menu" ? (
@@ -377,28 +375,8 @@ export function CardsLesson({
             onNext={next !== null ? () => guard(() => router.push(t.href(`/cards/${next}`))) : null}
             prevLabel={t("lesson.prev")}
             nextLabel={t("lesson.next")}
-            list={pages.map((l) => ({ value: l.bookPage, hint: l.title }))}
-            listLabel={t("cards.pageList")}
           />
-          {!inDeck && (
-            <Dropdown
-              label={t("cards.section")}
-              className="nb-cards-section-menu"
-              trigger={<b>{here.label}</b>}
-              groups={[
-                {
-                  items: sections.map((x) => ({
-                    key: x.value,
-                    label: x.label,
-                    hint: x.hint,
-                    icon: <Icon name={x.icon} size={22} />,
-                    current: x.value === section,
-                    onSelect: () => (x.value === "deck" ? goSection(x.value) : guard(() => goSection(x.value))),
-                  })),
-                },
-              ]}
-            />
-          )}
+          {/* No section menu here: the page's own menu lists the same choices, and back returns to it. */}
           {inDeck && (
             <Dropdown
               label={t("lesson.navCard")}
@@ -650,20 +628,6 @@ export function CardsLesson({
                 )}
               </div>
             </PenArea>
-            <div className="nb-row nb-row-btns">
-              {cards.length > 0 && (
-                <button type="button" className="nb-btn nb-btn-ok nb-anim-shine nb-cta" onClick={start}>
-                  <Icon name="cards" size={24} colours={{ fill: "color.surface", line: "color.surface" }} />
-                  {t("cards.byCard")}
-                </button>
-              )}
-              {cards.length > 0 && (
-                <Link href={t.href(`/games?page=${lesson.bookPage}`)} className="nb-btn nb-btn-soft">
-                  <Icon name="wheel" size={24} />
-                  {t("lesson.wordGames")}
-                </Link>
-              )}
-            </div>
           </div>
           {!lesson.nurPage && guidance}
           <PageNote bookPage={lesson.bookPage} />
