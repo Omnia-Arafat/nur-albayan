@@ -15,10 +15,16 @@ const PRAISE = [
   { icon: "heart", palette: "rose", key: "cards.praiseHeart" },
   { icon: "crown", palette: "lavender", key: "cards.praiseCrown" },
   { icon: "trophy", palette: "lime", key: "cards.praiseTrophy" },
+  { icon: "check", palette: "sky", key: "cards.praiseCheck" },
+  { icon: "certificate", palette: "peach", key: "cards.praiseCertificate" },
+  { icon: "bulb", palette: "yellow", key: "cards.praiseBulb" },
+  { icon: "ladder", palette: "salmon", key: "cards.praiseLadder" },
+  { icon: "candle", palette: "pink", key: "cards.praiseCandle" },
+  { icon: "flag", palette: "lime", key: "cards.praiseFlag" },
 ] as const;
 
 /**
- * One "Reward" button whose menu praises the learner on the spot (star, heart, crown, trophy), as on the original
+ * One "Reward" button whose menu praises the learner on the spot (star, heart, crown, trophy, and six more), as on the original
  * pages. A choice plays the fanfare, pops the icon big over the page and fills the
  * screen with confetti. It gives no points: it is encouragement, not a grade.
  */
