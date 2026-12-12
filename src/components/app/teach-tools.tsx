@@ -2,7 +2,7 @@
 
 import { track } from "@/components/app/usage";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { useT } from "@/components/app/app-data";
 import { freehand } from "@/components/book/freehand";
@@ -25,9 +25,56 @@ const EDGE = 28;
 /** A cover dragged thinner than this is gone: it has been pulled open. */
 const OPEN = 10;
 
-type Tool = TeachTool | "pointer";
-type Line = { t: "pen" | "highlighter"; ink: string; w: number; pts: number[] };
-type Box = {
+type Tool = TeachTool | "pointer" | "select";
+/**
+ * Where a shape is pinned: the printed book page when it was drawn on it, else the screen's main content. A shape
+ * is kept in its anchor's units (UNITS across the anchor's width, from its top-left corner), so zooming, resizing
+ * the window or scrolling keeps it on the same words.
+ */
+type Anchor = "book" | "main";
+const UNITS = 1000;
+const ANCHOR: Record<Anchor, string> = { book: ".nb-book", main: "main" };
+/** An anchor on the screen now: its top-left corner (screen pixels) and screen pixels per unit. */
+type Frame = { x: number; y: number; k: number };
+function frameOf(a: Anchor): Frame | null {
+  const r = document.querySelector(ANCHOR[a])?.getBoundingClientRect();
+  if (r && r.width >= 1) return { x: r.left, y: r.top, k: r.width / UNITS };
+  // A screen with no main content: the document itself, one unit to a pixel.
+  return a === "main" ? { x: -window.scrollX, y: -window.scrollY, k: 1 } : null;
+}
+/** The anchor under a point of the screen: the book page when the point is on it. */
+function anchorAt(cx: number, cy: number): Anchor {
+  const r = document.querySelector(ANCHOR.book)?.getBoundingClientRect();
+  return r && r.width && cx >= r.left && cx <= r.right && cy >= r.top && cy <= r.bottom ? "book" : "main";
+}
+const toUnits = (f: Frame, cx: number, cy: number) => ({ x: (cx - f.x) / f.k, y: (cy - f.y) / f.k });
+
+/**
+ * A shape drawn on the book page is also pinned to the smallest element round it (a word, a line, a card), by its
+ * child-index path from the page. The page reflows rather than scales when the window changes, so the element, not
+ * the page, keeps the drawing on its words. `o` is that element's top-right corner (the book reads right to left) and
+ * height in the page's units when the shape was pinned; the shape's points are kept from that corner.
+ */
+type Pinned = { a?: Anchor; el?: number[]; o?: [number, number, number] };
+
+/** The book page's element at a child-index path, if it is still there. */
+function elementAt(path: number[]): Element | null {
+  let el: Element | null = document.querySelector(ANCHOR.book);
+  for (const i of path) el = el?.children[i] ?? null;
+  return el;
+}
+/** Where a shape's units sit on the screen now: its element's frame, else its anchor's. */
+function frameFor(s: Pinned): Frame | null {
+  if (!s.el || !s.o) return frameOf(s.a ?? "main");
+  const r = elementAt(s.el)?.getBoundingClientRect();
+  if (r && r.height >= 1) return { x: r.right, y: r.top, k: r.height / s.o[2] };
+  // The element is gone (the page changed): the place it had on the page.
+  const f = frameOf("book");
+  return f && { x: f.x + s.o[0] * f.k, y: f.y + s.o[1] * f.k, k: f.k };
+}
+/** A freehand line; `pr` is a stylus's pressure at each point (a mouse or a finger has none). */
+type Line = Pinned & { t: "pen" | "highlighter"; ink: string; w: number; pts: number[]; pr?: number[] };
+type Box = Pinned & {
   t: "arrow" | "square" | "ellipse";
   ink: string;
   w: number;
@@ -36,11 +83,11 @@ type Box = {
   x2: number;
   y2: number;
 };
-type Text = { t: "text"; ink: string; size: number; x: number; y: number; s: string };
+type Text = Pinned & { t: "text"; ink: string; size: number; x: number; y: number; s: string };
 /** A curtain: an opaque cover over part of the page, pulled open edge by edge. Kept with l < r and t < b. */
-type Cover = { t: "cover"; l: number; top: number; r: number; b: number };
+type Cover = Pinned & { t: "cover"; l: number; top: number; r: number; b: number };
 /** A word coloured in, like a highlighter pen over it (page coordinates). */
-type Mark = { t: "mark"; ink: string; l: number; top: number; r: number; b: number };
+type Mark = Pinned & { t: "mark"; ink: string; l: number; top: number; r: number; b: number };
 /** An area of the page, in page coordinates. */
 type Area = { l: number; top: number; r: number; b: number };
 type Shape = Line | Box | Text | Cover | Mark;
@@ -53,6 +100,7 @@ const INKED: Tool[] = ["pen", "highlighter", "arrow", "square", "ellipse", "text
 
 const ICON: Record<Tool, string> = {
   pointer: "pointer",
+  select: "select",
   pen: "pen",
   highlighter: "highlighter",
   arrow: "arrow",
@@ -65,6 +113,42 @@ const ICON: Record<Tool, string> = {
   mark: "mark-word",
   eraser: "eraser",
 };
+
+/** One key for each tool (none of the site's own reading keys: g, 1, 2, ?, Enter, space, Backspace). */
+const KEYS: Partial<Record<Tool, string>> = {
+  select: "v",
+  pen: "p",
+  highlighter: "h",
+  arrow: "a",
+  square: "r",
+  ellipse: "o",
+  text: "t",
+  laser: "l",
+  curtain: "c",
+  spotlight: "s",
+  mark: "m",
+  eraser: "e",
+};
+const TOOL_OF = Object.fromEntries(Object.entries(KEYS).map(([tool, k]) => [k, tool as Tool]));
+
+/** Each page's drawings, kept in this browser so they are there again when the teacher comes back. */
+const SAVED = (path: string) => `nur-albayan.teach.${path}`;
+function loadShapes(path: string): Shape[] {
+  try {
+    const v: unknown = JSON.parse(window.localStorage.getItem(SAVED(path)) ?? "[]");
+    return Array.isArray(v) ? (v as Shape[]) : [];
+  } catch {
+    return [];
+  }
+}
+function saveShapes(path: string, shapes: Shape[]) {
+  try {
+    if (shapes.length) window.localStorage.setItem(SAVED(path), JSON.stringify(shapes));
+    else window.localStorage.removeItem(SAVED(path));
+  } catch {
+    // Private mode or a full store: the drawings stay for this visit only.
+  }
+}
 
 const colour = (token: string) => getComputedStyle(document.documentElement).getPropertyValue(cssVar(token)).trim();
 
@@ -128,7 +212,7 @@ function paint(ctx: CanvasRenderingContext2D, s: Shape, done = true) {
     return;
   }
   if (s.t === "pen" || s.t === "highlighter") {
-    ctx.fill(freehand(s.pts, s.w, { even: s.t === "highlighter", done }));
+    ctx.fill(freehand(s.pts, s.w, { even: s.t === "highlighter", done, pressure: s.pr }));
     return;
   }
   ctx.lineWidth = s.w;
@@ -150,8 +234,7 @@ function paint(ctx: CanvasRenderingContext2D, s: Shape, done = true) {
 }
 
 /** True when the point (page coordinates) is on the shape, for the eraser. */
-function hits(s: Shape, x: number, y: number, ctx: CanvasRenderingContext2D) {
-  const r = 14;
+function hits(s: Shape, x: number, y: number, ctx: CanvasRenderingContext2D, r = 14) {
   if (s.t === "cover" || s.t === "mark") return x >= s.l && x <= s.r && y >= s.top && y <= s.b;
   if (s.t === "pen" || s.t === "highlighter") {
     for (let i = 0; i < s.pts.length; i += 2) if (Math.hypot(s.pts[i] - x, s.pts[i + 1] - y) < r + s.w / 2) return true;
@@ -174,11 +257,87 @@ function hits(s: Shape, x: number, y: number, ctx: CanvasRenderingContext2D) {
   return x > l - r && x < rr + r && y > t - r && y < b + r;
 }
 
+/** The box round a shape, in its anchor's units. */
+function boundsOf(s: Shape, ctx: CanvasRenderingContext2D): Area {
+  if (s.t === "cover" || s.t === "mark") return { l: s.l, top: s.top, r: s.r, b: s.b };
+  if (s.t === "pen" || s.t === "highlighter") {
+    const xs = s.pts.filter((_, i) => i % 2 === 0);
+    const ys = s.pts.filter((_, i) => i % 2 === 1);
+    const h = s.w / 2;
+    return { l: Math.min(...xs) - h, top: Math.min(...ys) - h, r: Math.max(...xs) + h, b: Math.max(...ys) + h };
+  }
+  if (s.t === "text") {
+    ctx.font = `700 ${s.size}px ${getComputedStyle(document.body).fontFamily}`;
+    const lines = s.s.split("\n");
+    const w = Math.max(...lines.map((l) => ctx.measureText(l).width));
+    return { l: s.x, top: s.y, r: s.x + w, b: s.y + lines.length * s.size * 1.3 };
+  }
+  const { x1, y1, x2, y2 } = s as Box;
+  return { l: Math.min(x1, x2), top: Math.min(y1, y2), r: Math.max(x1, x2), b: Math.max(y1, y2) };
+}
+
+/** A new shape on the book page pinned to the smallest element round it (see `Pinned`). */
+function pin(s: Shape, ctx: CanvasRenderingContext2D): Shape {
+  const root = document.querySelector(ANCHOR.book);
+  const f = frameOf("book");
+  if (s.a !== "book" || s.el || !root || !f) return s;
+  const b = boundsOf(s, ctx);
+  const box = { l: f.x + b.l * f.k, top: f.y + b.top * f.k, r: f.x + b.r * f.k, b: f.y + b.b * f.k };
+  const under = document
+    .elementsFromPoint((box.l + box.r) / 2, (box.top + box.b) / 2)
+    .find((e) => e !== root && root.contains(e));
+  const room = 12;
+  let el: Element | null = under ?? null;
+  while (el && el !== root) {
+    const r = el.getBoundingClientRect();
+    if (
+      r.height >= 8 &&
+      r.left - room <= box.l &&
+      r.right + room >= box.r &&
+      r.top - room <= box.top &&
+      r.bottom + room >= box.b
+    )
+      break;
+    el = el.parentElement;
+  }
+  if (!el || el === root) return s;
+  const path: number[] = [];
+  for (let n: Element = el; n !== root && n.parentElement; n = n.parentElement)
+    path.unshift(Array.prototype.indexOf.call(n.parentElement.children, n));
+  const r = el.getBoundingClientRect();
+  const o: [number, number, number] = [(r.right - f.x) / f.k, (r.top - f.y) / f.k, r.height / f.k];
+  return { ...mapShape(s, (x, y) => [x - o[0], y - o[1]]), el: path, o };
+}
+
+/** A shape with every point moved by `f`; text grows with `grow`. Covers and marks stay with l < r and t < b. */
+function mapShape(s: Shape, f: (x: number, y: number) => [number, number], grow = 1): Shape {
+  if (s.t === "pen" || s.t === "highlighter") {
+    const pts: number[] = [];
+    for (let i = 0; i + 1 < s.pts.length; i += 2) pts.push(...f(s.pts[i], s.pts[i + 1]));
+    return { ...s, pts };
+  }
+  if (s.t === "text") {
+    const [x, y] = f(s.x, s.y);
+    return { ...s, x, y, size: Math.max(6, s.size * grow) };
+  }
+  if (s.t === "cover" || s.t === "mark") {
+    const [l, top] = f(s.l, s.top);
+    const [r, b] = f(s.r, s.b);
+    return { ...s, l: Math.min(l, r), top: Math.min(top, b), r: Math.max(l, r), b: Math.max(top, b) };
+  }
+  const box = s as Box;
+  const [x1, y1] = f(box.x1, box.y1);
+  const [x2, y2] = f(box.x2, box.y2);
+  return { ...box, x1, y1, x2, y2 };
+}
+
 /** The topmost cover under a point, if any. */
-const coverAt = (shapes: Shape[], x: number, y: number) => {
+const coverAt = (shapes: Shape[], pointIn: (s: Shape) => { x: number; y: number }) => {
   for (let i = shapes.length - 1; i >= 0; i--) {
     const s = shapes[i];
-    if (s.t === "cover" && x >= s.l && x <= s.r && y >= s.top && y <= s.b) return i;
+    if (s.t !== "cover") continue;
+    const { x, y } = pointIn(s);
+    if (x >= s.l && x <= s.r && y >= s.top && y <= s.b) return i;
   }
   return -1;
 };
@@ -202,7 +361,7 @@ const oneWord = (el: Element) => {
 };
 
 /**
- * The word under a point of the screen (screen coordinates), as an area of the page with a little room around it,
+ * The word under a point of the screen (screen coordinates), as an area of the screen with a little room round it,
  * or null when there is no word there. The book page is drawn inside a shadow root, so the search goes into it.
  * The drawing canvas lies over the page: it lets the point through while the search runs.
  */
@@ -263,22 +422,21 @@ function wordAt(x: number, y: number, canvas: HTMLCanvasElement | null): Area | 
       rect = oneWord(el) && r.width < window.innerWidth * 0.6 ? r : null;
     }
     if (!rect || !rect.width) return null;
-    return {
-      l: rect.left + window.scrollX - PAD,
-      top: rect.top + window.scrollY - PAD,
-      r: rect.right + window.scrollX + PAD,
-      b: rect.bottom + window.scrollY + PAD,
-    };
+    return { l: rect.left - PAD, top: rect.top - PAD, r: rect.right + PAD, b: rect.bottom + PAD };
   } finally {
     if (canvas) canvas.style.pointerEvents = before;
   }
 }
 
+/** The grip at a chosen shape's corner that resizes it, in screen pixels. */
+const HANDLE = 14;
+
 /**
  * Teaching tools in a side bar, like a video call's annotation: a teacher or an admin writes, highlights,
- * points and marks over any screen of the site while teaching. Drawings sit on the page (they scroll with it)
- * and go when the page changes. The admin can switch the bar off or leave tools out for the whole site, and
- * each teacher can do the same for themself (teacher home, "Teaching tools").
+ * points and marks over any screen of the site while teaching. Drawings are pinned to the book page or the page's
+ * content (they stay on the same words when the page scrolls, zooms or is resized), can be chosen, moved, resized
+ * and deleted, and are kept for each page in this browser. The admin can switch the bar off or leave tools out for
+ * the whole site, and each teacher can do the same for themself (teacher home, "Teaching tools").
  */
 export function TeachTools() {
   const t = useT();
@@ -290,19 +448,35 @@ export function TeachTools() {
   /** The shape the shapes button takes up again: the last one used. */
   const [lastShape, setLastShape] = useState<Shape3>("arrow");
   const [width, setWidth] = useState<number>(WIDTHS[0]);
-  const [shapes, setShapes] = useState<Shape[]>([]);
+  // This page's drawings as last left here (the canvas is drawn only in the browser, so the server's empty list
+  // never shows).
+  const [shapes, setShapes] = useState<Shape[]>(() => (typeof window === "undefined" ? [] : loadShapes(path)));
   const [past, setPast] = useState<Shape[][]>([]);
+  const [future, setFuture] = useState<Shape[][]>([]);
+  /** The shape chosen with the select tool, by its place in `shapes`. */
+  const [sel, setSel] = useState<number | null>(null);
   const [typing, setTyping] = useState<{ x: number; y: number } | null>(null);
   const [board, setBoard] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
   const live = useRef<Shape | null>(null);
+  /** The laser's trail, in the main content's units. */
   const laser = useRef<{ x: number; y: number; at: number }[]>([]);
-  /** What the light shows (a word, or an area dragged round), in page coordinates; the rest of the screen is dimmed. */
+  /** What the light shows (a word, or an area dragged round), in the main content's units; the rest is dimmed. */
   const [lit, setLit] = useState<Area | null>(null);
-  /** An area being dragged round for the light: where the drag began (page and screen coordinates) and where it is. */
+  /** An area being dragged round for the light: where the drag began (units and screen) and where it is. */
   const litDrag = useRef<{ x: number; y: number; cx: number; cy: number; x2: number; y2: number } | null>(null);
   /** A cover being pulled open: which one, and the edge in hand (or the edge the drag's direction picks). */
   const pull = useRef<{ i: number; edge: Edge | null; x: number; y: number; from: Cover } | null>(null);
+  /** A chosen shape being moved or resized: where the drag began (units) and the shapes before it. */
+  const grab = useRef<{
+    i: number;
+    mode: "move" | "resize";
+    x: number;
+    y: number;
+    from: Shape;
+    box: Area;
+    before: Shape[];
+  } | null>(null);
   const frame = useRef(0);
   // The laser's fade asks for the next frame through a ref (a callback cannot name itself while it is made).
   const again = useRef<() => void>(() => {});
@@ -319,19 +493,24 @@ export function TeachTools() {
     return () => window.removeEventListener("nb-teach-tools", load);
   }, []);
 
-  // A new screen starts clean, like a new share.
+  // Another screen brings back what was drawn on it before; the steps to undo start again.
   const [shownPath, setShownPath] = useState(path);
   if (shownPath !== path) {
     setShownPath(path);
-    setShapes([]);
+    setShapes(loadShapes(path));
     setPast([]);
+    setFuture([]);
+    setSel(null);
     setTyping(null);
     setLit(null);
   }
+  // Every change is kept for this page (Clear empties it).
+  useEffect(() => saveShapes(shownPath, shapes), [shapes, shownPath]);
 
   const tools = TEACH_TOOLS.filter((x) => !view?.hidden.includes(x));
-  const active = tool !== "pointer" && !tools.includes(tool as TeachTool) ? "pointer" : tool;
+  const active = tool !== "pointer" && tool !== "select" && !tools.includes(tool as TeachTool) ? "pointer" : tool;
   const spotOn = active === "spotlight";
+  const chosen = active === "select" && sel !== null && shapes[sel] ? sel : null;
 
   const redraw = useCallback(() => {
     const c = canvas.current;
@@ -347,10 +526,33 @@ export function TeachTools() {
     if (!ctx) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    ctx.translate(-window.scrollX, -window.scrollY);
-    for (const s of shapes) paint(ctx, s);
-    if (live.current) paint(ctx, live.current, false);
+    // Each shape is drawn in its anchor's place and scale as the anchor sits on the screen now.
+    const inFrame = (x: Anchor | Pinned) => {
+      const f = typeof x === "string" ? frameOf(x) : frameFor(x);
+      if (f) ctx.setTransform(dpr * f.k, 0, 0, dpr * f.k, dpr * f.x, dpr * f.y);
+      return f;
+    };
+    for (const s of shapes) if (inFrame(s)) paint(ctx, s);
+    if (live.current && inFrame(live.current)) paint(ctx, live.current, false);
+    // The chosen shape: a dashed box round it and a grip at its corner to resize it.
+    const picked = chosen !== null ? shapes[chosen] : null;
+    const pf = picked && inFrame(picked);
+    if (picked && pf) {
+      const b = boundsOf(picked, ctx);
+      const m = 6 / pf.k;
+      const hs = HANDLE / pf.k;
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = colour("color.purple.deep");
+      ctx.lineWidth = 2 / pf.k;
+      ctx.setLineDash([6 / pf.k, 4 / pf.k]);
+      ctx.strokeRect(b.l - m, b.top - m, b.r - b.l + 2 * m, b.b - b.top + 2 * m);
+      ctx.setLineDash([]);
+      ctx.fillStyle = colour("color.surface");
+      ctx.fillRect(b.r + m - hs / 2, b.b + m - hs / 2, hs, hs);
+      ctx.strokeRect(b.r + m - hs / 2, b.b + m - hs / 2, hs, hs);
+    }
     // The laser: a short trail that fades.
+    const fm = inFrame("main") as Frame;
     const now = performance.now();
     laser.current = laser.current.filter((p) => now - p.at < LASER_MS);
     const red = colour("color.red");
@@ -360,7 +562,7 @@ export function TeachTools() {
       ctx.globalAlpha = life;
       ctx.fillStyle = red;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, i === laser.current.length - 1 ? 9 : 6 * life + 1, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, (i === laser.current.length - 1 ? 9 : 6 * life + 1) / fm.k, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.globalAlpha = 1;
@@ -369,17 +571,24 @@ export function TeachTools() {
     const hole: Area | null = d
       ? { l: Math.min(d.x, d.x2), top: Math.min(d.y, d.y2), r: Math.max(d.x, d.x2), b: Math.max(d.y, d.y2) }
       : lit;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (spotOn && hole) {
       ctx.globalAlpha = 0.78;
       ctx.fillStyle = colour("color.ink");
       ctx.beginPath();
-      ctx.rect(window.scrollX, window.scrollY, w, h);
-      ctx.roundRect(hole.l, hole.top, hole.r - hole.l, hole.b - hole.top, 12);
+      ctx.rect(0, 0, w, h);
+      ctx.roundRect(
+        fm.x + hole.l * fm.k,
+        fm.y + hole.top * fm.k,
+        (hole.r - hole.l) * fm.k,
+        (hole.b - hole.top) * fm.k,
+        12,
+      );
       ctx.fill("evenodd");
       ctx.globalAlpha = 1;
     }
     if (laser.current.length) frame.current = requestAnimationFrame(() => again.current());
-  }, [shapes, spotOn, lit]);
+  }, [shapes, spotOn, lit, chosen]);
   useEffect(() => {
     again.current = redraw;
   }, [redraw]);
@@ -389,16 +598,23 @@ export function TeachTools() {
     const on = () => redraw();
     window.addEventListener("scroll", on, { passive: true });
     window.addEventListener("resize", on);
+    // The page's content can change size without the window doing so (a picture loads, the book page is drawn).
+    const sizes = new ResizeObserver(on);
+    sizes.observe(document.body);
+    document.querySelectorAll(`${ANCHOR.book}, ${ANCHOR.main}`).forEach((el) => sizes.observe(el));
     return () => {
       window.removeEventListener("scroll", on);
       window.removeEventListener("resize", on);
+      sizes.disconnect();
       cancelAnimationFrame(frame.current);
     };
-  }, [redraw]);
+  }, [redraw, shownPath]);
 
   const commit = (next: Shape[]) => {
     setPast((p) => [...p.slice(-49), shapes]);
-    setShapes(next);
+    setFuture([]);
+    const ctx = canvas.current?.getContext("2d");
+    setShapes(ctx ? next.map((s) => pin(s, ctx)) : next);
   };
 
   // Board mode: the site's bars step aside and the page or the card fills the screen (full screen where the
@@ -418,84 +634,172 @@ export function TeachTools() {
     };
   }, [boardOn]);
 
-  // Esc puts the pen down (back to the pointer), so the page can be used again.
-  useEffect(() => {
-    if (active === "pointer") return;
-    const key = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || typing) return;
-      e.stopPropagation();
-      setTool("pointer");
-    };
-    window.addEventListener("keydown", key, true);
-    return () => window.removeEventListener("keydown", key, true);
-  }, [active, typing]);
+  /** The frame of an anchor, or of a shape (its element's when it is pinned to one). */
+  const frameAny = (x: Anchor | Pinned) =>
+    (typeof x === "string" ? frameOf(x) : frameFor(x)) ?? (frameOf("main") as Frame);
+  /** A point of the screen in an anchor's or a shape's units. */
+  const unitsIn = (x: Anchor | Pinned, cx: number, cy: number) => toUnits(frameAny(x), cx, cy);
+  const scaleOf = (x: Anchor | Pinned) => frameAny(x).k;
+  const ctx2d = () => canvas.current?.getContext("2d") ?? null;
+  /** True when a point of the screen is on the shape (a little room round it). */
+  const hitsAt = (s: Shape, cx: number, cy: number, ctx: CanvasRenderingContext2D) => {
+    const f = frameFor(s);
+    if (!f) return false;
+    const p = toUnits(f, cx, cy);
+    return hits(s, p.x, p.y, ctx, 14 / f.k);
+  };
+  const topAt = (cx: number, cy: number) => {
+    const ctx = ctx2d();
+    if (!ctx) return -1;
+    for (let i = shapes.length - 1; i >= 0; i--) if (hitsAt(shapes[i], cx, cy, ctx)) return i;
+    return -1;
+  };
 
-  if (!view?.enabled || !tools.length) return null;
-
-  const at = (e: React.PointerEvent) => ({ x: e.clientX + window.scrollX, y: e.clientY + window.scrollY });
   const down = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (e.button > 0) return;
-    const { x, y } = at(e);
+    const cx = e.clientX;
+    const cy = e.clientY;
     if (active === "text") {
       // Keep the click from taking the keyboard away from the box it opens.
       e.preventDefault();
-      if (!typing) setTyping({ x: e.clientX, y: e.clientY });
+      if (!typing) setTyping({ x: cx, y: cy });
       return;
     }
     if (active === "mark") {
       // A tap colours the word in; a tap on a coloured word takes the colour off.
-      const on = shapes.findIndex((s) => s.t === "mark" && x >= s.l && x <= s.r && y >= s.top && y <= s.b);
+      const on = shapes.findIndex((s) => {
+        if (s.t !== "mark") return false;
+        const f = frameFor(s);
+        const p = f && toUnits(f, cx, cy);
+        return Boolean(p && p.x >= s.l && p.x <= s.r && p.y >= s.top && p.y <= s.b);
+      });
       if (on >= 0) return commit(shapes.filter((_, i) => i !== on));
-      const word = wordAt(e.clientX, e.clientY, canvas.current);
-      if (word) commit([...shapes, { t: "mark", ink, ...word }]);
+      const word = wordAt(cx, cy, canvas.current);
+      if (!word) return;
+      const a = anchorAt(cx, cy);
+      const p1 = unitsIn(a, word.l, word.top);
+      const p2 = unitsIn(a, word.r, word.b);
+      commit([...shapes, { t: "mark", a, ink, l: p1.x, top: p1.y, r: p2.x, b: p2.y }]);
       return;
     }
     e.currentTarget.setPointerCapture(e.pointerId);
+    if (active === "select") {
+      const ctx = ctx2d();
+      if (!ctx) return;
+      // The grip at the chosen shape's corner resizes it; a press on a shape chooses it and starts moving it.
+      if (chosen !== null) {
+        const s = shapes[chosen];
+        const f = frameFor(s);
+        if (f) {
+          const b = boundsOf(s, ctx);
+          const m = 6 / f.k;
+          const p = toUnits(f, cx, cy);
+          if (Math.hypot(p.x - (b.r + m), p.y - (b.b + m)) <= HANDLE / f.k) {
+            grab.current = { i: chosen, mode: "resize", x: p.x, y: p.y, from: s, box: b, before: shapes };
+            return;
+          }
+        }
+      }
+      const i = topAt(cx, cy);
+      setSel(i >= 0 ? i : null);
+      if (i < 0) return;
+      const p = unitsIn(shapes[i], cx, cy);
+      grab.current = {
+        i,
+        mode: "move",
+        x: p.x,
+        y: p.y,
+        from: shapes[i],
+        box: boundsOf(shapes[i], ctx),
+        before: shapes,
+      };
+      return;
+    }
     if (active === "spotlight") {
-      litDrag.current = { x, y, cx: e.clientX, cy: e.clientY, x2: x, y2: y };
+      const p = unitsIn("main", cx, cy);
+      litDrag.current = { x: p.x, y: p.y, cx, cy, x2: p.x, y2: p.y };
       return;
     }
     if (active === "curtain") {
-      const i = coverAt(shapes, x, y);
+      const i = coverAt(shapes, (s) => unitsIn(s, cx, cy));
       if (i >= 0) {
         const c = shapes[i] as Cover;
-        pull.current = { i, edge: edgeAt(c, x, y), x, y, from: c };
+        const p = unitsIn(c, cx, cy);
+        pull.current = { i, edge: edgeAt(c, p.x, p.y), x: p.x, y: p.y, from: c };
         return;
       }
-      live.current = { t: "cover", l: x, top: y, r: x, b: y };
+      const a = anchorAt(cx, cy);
+      const p = unitsIn(a, cx, cy);
+      live.current = { t: "cover", a, l: p.x, top: p.y, r: p.x, b: p.y };
       pull.current = null;
       return redraw();
     }
-    if (active === "laser") laser.current.push({ x, y, at: e.timeStamp });
-    else if (active === "eraser") erase(x, y);
-    else if (active === "pen" || active === "highlighter")
-      live.current = { t: active, ink, w: active === "highlighter" ? HIGHLIGHT : width, pts: [x, y] };
-    else if (active !== "pointer") live.current = { t: active, ink, w: width, x1: x, y1: y, x2: x, y2: y };
+    if (active === "laser") {
+      const p = unitsIn("main", cx, cy);
+      laser.current.push({ x: p.x, y: p.y, at: e.timeStamp });
+    } else if (active === "eraser") erase(cx, cy);
+    else if (active !== "pointer") {
+      const a = anchorAt(cx, cy);
+      const k = scaleOf(a);
+      const p = unitsIn(a, cx, cy);
+      if (active === "pen" || active === "highlighter")
+        // A stylus gives its real pressure; a mouse or a finger leaves it to the speed of the line.
+        live.current = {
+          t: active,
+          a,
+          ink,
+          w: (active === "highlighter" ? HIGHLIGHT : width) / k,
+          pts: [p.x, p.y],
+          ...(e.pointerType === "pen" ? { pr: [e.pressure || 0.5] } : {}),
+        };
+      else live.current = { t: active, a, ink, w: width / k, x1: p.x, y1: p.y, x2: p.x, y2: p.y };
+    }
     redraw();
   };
   const move = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    const { x, y } = at(e);
+    const cx = e.clientX;
+    const cy = e.clientY;
     if (active === "spotlight") {
       const d = litDrag.current;
       if (!d || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
-      Object.assign(d, { x2: x, y2: y });
+      const p = unitsIn("main", cx, cy);
+      Object.assign(d, { x2: p.x, y2: p.y });
       return redraw();
     }
     if (active === "laser") {
-      laser.current.push({ x, y, at: e.timeStamp });
+      const p = unitsIn("main", cx, cy);
+      laser.current.push({ x: p.x, y: p.y, at: e.timeStamp });
       cancelAnimationFrame(frame.current);
       redraw();
       return;
     }
     if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
-    if (active === "eraser") return erase(x, y);
+    const gr = grab.current;
+    if (gr) {
+      const p = unitsIn(gr.from, cx, cy);
+      const dx = p.x - gr.x;
+      const dy = p.y - gr.y;
+      let next: Shape;
+      if (gr.mode === "move") next = mapShape(gr.from, (x, y) => [x + dx, y + dy]);
+      else {
+        // Resizing from the corner grip keeps the opposite corner where it is.
+        const { l, top, r, b } = gr.box;
+        const sx = Math.max(0.05, (r - l + dx) / Math.max(1, r - l));
+        const sy = Math.max(0.05, (b - top + dy) / Math.max(1, b - top));
+        next = mapShape(gr.from, (x, y) => [l + (x - l) * sx, top + (y - top) * sy], sy);
+      }
+      setShapes((all) => all.map((s, i) => (i === gr.i ? next : s)));
+      return;
+    }
+    if (active === "eraser") return erase(cx, cy);
     const g = pull.current;
     if (g) {
-      const dx = x - g.x;
-      const dy = y - g.y;
+      const p = unitsIn(g.from, cx, cy);
+      const dx = p.x - g.x;
+      const dy = p.y - g.y;
       // A grab in the middle takes the edge the drag starts towards: down opens the top, and so on.
       if (!g.edge) {
-        if (Math.max(Math.abs(dx), Math.abs(dy)) < 6) return;
+        if (Math.max(Math.abs(dx), Math.abs(dy)) * scaleOf(g.from) < 6) return;
         g.edge = Math.abs(dy) >= Math.abs(dx) ? (dy > 0 ? "top" : "b") : dx > 0 ? "l" : "r";
       }
       const c = { ...g.from };
@@ -511,9 +815,19 @@ export function TeachTools() {
     }
     const s = live.current;
     if (!s) return;
-    if (s.t === "pen" || s.t === "highlighter") s.pts.push(x, y);
-    else if (s.t === "cover") Object.assign(s, { r: x, b: y });
-    else if (s.t !== "text") Object.assign(s, { x2: x, y2: y });
+    if (s.t === "pen" || s.t === "highlighter") {
+      // Every point the pointer passed through since the last event, so a fast pen stroke stays smooth.
+      const all = e.nativeEvent.getCoalescedEvents?.() ?? [];
+      for (const ev of all.length ? all : [e.nativeEvent]) {
+        const q = unitsIn(s, ev.clientX, ev.clientY);
+        s.pts.push(q.x, q.y);
+        s.pr?.push(ev.pressure || 0.5);
+      }
+    } else {
+      const p = unitsIn(s, cx, cy);
+      if (s.t === "cover") Object.assign(s, { r: p.x, b: p.y });
+      else if (s.t !== "text" && s.t !== "mark") Object.assign(s, { x2: p.x, y2: p.y });
+    }
     redraw();
   };
   const up = () => {
@@ -521,13 +835,28 @@ export function TeachTools() {
     if (d) {
       // A drag lights the area dragged round (a line, an example); a tap lights the word tapped, or nothing.
       litDrag.current = null;
-      const moved = Math.max(Math.abs(d.x2 - d.x), Math.abs(d.y2 - d.y)) > OPEN;
+      const moved = Math.max(Math.abs(d.x2 - d.x), Math.abs(d.y2 - d.y)) * scaleOf("main") > OPEN;
+      const word = moved ? null : wordAt(d.cx, d.cy, canvas.current);
+      const w1 = word && unitsIn("main", word.l, word.top);
+      const w2 = word && unitsIn("main", word.r, word.b);
       setLit(
         moved
           ? { l: Math.min(d.x, d.x2), top: Math.min(d.y, d.y2), r: Math.max(d.x, d.x2), b: Math.max(d.y, d.y2) }
-          : wordAt(d.cx, d.cy, canvas.current),
+          : w1 && w2
+            ? { l: w1.x, top: w1.y, r: w2.x, b: w2.y }
+            : null,
       );
       return redraw();
+    }
+    const gr = grab.current;
+    grab.current = null;
+    if (gr) {
+      // One undo step for the whole move or resize.
+      if (shapes[gr.i] !== gr.from) {
+        setPast((p) => [...p.slice(-49), gr.before]);
+        setFuture([]);
+      }
+      return;
     }
     const g = pull.current;
     pull.current = null;
@@ -536,58 +865,137 @@ export function TeachTools() {
       const c = shapes[g.i] as Cover;
       const before = shapes.map((s, i) => (i === g.i ? g.from : s));
       setPast((p) => [...p.slice(-49), before]);
-      if (c.r - c.l < OPEN || c.b - c.top < OPEN) setShapes(shapes.filter((_, i) => i !== g.i));
+      setFuture([]);
+      const k = scaleOf(c);
+      if ((c.r - c.l) * k < OPEN || (c.b - c.top) * k < OPEN) setShapes(shapes.filter((_, i) => i !== g.i));
       return;
     }
     let s = live.current;
     live.current = null;
     if (s?.t === "cover") {
       const { l, top, r, b } = s;
-      s = { t: "cover", l: Math.min(l, r), top: Math.min(top, b), r: Math.max(l, r), b: Math.max(top, b) };
-      if (s.r - s.l < OPEN * 2 || s.b - s.top < OPEN * 2) return redraw();
+      s = { t: "cover", a: s.a, l: Math.min(l, r), top: Math.min(top, b), r: Math.max(l, r), b: Math.max(top, b) };
+      const k = scaleOf(s);
+      if ((s.r - s.l) * k < OPEN * 2 || (s.b - s.top) * k < OPEN * 2) return redraw();
     }
     if (s) commit([...shapes, s]);
   };
-  const erase = (x: number, y: number) => {
-    const ctx = canvas.current?.getContext("2d");
+  const erase = (cx: number, cy: number) => {
+    const ctx = ctx2d();
     if (!ctx) return;
-    const left = shapes.filter((s) => !hits(s, x, y, ctx));
-    if (left.length !== shapes.length) commit(left);
+    const left = shapes.filter((s) => !hitsAt(s, cx, cy, ctx));
+    if (left.length !== shapes.length) {
+      setSel(null);
+      commit(left);
+    }
   };
   const place = (text: string) => {
-    if (typing && text.trim())
+    if (typing && text.trim()) {
+      const a = anchorAt(typing.x, typing.y);
+      const p = unitsIn(a, typing.x, typing.y);
       commit([
         ...shapes,
-        {
-          t: "text",
-          ink,
-          size: width === WIDTHS[0] ? 24 : 36,
-          x: typing.x + window.scrollX,
-          y: typing.y + window.scrollY,
-          s: text,
-        },
+        { t: "text", a, ink, size: (width === WIDTHS[0] ? 24 : 36) / scaleOf(a), x: p.x, y: p.y, s: text },
       ]);
+    }
     setTyping(null);
   };
   const undo = () => {
     if (!past.length) return;
+    setFuture((f) => [...f, shapes]);
     setShapes(past[past.length - 1]);
     setPast(past.slice(0, -1));
+    setSel(null);
   };
-  const clear = () => shapes.length && commit([]);
+  const redo = () => {
+    if (!future.length) return;
+    setPast((p) => [...p, shapes]);
+    setShapes(future[future.length - 1]);
+    setFuture(future.slice(0, -1));
+    setSel(null);
+  };
+  const clear = () => {
+    if (!shapes.length) return;
+    setSel(null);
+    commit([]);
+  };
+  const removeChosen = () => {
+    if (chosen === null) return;
+    setSel(null);
+    commit(shapes.filter((_, i) => i !== chosen));
+  };
+  /** Moves the chosen shape by screen pixels (the arrow keys). */
+  const nudge = (dx: number, dy: number) => {
+    if (chosen === null) return;
+    const k = scaleOf(shapes[chosen]);
+    commit(shapes.map((s, i) => (i === chosen ? mapShape(s, (x, y) => [x + dx / k, y + dy / k]) : s)));
+  };
+  const usable = (x: Tool) => x === "pointer" || x === "select" || tools.includes(x as TeachTool);
   const pick = (x: Tool) => {
     setTool(x);
+    if (x !== "select") setSel(null);
     if (x !== "pointer") track(`teach.${x}`);
     if (isShape(x)) setLastShape(x);
   };
+
+  // While the bar is open: Ctrl+Z undoes, Ctrl+Shift+Z or Ctrl+Y redoes, one letter takes each tool, Esc lets
+  // go of the chosen shape and then puts the pen down, and Delete or the arrows act on the chosen shape. None of
+  // them while typing in a box.
+  const onKey = useEffectEvent((e: KeyboardEvent) => {
+    if (typing) return;
+    const el = e.target as HTMLElement | null;
+    if (el?.isContentEditable || el?.closest?.("input, textarea, select")) return;
+    const mod = e.ctrlKey || e.metaKey;
+    const k = e.key.toLowerCase();
+    const arrows: Record<string, [number, number]> = {
+      ArrowLeft: [-1, 0],
+      ArrowRight: [1, 0],
+      ArrowUp: [0, -1],
+      ArrowDown: [0, 1],
+    };
+    let done = true;
+    if (mod && !e.altKey && k === "z") (e.shiftKey ? redo : undo)();
+    else if (mod && !e.altKey && k === "y") redo();
+    else if (mod || e.altKey) done = false;
+    else if (e.key === "Escape") {
+      if (chosen !== null) setSel(null);
+      else if (active !== "pointer") setTool("pointer");
+      else done = false;
+    } else if (chosen !== null && (e.key === "Delete" || e.key === "Backspace")) removeChosen();
+    else if (chosen !== null && arrows[e.key]) {
+      const step = e.shiftKey ? 10 : 1;
+      nudge(arrows[e.key][0] * step, arrows[e.key][1] * step);
+    } else if (TOOL_OF[k] && usable(TOOL_OF[k])) pick(TOOL_OF[k]);
+    else done = false;
+    if (done) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+  });
+  const listening = open && Boolean(view?.enabled);
+  useEffect(() => {
+    if (!listening) return;
+    const key = (e: KeyboardEvent) => onKey(e);
+    window.addEventListener("keydown", key, true);
+    return () => window.removeEventListener("keydown", key, true);
+  }, [listening]);
+
+  if (!view?.enabled || !tools.length) return null;
+
+  /** A tool's name with its key, for the button's tooltip. */
+  const keyed = (label: string, key?: string) => (key ? `${label} (${key.toUpperCase()})` : label);
   const tool3 = (x: Tool) => (
     <button
       key={x}
       type="button"
       className="nb-teach-btn"
       aria-pressed={active === x}
-      title={t.has(`teach.hint.${x}`) ? t(`teach.hint.${x}`) : t(`teach.tool.${x}`)}
+      title={keyed(
+        t.has(`teach.hint.${x}`) ? t(`teach.hint.${x}`) : t(`teach.tool.${x}`),
+        x === "pointer" ? "Esc" : KEYS[x],
+      )}
       aria-label={t(`teach.tool.${x}`)}
+      aria-keyshortcuts={x === "pointer" ? "Escape" : KEYS[x]?.toUpperCase()}
       onClick={() => pick(x)}
     >
       <Icon name={ICON[x]} size={24} />
@@ -595,7 +1003,7 @@ export function TeachTools() {
   );
   // The bar's order, with the shapes the site and the teacher keep folded into one place (where the first was).
   const shapes3 = tools.filter(isShape);
-  const bar: (Tool | "shapes")[] = (["pointer", ...tools] as Tool[]).flatMap((x) =>
+  const bar: (Tool | "shapes")[] = (["pointer", "select", ...tools] as Tool[]).flatMap((x) =>
     !isShape(x) ? [x] : x === shapes3[0] ? (["shapes"] as const) : [],
   );
 
@@ -674,6 +1082,18 @@ export function TeachTools() {
                   <Icon name="board" size={24} />
                 </button>
               )}
+              {chosen !== null && (
+                <button
+                  type="button"
+                  className="nb-teach-btn"
+                  title={keyed(t("teach.deleteChosen"), "Delete")}
+                  aria-label={t("teach.deleteChosen")}
+                  aria-keyshortcuts="Delete"
+                  onClick={removeChosen}
+                >
+                  <Icon name="eraser" size={24} />
+                </button>
+              )}
               {INKED.includes(active) && (
                 <>
                   <span className="nb-teach-sep" aria-hidden="true" />
@@ -709,12 +1129,24 @@ export function TeachTools() {
               <button
                 type="button"
                 className="nb-teach-btn"
-                title={t("teach.undo")}
+                title={keyed(t("teach.undo"), "Ctrl+Z")}
                 aria-label={t("teach.undo")}
+                aria-keyshortcuts="Control+Z"
                 disabled={!past.length}
                 onClick={undo}
               >
                 <Icon name="undo" size={24} />
+              </button>
+              <button
+                type="button"
+                className="nb-teach-btn"
+                title={keyed(t("teach.redo"), "Ctrl+Y")}
+                aria-label={t("teach.redo")}
+                aria-keyshortcuts="Control+Y Control+Shift+Z"
+                disabled={!future.length}
+                onClick={redo}
+              >
+                <Icon name="redo" size={24} />
               </button>
               <button
                 type="button"
