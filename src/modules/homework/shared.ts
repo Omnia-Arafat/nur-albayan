@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { REWARD_GAMES } from "@/modules/games/rewards";
+import { dayKey } from "@/modules/progress/local";
 import { WALL_GAMES } from "@/modules/games/screens";
 
 /** A calendar day, YYYY-MM-DD. */
@@ -37,8 +38,7 @@ export const statusOf = (h: Pick<HomeworkRow, "doneAt" | "dueOn">, today: string
   h.doneAt ? "done" : today > h.dueOn ? "late" : "waiting";
 
 /** The viewer's own calendar day, YYYY-MM-DD. */
-export const localDay = (d = new Date()) =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+export const localDay = (d = new Date()) => dayKey(d);
 
 /** The link a teacher hands the learner. */
 export const homeworkPath = (locale: string, token: string) => `/${locale}/hw/${token}`;

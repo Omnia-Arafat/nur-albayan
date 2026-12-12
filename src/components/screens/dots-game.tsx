@@ -8,6 +8,7 @@ import { useSound } from "@/components/app/sound";
 import { pillVars } from "@/components/book/word";
 import type { Player } from "@/modules/games/boards";
 import { boxCount, boxesBy, type Dots, dotsMove, dotsResult, drawLine, emptyDots, sidesOf } from "@/modules/games/dots";
+import { gridStep } from "@/modules/keyboard/grid";
 
 import {
   type Break,
@@ -123,19 +124,10 @@ function DotsBoard({ b, from }: { b: Break; from: string }) {
   };
   /** Arrow keys move between the boxes (left and right follow the reading direction); Enter offers the sides. */
   const move = (e: React.KeyboardEvent, i: number) => {
-    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
-    const step: Record<string, number> = {
-      ArrowUp: -n,
-      ArrowDown: n,
-      ArrowRight: rtl ? -1 : 1,
-      ArrowLeft: rtl ? 1 : -1,
-    };
-    const d = step[e.key];
-    if (d === undefined) return;
+    const j = gridStep(e.key, i, n, getComputedStyle(e.currentTarget).direction === "rtl");
+    if (j === null) return;
     e.preventDefault();
-    const j = i + d;
-    const sameRow = e.key.startsWith("ArrowL") || e.key.startsWith("ArrowR");
-    if (j < 0 || j >= n * n || (sameRow && Math.floor(j / n) !== Math.floor(i / n))) return;
+    if (j === i) return;
     setAt(j);
     boxes.current[j]?.focus();
   };

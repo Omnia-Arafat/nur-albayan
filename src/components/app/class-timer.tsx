@@ -10,7 +10,7 @@ import { Seg, Stepper } from "@/components/book/controls";
 import { Dialog } from "@/components/book/dialog";
 import { Icon } from "@/components/book/icon";
 import { playCue, sounds } from "@/modules/sound/cues";
-import { TIMER_MAX, type TimerView } from "@/modules/teach/timer";
+import { clock, TIMER_MAX, type TimerView } from "@/modules/teach/timer";
 import { opening } from "@/components/app/opening";
 
 type Mode = "alert" | "end";
@@ -144,7 +144,7 @@ export function ClassTimer() {
     save(null);
     setCover(false);
   };
-  const shown = (s: number) => `${t.num(Math.floor(s / 60))}:${t.num(s % 60).padStart(2, t.num(0))}`;
+  const shown = (s: number) => clock(s, t.num);
 
   return (
     <>

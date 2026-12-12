@@ -11,21 +11,10 @@ import { Pill, type Run } from "@/components/book/word";
 import type { NurCard } from "@/modules/content/service";
 import { active } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
+import { seededShuffle } from "@/lib/random";
 
 type SheetWord = { id: string; segments: Run[]; script: "naskh" | "uthmani"; card: NurCard | null };
 type Kind = "table" | "cut";
-
-/** A shuffle that gives the same order for the same seed (the same on the server and in the browser). */
-function shuffled<T>(list: T[], seed: number) {
-  const out = [...list];
-  let x = seed * 9301 + 49297;
-  for (let i = out.length - 1; i > 0; i--) {
-    x = (x * 9301 + 49297) % 233280;
-    const j = Math.floor((x / 233280) * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
-}
 
 /** Long passages are printed smaller in the table and left out of the cards to cut. */
 const long = (w: SheetWord) => w.segments.map((s) => s.text).join("").length > 40;
@@ -42,7 +31,7 @@ export function Worksheet({ page, title, words }: { page: number; title: string;
   const me = active(useDevice());
   const [kind, setKind] = useState<Kind>("table");
   const [seed, setSeed] = useState(page);
-  const order = useMemo(() => shuffled(words, seed), [words, seed]);
+  const order = useMemo(() => seededShuffle(words, seed), [words, seed]);
   const cut = order.filter((w) => !long(w));
   const palettes = ["peach", "sky", "lime", "lavender", "mint", "yellow", "pink"];
   const date = new Intl.DateTimeFormat(`${locale.code}-u-nu-${locale.numberingSystem}`, { dateStyle: "long" });

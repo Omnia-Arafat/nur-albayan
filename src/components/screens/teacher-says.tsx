@@ -10,6 +10,7 @@ import { useToolUse } from "@/components/app/usage";
 import { Icon } from "@/components/book/icon";
 import { Num } from "@/components/book/parts";
 import { ariaKeys } from "@/modules/keyboard/keys";
+import { clock } from "@/modules/teach/timer";
 
 import { Frame } from "./break-games";
 
@@ -48,11 +49,7 @@ export function TeacherSays({ from, embedded }: { from: string; embedded?: boole
 
   const left = stage !== "play" ? 0 : (pausedLeft ?? Math.max(0, endAt - now));
   const leftS = Math.ceil(left / 1000);
-  const clock = (s: number) => {
-    const m = Math.floor(s / 60);
-    const r = s % 60;
-    return `${t.num(m)}:${r < 10 ? t.num(0) : ""}${t.num(r)}`;
-  };
+  const shown = (s: number) => clock(s, t.num);
   const inWords = (s: number) => t("teacherSays.seconds", { n: t.num(s) });
 
   const start = () => {
@@ -144,7 +141,7 @@ export function TeacherSays({ from, embedded }: { from: string; embedded?: boole
               role="timer"
               aria-label={t("teacherSays.timeLeft", { time: inWords(leftS) })}
             >
-              <Icon name="timer" size={36} /> <b aria-hidden="true">{clock(leftS)}</b>
+              <Icon name="timer" size={36} /> <b aria-hidden="true">{shown(leftS)}</b>
             </div>
             <div className="nb-versus" aria-hidden="true">
               <span className="nb-break-side on">

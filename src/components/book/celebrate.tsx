@@ -1,5 +1,6 @@
 "use client";
 
+import { seededRandom } from "@/lib/random";
 import { cssVar } from "@/modules/theme/css";
 
 /** Confetti colours: the stronger outline of each pill palette, so a theme recolours them too. */
@@ -7,21 +8,12 @@ const COLOURS = ["yellow", "sky", "pink", "green", "lavender", "peach", "rose", 
   (p) => `var(${cssVar(`color.pill.${p}.line`)})`,
 );
 
-/** A small repeatable pseudo-random sequence, so a burst looks the same on every render. */
-function rng(seed: number) {
-  let x = (seed * 2654435761) % 4294967296;
-  return () => {
-    x = (x * 1664525 + 1013904223) % 4294967296;
-    return x / 4294967296;
-  };
-}
-
 /**
  * A burst of confetti over the screen after a right answer (big at the end of a lesson).
  * Change `burst` to fire again. Hidden with reduced motion or "less motion" (see book.css).
  */
 export function Celebrate({ burst, big = false }: { burst: number; big?: boolean }) {
-  const r = rng(burst + 1);
+  const r = seededRandom(burst + 1);
   const pieces = Array.from({ length: big ? 70 : 34 }, (_, n) => {
     const angle = r() * Math.PI * 2;
     const reach = (big ? 30 : 20) + r() * (big ? 40 : 26);

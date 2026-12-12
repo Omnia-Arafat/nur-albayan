@@ -9,6 +9,9 @@ import { Icon } from "@/components/book/icon";
 import { Pill, pillVars, spoken } from "@/components/book/word";
 import { bareLetters, buildSearch, lineBetween, wordAt } from "@/modules/games/wordsearch";
 
+import { seededRandom } from "@/lib/random";
+import { gridStep } from "@/modules/keyboard/grid";
+
 import { type Break, Frame, Setup, StopButton, toSetup, useBreak } from "./break-games";
 import { NoWords, shuffled, useGameWords } from "./word-game";
 
@@ -77,17 +80,6 @@ function searchable(words: GameWord[]): Hidden[] {
   return out;
 }
 
-/** A random series that repeats for one round. */
-function seeded(seed: number) {
-  let s = seed * 2654435761 || 1;
-  return () => {
-    s = (s ^ (s << 13)) >>> 0;
-    s = (s ^ (s >>> 17)) >>> 0;
-    s = (s ^ (s << 5)) >>> 0;
-    return s / 4294967296;
-  };
-}
-
 function SearchBoard({ b, words }: { b: Break; words: Hidden[] }) {
   const t = useT();
   const sound = useSound();
@@ -102,7 +94,7 @@ function SearchBoard({ b, words }: { b: Break; words: Hidden[] }) {
       search: buildSearch(
         chosen.map((h) => ({ id: h.w.id, letters: h.letters })),
         n,
-        seeded(round),
+        seededRandom(round),
       ),
       byId: new Map(chosen.map((h) => [h.w.id, h.w])),
     };
@@ -248,19 +240,10 @@ function SearchBoard({ b, words }: { b: Break; words: Hidden[] }) {
   };
   /** Arrow keys move between the letters (left and right follow the reading direction). */
   const move = (e: React.KeyboardEvent, i: number) => {
-    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
-    const step: Record<string, number> = {
-      ArrowUp: -n,
-      ArrowDown: n,
-      ArrowRight: rtl ? -1 : 1,
-      ArrowLeft: rtl ? 1 : -1,
-    };
-    const d = step[e.key];
-    if (d === undefined) return;
+    const j = gridStep(e.key, i, n, getComputedStyle(e.currentTarget).direction === "rtl");
+    if (j === null) return;
     e.preventDefault();
-    const j = i + d;
-    const sameRow = e.key === "ArrowLeft" || e.key === "ArrowRight";
-    if (j < 0 || j >= n * n || (sameRow && Math.floor(j / n) !== Math.floor(i / n))) return;
+    if (j === i) return;
     setAt(j);
     cells.current[j]?.focus();
   };

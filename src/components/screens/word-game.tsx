@@ -18,6 +18,7 @@ import { earnedBadges, gameRead, openMistakes, active, scriptOfMistake } from "@
 import { PLAYABLE } from "@/modules/games/screens";
 import { updateProfile, useDevice } from "@/modules/progress/store";
 import { pointsFor } from "@/modules/scoring/engine";
+import { seededShuffle } from "@/lib/random";
 
 import type { NurCard } from "@/modules/content/service";
 
@@ -37,11 +38,7 @@ export type Word = {
 };
 
 /** A shuffle that stays the same for one round (seeded by the round number). */
-export const shuffled = <T,>(xs: T[], seed: number) =>
-  xs
-    .map((x, i) => ({ x, k: Math.sin(seed * 9973 + i * 7919) }))
-    .sort((a, b) => a.k - b.k)
-    .map((v) => v.x);
+export const shuffled = seededShuffle;
 
 /** Ids of the words of a page that are still in the learner's mistake bank. */
 export function usePageMistakes(from: string) {

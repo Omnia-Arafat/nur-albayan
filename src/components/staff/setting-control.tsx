@@ -6,7 +6,7 @@ import { useApp, useT } from "@/components/app/app-data";
 import { Select, Stepper, Switch } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
 import { PLAYABLE } from "@/modules/games/screens";
-import { TIMER_MAX, TIMER_PRESETS } from "@/modules/teach/timer";
+import { clock, TIMER_MAX, TIMER_PRESETS } from "@/modules/teach/timer";
 import { LOCKABLE, LOCKED_KEY, TEXT_MAX } from "@/modules/settings/shared";
 import { TEACH_HIDDEN, TEACH_TOOLS } from "@/modules/teach/tools";
 
@@ -358,7 +358,7 @@ function TimerPresets({ setting, endpoint }: { setting: SettingView; endpoint: s
   const [mins, setMins] = useState(2);
   const [secs, setSecs] = useState(0);
   const [error, setError] = useState<string | null>(null);
-  const shown = (s: number) => `${t.num(Math.floor(s / 60))}:${t.num(s % 60).padStart(2, t.num(0))}`;
+  const shown = (s: number) => clock(s, t.num);
   const save = async (next: number[]) => {
     setError(null);
     const r = await fetch(endpoint, {

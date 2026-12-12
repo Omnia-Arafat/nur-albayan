@@ -15,6 +15,9 @@ export type TimerView = {
   mine: { key: string; type: string; group: string; value: unknown }[];
 };
 
-/** 300 → "5:00", 45 → "0:45". */
-export const clock = (seconds: number) =>
-  `${Math.floor(seconds / 60)}:${String(Math.max(0, seconds) % 60).padStart(2, "0")}`;
+/** 300 → "5:00", 45 → "0:45"; `num` writes each number in the reader's digits (the minutes and the two seconds). */
+export function clock(seconds: number, num: (n: number) => string = String) {
+  const s = Math.max(0, Math.floor(seconds));
+  const r = s % 60;
+  return `${num(Math.floor(s / 60))}:${r < 10 ? num(0) : ""}${num(r)}`;
+}
