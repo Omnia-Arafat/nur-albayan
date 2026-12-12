@@ -183,7 +183,8 @@ function DotsBoard({ b }: { b: Break }) {
       />
       <div
         className="nb-dots-board"
-        style={{ "--n": n } as React.CSSProperties}
+        // The side to play lends its colour to the free sides, so the one under the mouse shows whose it would be.
+        style={{ "--n": n, ...(off ? {} : pillVars(SIDE[turn])) } as React.CSSProperties}
         role="grid"
         aria-label={t("break.board")}
       >
@@ -202,7 +203,7 @@ function DotsBoard({ b }: { b: Break }) {
                   type="button"
                   role="gridcell"
                   tabIndex={i === at ? 0 : -1}
-                  className={`nb-dots-box${owner ? " on" : ""}${picking === i ? " sel" : ""}`}
+                  className={`nb-dots-box${owner ? " on nb-anim-bump" : ""}${picking === i ? " sel" : ""}`}
                   style={{ ...cell(2 * r + 1, 2 * c + 1), ...(owner ? pillVars(SIDE[owner]) : {}) }}
                   aria-label={boxLabel(i)}
                   aria-disabled={Boolean(owner) || off || undefined}

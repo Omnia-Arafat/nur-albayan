@@ -237,14 +237,16 @@
     },
     {
       "key": "drop",
-      "use": "A Connect 4 disc falling into its column",
+      "use": "A Connect 4 disc falling from above the board to its hole: the further it falls (--row), the longer it takes, speeding up and bouncing once as it lands",
       "duration": "motion.normal",
-      "easing": "easing.bounce",
+      "easing": "easing.standard",
       "iterations": "1",
       "fill": "both",
       "frames": {
-        "0%": "transform:translateY(-320%);opacity:.6",
-        "100%": "transform:translateY(0);opacity:1"
+        "0%": "transform:translateY(calc((var(--row,5) + 1) * -112%));animation-timing-function:cubic-bezier(.5,0,1,1)",
+        "76%": "transform:translateY(0);animation-timing-function:ease-out",
+        "88%": "transform:translateY(-9%);animation-timing-function:ease-in",
+        "100%": "transform:translateY(0)"
       },
       "reduced": {
         "0%": "opacity:0",
@@ -299,6 +301,101 @@
         "0%": "opacity:0",
         "100%": "opacity:1"
       }
+    },
+    {
+      "key": "bump",
+      "use": "A pit taking a seed, a matched card, a closed box: a quick swell",
+      "duration": "motion.normal",
+      "easing": "easing.bounce",
+      "iterations": "1",
+      "fill": "none",
+      "frames": {
+        "0%": "transform:scale(1)",
+        "45%": "transform:scale(1.12)",
+        "100%": "transform:scale(1)"
+      }
+    },
+    {
+      "key": "take",
+      "use": "The two pits of a Mancala capture flashing before their seeds go to the store",
+      "duration": "motion.normal",
+      "easing": "easing.gentle",
+      "iterations": "2",
+      "fill": "none",
+      "frames": {
+        "0%": "box-shadow:0 0 0 0 var(--nb-color-gold)",
+        "50%": "box-shadow:0 0 0 7px var(--nb-color-gold)",
+        "100%": "box-shadow:0 0 0 0 var(--nb-color-gold)"
+      }
+    },
+    {
+      "key": "shake",
+      "use": "Two memory cards that do not match, shaking before they turn back",
+      "duration": "motion.normal",
+      "easing": "easing.gentle",
+      "iterations": "1",
+      "fill": "none",
+      "frames": {
+        "0%": "transform:translateX(0)",
+        "20%": "transform:translateX(-6px)",
+        "40%": "transform:translateX(6px)",
+        "60%": "transform:translateX(-4px)",
+        "80%": "transform:translateX(4px)",
+        "100%": "transform:translateX(0)"
+      }
+    },
+    {
+      "key": "stroke",
+      "use": "A pen line drawing itself: the strokes of X and O, the line through a winning row (pathLength 1)",
+      "duration": "motion.normal",
+      "easing": "easing.out",
+      "iterations": "1",
+      "fill": "both",
+      "frames": {
+        "from": "stroke-dashoffset:1",
+        "to": "stroke-dashoffset:0"
+      }
+    },
+    {
+      "key": "extend",
+      "use": "A Dots and Boxes side drawn from one dot to the next",
+      "duration": "motion.fast",
+      "easing": "easing.out",
+      "iterations": "1",
+      "fill": "both",
+      "frames": {
+        "from": "transform:scale(var(--nb-from-x,1),var(--nb-from-y,1))",
+        "to": "transform:scale(1,1)"
+      }
+    },
+    {
+      "key": "tick",
+      "use": "The word wheel's pointer knocked back by each slice going past",
+      "duration": "motion.fast",
+      "easing": "easing.bounce",
+      "iterations": "1",
+      "fill": "none",
+      "frames": {
+        "0%": "transform:rotate(0)",
+        "35%": "transform:rotate(var(--nb-tick,-22deg))",
+        "100%": "transform:rotate(0)"
+      }
+    },
+    {
+      "key": "deal",
+      "use": "The top card of a word deck sliding off the pile and turning over",
+      "duration": "motion.normal",
+      "easing": "easing.standard",
+      "iterations": "1",
+      "fill": "both",
+      "frames": {
+        "0%": "transform:translateY(-36px) rotate(-7deg) rotateY(90deg) scale(.92);opacity:.4",
+        "100%": "transform:none;opacity:1"
+      },
+      "reduced": {
+        "0%": "opacity:0",
+        "100%": "opacity:1"
+      }
     }
   ],
   "transitions": [
@@ -322,6 +419,20 @@
       "properties": "transform",
       "duration": "motion.spin",
       "easing": "easing.out"
+    },
+    {
+      "key": "turn-card",
+      "use": "A memory card turning over and back",
+      "properties": "transform",
+      "duration": "motion.normal",
+      "easing": "easing.standard"
+    },
+    {
+      "key": "climb",
+      "use": "The child's badge moving up the ladder from step to step",
+      "properties": "transform, inset-block-end",
+      "duration": "motion.normal",
+      "easing": "easing.bounce"
     }
   ]
 }

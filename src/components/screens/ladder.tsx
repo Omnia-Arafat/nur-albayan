@@ -1,16 +1,17 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
+import { Avatar } from "@/components/app/header";
 import { ensureProfile } from "@/components/app/profiles";
 import { useScoring } from "@/components/app/sound";
 import { Seg } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
 import { Meter, Num } from "@/components/book/parts";
 import { Pill, pillVars, spoken } from "@/components/book/word";
-import { earnedBadges, gameRead } from "@/modules/progress/local";
+import { active, earnedBadges, gameRead } from "@/modules/progress/local";
 import { updateProfile, useDevice } from "@/modules/progress/store";
 import { pointsFor } from "@/modules/scoring/engine";
 
@@ -34,6 +35,25 @@ export function Ladder({ from }: { from: string }) {
   const { queue, climbed, points, tries } = run.key === key ? run : fresh();
   const rules = useScoring();
   const atPeak = words.length > 0 && climbed.length === words.length;
+  const me = active(device);
+  const ladder = useRef<HTMLOListElement>(null);
+  const climber = useRef<HTMLSpanElement>(null);
+  // The badge goes to the rung the child stands on, or above the top rung once they reach the peak. Written
+  // straight to its style (no re-render), so its transition carries it up from where it was.
+  useLayoutEffect(() => {
+    const list = ladder.current;
+    const badge = climber.current;
+    if (!list || !badge) return;
+    const rung = list.querySelector<HTMLElement>(".nb-rung.here") ?? list.querySelector<HTMLElement>(".nb-rung");
+    if (!rung) return;
+    const y =
+      list.offsetTop +
+      rung.offsetTop +
+      (atPeak ? -rung.offsetHeight : 0) +
+      rung.offsetHeight / 2 -
+      badge.offsetHeight / 2;
+    badge.style.transform = `translateY(${y}px)`;
+  }, [climbed.length, atPeak, key]);
   const pal = game?.fillTokenKey.split(".")[2] ?? "peach";
 
   const grade = (result: "correct" | "wrong") => {
@@ -105,33 +125,40 @@ export function Ladder({ from }: { from: string }) {
           </div>
           {/* A list of rungs, top first: each says its number, its word and whether it is climbed, the one the
               child stands on marked as the current step. */}
-          <ol className="nb-ladder" style={pillVars(pal)} aria-label={t("ladder.rungsLabel")}>
-            {[...steps].reverse().map(({ w, k }) => {
-              const state = k < climbed.length ? "done" : k === climbed.length ? "here" : "next";
-              const word = w ? spoken(w.segments) : "";
-              return (
-                <li key={k} className={`nb-rung ${state}`} aria-current={state === "here" ? "step" : undefined}>
-                  <span className="nb-sr-only">{t(`ladder.rungSay.${state}`, { n: t.num(k + 1), word })}</span>
-                  <span className="nb-rung-no" aria-hidden="true">
-                    {state === "done" ? <Icon name="check" size={22} tone="lime" /> : <b>{t.num(k + 1)}</b>}
-                  </span>
-                  {w ? (
-                    <Pill
-                      aria-hidden="true"
-                      segments={w.segments}
-                      script={w.script}
-                      card={w.card}
-                      kind={w.kind}
-                      palette={state === "done" ? "lime" : state === "here" ? "yellow" : "gray"}
-                      size={state === "here" ? 30 : 26}
-                    />
-                  ) : (
-                    <span className="nb-pill nb-rung-blank" style={pillVars("gray")} aria-hidden="true" />
-                  )}
-                </li>
-              );
-            })}
-          </ol>
+          <div className="nb-ladder-wrap">
+            <ol ref={ladder} className="nb-ladder" style={pillVars(pal)} aria-label={t("ladder.rungsLabel")}>
+              {[...steps].reverse().map(({ w, k }) => {
+                const state = k < climbed.length ? "done" : k === climbed.length ? "here" : "next";
+                const word = w ? spoken(w.segments) : "";
+                return (
+                  <li key={k} className={`nb-rung ${state}`} aria-current={state === "here" ? "step" : undefined}>
+                    <span className="nb-sr-only">{t(`ladder.rungSay.${state}`, { n: t.num(k + 1), word })}</span>
+                    <span className="nb-rung-no" aria-hidden="true">
+                      {state === "done" ? <Icon name="check" size={22} tone="lime" /> : <b>{t.num(k + 1)}</b>}
+                    </span>
+                    {w ? (
+                      <Pill
+                        aria-hidden="true"
+                        segments={w.segments}
+                        script={w.script}
+                        card={w.card}
+                        kind={w.kind}
+                        palette={state === "done" ? "lime" : state === "here" ? "yellow" : "gray"}
+                        size={state === "here" ? 30 : 26}
+                      />
+                    ) : (
+                      <span className="nb-pill nb-rung-blank" style={pillVars("gray")} aria-hidden="true" />
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+            {/* The child climbing: their badge moves up to the rung they stand on (motion "climb"). Only seen; each
+              rung says where the child is. */}
+            <span ref={climber} className="nb-ladder-climber nb-tr-climb" aria-hidden="true">
+              <Avatar profile={me} />
+            </span>
+          </div>
           <p className="nb-muted nb-center nb-m0">{t("ladder.howTo")}</p>
           {atPeak ? (
             <div className="nb-row nb-row-btns nb-center">

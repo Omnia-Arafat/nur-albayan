@@ -218,7 +218,8 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
             <Reveal
               word={current}
               label={textOf(current)}
-              flip={game === "cards" || game === "wheel"}
+              flip={game === "wheel"}
+              dealt={game === "cards"}
               focus={game === "cards" || game === "wheel"}
               onGrade={judge}
             />
@@ -335,6 +336,7 @@ function Reveal({
   word,
   label,
   flip,
+  dealt,
   focus,
   inDialog,
   onGrade,
@@ -343,6 +345,8 @@ function Reveal({
   /** The word as text, the group's name: read when focus lands on it. */
   label: string;
   flip: boolean;
+  /** Dealt off the deck: the card slides down from the pile, turning over as it comes. */
+  dealt?: boolean;
   /** Take the focus when shown (the deck and the wheel, whose own button is disabled meanwhile). */
   focus: boolean;
   /** Inside a window over the board: the window moves focus and nothing needs scrolling into sight. */
@@ -370,7 +374,7 @@ function Reveal({
       tabIndex={-1}
       role="group"
       aria-label={label}
-      className={`nb-wall-reveal${inDialog ? " nb-wall-reveal-dialog" : flip ? " nb-anim-flip" : " nb-anim-pop"}`}
+      className={`nb-wall-reveal${inDialog ? " nb-wall-reveal-dialog" : dealt ? " nb-anim-deal" : flip ? " nb-anim-flip" : " nb-anim-pop"}`}
     >
       <Pill
         segments={word.segments}
@@ -439,6 +443,7 @@ function Wheel({
   const t = useT();
   const [spin, setSpin] = useState<{ angle: number; target: string } | null>(null);
   const wheel = useRef<SVGSVGElement>(null);
+  const pointer = useRef<HTMLSpanElement>(null);
   const n = board.length;
   const slice = 360 / n;
   const angle = spin?.angle ?? turn;
@@ -459,6 +464,31 @@ function Wheel({
       announce(t("games.spinning"));
     }
   };
+  // While the wheel turns, the pointer is knocked back each time a slice's edge goes under it, faster at first
+  // and slower as the wheel slows (motion "tick"). Nothing to do when the turn is instant (less motion).
+  useEffect(() => {
+    const el = wheel.current;
+    const tip = pointer.current;
+    if (!spin || !el || !tip) return;
+    let frame = 0;
+    let was = -1;
+    const look = () => {
+      const m = getComputedStyle(el).transform.match(/matrix\(([^,]+),\s*([^,]+)/);
+      if (m) {
+        const deg = ((((Math.atan2(Number(m[2]), Number(m[1])) * 180) / Math.PI) % 360) + 360) % 360;
+        const under = Math.floor(((360 - deg) % 360) / slice);
+        if (was >= 0 && under !== was) {
+          tip.classList.remove("nb-anim-tick");
+          void tip.offsetWidth;
+          tip.classList.add("nb-anim-tick");
+        }
+        was = under;
+      }
+      frame = requestAnimationFrame(look);
+    };
+    frame = requestAnimationFrame(look);
+    return () => cancelAnimationFrame(frame);
+  }, [spin, slice]);
   const r = 100;
   // A number on the lower half of the wheel turns half round, so it never reads upside down at rest.
   const upright = (deg: number) => (deg > 90 && deg < 270 ? deg + 180 : deg);
@@ -468,7 +498,7 @@ function Wheel({
   };
   return (
     <div className="nb-wheel-box" style={pillVars(palette)}>
-      <span className="nb-wheel-pointer" aria-hidden="true" />
+      <span ref={pointer} className="nb-wheel-pointer" aria-hidden="true" />
       <svg
         ref={wheel}
         viewBox="0 0 200 200"

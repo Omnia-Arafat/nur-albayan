@@ -50,6 +50,27 @@ export function sow(board: Mancala, p: Player, pit: number): Sowing {
   return { b, extra: i === STORE[p] && !over(b), took, last: i };
 }
 
+/**
+ * The boards a sowing passes through, for showing it seed by seed: the pit emptied, then one seed more in each pit
+ * it reaches. The capture and the end-of-game sweep are not in it; the last board shown is `sow(...).b`.
+ */
+export function sowSteps(board: Mancala, p: Player, pit: number): { b: Mancala; at: number }[] {
+  const b = [...board];
+  let seeds = b[pit];
+  b[pit] = 0;
+  const steps = [{ b: [...b], at: pit }];
+  let i = pit;
+  const skip = STORE[p === "x" ? "o" : "x"];
+  while (seeds > 0) {
+    i = (i + 1) % 14;
+    if (i === skip) continue;
+    b[i]++;
+    seeds--;
+    steps.push({ b: [...b], at: i });
+  }
+  return steps;
+}
+
 const over = (b: Mancala) => [...pitsOf("x"), ...pitsOf("o")].every((j) => b[j] === 0);
 
 export function mancalaResult(b: Mancala): { winner: Player } | "draw" | null {

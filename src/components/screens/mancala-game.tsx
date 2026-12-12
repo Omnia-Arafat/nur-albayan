@@ -7,7 +7,18 @@ import { useT } from "@/components/app/app-data";
 import { useSound } from "@/components/app/sound";
 import { pillVars } from "@/components/book/word";
 import type { Player } from "@/modules/games/boards";
-import { emptyMancala, type Mancala, mancalaMove, mancalaResult, pitsOf, sow, STORE } from "@/modules/games/mancala";
+import { lessMotion } from "@/components/app/less-motion";
+import {
+  emptyMancala,
+  type Mancala,
+  mancalaMove,
+  mancalaResult,
+  opposite,
+  pitsOf,
+  sow,
+  sowSteps,
+  STORE,
+} from "@/modules/games/mancala";
 
 import {
   type Break,
@@ -45,6 +56,9 @@ export function MancalaGame({ from, embedded }: { from: string; embedded?: boole
 const Disc = ({ p }: { p: Player }) => <span className="nb-disc" style={pillVars(SIDE[p])} aria-hidden="true" />;
 /** A pit's place in its owner's row, counted in sowing order from 1. */
 const pitNumber = (i: number) => (i < 7 ? i + 1 : i - 6);
+/** How long each seed takes to land when a sowing is shown seed by seed, and how long a capture flashes. */
+const SEED_MS = 150;
+const TAKE_MS = 420;
 
 function MancalaBoard({ b }: { b: Break }) {
   const t = useT();
@@ -55,14 +69,41 @@ function MancalaBoard({ b }: { b: Break }) {
   const [game, setGame] = useState(0);
   const [last, setLast] = useState(-1);
   const pits = useRef<(HTMLButtonElement | null)[]>([]);
+  // A sowing being shown seed by seed: the board as it stands, the pit a seed just reached, and a capture's pits.
+  const [shown, setShown] = useState<{ b: Mancala; at: number; took?: number[] } | null>(null);
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  // The pit under the pointer or focus: the pit its last seed would reach is lit before the child plays.
+  const [aim, setAim] = useState<number | null>(null);
+  const busy = shown !== null;
   const result = mancalaResult(board);
   const tally = useTally(`${b.mode}:${b.level}`, game, result);
   const computerTurn = b.mode === "computer" && turn === "o" && !result;
+  const view = shown?.b ?? board;
   const name = (p: Player) => (p === "x" ? t("break.you") : t(`break.side.${b.mode}`));
 
   /** Sow a pit for `who`: ending in one's store keeps the turn; the reader hears the pit and what it did. */
   const play = (pit: number, who: Player) => {
     const r = sow(board, who, pit);
+    setAim(null);
+    if (lessMotion()) return finish(pit, who, r);
+    // Seed by seed, then the captured pits flash, then the board settles; the reader hears it all at the end.
+    const steps = sowSteps(board, who, pit);
+    const at = (ms: number, f: () => void) => timers.current.push(setTimeout(f, ms));
+    steps.forEach((step, k) => at(k * SEED_MS, () => setShown(step)));
+    let end = steps.length * SEED_MS;
+    if (r.took) {
+      const final = steps[steps.length - 1];
+      at(end, () => setShown({ ...final, took: [r.last, opposite(r.last)] }));
+      end += TAKE_MS;
+    }
+    at(end, () => {
+      timers.current = [];
+      setShown(null);
+      finish(pit, who, r);
+    });
+  };
+  const finish = (pit: number, who: Player, r: ReturnType<typeof sow>) => {
     const ended = mancalaResult(r.b);
     if (!ended) sound(r.extra || r.took ? "correct" : "tap");
     setBoard(r.b);
@@ -80,16 +121,16 @@ function MancalaBoard({ b }: { b: Break }) {
   };
   const answer = useEffectEvent(() => play(mancalaMove(board, b.level), "o"));
   useEffect(() => {
-    if (!computerTurn) return;
+    if (!computerTurn || busy) return;
     const id = setTimeout(answer, THINK_MS * 2);
     return () => clearTimeout(id);
-  }, [computerTurn, board, b.level]);
+  }, [computerTurn, busy, board, b.level]);
   // The start button is gone once the game shows: the reader goes to the child's first pit.
   useEffect(() => pits.current[0]?.focus(), []);
 
   const press = (i: number) => {
     const owner: Player = i < 7 ? "x" : "o";
-    if (result || computerTurn || owner !== turn) return;
+    if (result || computerTurn || busy || owner !== turn) return;
     if (!board[i]) {
       announce(t("mancala.empty"));
       return;
@@ -97,6 +138,9 @@ function MancalaBoard({ b }: { b: Break }) {
     play(i, owner);
   };
   const again = () => {
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+    setShown(null);
     setBoard(emptyMancala(seeds));
     setTurn(b.first(game + 1));
     setGame(game + 1);
@@ -104,18 +148,23 @@ function MancalaBoard({ b }: { b: Break }) {
     requestAnimationFrame(() => pits.current[0]?.focus());
   };
 
+  const aimed = aim !== null && !busy && !result && !computerTurn && board[aim] ? sow(board, turn, aim) : null;
+  /** The classes that show a pit or store being sown into, captured from, or aimed at. */
+  const marks = (i: number) =>
+    [
+      shown ? (shown.at === i ? " sowing" : "") : last === i ? " last" : "",
+      shown?.took?.includes(i) ? " taking" : "",
+      aimed?.last === i ? (aimed.extra ? " aim again" : " aim") : "",
+    ].join("");
   const store = (p: Player, col: number) => (
-    <div
-      className={`nb-mancala-store${last === STORE[p] ? " last" : ""}`}
-      style={{ ...pillVars(SIDE[p]), gridColumn: col }}
-    >
+    <div className={`nb-mancala-store${marks(STORE[p])}`} style={{ ...pillVars(SIDE[p]), gridColumn: col }}>
       {/* Whose store this is, shown; a reader hears it with the count below. */}
       <small className="nb-mancala-store-name" aria-hidden="true">
         {name(p)}
       </small>
-      <Seeds n={board[STORE[p]]} />
+      <Seeds n={view[STORE[p]]} />
       <b aria-hidden="true">
-        <Num n={board[STORE[p]]} />
+        <Num n={view[STORE[p]]} />
       </b>
       <span className="nb-sr-only">
         {p === "x"
@@ -131,7 +180,7 @@ function MancalaBoard({ b }: { b: Break }) {
       aria-label={p === "x" ? t("mancala.row.you") : t("mancala.row", { name: name(p) })}
     >
       {pitsOf(p).map((i) => {
-        const off = Boolean(result) || computerTurn || turn !== p || !board[i];
+        const off = Boolean(result) || computerTurn || busy || turn !== p || !board[i];
         return (
           <button
             key={i}
@@ -139,16 +188,20 @@ function MancalaBoard({ b }: { b: Break }) {
               pits.current[i] = el;
             }}
             type="button"
-            className={`nb-mancala-pit${last === i ? " last" : ""}`}
+            className={`nb-mancala-pit${marks(i)}`}
             // The other row runs back the other way, so each pit faces the one it can take.
             style={{ gridRow: p === "x" ? 2 : 1, gridColumn: p === "x" ? i + 2 : 14 - i }}
             aria-label={t("mancala.pit", { n: t.num(pitNumber(i)), k: t.num(board[i]) })}
             aria-disabled={off || undefined}
             onClick={() => press(i)}
+            onPointerEnter={(e) => e.pointerType === "mouse" && !off && setAim(i)}
+            onPointerLeave={() => setAim(null)}
+            onFocus={() => !off && setAim(i)}
+            onBlur={() => setAim(null)}
           >
-            <Seeds n={board[i]} />
+            <Seeds n={view[i]} />
             <b aria-hidden="true">
-              <Num n={board[i]} />
+              <Num n={view[i]} />
             </b>
           </button>
         );
@@ -184,7 +237,7 @@ function Seeds({ n }: { n: number }) {
   return (
     <span className="nb-mancala-seeds" aria-hidden="true">
       {Array.from({ length: Math.min(n, 12) }, (_, k) => (
-        <i key={k} />
+        <i key={k} data-tone={k % 3} />
       ))}
     </span>
   );

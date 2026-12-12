@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { announce } from "@/components/app/announce";
 import { useT } from "@/components/app/app-data";
@@ -13,8 +13,8 @@ import { type Break, Frame, Setup, StopButton, toSetup, useBreak } from "./break
 import { NoWords, shuffled, useGameWords } from "./word-game";
 
 /**
- * Word search: the page's words hidden in a square of letters, across or down. Press a word's first letter, then
- * its last. A rest between lessons, played alone, so it keeps no score beyond the words found.
+ * Word search: the page's words hidden in a square of letters, across or down. Drag from a word's first letter
+ * to its last, or press the first and then the last. A rest between lessons, played alone, so it keeps no score beyond the words found.
  *
  * The letters are a grid: the arrow keys move between them and each says its row and column, so a reader can
  * hunt along a row as a seeing child does.
@@ -112,6 +112,12 @@ function SearchBoard({ b, words }: { b: Break; words: Hidden[] }) {
   const [pick, setPick] = useState<number | null>(null);
   const [at, setAt] = useState(0);
   const cells = useRef<(HTMLButtonElement | null)[]>([]);
+  const boardRef = useRef<HTMLDivElement>(null);
+  // A drag across the letters with a finger or the mouse: where it started and the letter it has reached.
+  const [drag, setDrag] = useState<{ from: number; to: number } | null>(null);
+  const dragged = useRef(false);
+  // The centre of each letter on the board, for the highlighter strokes drawn over the found words.
+  const [centres, setCentres] = useState<{ w: number; h: number; at: number[][]; size: number } | null>(null);
   const total = search.words.length;
   const won = total > 0 && found.length === total;
 
@@ -125,6 +131,11 @@ function SearchBoard({ b, words }: { b: Break; words: Hidden[] }) {
   found.forEach((id, k) => search.words.find((w) => w.id === id)?.cells.forEach((c) => owner.set(c, k)));
 
   const press = (i: number) => {
+    // The click that ends a drag has already been played.
+    if (dragged.current) {
+      dragged.current = false;
+      return;
+    }
     if (won) return;
     if (pick === null) {
       setPick(i);
@@ -137,7 +148,11 @@ function SearchBoard({ b, words }: { b: Break; words: Hidden[] }) {
       announce(t("ws.unpicked"));
       return;
     }
-    const line = lineBetween(n, pick, i);
+    check(pick, i);
+  };
+  /** A line from one letter to another: a hidden word found, one found before, or nothing. */
+  const check = (from: number, to: number) => {
+    const line = lineBetween(n, from, to);
     const hit = line && wordAt(search, line);
     if (hit && !found.includes(hit.id)) {
       const now = [...found, hit.id];
@@ -153,6 +168,76 @@ function SearchBoard({ b, words }: { b: Break; words: Hidden[] }) {
       sound("again");
       announce(hit ? t("ws.already", { word: wordText(hit.id) }) : t("ws.miss"));
     }
+  };
+  const cellAt = (e: React.PointerEvent) => {
+    const el = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>("[data-i]");
+    return el && boardRef.current?.contains(el) ? Number(el.dataset.i) : null;
+  };
+  const dragStart = (e: React.PointerEvent) => {
+    if (won || (e.pointerType === "mouse" && e.button !== 0)) return;
+    const i = cellAt(e);
+    if (i === null) return;
+    // The pointer is held by the board only once it moves on, so a plain tap still clicks its letter.
+    setDrag({ from: i, to: i });
+  };
+  const dragMove = (e: React.PointerEvent) => {
+    if (!drag) return;
+    const i = cellAt(e);
+    // Only a straight line across or down: a slant keeps the last straight line.
+    if (i === null || i === drag.to || !lineBetween(n, drag.from, i)) return;
+    if (!e.currentTarget.hasPointerCapture?.(e.pointerId)) e.currentTarget.setPointerCapture?.(e.pointerId);
+    setDrag({ ...drag, to: i });
+  };
+  const dragEnd = () => {
+    if (!drag) return;
+    setDrag(null);
+    // A press without moving is a tap: the click after it picks the letter as before.
+    if (drag.from === drag.to) return;
+    // The click that may follow this release is not a tap on a letter.
+    dragged.current = true;
+    setTimeout(() => (dragged.current = false), 0);
+    setPick(null);
+    check(drag.from, drag.to);
+  };
+  const dragLine = drag && drag.from !== drag.to ? (lineBetween(n, drag.from, drag.to) ?? []) : [];
+  const measure = () => {
+    const box = boardRef.current?.getBoundingClientRect();
+    if (!box) return;
+    let size = 0;
+    const at = cells.current.map((el) => {
+      const r = el?.getBoundingClientRect();
+      if (!r) return [0, 0];
+      size = r.width;
+      return [r.left + r.width / 2 - box.left, r.top + r.height / 2 - box.top];
+    });
+    setCentres({ w: box.width, h: box.height, at, size });
+  };
+  useLayoutEffect(() => {
+    measure();
+    const el = boardRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+    // The board's letters change with each round.
+  }, [n, round]);
+  /** A highlighter stroke over a line of letters, end to end. */
+  const stroke = (line: number[], key: string, style?: React.CSSProperties, cls = "") => {
+    if (!centres || line.length < 2) return null;
+    const [a, b2] = [centres.at[line[0]], centres.at[line[line.length - 1]]];
+    return (
+      <line
+        key={key}
+        x1={a[0]}
+        y1={a[1]}
+        x2={b2[0]}
+        y2={b2[1]}
+        strokeWidth={centres.size * 0.78}
+        pathLength={1}
+        className={cls}
+        style={style}
+      />
+    );
   };
   const again = () => {
     setRound(round + 1);
@@ -190,7 +275,17 @@ function SearchBoard({ b, words }: { b: Break; words: Hidden[] }) {
         <span className="nb-break-side">{t("ws.count", { n: t.num(found.length), total: t.num(total) })}</span>
       </div>
       <p className="nb-m0 nb-center nb-muted">{t("ws.rule")}</p>
-      <div className="nb-ws" style={{ "--n": n } as React.CSSProperties} role="grid" aria-label={t("break.board")}>
+      <div
+        ref={boardRef}
+        className={`nb-ws${drag ? " dragging" : ""}`}
+        style={{ "--n": n } as React.CSSProperties}
+        role="grid"
+        aria-label={t("break.board")}
+        onPointerDown={dragStart}
+        onPointerMove={dragMove}
+        onPointerUp={dragEnd}
+        onPointerCancel={() => setDrag(null)}
+      >
         {Array.from({ length: n }, (_, r) => (
           <div key={r} role="row" className="nb-contents">
             {Array.from({ length: n }, (_, c) => {
@@ -205,7 +300,8 @@ function SearchBoard({ b, words }: { b: Break; words: Hidden[] }) {
                   type="button"
                   role="gridcell"
                   tabIndex={i === at ? 0 : -1}
-                  className={`nb-ws-cell${k !== undefined ? " on" : ""}${pick === i ? " sel" : ""}`}
+                  data-i={i}
+                  className={`nb-ws-cell${k !== undefined ? " on" : ""}${pick === i ? " sel" : ""}${dragLine.includes(i) ? " drag" : ""}`}
                   style={k !== undefined ? pillVars(FOUND[k % FOUND.length]) : undefined}
                   aria-label={cellLabel(i)}
                   aria-disabled={won || undefined}
@@ -219,6 +315,18 @@ function SearchBoard({ b, words }: { b: Break; words: Hidden[] }) {
             })}
           </div>
         ))}
+        {/* Highlighter strokes over the found words and the line being dragged; only seen, each letter says it. */}
+        {centres && (
+          <svg className="nb-ws-marks" viewBox={`0 0 ${centres.w} ${centres.h}`} aria-hidden="true" focusable="false">
+            {found.map((id, k) => {
+              const placed = search.words.find((w) => w.id === id);
+              return placed
+                ? stroke(placed.cells, id, pillVars(FOUND[k % FOUND.length]) as React.CSSProperties, "nb-anim-stroke")
+                : null;
+            })}
+            {stroke(dragLine, "drag", undefined, "drag")}
+          </svg>
+        )}
       </div>
       <h2 className="nb-h3 nb-center nb-m0">{t("ws.words")}</h2>
       <ul className="nb-ws-words" role="list">

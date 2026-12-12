@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { emptyMancala, legalPits, mancalaMove, mancalaResult, sow } from "@/modules/games/mancala";
+import { emptyMancala, legalPits, mancalaMove, mancalaResult, sow, sowSteps } from "@/modules/games/mancala";
 
 const total = (b: number[]) => b.reduce((a, n) => a + n, 0);
 
@@ -73,5 +73,19 @@ describe("mancala", () => {
     b[10] = 3;
     b[0] = 1;
     expect(mancalaMove(b, "smart")).toBe(10);
+  });
+});
+
+describe("sowSteps", () => {
+  it("empties the pit, then adds one seed at a time, skipping the other store, ending where sow ends", () => {
+    const b = emptyMancala(3);
+    b[12] = 10;
+    const steps = sowSteps(b, "o", 12);
+    expect(steps[0].b[12]).toBe(0);
+    expect(steps).toHaveLength(11);
+    expect(steps.map((s) => s.at)).not.toContain(6);
+    expect(steps[steps.length - 1].at).toBe(sow(b, "o", 12).last);
+    // Each step after the first adds exactly one seed to the board.
+    steps.slice(1).forEach((s, k) => expect(total(s.b)).toBe(total(steps[k].b) + 1));
   });
 });

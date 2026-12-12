@@ -1,7 +1,7 @@
 "use client";
 
 import { useToolUse } from "@/components/app/usage";
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { type RefObject, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
 
 import { announce } from "@/components/app/announce";
 
@@ -330,7 +330,73 @@ export function StopButton({ onSetup }: { onSetup: () => void }) {
 }
 
 /** Drawn marks (no letters or emoji): two crossed bars, or a ring. */
-const XoMark = ({ p }: { p: Player }) => <span className={`nb-xo-mark ${p}`} aria-hidden="true" />;
+/** X or O as pen strokes; `drawn` draws them in, stroke after stroke, as a hand would on paper. */
+const XoMark = ({ p, drawn }: { p: Player; drawn?: boolean }) => (
+  <span className={`nb-xo-mark ${p}`} aria-hidden="true">
+    <svg viewBox="0 0 100 100" focusable="false">
+      {p === "x" ? (
+        <>
+          <path d="M24 24 76 76" pathLength={1} className={drawn ? "nb-anim-stroke" : undefined} />
+          <path d="M76 24 24 76" pathLength={1} className={drawn ? "nb-anim-stroke nb-stroke-2" : undefined} />
+        </>
+      ) : (
+        <path
+          d="M50 18a32 32 0 1 1 0 64a32 32 0 1 1 0-64"
+          pathLength={1}
+          className={drawn ? "nb-anim-stroke" : undefined}
+        />
+      )}
+    </svg>
+  </span>
+);
+
+/**
+ * The pen line drawn through a winning row, over the board: from the centre of one end cell to the other. It is
+ * only seen; the status line says the cells in words.
+ */
+export function Strike({
+  board,
+  line,
+  cell,
+}: {
+  board: RefObject<HTMLElement | null>;
+  line: number[];
+  cell: (i: number) => HTMLElement | null | undefined;
+}) {
+  const [at, setAt] = useState<{ w: number; h: number; a: number[]; b: number[] } | null>(null);
+  const measure = useEffectEvent(() => {
+    const box = board.current?.getBoundingClientRect();
+    const pts = line.flatMap((i) => {
+      const r = cell(i)?.getBoundingClientRect();
+      return r && box ? [[r.left + r.width / 2 - box.left, r.top + r.height / 2 - box.top]] : [];
+    });
+    if (!box || pts.length < 2) return setAt(null);
+    // The two cells furthest apart are the ends of the row, whatever order the row was given in.
+    let best = [pts[0], pts[1]];
+    let far = -1;
+    for (const p of pts)
+      for (const q of pts) {
+        const d = (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2;
+        if (d > far) [far, best] = [d, [p, q]];
+      }
+    setAt({ w: box.width, h: box.height, a: best[0], b: best[1] });
+  });
+  const key = line.join(",");
+  // The board is measured once it is observed, and again whenever its size changes.
+  useLayoutEffect(() => {
+    const el = board.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => measure());
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [board, key]);
+  if (!at) return null;
+  return (
+    <svg className="nb-strike" viewBox={`0 0 ${at.w} ${at.h}`} aria-hidden="true" focusable="false">
+      <line x1={at.a[0]} y1={at.a[1]} x2={at.b[0]} y2={at.b[1]} pathLength={1} className="nb-anim-stroke" />
+    </svg>
+  );
+}
 
 export function TicTacToe({ from, embedded }: { from: string; embedded?: boolean }) {
   const t = useT();
@@ -361,6 +427,7 @@ function XoBoard({ b }: { b: Break }) {
   // The cell that takes Tab (the board is one stop; the arrows move inside it).
   const [at, setAt] = useState(0);
   const cells = useRef<(HTMLButtonElement | null)[]>([]);
+  const boardRef = useRef<HTMLDivElement>(null);
   const result = xoResult(board, k);
   const tally = useTally(`${b.mode}:${b.level}`, game, result);
   const computerTurn = b.mode === "computer" && turn === "o" && !result;
@@ -439,6 +506,7 @@ function XoBoard({ b }: { b: Break }) {
       {/* A grid of rows: the cells keep focus after a move (aria-disabled, not disabled), so a reader never drops
           back to the top of the page. */}
       <div
+        ref={boardRef}
         className="nb-xo"
         data-size={size}
         style={{ "--size": size } as React.CSSProperties}
@@ -472,16 +540,24 @@ function XoBoard({ b }: { b: Break }) {
                   onKeyDown={(e) => move(e, i)}
                   onClick={() => play(i)}
                 >
-                  {c && (
-                    <span className={`${won ? "nb-anim-win-beat" : "nb-anim-pop"} nb-flex`}>
-                      <XoMark p={c} />
+                  {c ? (
+                    <span className={`${won ? "nb-anim-win-beat " : ""}nb-flex`}>
+                      <XoMark p={c} drawn />
                     </span>
+                  ) : (
+                    !off && (
+                      // The mark that would go here, faint, while a mouse is over the cell or it has focus.
+                      <span className="nb-ghost nb-flex">
+                        <XoMark p={turn} />
+                      </span>
+                    )
                   )}
                 </button>
               );
             })}
           </div>
         ))}
+        {line.length > 0 && <Strike board={boardRef} line={line} cell={(i) => cells.current[i]} />}
       </div>
       {!result && <StopButton onSetup={() => toSetup(b)} />}
     </section>
@@ -519,6 +595,8 @@ function C4Board({ b }: { b: Break }) {
   const [last, setLast] = useState(-1);
   const [game, setGame] = useState(0);
   const cols = useRef<(HTMLButtonElement | null)[]>([]);
+  const boardRef = useRef<HTMLDivElement>(null);
+  const holes = useRef<(HTMLSpanElement | null)[]>([]);
   const result = c4Result(grid);
   const tally = useTally(`${b.mode}:${b.level}`, game, result);
   const computerTurn = b.mode === "computer" && turn === "o" && !result;
@@ -588,6 +666,7 @@ function C4Board({ b }: { b: Break }) {
       {/* Columns run in the reading direction, so column 1 is where a reader of the page starts. They stay
             focusable when full or between turns (aria-disabled), so a move never drops the reader's place. */}
       <div
+        ref={boardRef}
         className="nb-c4"
         style={{ "--cols": grid.cols } as React.CSSProperties}
         role="group"
@@ -608,22 +687,39 @@ function C4Board({ b }: { b: Break }) {
             {Array.from({ length: grid.rows }, (_, row) => {
               const i = row * grid.cols + col;
               const c = grid.cells[i];
+              const open = !result && !computerTurn && landing(grid, col) === row;
               return (
-                <span key={row} className={`nb-c4-hole${line.includes(i) ? " win" : ""}`}>
-                  {c && (
+                <span
+                  key={row}
+                  ref={(el) => {
+                    holes.current[i] = el;
+                  }}
+                  className={`nb-c4-hole${line.includes(i) ? " win" : ""}`}
+                >
+                  {c ? (
                     <span
                       className={
                         line.includes(i) ? "nb-anim-win-beat nb-flex" : i === last ? "nb-anim-drop nb-flex" : "nb-flex"
                       }
+                      // How far the disc fell: the further, the longer it takes.
+                      style={{ "--row": row } as React.CSSProperties}
                     >
                       <Disc p={c} />
                     </span>
+                  ) : (
+                    open && (
+                      // Where a disc dropped in this column would land, faint, while it has the mouse or focus.
+                      <span className="nb-ghost nb-flex">
+                        <Disc p={turn} />
+                      </span>
+                    )
                   )}
                 </span>
               );
             })}
           </button>
         ))}
+        {line.length > 0 && <Strike board={boardRef} line={line} cell={(i) => holes.current[i]} />}
       </div>
       {!result && <StopButton onSetup={() => toSetup(b)} />}
     </section>
@@ -698,18 +794,25 @@ function MemoryBoard({
   if (run.key !== key) setRun(fresh());
   const r = run.key === key ? run : fresh();
   const cards = useRef<(HTMLButtonElement | null)[]>([]);
+  // Cards turning back face down: their word stays drawn on the far face until the turn is over, then goes.
+  const [leaving, setLeaving] = useState<string[]>([]);
 
   // The start button is gone once the game shows: the reader goes to the first card.
   useEffect(() => cards.current[0]?.focus(), []);
-  // Two cards that don't match turn back over after a moment (and the turn passes, against the teacher).
+  // Two cards that don't match shake, then turn back over (and the turn passes, against the teacher).
   useEffect(() => {
     if (r.up.length < 2) return;
-    const id = setTimeout(
-      () => setRun((cur) => ({ ...cur, up: [], turn: duel ? (cur.turn === "x" ? "o" : "x") : cur.turn })),
-      THINK_MS * 2,
-    );
+    const id = setTimeout(() => {
+      setLeaving(r.up);
+      setRun((cur) => ({ ...cur, up: [], turn: duel ? (cur.turn === "x" ? "o" : "x") : cur.turn }));
+    }, THINK_MS * 2);
     return () => clearTimeout(id);
   }, [r.up, duel]);
+  useEffect(() => {
+    if (!leaving.length) return;
+    const id = setTimeout(() => setLeaving([]), THINK_MS);
+    return () => clearTimeout(id);
+  }, [leaving]);
 
   const name = (p: Player) => (p === "x" ? t("break.you") : t("break.side.teacher"));
   const pairsOf = (p: Player) => Object.values(r.by).filter((q) => q === p).length;
@@ -809,6 +912,9 @@ function MemoryBoard({
         {deck.map((card, i) => {
           const done = r.found.includes(card.w.id);
           const shown = r.up.includes(card.k) || done;
+          const missed = r.up.length === 2 && r.up.includes(card.k);
+          // The word is only in the page while the card is face up (or still turning back), never before.
+          const drawn = shown || leaving.includes(card.k);
           return (
             <button
               key={card.k}
@@ -816,7 +922,7 @@ function MemoryBoard({
                 cards.current[i] = el;
               }}
               type="button"
-              className={`nb-memory-card nb-tr-press${shown ? " up" : ""}${done ? " found" : ""}`}
+              className={`nb-memory-card${shown ? " up" : ""}${done ? " found" : ""}${missed ? " nb-anim-shake" : done ? " nb-anim-bump" : ""}`}
               style={duel && done ? pillVars(SIDE[r.by[card.w.id]]) : undefined}
               aria-label={
                 done
@@ -828,23 +934,27 @@ function MemoryBoard({
               aria-disabled={done || undefined}
               onClick={() => flip(card)}
             >
-              {shown ? (
-                <span className="nb-anim-flip nb-flex">
-                  <Pill
-                    segments={card.w.segments}
-                    script={card.w.script}
-                    card={card.w.card}
-                    kind={card.w.kind}
-                    palette={done ? (duel ? SIDE[r.by[card.w.id]] : "lime") : "yellow"}
-                    size={22}
-                    // Every card keeps one size: a long verse wraps and shrinks inside it instead of growing it.
-                    data-fit-tall=""
-                    data-fit-min="0.3"
-                  />
+              {/* Two faces back to back: the card turns over to show the far one. */}
+              <span className="nb-memory-inner nb-tr-turn-card">
+                <span className="nb-memory-face back">
+                  <Icon name="star" size={26} tone="lavender" />
                 </span>
-              ) : (
-                <Icon name="star" size={26} tone="lavender" />
-              )}
+                <span className="nb-memory-face front">
+                  {drawn && (
+                    <Pill
+                      segments={card.w.segments}
+                      script={card.w.script}
+                      card={card.w.card}
+                      kind={card.w.kind}
+                      palette={done ? (duel ? SIDE[r.by[card.w.id]] : "lime") : "yellow"}
+                      size={22}
+                      // Every card keeps one size: a long verse wraps and shrinks inside it instead of growing it.
+                      data-fit-tall=""
+                      data-fit-min="0.3"
+                    />
+                  )}
+                </span>
+              </span>
             </button>
           );
         })}
