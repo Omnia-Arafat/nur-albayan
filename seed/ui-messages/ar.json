@@ -2111,6 +2111,15 @@
     "keys.praise": "قائمة المكافأة (التشجيع)",
     "keys.fullscreen": "ملء الشاشة / الخروج منه",
     "keys.fullscreenOn": "ملء الشاشة",
-    "keys.fullscreenOff": "خرجت من ملء الشاشة"
+    "keys.fullscreenOff": "خرجت من ملء الشاشة",
+    "games.menu": "قائمة اللعبة",
+    "games.choices": "خيارات الجولة",
+    "games.allWords": "كل كلمات الصفحة",
+    "games.backToPages": "العودة إلى صفحات الكتاب",
+    "games.bankShort": "(بنك الأخطاء)",
+    "games.exit.title": "تخرج من الجولة الآن؟",
+    "games.exit.text": "قرأت {n} من {total}. ما قرأته محفوظ، والجولة لم تكتمل بعد.",
+    "games.exit.leave": "اخرج من الجولة",
+    "games.exit.resume": "أكمل الجولة"
   }
 }

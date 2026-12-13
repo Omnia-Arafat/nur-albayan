@@ -2071,6 +2071,15 @@
     "keys.praise": "Reward (praise) menu",
     "keys.fullscreen": "Full screen on / off",
     "keys.fullscreenOn": "Full screen",
-    "keys.fullscreenOff": "Left full screen"
+    "keys.fullscreenOff": "Left full screen",
+    "games.menu": "Game menu",
+    "games.choices": "Round options",
+    "games.allWords": "All the page's words",
+    "games.backToPages": "Back to the book's pages",
+    "games.bankShort": "(mistake bank)",
+    "games.exit.title": "Leave the round now?",
+    "games.exit.text": "You read {n} of {total}. What you read is saved; the round is not finished yet.",
+    "games.exit.leave": "Leave the round",
+    "games.exit.resume": "Go on playing"
   }
 }

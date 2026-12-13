@@ -10,10 +10,8 @@ import { useApp, useT } from "@/components/app/app-data";
 import { Companion } from "@/components/app/farida";
 import { useGames } from "@/components/app/games";
 import { ensureProfile } from "@/components/app/profiles";
-import { Select } from "@/components/book/controls";
+import { Dropdown } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
-import { Meter, Num, Tag } from "@/components/book/parts";
-import { pillVars } from "@/components/book/word";
 import { earnedBadges, gameRead, openMistakes, active, scriptOfMistake } from "@/modules/progress/local";
 import { PLAYABLE } from "@/modules/games/screens";
 import { updateProfile, useDevice } from "@/modules/progress/store";
@@ -23,6 +21,7 @@ import { seededShuffle } from "@/lib/random";
 import type { NurCard } from "@/modules/content/service";
 
 import { HomeworkHead, useHomework } from "./homework-context";
+import { LeaveDialog, StageBar, useLeaveGuard, useStageFocus } from "./stage";
 import { useLessonLoad } from "./use-lesson";
 
 /** A word the games can show: the lesson's own drillable items, or banked mistakes. */
@@ -146,22 +145,37 @@ export function useGradeWord() {
 /** Palette of a game from its fill token (color.pill.<palette>.fill). */
 export const paletteOf = (fillTokenKey?: string, fallback = "lavender") => fillTokenKey?.split(".")[2] ?? fallback;
 
-/** Shared frame for every game screen: back to the games, the game's tag and any tools on the same row. */
+/**
+ * Shared frame for every game screen, on the same stage as the cards challenge (see ./stage): one bar with back,
+ * the page box, the game's menu (switch game, this page's mistakes, the mistake bank, a new round), the score,
+ * praise, report and the learner, and a thin progress line; the board fills the screen under it.
+ */
 export function GameShell({
   gameKey,
   from,
   tools,
   onNewRound,
+  score,
+  progress,
+  busy = false,
   children,
 }: {
   gameKey: string;
   from: string;
+  /** The game's own options (rungs, level, board size): a slim row under the bar. */
   tools?: React.ReactNode;
   /** A word game's fresh round: the same words dealt in a new order. */
   onNewRound?: () => void;
+  /** The round's points, shown in the bar. */
+  score?: number;
+  /** Words done of the round's words: the bar's progress line. */
+  progress?: { done: number; total: number };
+  /** A round under way: leaving asks first. */
+  busy?: boolean;
   children: React.ReactNode;
 }) {
   useToolUse(`game.${gameKey}`);
+  useStageFocus();
   const { catalog, lessons } = useApp();
   const router = useRouter();
   const me = active(useDevice());
@@ -174,118 +188,145 @@ export function GameShell({
   const query = useSearchParams();
   const missed = usePageMistakes(from);
   const onlyMissed = query.get("missed") === "1";
-  /** This room's link with one query value changed (null drops it). */
-  const href = (to: string, key?: string, value?: string | null) => {
+  const { leaving, guard, guardLink, stay, leave } = useLeaveGuard(busy && !homework);
+  /** This room's link with query values changed (null drops one). */
+  const href = (to: string, set: Record<string, string | null> = {}) => {
     const q = new URLSearchParams(query.toString());
     if (!q.has("from")) q.set("from", from);
-    if (key) {
-      if (value === null || value === undefined) q.delete(key);
-      else q.set(key, value);
+    for (const [k, v] of Object.entries(set)) {
+      if (v === null) q.delete(k);
+      else q.set(k, v);
     }
     return t.href(`/games/${to}?${q.toString()}`);
   };
-  // The word games share one tab row, so a child can switch game without leaving the room.
-  const tabs =
-    game?.kind === "wordwall" && !homework ? games.filter((g) => g.kind === "wordwall" && PLAYABLE.has(g.key)) : [];
+  const go = (to: string, set?: Record<string, string | null>) =>
+    guard(() => router.replace(href(to, set), { scroll: false }));
+  // Games of the same kind share one menu, so a child can switch game without leaving the room.
+  const kin =
+    game && !homework
+      ? games.filter((g) => g.kind === game.kind && (g.kind !== "wordwall" || PLAYABLE.has(g.key)))
+      : [];
   // A teacher may hide a game for the class; a link to it shows a note instead of the board.
   const hidden = !homework && Boolean(game) && !games.some((g) => g.key === gameKey);
   // A word game picks its page right here (or the mistake bank), without going back to the games list.
+  const word = game?.kind === "wordwall" && !homework;
+  const pages = lessons.filter((l) => l.drillable > 0).map((l) => l.bookPage);
   const bank = me ? openMistakes(me).length : 0;
-  const sources =
-    game?.kind === "wordwall" && !homework
+  const at = /^\d+$/.test(from) ? pages.indexOf(Number(from)) : -1;
+  const toPage = (n: number) => go(gameKey, { from: String(n), missed: null });
+  const page =
+    word && at >= 0
+      ? {
+          id: "nb-game-page",
+          value: pages[at],
+          last: pages.at(-1) ?? pages[at],
+          onGo: (n: number) => {
+            // A typed page with no words goes to the nearest page that has some.
+            const near = pages.reduce((a, b) => (Math.abs(b - n) < Math.abs(a - n) ? b : a), pages[at]);
+            toPage(near);
+          },
+          onPrev: at > 0 ? () => toPage(pages[at - 1]) : null,
+          onNext: at < pages.length - 1 ? () => toPage(pages[at + 1]) : null,
+        }
+      : undefined;
+  const choices = [
+    ...(missed.size > 0
       ? [
-          ...lessons
-            .filter((l) => l.drillable > 0)
-            .map((l) => ({
-              value: String(l.bookPage),
-              label: t("games.sourcePage", { page: l.bookPage, title: l.title }),
-            })),
-          ...(bank ? [{ value: "bank", label: t("games.sourceBank", { n: bank }) }] : []),
+          {
+            key: "missed",
+            label: t(onlyMissed ? "games.allWords" : "games.onlyMissed", { n: missed.size }),
+            icon: <Icon name="flag" size={22} tone="salmon" />,
+            current: onlyMissed,
+            onSelect: () => go(gameKey, { missed: onlyMissed ? null : "1" }),
+          },
         ]
-      : [];
-  const picker = sources.length > 0 && (
-    <div className="nb-game-source">
-      <Select
-        label={t("games.source")}
-        value={sources.some((o) => o.value === from) ? from : sources[0].value}
-        onChange={(v) => {
-          const q = new URLSearchParams(query.toString());
-          q.set("from", v);
-          q.delete("missed");
-          router.replace(t.href(`/games/${gameKey}?${q.toString()}`), { scroll: false });
-        }}
-        options={sources}
-      />
-      {onNewRound && (
-        <button
-          type="button"
-          className="nb-btn nb-btn-soft nb-game-new"
-          title={t("games.newRound")}
-          onClick={onNewRound}
-        >
-          <Icon name="review" size={20} tone={pal} /> <span>{t("games.newRound")}</span>
-        </button>
-      )}
-    </div>
+      : []),
+    ...(word && bank
+      ? [
+          {
+            key: "bank",
+            label: t("games.sourceBank", { n: bank }),
+            icon: <Icon name="box" size={22} tone="salmon" />,
+            current: from === "bank",
+            onSelect: () => go(gameKey, { from: "bank", missed: null }),
+          },
+        ]
+      : []),
+    ...(word && from === "bank" && pages.length
+      ? [
+          {
+            key: "pages",
+            label: t("games.backToPages"),
+            icon: <Icon name="book" size={22} tone="lavender" />,
+            onSelect: () => toPage(pages[0]),
+          },
+        ]
+      : []),
+    ...(onNewRound
+      ? [
+          {
+            key: "round",
+            label: t("games.newRound"),
+            icon: <Icon name="review" size={22} tone={pal} />,
+            onSelect: () => guard(onNewRound),
+          },
+        ]
+      : []),
+  ];
+  // The game's name shows once: on this menu's button, which also switches game.
+  const menu = game && (
+    <Dropdown
+      label={t("games.menu")}
+      className="nb-cards-card-menu nb-game-menu"
+      title={game.name}
+      trigger={
+        <b className="nb-game-menu-face">
+          <Icon name={game.iconKey} size={22} tone={pal} /> <span>{game.name}</span>
+          {from === "bank" && <span className="nb-muted">{t("games.bankShort")}</span>}
+        </b>
+      }
+      groups={[
+        ...(kin.length > 1
+          ? [
+              {
+                title: t("games.switch"),
+                items: kin.map((g) => ({
+                  key: `game-${g.key}`,
+                  label: g.name,
+                  icon: <Icon name={g.iconKey} size={22} tone={paletteOf(g.fillTokenKey)} />,
+                  current: g.key === gameKey,
+                  onSelect: () => g.key !== gameKey && go(g.key, { missed: null }),
+                })),
+              },
+            ]
+          : []),
+        ...(choices.length ? [{ title: t("games.choices"), items: choices }] : []),
+      ]}
+    />
   );
+  const backHref = t.href(`/games${/^\d+$/.test(from) ? `?page=${from}` : ""}`);
   return (
-    <main className="nb-page nb-narrow-wide">
-      <div className="nb-spread">
-        {homework ? (
-          <HomeworkHead />
-        ) : (
-          <Link href={t.href(`/games${/^\d+$/.test(from) ? `?page=${from}` : ""}`)} className="nb-btn nb-btn-quiet">
-            <Icon name="back" size={20} tone="lavender" /> {t("nav.games")}
-          </Link>
-        )}
-        {/* The game's name is the page's heading (shown as its tag). */}
-        {game && <h1 className="nb-sr-only">{game.name}</h1>}
-        <div className="nb-row">
-          {game && (
-            <Tag palette={pal} aria-hidden="true">
-              <Icon name={game.iconKey} size={18} tone={pal} /> {game.name}
-            </Tag>
-          )}
-          {tools}
-        </div>
-      </div>
-      {!homework && (tabs.length > 1 || missed.size > 0) && (
-        <div className="nb-game-room-bar">
-          {tabs.length > 1 && (
-            <nav className="nb-game-tabs" aria-label={t("games.switch")}>
-              {tabs.map((g) => {
-                const p = paletteOf(g.fillTokenKey);
-                return (
-                  <Link
-                    key={g.key}
-                    href={href(g.key)}
-                    replace
-                    className="nb-game-tab nb-tr-press"
-                    aria-current={g.key === gameKey ? "page" : undefined}
-                    title={g.name}
-                    style={pillVars(p)}
-                  >
-                    <Icon name={g.iconKey} size={24} tone={p} />
-                    <span>{g.name}</span>
-                  </Link>
-                );
-              })}
-            </nav>
-          )}
-          {missed.size > 0 && (
-            <Link
-              href={href(gameKey, "missed", onlyMissed ? null : "1")}
-              replace
-              className="nb-game-missed nb-tr-press"
-              aria-pressed={onlyMissed}
-              role="button"
-            >
-              <Icon name="flag" size={20} tone="salmon" /> {t("games.onlyMissed", { n: missed.size })}
-            </Link>
-          )}
-        </div>
-      )}
-      {picker}
+    <main className="nb-page nb-focus nb-cards-lesson nb-game-stage">
+      {/* The game's name is the page's heading (shown on the menu's button). */}
+      {game && <h1 className="nb-sr-only">{game.name}</h1>}
+      <StageBar
+        homework={homework}
+        guardLink={guardLink}
+        back={homework ? undefined : { label: t("nav.games"), href: backHref }}
+        page={page}
+        menu={homework ? undefined : menu}
+        score={score}
+        progress={
+          progress && progress.total > 0
+            ? {
+                value: progress.done / progress.total,
+                label: t("games.progress", { n: t.num(progress.done), total: t.num(progress.total) }),
+              }
+            : undefined
+        }
+      />
+      {homework && <HomeworkHead />}
+      {tools && <div className="nb-game-tools">{tools}</div>}
       {onlyMissed && missed.size === 0 && /^\d+$/.test(from) && (
         <p className="nb-note nb-m0" role="status">
           <Icon name="flag" size={20} tone="salmon" /> {t("games.noMissedHere")}
@@ -298,6 +339,16 @@ export function GameShell({
         </section>
       ) : (
         children
+      )}
+      {leaving && (
+        <LeaveDialog
+          title={t("games.exit.title")}
+          text={t("games.exit.text", { n: t.num(progress?.done ?? 0), total: t.num(progress?.total ?? 0) })}
+          leaveLabel={t("games.exit.leave")}
+          stayLabel={t("games.exit.resume")}
+          onLeave={leave}
+          onStay={stay}
+        />
       )}
     </main>
   );
@@ -322,48 +373,6 @@ export function NoWords({ from, loading }: { from: string; loading?: boolean }) 
           </Link>
         </>
       )}
-    </section>
-  );
-}
-
-/** The side panel every word game shares: words done, points and tries. */
-export function RoundPanel({
-  done,
-  total,
-  points,
-  tries,
-  palette,
-  extra,
-}: {
-  done: number;
-  total: number;
-  points: number;
-  tries: number;
-  palette: string;
-  extra?: React.ReactNode;
-}) {
-  const t = useT();
-  return (
-    <section className="nb-card">
-      <h2 className="nb-h2">{t("ladder.round")}</h2>
-      <div className="nb-spread">
-        <span className="nb-muted">{t("games.words")}</span>
-        <b>{t("ladder.of", { n: done, total })}</b>
-      </div>
-      <Meter value={total ? done / total : 0} palette={palette} label={t("games.words")} />
-      <div className="nb-spread">
-        <span className="nb-muted">{t("ladder.points")}</span>
-        <b>
-          <Num n={points} />
-        </b>
-      </div>
-      <div className="nb-spread">
-        <span className="nb-muted">{t("ladder.tries")}</span>
-        <b>
-          <Num n={tries} />
-        </b>
-      </div>
-      {extra}
     </section>
   );
 }

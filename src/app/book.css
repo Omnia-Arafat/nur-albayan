@@ -292,7 +292,7 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 /* The card takes focus from script only (for Enter and space), so it shows no focus ring. */
 .nb-cards[tabindex="-1"]:focus{outline:none}
 /* Card by card: a focus screen with only the card, its page number and the two grading buttons. */
-:root[data-focus="cards"] .nb-header{display:none}
+:root[data-focus="stage"] .nb-header{display:none}
 .nb-lesson.nb-focus{padding-top:16px;padding-bottom:24px}
 .nb-cards-focus{position:relative;overflow-x:clip;display:flex;flex-direction:column;align-items:center;gap:clamp(16px,3vh,28px);min-height:calc(100svh - 40px);box-sizing:border-box;text-align:center}
 .nb-focus-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;width:100%}
@@ -351,7 +351,6 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-small{font-size:13px}
 .nb-m0{margin:0}
 .nb-grid-140{--min:140px}
-.nb-narrow-wide{max-width:1100px}
 .nb-games-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end}
 .nb-ladder-card{align-items:center}
 .nb-ladder-top{display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:900;color:var(--nb-color-purple-deep)}
@@ -659,9 +658,6 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-memory-card.found .front{background:var(--nb-color-pill-lime-fill);border-color:var(--nb-color-pill-lime-line);box-shadow:0 4px 0 var(--nb-color-pill-lime-line)}
 .nb-memory-card .nb-pill{max-width:100%;white-space:normal}
 /* Word games: how far the round is, over the board, with a small cheer for a run of right reads. */
-.nb-wall-progress{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
-.nb-wall-progress>.nb-meter,.nb-wall-progress>[role="progressbar"]{flex:1 1 200px}
-.nb-wall-progress-text{font-weight:700;font-size:15px;white-space:nowrap}
 .nb-wall-streak{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;background:var(--nb-color-pill-yellow-fill);border:1.5px solid var(--nb-color-pill-yellow-line);font-weight:700;font-size:14px}
 /* Memory picture themes: a picture (or shape, number, letter) with its name under it. */
 .nb-memory-pic{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;height:100%;min-width:0}
@@ -1183,17 +1179,7 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 }
 
 /* The games room (word-game.tsx): one row of game tabs, and the page-mistakes filter. */
-.nb-game-room-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 /* The page a word game plays, chosen in the game itself, and a fresh round of the same words. */
-.nb-game-source{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
-.nb-game-source>.nb-field,.nb-game-source>:first-child{flex:1 1 260px;min-width:0}
-.nb-game-source>.nb-btn{flex:none;min-height:48px}
-.nb-game-tabs{display:flex;gap:4px;padding:4px;border-radius:18px;background:var(--nb-color-surface);border:2px solid var(--nb-color-divider);overflow-x:auto;max-width:100%;scrollbar-width:none}
-.nb-game-tab{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding-inline:10px 12px;border-radius:14px;border:2px solid transparent;color:var(--nb-color-ink);font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
-.nb-game-tab:hover{background:var(--nb-color-paper)}
-.nb-game-tab[aria-current="page"]{background:var(--fill);border-color:var(--line)}
-.nb-game-missed{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding-inline:12px 14px;border-radius:999px;background:var(--nb-color-pill-salmon-fill);border:2px solid var(--nb-color-pill-salmon-line);color:var(--nb-color-ink);font-weight:800;font-size:14px;text-decoration:none}
-.nb-game-missed[aria-pressed="true"]{background:var(--nb-color-pill-salmon-line);color:var(--nb-color-surface)}
 /* Boxes and curtains: a big number and an "open" chip on each closed one. */
 .nb-wall-boxes,.nb-wall-curtain{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
 .nb-wall-boxes .nb-wall-cell:not(.open):not(.done),.nb-wall-curtain .nb-wall-cell:not(.open):not(.done){flex-direction:column;gap:8px;min-height:132px}
@@ -1210,13 +1196,6 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 .nb-report-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
 .nb-report-words{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 @container nb (max-width: 640px){
-.nb-game-source{flex-wrap:nowrap}
-.nb-game-source>.nb-field,.nb-game-source>:first-child{flex:1 1 auto}
-.nb-game-new{width:48px;padding:0;justify-content:center}
-.nb-game-new>span:not(.nb-icon){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.nb-game-tab span:not(.nb-icon){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.nb-game-tab{padding-inline:8px}
-.nb-game-tabs{width:100%;justify-content:space-between}
 .nb-wall-boxes,.nb-wall-curtain{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .nb-wall-boxes .nb-wall-cell:not(.open):not(.done),.nb-wall-curtain .nb-wall-cell:not(.open):not(.done){min-height:96px}
 .nb-wall-boxes .nb-wall-no,.nb-wall-curtain .nb-wall-no{font-size:34px}
@@ -1622,12 +1601,6 @@ ol.nb-ladder{list-style:none;margin-block:0}
 .nb-ladder-card{gap:12px}.nb-ladder{gap:8px}.nb-rung-blank{min-height:42px}.nb-rung-no{width:38px;height:38px}
 .nb-rung{grid-template-columns:38px minmax(0,1fr)}.nb-rung:not(:last-child)::after{bottom:-8px}
 }
-/* A phone: each game in the switcher keeps its name, small under its icon; the row scrolls if it must. */
-@container nb (max-width: 640px){
-.nb-game-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
-.nb-game-tab{flex:none;flex-direction:row;justify-content:center;gap:4px;min-width:0;padding:4px 6px;font-size:13px;line-height:1.2;white-space:normal;text-align:center}
-.nb-game-tab span:not(.nb-icon){position:static;width:auto;height:auto;overflow:visible;clip-path:none}
-}
 /* A phone: the two sides and the score between them stay on one balanced row; a long name wraps in its own side. */
 @container nb (max-width: 640px){
 .nb-versus{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px}
@@ -1640,12 +1613,22 @@ ol.nb-ladder{list-style:none;margin-block:0}
    nothing above the card changes size and moves it. The site's announcement waits for the end of the lesson. */
 .nb-cards-lesson{width:100%}
 :root:has(.nb-cards-play) .nb-announcement{display:none}
+/* The games stand on the same stage: the same bar (its parts are the challenge's own rules above and below), the
+   board filling the room under it, and the announcement waiting for the end. */
+:root:has(.nb-game-stage) .nb-announcement{display:none}
+.nb-page.nb-game-stage{min-height:100svh;padding-block:8px 16px;gap:10px}
+.nb-game-menu-face{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.nb-game-menu-face>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nb-game-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.nb-game-board{flex:1 1 auto;width:100%}
+.nb-round-end{align-items:center;text-align:center;box-shadow:none;width:min(100%,640px);margin-inline:auto}
+.nb-round-end .nb-summary-grid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));width:100%;max-width:none;flex:none}
 .nb-page.nb-cards-play{height:100svh;min-height:420px;padding-block:8px;gap:8px}
 :root:has(.nb-teach,.nb-timer-open,.nb-timer) main.nb-cards-play{padding-block-end:8px}
-.nb-cards-play .nb-cards-bar{position:relative;top:0;flex:none;padding-block:5px 9px}
-.nb-cards-play .nb-cards-nav{flex-wrap:nowrap}
-.nb-cards-play .nb-cards-card-menu{flex:1 1 220px;max-width:440px;min-width:0}
-.nb-cards-play .nb-cards-bar>.nb-meter{position:absolute;inset-inline:18px;bottom:2px;height:4px;border:0}
+.nb-cards-play .nb-cards-bar,.nb-game-stage .nb-cards-bar{position:relative;top:0;flex:none;padding-block:5px 9px}
+.nb-cards-play .nb-cards-nav,.nb-game-stage .nb-cards-nav{flex-wrap:nowrap}
+.nb-cards-play .nb-cards-card-menu,.nb-game-stage .nb-cards-card-menu{flex:1 1 220px;max-width:440px;min-width:0}
+.nb-cards-play .nb-cards-bar>.nb-meter,.nb-game-stage .nb-cards-bar>.nb-meter{position:absolute;inset-inline:18px;bottom:2px;height:4px;border:0}
 .nb-praise-menu{flex:none}
 .nb-praise-menu .nb-dropdown-btn{min-height:40px;gap:6px;padding-inline:10px;border-radius:999px;background:var(--nb-color-pill-yellow-fill);border-color:var(--nb-color-pill-yellow-line)}
 .nb-praise-menu .nb-dropdown-face>b{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
@@ -1674,8 +1657,8 @@ ol.nb-ladder{list-style:none;margin-block:0}
 .nb-cards-play .nb-drill-back{flex:none;min-height:40px}
 @container nb (max-width: 640px){
 .nb-page.nb-cards-play{padding-inline:8px}
-.nb-cards-play .nb-cards-nav{grid-template-areas:"home page page score report me" "card card card card praise praise"}
-.nb-cards-play .nb-praise-menu{grid-area:praise;justify-self:stretch}
+.nb-cards-play .nb-cards-nav,.nb-game-stage .nb-cards-nav{grid-template-areas:"home page page score report me" "card card card card praise praise"}
+.nb-cards-play .nb-praise-menu,.nb-game-stage .nb-praise-menu{grid-area:praise;justify-self:stretch}
 .nb-cards-play .nb-cards-focus .nb-bigcard{padding:44px 46px 40px;font-size:calc(100px * var(--nb-text-scale,1))}
 .nb-cards-play .nb-bigcard-arrow{width:40px;height:40px}
 .nb-cards-play .nb-bigcard-prev{inset-inline-start:4px}
@@ -1730,15 +1713,15 @@ ol.nb-ladder{list-style:none;margin-block:0}
 /* A tablet: the challenge bar keeps one line by showing "Back", "Score" and the page box's words to a screen reader
    only, so the card menu keeps room for the card's name. */
 @container nb (min-width: 641px) and (max-width: 1060px){
-.nb-cards-play .nb-cards-nav .nb-cards-back{width:44px;padding-inline:0}
-.nb-cards-play .nb-cards-back-label{display:none}
-.nb-cards-play .nb-cards-score-label,.nb-cards-play .nb-cards-nav .nb-numnav-mid>span:first-child,.nb-cards-play .nb-cards-nav .nb-numnav-mid>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.nb-cards-play .nb-cards-card-menu{min-width:150px}
+.nb-cards-play .nb-cards-nav .nb-cards-back,.nb-game-stage .nb-cards-nav .nb-cards-back{width:44px;padding-inline:0}
+.nb-cards-play .nb-cards-back-label,.nb-game-stage .nb-cards-back-label{display:none}
+.nb-cards-play .nb-cards-score-label,.nb-cards-play .nb-cards-nav .nb-numnav-mid>span:first-child,.nb-cards-play .nb-cards-nav .nb-numnav-mid>span:last-child,.nb-game-stage .nb-cards-score-label,.nb-game-stage .nb-cards-nav .nb-numnav-mid>span:first-child,.nb-game-stage .nb-cards-nav .nb-numnav-mid>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nb-cards-play .nb-cards-card-menu,.nb-game-stage .nb-cards-card-menu{min-width:150px}
 }
 /* A small tablet: as on a phone, the card menu takes a line of its own under the bar's buttons. */
 @container nb (min-width: 641px) and (max-width: 820px){
-.nb-cards-play .nb-cards-nav{flex-wrap:wrap}
-.nb-cards-play .nb-cards-card-menu{order:9;flex:1 1 100%;max-width:none}
+.nb-cards-play .nb-cards-nav,.nb-game-stage .nb-cards-nav{flex-wrap:wrap}
+.nb-cards-play .nb-cards-card-menu,.nb-game-stage .nb-cards-card-menu{order:9;flex:1 1 100%;max-width:none}
 }
 /* The mistakes bank: a verse or a sentence takes a whole row and wraps at a readable size; a word cut into cells is
    one joined box; the remove button is big enough for a finger. The review has a way out, the word's mastery

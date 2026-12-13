@@ -11,21 +11,12 @@ import { ariaKeys } from "@/modules/keyboard/keys";
 import { Celebrate } from "@/components/book/celebrate";
 import { Dialog } from "@/components/book/dialog";
 import { Icon } from "@/components/book/icon";
-import { Meter } from "@/components/book/parts";
 import { Pill, pillVars, spoken } from "@/components/book/word";
 import type { WallGame } from "@/modules/games/screens";
 
 import { HomeworkDoneNote, useHomework, useHomeworkDone } from "./homework-context";
-import {
-  GameShell,
-  NoWords,
-  paletteOf,
-  RoundPanel,
-  shuffled,
-  useGameWords,
-  useGradeWord,
-  type Word,
-} from "./word-game";
+import { GameShell, NoWords, paletteOf, shuffled, useGameWords, useGradeWord, type Word } from "./word-game";
+import { RoundEnd } from "./stage";
 
 /**
  * The word-wall room: one board of the lesson's words, played six ways. Each way only changes how a
@@ -200,130 +191,122 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
     <GameShell
       gameKey={game}
       from={from}
+      score={r.points}
+      progress={{ done: read, total: board.length }}
+      busy={read > 0 && !finished}
       onNewRound={() => {
         setReport(false);
         setRound(round + 1);
       }}
     >
-      <div className="nb-cols nb-wall-room">
-        <section className="nb-card nb-col-main nb-anim-rise">
-          <p className="nb-muted nb-center nb-m0">{t(`games.howTo.${game}`)}</p>
-          <div className="nb-wall-progress">
-            <Meter
-              value={board.length ? read / board.length : 0}
-              palette={pal}
-              label={t("games.progress", { n: t.num(read), total: t.num(board.length) })}
-            />
-            <span className="nb-wall-progress-text" aria-hidden="true">
-              {t("games.progress", { n: t.num(read), total: t.num(board.length) })}
-            </span>
-            {r.streak >= 3 && (
-              <span className="nb-wall-streak nb-anim-pop" aria-hidden="true">
-                <Icon name="star" size={18} tone="yellow" /> {t("games.streak", { n: t.num(r.streak) })}
-              </span>
-            )}
-          </div>
-          {game === "cards" ? (
-            <Deck
-              left={r.deck.length}
-              palette={pal}
-              canDeal={!r.open && r.deck.length > 0}
-              onDeal={() => open(r.deck[0])}
-            />
-          ) : game === "wheel" ? (
-            <Wheel
-              board={board}
-              marks={r.marks}
-              busy={r.open !== null}
-              palette={pal}
-              turn={r.turn}
-              onLand={(id, turn) => setRun({ ...r, open: id, turn })}
-            />
-          ) : (
-            <div className={`nb-wall nb-wall-${game}`}>{board.map(cell)}</div>
-          )}
-          {current && (game === "boxes" || game === "curtain") && (
-            <Dialog
-              title={t("games.cellOpened", { n: t.num(board.indexOf(current) + 1) })}
-              icon={meta?.iconKey}
-              tone={pal}
-              onClose={() => {
-                setRun({ ...r, open: null });
-              }}
-            >
-              <Reveal word={current} label={textOf(current)} flip={false} focus={false} inDialog onGrade={judge} />
-            </Dialog>
-          )}
-          {current && game !== "boxes" && game !== "curtain" && (
-            <Reveal
-              word={current}
-              label={textOf(current)}
-              flip={game === "wheel"}
-              dealt={game === "cards"}
-              focus={game === "cards" || game === "wheel"}
-              onGrade={judge}
-            />
-          )}
-          {finished && !current && (
-            <div className="nb-band nb-center nb-anim-pop" style={pillVars("lime")}>
-              <Celebrate burst={round} />
-              <Icon name="crown" size={40} />
-              <b>{t("games.finished", { n: t.num(done), total: t.num(board.length) })}</b>
-              <HomeworkDoneNote finished />
-              <button
-                type="button"
-                data-wall-again=""
-                className="nb-btn nb-btn-ok nb-btn-big"
-                onClick={() => {
-                  setRound(round + 1);
-                  refocus(null);
-                }}
-              >
-                {t("ladder.again")}
-              </button>
-              {/* The words read wrong this round are in the mistake bank: one press plays just those. */}
-              {review > 0 && !homework && /^\d+$/.test(from) && (
-                <button
-                  type="button"
-                  className="nb-btn nb-btn-soft nb-btn-big"
-                  onClick={() => {
-                    const q = new URLSearchParams(query.toString());
-                    q.set("from", from);
-                    q.set("missed", "1");
-                    router.replace(t.href(`/games/${game}?${q.toString()}`), { scroll: false });
-                    setRound(round + 1);
-                    refocus(null);
-                  }}
-                >
-                  <Icon name="flag" size={22} tone="salmon" /> {t("games.playMissed", { n: t.num(review) })}
-                </button>
-              )}
-            </div>
-          )}
-          <div className="nb-wall-foot">
-            <button type="button" className="nb-btn nb-btn-soft" onClick={() => setReport(true)}>
-              <Icon name="trophy" size={22} /> {t("games.report")}
-            </button>
-          </div>
-        </section>
-        <aside className="nb-col-side">
-          <RoundPanel
-            done={done}
-            total={board.length}
-            points={r.points}
-            tries={r.tries}
+      <section className="nb-card nb-anim-rise nb-game-board nb-wall-room">
+        <p className="nb-muted nb-center nb-m0">{t(`games.howTo.${game}`)}</p>
+        {r.streak >= 3 && (
+          <span className="nb-wall-streak nb-anim-pop" aria-hidden="true">
+            <Icon name="star" size={18} tone="yellow" /> {t("games.streak", { n: t.num(r.streak) })}
+          </span>
+        )}
+        {game === "cards" ? (
+          <Deck
+            left={r.deck.length}
             palette={pal}
-            extra={
-              review > 0 && (
-                <div className="nb-spread">
-                  <span className="nb-muted">{t("games.toReview")}</span>
-                  <b>{t.num(review)}</b>
-                </div>
-              )
-            }
+            canDeal={!r.open && r.deck.length > 0}
+            onDeal={() => open(r.deck[0])}
           />
-        </aside>
-      </div>
+        ) : game === "wheel" ? (
+          <Wheel
+            board={board}
+            marks={r.marks}
+            busy={r.open !== null}
+            palette={pal}
+            turn={r.turn}
+            onLand={(id, turn) => setRun({ ...r, open: id, turn })}
+          />
+        ) : (
+          <div className={`nb-wall nb-wall-${game}`}>{board.map(cell)}</div>
+        )}
+        {current && (game === "boxes" || game === "curtain") && (
+          <Dialog
+            title={t("games.cellOpened", { n: t.num(board.indexOf(current) + 1) })}
+            icon={meta?.iconKey}
+            tone={pal}
+            onClose={() => {
+              setRun({ ...r, open: null });
+            }}
+          >
+            <Reveal word={current} label={textOf(current)} flip={false} focus={false} inDialog onGrade={judge} />
+          </Dialog>
+        )}
+        {current && game !== "boxes" && game !== "curtain" && (
+          <Reveal
+            word={current}
+            label={textOf(current)}
+            flip={game === "wheel"}
+            dealt={game === "cards"}
+            focus={game === "cards" || game === "wheel"}
+            onGrade={judge}
+          />
+        )}
+        {finished && !current && (
+          <>
+            <Celebrate burst={round} />
+            <RoundEnd
+              icon="crown"
+              tone="lime"
+              title={t("games.finished", { n: t.num(done), total: t.num(board.length) })}
+              stats={[
+                {
+                  icon: "check",
+                  tone: "lime",
+                  value: t("ladder.of", { n: done, total: board.length }),
+                  label: t("games.reportRight"),
+                },
+                { icon: "review", tone: "peach", value: t.num(review), label: t("games.toReview") },
+                { icon: "star", tone: "yellow", value: t.num(r.points), label: t("ladder.points") },
+              ]}
+              actions={
+                <>
+                  <button
+                    type="button"
+                    data-wall-again=""
+                    className="nb-btn nb-btn-ok nb-btn-big"
+                    onClick={() => {
+                      setRound(round + 1);
+                      refocus(null);
+                    }}
+                  >
+                    {t("ladder.again")}
+                  </button>
+                  {/* The words read wrong this round are in the mistake bank: one press plays just those. */}
+                  {review > 0 && !homework && /^\d+$/.test(from) && (
+                    <button
+                      type="button"
+                      className="nb-btn nb-btn-soft nb-btn-big"
+                      onClick={() => {
+                        const q = new URLSearchParams(query.toString());
+                        q.set("from", from);
+                        q.set("missed", "1");
+                        router.replace(t.href(`/games/${game}?${q.toString()}`), { scroll: false });
+                        setRound(round + 1);
+                        refocus(null);
+                      }}
+                    >
+                      <Icon name="flag" size={22} tone="salmon" /> {t("games.playMissed", { n: t.num(review) })}
+                    </button>
+                  )}
+                </>
+              }
+            >
+              <HomeworkDoneNote finished />
+            </RoundEnd>
+          </>
+        )}
+        <div className="nb-wall-foot">
+          <button type="button" className="nb-btn nb-btn-soft" onClick={() => setReport(true)}>
+            <Icon name="trophy" size={22} /> {t("games.report")}
+          </button>
+        </div>
+      </section>
       {report && (
         <Dialog
           title={t("games.report")}

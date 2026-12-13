@@ -7,36 +7,30 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
 import { Companion } from "@/components/app/farida";
-import { Avatar } from "@/components/app/header";
 import { useDir, useShortcuts, GradePair } from "@/components/app/keys";
-import { ReportIssue } from "@/components/app/report-issue";
 import { Celebrate } from "@/components/book/celebrate";
 import { Dropdown, Seg, Switch } from "@/components/book/controls";
-import { NumberNav } from "@/components/book/number-nav";
-import { PraiseBar } from "@/components/book/praise";
 import { Dua } from "@/components/book/dua";
 import { Icon } from "@/components/book/icon";
-import { Meter, Num, Ribbon, Tag } from "@/components/book/parts";
+import { Ribbon, Tag } from "@/components/book/parts";
 import { RuleSlideView } from "@/components/book/rule-slide";
 import { PenArea } from "@/components/book/pen";
 import { NurPageView } from "@/components/book/nur";
 import { PageNumber, ShareButton } from "@/components/book/page-number";
 import { PageScanTile } from "@/components/book/page-scan";
 import { PageNote } from "@/components/staff/note-box";
-import { Dialog } from "@/components/book/dialog";
 import { useTurnBack } from "@/components/book/turn";
 import { BigWord, pillVars, spoken, wordName } from "@/components/book/word";
 import type { RuleSlide } from "@/modules/content/rules";
 import type { Lesson } from "@/modules/content/service";
 import { ariaKeys } from "@/modules/keyboard/keys";
-import { active } from "@/modules/progress/local";
-import { useDevice } from "@/modules/progress/store";
 import { hasShapes } from "@/modules/shapes/shapes";
 
 import { useCardSession, useLessonSetting } from "./card-session";
 import { NoteText, SectionView } from "./page-view";
 import { HomeworkAssign } from "./homework-assign";
 import { Result } from "./result";
+import { LeaveDialog, StageBar, useLeaveGuard, useStageFocus } from "./stage";
 
 type Stage = "menu" | "page" | "rules" | "deck";
 
@@ -73,7 +67,6 @@ export function CardsLesson({
   const t = useT();
   const router = useRouter();
   const dir = useDir();
-  const me = active(useDevice());
   const setting = useLessonSetting();
   // A page with no words to read (an introduction) opens on the page itself.
   // A homework has no menu: the page itself is its home, with the challenge one button away.
@@ -133,20 +126,8 @@ export function CardsLesson({
   }).format(session.tenths / 10);
 
   // Leaving a challenge half read asks first: keep what was read, leave without it, or go on reading.
-  const [leaving, setLeaving] = useState<(() => void) | null>(null);
   const busy = stage === "deck" && reads.length > 0 && !result;
-  const guard = (go: () => void) => (busy ? setLeaving(() => go) : go());
-  const guardLink = (href: string) => (e: React.MouseEvent) => {
-    if (!busy) return;
-    e.preventDefault();
-    setLeaving(() => () => router.push(href));
-  };
-  useEffect(() => {
-    if (!busy) return;
-    const stay = (e: BeforeUnloadEvent) => e.preventDefault();
-    window.addEventListener("beforeunload", stay);
-    return () => window.removeEventListener("beforeunload", stay);
-  }, [busy]);
+  const { leaving, guard, guardLink, stay, leave } = useLeaveGuard(busy);
 
   // A homework is done the first time its challenge ends with a result; the teacher sees when.
   const doneSent = useRef(false);
@@ -179,14 +160,8 @@ export function CardsLesson({
     return () => window.removeEventListener("nb-time-up", on);
   }, []);
 
-  // Like the original pages, the lesson is its own screen: the site header steps aside for the lesson bar.
-  useEffect(() => {
-    const root = document.documentElement;
-    root.dataset.focus = "cards";
-    return () => {
-      delete root.dataset.focus;
-    };
-  }, []);
+  // Like the original pages, the lesson is its own screen: the site header steps aside for the stage bar.
+  useStageFocus();
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [stage, session.onBreak, result]);
@@ -361,50 +336,29 @@ export function CardsLesson({
         </h1>
       )}
       {/* The lesson bar: back to every lesson, score, learner, the page box and (in the challenge) the card box. */}
-      <header className="nb-cards-bar">
-        {/* A slim navbar: back, then previous / page box / next, then (in the challenge) the card menu, score, praise, report and the learner. */}
-        <nav className="nb-cards-nav" aria-label={t("cards.nav")}>
-          {/* Back one step: from the page's menu to every lesson, from anything else to the page's menu. */}
-          {homework && stage === "page" ? null : stage === "menu" ? (
-            <Link
-              href={t.href("/cards")}
-              onClick={guardLink(t.href("/cards"))}
-              className="nb-cards-icon-btn nb-cards-back nb-tr-press"
-              aria-label={t("cards.backToAll")}
-            >
-              <Icon name="back" size={22} tone="lavender" />
-              <span className="nb-cards-back-label" aria-hidden="true">
-                {t("cards.backBtn")}
-              </span>
-            </Link>
-          ) : (
-            <button
-              type="button"
-              className="nb-cards-icon-btn nb-cards-back nb-tr-press"
-              aria-label={t(homework ? "homework.backToPage" : "cards.backToMenu")}
-              onClick={() => (stage === "deck" ? guard(toMenu) : setStage(home))}
-            >
-              <Icon name="back" size={22} tone="lavender" />
-              <span className="nb-cards-back-label" aria-hidden="true">
-                {t("cards.backBtn")}
-              </span>
-            </button>
-          )}
-          {!homework && (
-            <NumberNav
-              id="nb-cards-page"
-              label={t("lesson.navPage")}
-              value={lesson.bookPage}
-              total={t("lesson.navOf", { total: pages.at(-1)?.bookPage ?? lesson.bookPage })}
-              onGo={(n) => guard(() => openPage(n))}
-              onPrev={prev !== null ? () => guard(() => router.push(t.href(`/cards/${prev}`))) : null}
-              onNext={next !== null ? () => guard(() => router.push(t.href(`/cards/${next}`))) : null}
-              prevLabel={t("lesson.prev")}
-              nextLabel={t("lesson.next")}
-            />
-          )}
-          {/* No section menu here: the page's own menu lists the same choices, and back returns to it. */}
-          {inDeck && (
+      <StageBar
+        homework={Boolean(homework)}
+        guardLink={guardLink}
+        back={
+          homework && stage === "page"
+            ? undefined
+            : stage === "menu"
+              ? { label: t("cards.backToAll"), href: t.href("/cards") }
+              : {
+                  label: t(homework ? "homework.backToPage" : "cards.backToMenu"),
+                  onClick: () => (stage === "deck" ? guard(toMenu) : setStage(home)),
+                }
+        }
+        page={{
+          id: "nb-cards-page",
+          value: lesson.bookPage,
+          last: pages.at(-1)?.bookPage ?? lesson.bookPage,
+          onGo: (n) => guard(() => openPage(n)),
+          onPrev: prev !== null ? () => guard(() => router.push(t.href(`/cards/${prev}`))) : null,
+          onNext: next !== null ? () => guard(() => router.push(t.href(`/cards/${next}`))) : null,
+        }}
+        menu={
+          inDeck && (
             <Dropdown
               label={t("lesson.navCard")}
               className="nb-cards-card-menu"
@@ -473,39 +427,18 @@ export function CardsLesson({
                     ]),
               ]}
             />
-          )}
-          <div className="nb-cards-tools">
-            {/* Not a live region: the score would be read after every card. It is said once, on the result. */}
-            <span className="nb-cards-score">
-              <Icon name="star" size={18} />
-              <span className="nb-cards-score-label">{t("cards.score")}</span>
-              <span className="nb-sr-only">{t("a11y.sep")}</span>
-              <b>
-                <Num n={session.points} />
-              </b>
-            </span>
-            {!homework && <PraiseBar />}
-          </div>
-          {!homework && <ReportIssue className="nb-cards-icon-btn nb-cards-report" />}
-          {!homework && (
-            <Link
-              href={t.href("/profile")}
-              onClick={guardLink(t.href("/profile"))}
-              className="nb-cards-me nb-tr-press"
-              aria-label={me?.name ?? t("profile.chip")}
-              title={me?.name ?? t("profile.chip")}
-            >
-              <Avatar profile={me} />
-            </Link>
-          )}
-        </nav>
-        {stage === "deck" && cards.length > 0 && (
-          <Meter
-            value={reads.length / cards.length}
-            label={t("cards.readOf", { n: reads.length, total: cards.length })}
-          />
-        )}
-      </header>
+          )
+        }
+        score={session.points}
+        progress={
+          stage === "deck" && cards.length > 0
+            ? {
+                value: reads.length / cards.length,
+                label: t("cards.readOf", { n: reads.length, total: cards.length }),
+              }
+            : undefined
+        }
+      />
 
       {stage === "menu" && (
         <section className="nb-cards-menu nb-anim-rise" aria-labelledby="nb-cards-title">
@@ -985,43 +918,19 @@ export function CardsLesson({
       )}
 
       {leaving && (
-        <Dialog
+        <LeaveDialog
           title={t("cards.exit.title")}
-          icon="flag"
-          tone="peach"
-          onClose={() => setLeaving(null)}
-          actions={
-            <>
-              <button
-                type="button"
-                className="nb-btn nb-btn-ok"
-                onClick={() => {
-                  setLeaving(null);
-                  session.finishEarly();
-                }}
-              >
-                <Icon name="check" size={22} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
-                {t("cards.exit.save")}
-              </button>
-              <button
-                type="button"
-                className="nb-btn nb-btn-soft"
-                onClick={() => {
-                  const go = leaving;
-                  setLeaving(null);
-                  go();
-                }}
-              >
-                {t("cards.exit.discard")}
-              </button>
-              <button type="button" className="nb-btn nb-btn-quiet" onClick={() => setLeaving(null)}>
-                {t("cards.exit.resume")}
-              </button>
-            </>
-          }
-        >
-          <p className="nb-m0">{t("cards.exit.text", { n: reads.length, total: cards.length })}</p>
-        </Dialog>
+          text={t("cards.exit.text", { n: reads.length, total: cards.length })}
+          saveLabel={t("cards.exit.save")}
+          leaveLabel={t("cards.exit.discard")}
+          stayLabel={t("cards.exit.resume")}
+          onSave={() => {
+            stay();
+            session.finishEarly();
+          }}
+          onLeave={leave}
+          onStay={stay}
+        />
       )}
     </main>
   );

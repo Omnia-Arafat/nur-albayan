@@ -11,7 +11,6 @@ import { ensureProfile } from "@/components/app/profiles";
 import { useScoring } from "@/components/app/sound";
 import { Seg } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
-import { Meter, Num } from "@/components/book/parts";
 import { Pill, pillVars, spoken } from "@/components/book/word";
 import { active, earnedBadges, gameRead } from "@/modules/progress/local";
 import { updateProfile, useDevice } from "@/modules/progress/store";
@@ -19,6 +18,7 @@ import { pointsFor } from "@/modules/scoring/engine";
 
 import { HomeworkDoneNote, useHomework, useHomeworkDone } from "./homework-context";
 import { GameShell, NoWords, shuffled, useGameWords, type Word } from "./word-game";
+import { RoundEnd } from "./stage";
 
 export function Ladder({ from }: { from: string }) {
   const { catalog } = useApp();
@@ -126,53 +126,73 @@ export function Ladder({ from }: { from: string }) {
     );
 
   return (
-    <GameShell gameKey="ladder" from={from} tools={tools} onNewRound={() => setRound(round + 1)}>
-      <div className="nb-cols">
-        <section className="nb-card nb-col-main nb-anim-rise nb-ladder-card">
-          <div className={`nb-ladder-top${atPeak ? " nb-anim-pop" : ""}`} aria-hidden="true">
-            <Icon name="crown" size={48} />
-            <b>{atPeak ? t("ladder.peak") : t("ladder.top")}</b>
-          </div>
-          {/* A list of rungs, top first: each says its number, its word and whether it is climbed, the one the
+    <GameShell
+      gameKey="ladder"
+      from={from}
+      tools={tools}
+      score={points}
+      progress={{ done: climbed.length, total: words.length }}
+      busy={tries > 0 && !atPeak}
+      onNewRound={() => setRound(round + 1)}
+    >
+      <section className="nb-card nb-anim-rise nb-game-board nb-ladder-card">
+        <div className={`nb-ladder-top${atPeak ? " nb-anim-pop" : ""}`} aria-hidden="true">
+          <Icon name="crown" size={48} />
+          <b>{atPeak ? t("ladder.peak") : t("ladder.top")}</b>
+        </div>
+        {/* A list of rungs, top first: each says its number, its word and whether it is climbed, the one the
               child stands on marked as the current step. */}
-          <div className="nb-ladder-wrap">
-            <ol ref={ladder} className="nb-ladder" style={pillVars(pal)} aria-label={t("ladder.rungsLabel")}>
-              {[...steps].reverse().map(({ w, k }) => {
-                const state = k < climbed.length ? "done" : k === climbed.length ? "here" : "next";
-                const word = w ? spoken(w.segments) : "";
-                return (
-                  <li key={k} className={`nb-rung ${state}`} aria-current={state === "here" ? "step" : undefined}>
-                    <span className="nb-sr-only">{t(`ladder.rungSay.${state}`, { n: t.num(k + 1), word })}</span>
-                    <span className="nb-rung-no" aria-hidden="true">
-                      {state === "done" ? <Icon name="check" size={22} tone="lime" /> : <b>{t.num(k + 1)}</b>}
-                    </span>
-                    {w ? (
-                      <Pill
-                        aria-hidden="true"
-                        segments={w.segments}
-                        script={w.script}
-                        card={w.card}
-                        kind={w.kind}
-                        palette={state === "done" ? "lime" : state === "here" ? "yellow" : "gray"}
-                        size={state === "here" ? 30 : 26}
-                      />
-                    ) : (
-                      <span className="nb-pill nb-rung-blank" style={pillVars("gray")} aria-hidden="true" />
-                    )}
-                  </li>
-                );
-              })}
-            </ol>
-            {/* The child climbing: their badge moves up to the rung they stand on (motion "climb"). Only seen; each
+        <div className="nb-ladder-wrap">
+          <ol ref={ladder} className="nb-ladder" style={pillVars(pal)} aria-label={t("ladder.rungsLabel")}>
+            {[...steps].reverse().map(({ w, k }) => {
+              const state = k < climbed.length ? "done" : k === climbed.length ? "here" : "next";
+              const word = w ? spoken(w.segments) : "";
+              return (
+                <li key={k} className={`nb-rung ${state}`} aria-current={state === "here" ? "step" : undefined}>
+                  <span className="nb-sr-only">{t(`ladder.rungSay.${state}`, { n: t.num(k + 1), word })}</span>
+                  <span className="nb-rung-no" aria-hidden="true">
+                    {state === "done" ? <Icon name="check" size={22} tone="lime" /> : <b>{t.num(k + 1)}</b>}
+                  </span>
+                  {w ? (
+                    <Pill
+                      aria-hidden="true"
+                      segments={w.segments}
+                      script={w.script}
+                      card={w.card}
+                      kind={w.kind}
+                      palette={state === "done" ? "lime" : state === "here" ? "yellow" : "gray"}
+                      size={state === "here" ? 30 : 26}
+                    />
+                  ) : (
+                    <span className="nb-pill nb-rung-blank" style={pillVars("gray")} aria-hidden="true" />
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+          {/* The child climbing: their badge moves up to the rung they stand on (motion "climb"). Only seen; each
               rung says where the child is. */}
-            <span ref={climber} className="nb-ladder-climber nb-tr-climb" aria-hidden="true">
-              <Avatar profile={me} />
-            </span>
-          </div>
-          <p className="nb-muted nb-center nb-m0">{t("ladder.howTo")}</p>
-          {atPeak ? (
-            <div className="nb-row nb-row-btns nb-center">
-              <HomeworkDoneNote finished />
+          <span ref={climber} className="nb-ladder-climber nb-tr-climb" aria-hidden="true">
+            <Avatar profile={me} />
+          </span>
+        </div>
+        <p className="nb-muted nb-center nb-m0">{t("ladder.howTo")}</p>
+        {atPeak ? (
+          <RoundEnd
+            icon="crown"
+            tone={pal}
+            title={t("ladder.peak")}
+            stats={[
+              {
+                icon: "check",
+                tone: "lime",
+                value: t("ladder.of", { n: climbed.length, total: words.length }),
+                label: t("games.reportRight"),
+              },
+              { icon: "star", tone: "yellow", value: t.num(points), label: t("ladder.points") },
+              { icon: "review", tone: "peach", value: t.num(tries), label: t("ladder.tries") },
+            ]}
+            actions={
               <button
                 type="button"
                 data-ladder-again=""
@@ -184,74 +204,50 @@ export function Ladder({ from }: { from: string }) {
               >
                 {t("ladder.again")}
               </button>
-            </div>
-          ) : (
-            <div className="nb-row nb-row-btns nb-center nb-ladder-grade">
-              <GradePair
-                right={
-                  <button
-                    type="button"
-                    data-ladder-grade=""
-                    className="nb-btn nb-btn-ok nb-btn-big"
-                    aria-keyshortcuts={ariaKeys("grade.right", dir)}
-                    disabled={!queue.length}
-                    onClick={() => grade("correct")}
-                  >
-                    <Icon name="check" size={24} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
-                    {t("lesson.right")}
-                  </button>
-                }
-                wrong={
-                  <button
-                    type="button"
-                    className="nb-btn nb-btn-again nb-btn-big"
-                    aria-keyshortcuts={ariaKeys("grade.wrong", dir)}
-                    disabled={!queue.length}
-                    onClick={() => grade("wrong")}
-                  >
-                    {t("lesson.again")}
-                  </button>
-                }
-              />
-            </div>
-          )}
-        </section>
-        <aside className="nb-col-side">
-          <section className="nb-card">
-            <h2 className="nb-h2">{t("ladder.round")}</h2>
-            <div className="nb-spread">
-              <span className="nb-muted">{t("ladder.rung")}</span>
-              <b>{t("ladder.of", { n: climbed.length, total: words.length })}</b>
-            </div>
-            <Meter
-              value={words.length ? climbed.length / words.length : 0}
-              palette={pal}
-              label={t("ladder.of", { n: climbed.length, total: words.length })}
+            }
+          >
+            <HomeworkDoneNote finished />
+          </RoundEnd>
+        ) : (
+          <div className="nb-row nb-row-btns nb-center nb-ladder-grade">
+            <GradePair
+              right={
+                <button
+                  type="button"
+                  data-ladder-grade=""
+                  className="nb-btn nb-btn-ok nb-btn-big"
+                  aria-keyshortcuts={ariaKeys("grade.right", dir)}
+                  disabled={!queue.length}
+                  onClick={() => grade("correct")}
+                >
+                  <Icon name="check" size={24} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
+                  {t("lesson.right")}
+                </button>
+              }
+              wrong={
+                <button
+                  type="button"
+                  className="nb-btn nb-btn-again nb-btn-big"
+                  aria-keyshortcuts={ariaKeys("grade.wrong", dir)}
+                  disabled={!queue.length}
+                  onClick={() => grade("wrong")}
+                >
+                  {t("lesson.again")}
+                </button>
+              }
             />
-            <div className="nb-spread">
-              <span className="nb-muted">{t("ladder.points")}</span>
-              <b>
-                <Num n={points} />
-              </b>
-            </div>
-            <div className="nb-spread">
-              <span className="nb-muted">{t("ladder.tries")}</span>
-              <b>
-                <Num n={tries} />
-              </b>
+          </div>
+        )}
+        {peakBadge && (
+          <section className="nb-band nb-band-row" style={pillVars(peakBadge.fillTokenKey.split(".")[2])}>
+            <Icon name={peakBadge.iconKey} size={40} tone={peakBadge.fillTokenKey.split(".")[2]} />
+            <div>
+              <b>{t("ladder.badgeGoal", { name: peakBadge.name })}</b>
+              <div className="nb-muted">{t("ladder.badgeHow")}</div>
             </div>
           </section>
-          {peakBadge && (
-            <section className="nb-band nb-band-row" style={pillVars(peakBadge.fillTokenKey.split(".")[2])}>
-              <Icon name={peakBadge.iconKey} size={40} tone={peakBadge.fillTokenKey.split(".")[2]} />
-              <div>
-                <b>{t("ladder.badgeGoal", { name: peakBadge.name })}</b>
-                <div className="nb-muted">{t("ladder.badgeHow")}</div>
-              </div>
-            </section>
-          )}
-        </aside>
-      </div>
+        )}
+      </section>
     </GameShell>
   );
 }

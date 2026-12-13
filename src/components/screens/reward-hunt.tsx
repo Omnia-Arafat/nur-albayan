@@ -16,7 +16,8 @@ import { active } from "@/modules/progress/local";
 import { updateProfile, useDevice } from "@/modules/progress/store";
 
 import { HomeworkDoneNote, useHomework, useHomeworkDone } from "./homework-context";
-import { GameShell, NoWords, paletteOf, RoundPanel, shuffled, useGameWords, useGradeWord } from "./word-game";
+import { GameShell, NoWords, paletteOf, shuffled, useGameWords, useGradeWord } from "./word-game";
+import { RoundEnd } from "./stage";
 
 /** One word's outcome: what its chest or fish held, or that it stayed shut (got away). */
 type Haul = { id: string; reward: Reward | null };
@@ -98,95 +99,104 @@ export function RewardHunt({ game, from }: { game: RewardGame; from: string }) {
   const fishSize = (rw: Reward) => (rw.kind === "big" ? 34 : rw.kind === "medium" ? 28 : 22);
 
   return (
-    <GameShell gameKey={game} from={from} onNewRound={homework ? undefined : () => setRound(round + 1)}>
-      <div className="nb-cols nb-hunt-room">
-        <section className="nb-card nb-col-main nb-anim-rise" style={pillVars(pal)}>
-          <p className="nb-muted nb-center nb-m0">{t(`games.howTo.${game}`)}</p>
-          {/* The row of chests (or the catch): one per word, said as a list of what each held. */}
-          <ol className={`nb-hunt-row nb-hunt-${game}`} aria-label={t(`hunt.${game}.row`)}>
-            {deck.map((w, k) => {
-              const h = r.hauls[k];
-              const label = !h
-                ? t(k === r.hauls.length ? `hunt.${game}.here` : `hunt.${game}.waiting`, { n: t.num(k + 1) })
-                : h.reward
-                  ? t(`hunt.${game}.slotGot`, { n: t.num(k + 1), prize: prize(h.reward) })
-                  : t(`hunt.${game}.slotMissed`, { n: t.num(k + 1) });
-              return (
-                <li
-                  key={w.id}
-                  className={`nb-hunt-slot${h ? (h.reward ? " got nb-anim-pop" : " missed") : k === r.hauls.length ? " here" : ""}`}
-                  aria-label={label}
-                >
-                  <Icon
-                    name={h?.reward ? openIcon : closedIcon}
-                    size={game === "fishing" && h?.reward ? fishSize(h.reward) : 26}
-                    tone={h ? (h.reward ? pal : "gray") : pal}
-                  />
-                  {h?.reward && (
-                    <span className="nb-hunt-points" aria-hidden="true">
-                      <Num n={h.reward.points} />
-                    </span>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-          <p className="nb-hunt-said nb-center nb-m0" role="status">
-            {last && (last.reward ? t(`hunt.${game}.got`, { prize: prize(last.reward) }) : t(`hunt.${game}.missed`))}
-          </p>
-          {current ? (
-            <>
-              <div className="nb-hunt-word">
-                <Pill
-                  segments={current.segments}
-                  script={current.script}
-                  card={current.card}
-                  kind={current.kind}
-                  palette={pal}
-                  size={44}
+    <GameShell
+      gameKey={game}
+      from={from}
+      score={r.score}
+      progress={{ done: r.hauls.length, total: deck.length }}
+      busy={r.hauls.length > 0 && !finished}
+      onNewRound={homework ? undefined : () => setRound(round + 1)}
+    >
+      <section className="nb-card nb-anim-rise nb-game-board nb-hunt-room" style={pillVars(pal)}>
+        <p className="nb-muted nb-center nb-m0">{t(`games.howTo.${game}`)}</p>
+        {/* The row of chests (or the catch): one per word, said as a list of what each held. */}
+        <ol className={`nb-hunt-row nb-hunt-${game}`} aria-label={t(`hunt.${game}.row`)}>
+          {deck.map((w, k) => {
+            const h = r.hauls[k];
+            const label = !h
+              ? t(k === r.hauls.length ? `hunt.${game}.here` : `hunt.${game}.waiting`, { n: t.num(k + 1) })
+              : h.reward
+                ? t(`hunt.${game}.slotGot`, { n: t.num(k + 1), prize: prize(h.reward) })
+                : t(`hunt.${game}.slotMissed`, { n: t.num(k + 1) });
+            return (
+              <li
+                key={w.id}
+                className={`nb-hunt-slot${h ? (h.reward ? " got nb-anim-pop" : " missed") : k === r.hauls.length ? " here" : ""}`}
+                aria-label={label}
+              >
+                <Icon
+                  name={h?.reward ? openIcon : closedIcon}
+                  size={game === "fishing" && h?.reward ? fishSize(h.reward) : 26}
+                  tone={h ? (h.reward ? pal : "gray") : pal}
                 />
-              </div>
-              <div className="nb-row nb-row-btns nb-center">
-                <GradePair
-                  right={
-                    <button
-                      type="button"
-                      data-hunt-grade=""
-                      className="nb-btn nb-btn-ok nb-btn-big"
-                      aria-keyshortcuts={ariaKeys("grade.right", dir)}
-                      onClick={() => grade("correct")}
-                    >
-                      <Icon name="check" size={24} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
-                      {t("lesson.right")}
-                    </button>
-                  }
-                  wrong={
-                    <button
-                      type="button"
-                      className="nb-btn nb-btn-again nb-btn-big"
-                      aria-keyshortcuts={ariaKeys("grade.wrong", dir)}
-                      onClick={() => grade("wrong")}
-                    >
-                      <Icon name="review" size={24} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
-                      {t("lesson.again")}
-                    </button>
-                  }
-                />
-              </div>
-            </>
-          ) : (
-            finished && (
-              <div className="nb-band nb-center nb-anim-pop" style={pillVars("lime")}>
-                <Icon name={game === "treasure" ? "chest-open" : "fish"} size={44} tone={pal} />
-                <b>{t("hunt.end", { score: t.num(r.score), right: t.num(right), total: t.num(deck.length) })}</b>
-                {r.best && (
-                  <p className="nb-m0">
-                    {r.best.was > 0 && r.score > r.best.was
-                      ? t("hunt.newBest", { n: t.num(r.score), was: t.num(r.best.was) })
-                      : t("hunt.best", { n: t.num(r.best.now) })}
-                  </p>
+                {h?.reward && (
+                  <span className="nb-hunt-points" aria-hidden="true">
+                    <Num n={h.reward.points} />
+                  </span>
                 )}
-                <HomeworkDoneNote finished />
+              </li>
+            );
+          })}
+        </ol>
+        <p className="nb-hunt-said nb-center nb-m0" role="status">
+          {last && (last.reward ? t(`hunt.${game}.got`, { prize: prize(last.reward) }) : t(`hunt.${game}.missed`))}
+        </p>
+        {current ? (
+          <>
+            <div className="nb-hunt-word">
+              <Pill
+                segments={current.segments}
+                script={current.script}
+                card={current.card}
+                kind={current.kind}
+                palette={pal}
+                size={44}
+              />
+            </div>
+            <div className="nb-row nb-row-btns nb-center">
+              <GradePair
+                right={
+                  <button
+                    type="button"
+                    data-hunt-grade=""
+                    className="nb-btn nb-btn-ok nb-btn-big"
+                    aria-keyshortcuts={ariaKeys("grade.right", dir)}
+                    onClick={() => grade("correct")}
+                  >
+                    <Icon name="check" size={24} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
+                    {t("lesson.right")}
+                  </button>
+                }
+                wrong={
+                  <button
+                    type="button"
+                    className="nb-btn nb-btn-again nb-btn-big"
+                    aria-keyshortcuts={ariaKeys("grade.wrong", dir)}
+                    onClick={() => grade("wrong")}
+                  >
+                    <Icon name="review" size={24} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
+                    {t("lesson.again")}
+                  </button>
+                }
+              />
+            </div>
+          </>
+        ) : (
+          finished && (
+            <RoundEnd
+              icon={game === "treasure" ? "chest-open" : "fish"}
+              tone={pal}
+              title={t("hunt.end", { score: t.num(r.score), right: t.num(right), total: t.num(deck.length) })}
+              stats={[
+                {
+                  icon: "check",
+                  tone: "lime",
+                  value: t("ladder.of", { n: right, total: deck.length }),
+                  label: t("games.reportRight"),
+                },
+                { icon: "star", tone: "yellow", value: t.num(r.score), label: t("ladder.points") },
+              ]}
+              actions={
                 <button
                   type="button"
                   data-hunt-again=""
@@ -198,14 +208,20 @@ export function RewardHunt({ game, from }: { game: RewardGame; from: string }) {
                 >
                   {t("ladder.again")}
                 </button>
-              </div>
-            )
-          )}
-        </section>
-        <aside className="nb-col-side">
-          <RoundPanel done={r.hauls.length} total={deck.length} points={r.score} tries={r.hauls.length} palette={pal} />
-        </aside>
-      </div>
+              }
+            >
+              {r.best && (
+                <p className="nb-m0 nb-center">
+                  {r.best.was > 0 && r.score > r.best.was
+                    ? t("hunt.newBest", { n: t.num(r.score), was: t.num(r.best.was) })
+                    : t("hunt.best", { n: t.num(r.best.now) })}
+                </p>
+              )}
+              <HomeworkDoneNote finished />
+            </RoundEnd>
+          )
+        )}
+      </section>
     </GameShell>
   );
 }

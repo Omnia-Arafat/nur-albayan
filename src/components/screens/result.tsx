@@ -15,6 +15,8 @@ import type { Lesson } from "@/modules/content/service";
 import { type CardRead, type LocalProfile, scriptOfMistake } from "@/modules/progress/local";
 import type { SessionSummary } from "@/modules/scoring/engine";
 
+import { StatBox } from "./stage";
+
 export type ResultData = {
   summary: SessionSummary;
   missed: CardRead[];
@@ -102,24 +104,15 @@ export function Result({
           <Ring value={summary.accuracy} size={140} label={t("result.accuracy")} text={t.pct(summary.accuracy)} />
           <div className="nb-summary-grid">
             {!hideScores && (
-              <div className="nb-stat-box" style={pillVars("yellow")}>
-                <Icon name="star" size={30} />
-                <b>+{t.num(summary.score)}</b>
-                <span>{t("result.points")}</span>
-              </div>
+              <StatBox icon="star" tone="yellow" value={`+${t.num(summary.score)}`} label={t("result.points")} />
             )}
-            <div className="nb-stat-box" style={pillVars("lime")}>
-              <Icon name="check" size={30} tone="lime" />
-              <b>
-                {t.num(summary.correct)} / {t.num(data.total)}
-              </b>
-              <span>{t("result.correct")}</span>
-            </div>
-            <div className="nb-stat-box" style={pillVars("lavender")}>
-              <Icon name="level" size={30} tone="lavender" />
-              <b>{t.num(current.position)}</b>
-              <span>{t(current.key)}</span>
-            </div>
+            <StatBox
+              icon="check"
+              tone="lime"
+              value={`${t.num(summary.correct)} / ${t.num(data.total)}`}
+              label={t("result.correct")}
+            />
+            <StatBox icon="level" tone="lavender" value={t.num(current.position)} label={t(current.key)} />
           </div>
         </div>
         {reached && (
