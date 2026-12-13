@@ -8,7 +8,7 @@ import { pageScan } from "@/modules/book/page-image";
 import { Icon } from "@/components/book/icon";
 import { Ribbon, Tag } from "@/components/book/parts";
 import { pillVars } from "@/components/book/word";
-import { active, openMistakes } from "@/modules/progress/local";
+import { active } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
 
 import { bookMap, isDone } from "./journey";
@@ -53,7 +53,6 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
   const t = useT();
   const me = active(useDevice());
   const stages = bookMap(lessons);
-  const bank = me ? openMistakes(me) : [];
   const withRules = new Set(rulePages);
   const started = Object.values(me?.records ?? {}).some((r) => r.completedCount > 0);
   // Where to go on: the first page not done after the last one done (else the first page not done at all).
@@ -73,90 +72,29 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
 
   return (
     <main className="nb-page nb-cards-home">
+      {/* One row on top: the title, where to go on, and the units opened or folded; the units come straight after. */}
       <div className="nb-cards-head">
         <h1 className="nb-h2 nb-m0">{t("cards.title")}</h1>
         <Tag palette="lavender">
           <Icon name="cards" size={18} /> {t("cards.pages", { n: lessons.length })}
         </Tag>
-      </div>
-
-      {/* A learner who has not read yet is offered the placement test, then its suggested start page. */}
-      {!started && (
-        <section className="nb-placement-band nb-anim-rise" style={pillVars("lavender")}>
-          <Icon name="flag" size={36} />
-          <p className="nb-m0">
-            {me?.placement ? t("placement.yourStart", { page: me.placement.start }) : t("placement.invite")}
-          </p>
-          <span className="nb-row">
-            {me?.placement && (
-              <Link href={t.href(`/cards/${me.placement.start}`)} className="nb-btn nb-btn-ok nb-w-auto">
-                {t("placement.open", { page: me.placement.start })}
-              </Link>
-            )}
-            <Link href={t.href("/placement")} className="nb-btn nb-btn-soft nb-w-auto">
-              {me?.placement ? t("placement.retake") : t("placement.take")}
+        <span className="nb-cards-head-end">
+          {next && (
+            <Link href={t.href(`/cards/${next.bookPage}`)} className="nb-btn nb-btn-ok nb-w-auto" title={next.title}>
+              {t("cards.continueOpen", { page: t.num(next.bookPage) })} <Icon name="forward" size={22} />
             </Link>
-          </span>
-        </section>
-      )}
-
-      {next && (
-        <section className="nb-continue-band nb-anim-rise" style={pillVars("lime")} aria-labelledby="nb-continue">
-          <Icon name="book" size={36} />
-          <p className="nb-m0">
-            <b id="nb-continue">{t("cards.continue")}</b>
-            <br />
-            <span>
-              {t("cards.pageName", { page: t.num(next.bookPage) })}
-              {" · "}
-              <span lang="ar">{next.title}</span>
-            </span>
-          </p>
-          <Link href={t.href(`/cards/${next.bookPage}`)} className="nb-btn nb-btn-ok nb-btn-big nb-w-auto">
-            {t("cards.continueOpen", { page: t.num(next.bookPage) })} <Icon name="forward" size={22} />
-          </Link>
-        </section>
-      )}
-
-      {/* Like the original pages' page 0: a review of the words this learner still gets wrong. */}
-      <section className="nb-cards-stage" aria-labelledby="nb-cards-stage-review">
-        <div className="nb-row">
-          <Ribbon colour="color.danger" aria-hidden="true">
-            <Icon name="review" size={18} colours={{ fill: "color.surface", line: "color.surface" }} />
-          </Ribbon>
-          <h2 id="nb-cards-stage-review" className="nb-stage-title">
-            {t("cards.reviewStage")}
-          </h2>
-        </div>
-        <ol className="nb-cards-list">
-          <li>
-            <Link href={t.href("/mistakes")} className="nb-cards-row nb-tr-press" style={pillVars("salmon")}>
-              <span className="nb-cards-row-top">
-                <span className="nb-cards-num" aria-hidden="true">
-                  <Icon name="review" size={30} tone="salmon" />
-                </span>
-              </span>
-              <span className="nb-cards-row-title">{t("cards.reviewTitle")}</span>
-              <span className="nb-cards-row-foot">
-                <span>{bank.length ? t("cards.count", { n: bank.length }) : t("cards.bankEmpty")}</span>
-                <Icon name="forward" size={24} tone="lavender" />
-              </span>
-            </Link>
-          </li>
-        </ol>
-      </section>
-
-      <div className="nb-row nb-fold-all">
-        <button type="button" className="nb-btn nb-btn-soft nb-w-auto" onClick={() => writeFolded([])}>
-          {t("cards.expandAll")}
-        </button>
-        <button
-          type="button"
-          className="nb-btn nb-btn-soft nb-w-auto"
-          onClick={() => writeFolded(stages.map((st) => st.position))}
-        >
-          {t("cards.collapseAll")}
-        </button>
+          )}
+          <button type="button" className="nb-btn nb-btn-soft nb-w-auto" onClick={() => writeFolded([])}>
+            {t("cards.expandAll")}
+          </button>
+          <button
+            type="button"
+            className="nb-btn nb-btn-soft nb-w-auto"
+            onClick={() => writeFolded(stages.map((st) => st.position))}
+          >
+            {t("cards.collapseAll")}
+          </button>
+        </span>
       </div>
 
       {stages.map((st, si) => {
@@ -260,6 +198,26 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
           </section>
         );
       })}
+
+      {/* A learner who has not read yet is offered the placement test (after the units), then its suggested start page. */}
+      {!started && (
+        <section className="nb-placement-band nb-anim-rise" style={pillVars("lavender")}>
+          <Icon name="flag" size={36} />
+          <p className="nb-m0">
+            {me?.placement ? t("placement.yourStart", { page: me.placement.start }) : t("placement.invite")}
+          </p>
+          <span className="nb-row">
+            {me?.placement && (
+              <Link href={t.href(`/cards/${me.placement.start}`)} className="nb-btn nb-btn-ok nb-w-auto">
+                {t("placement.open", { page: me.placement.start })}
+              </Link>
+            )}
+            <Link href={t.href("/placement")} className="nb-btn nb-btn-soft nb-w-auto">
+              {me?.placement ? t("placement.retake") : t("placement.take")}
+            </Link>
+          </span>
+        </section>
+      )}
     </main>
   );
 }

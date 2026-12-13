@@ -2120,6 +2120,20 @@
     "games.exit.title": "تخرج من الجولة الآن؟",
     "games.exit.text": "قرأت {n} من {total}. ما قرأته محفوظ، والجولة لم تكتمل بعد.",
     "games.exit.leave": "اخرج من الجولة",
-    "games.exit.resume": "أكمل الجولة"
+    "games.exit.resume": "أكمل الجولة",
+    "timer.move": "اسحب المؤقت لأي مكان",
+    "timer.moveHow": "حرّك المؤقت: الأسهم تنقله، وHome يعيده لمكانه",
+    "timer.tick": "صوت العدّ",
+    "timer.tickNone": "بلا صوت",
+    "timer.tickLast5": "آخر ٥ ثوانٍ",
+    "timer.tickEvery": "كل ثانية",
+    "teach.light": "إشارة المرور",
+    "teach.light.red": "قراءة خاطئة (أحمر)",
+    "teach.light.green": "قراءة صحيحة (أخضر)",
+    "sticker.placeHow": "{name}: اضغط في أي مكان على الشاشة لتلصقها. بلوحة المفاتيح: الأسهم تحرّكها، وEnter تلصقها، وEscape تلغي.",
+    "sticker.hint": "اضغط حيث تريد لصقها · Esc للإلغاء",
+    "sticker.placed": "لُصقت: {name}",
+    "sticker.clear": "امسح الستيكرز ({n})",
+    "sticker.cleared": "مُسحت الستيكرز"
   }
 }

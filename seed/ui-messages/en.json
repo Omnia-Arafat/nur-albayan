@@ -2080,6 +2080,20 @@
     "games.exit.title": "Leave the round now?",
     "games.exit.text": "You read {n} of {total}. What you read is saved; the round is not finished yet.",
     "games.exit.leave": "Leave the round",
-    "games.exit.resume": "Go on playing"
+    "games.exit.resume": "Go on playing",
+    "timer.move": "Drag the timer anywhere",
+    "timer.moveHow": "Move the timer: arrow keys move it, Home puts it back",
+    "timer.tick": "Countdown sound",
+    "timer.tickNone": "No sound",
+    "timer.tickLast5": "Last 5 seconds",
+    "timer.tickEvery": "Every second",
+    "teach.light": "Traffic light",
+    "teach.light.red": "Read wrong (red)",
+    "teach.light.green": "Read right (green)",
+    "sticker.placeHow": "{name}: press anywhere on the screen to stick it. With the keyboard: arrows move it, Enter sticks it, Escape cancels.",
+    "sticker.hint": "Press where it goes · Esc to cancel",
+    "sticker.placed": "Stuck: {name}",
+    "sticker.clear": "Clear the stickers ({n})",
+    "sticker.cleared": "Stickers cleared"
   }
 }

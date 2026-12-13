@@ -1,6 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { createPortal } from "react-dom";
+
+import { announce } from "@/components/app/announce";
 
 import { useT } from "@/components/app/app-data";
 import { useDir, useShortcuts } from "@/components/app/keys";
@@ -11,7 +14,7 @@ import { Icon } from "@/components/book/icon";
 import { pillVars } from "@/components/book/word";
 import { ariaKeys } from "@/modules/keyboard/keys";
 
-/** The teacher's quick praise: an icon in its pill palette, and the word shown with it. */
+/** The teacher's stickers: an icon in its pill palette, and its spoken name. */
 const PRAISE = [
   { icon: "star", palette: "yellow", key: "cards.praiseStar" },
   { icon: "heart", palette: "rose", key: "cards.praiseHeart" },
@@ -25,28 +28,80 @@ const PRAISE = [
   { icon: "flag", palette: "lime", key: "cards.praiseFlag" },
 ] as const;
 
+type Sticker = { id: number; i: number; x: number; y: number; turn: number };
+
 /**
- * One "Reward" button whose menu praises the learner on the spot (star, heart, crown, trophy, and six more), as on the original
- * pages. A choice plays the fanfare, pops the icon big over the page and fills the
- * screen with confetti. It gives no points: it is encouragement, not a grade.
+ * One "Reward" button whose menu holds the stickers (star, heart, crown, trophy, and six more), like stickers on a
+ * classroom board. The teacher picks one, then presses where it goes: it sticks there, on the page, until they
+ * leave the page (or clear them from the same menu). Placing it plays the fanfare with a little confetti. The
+ * keyboard places it too: the arrow keys move it, Enter sticks it, Escape puts it back. It gives no points.
  */
 export function PraiseBar() {
   const t = useT();
   const play = useSound();
-  const [shown, setShown] = useState<{ n: number; i: number } | null>(null);
   const celebrate = useSetting<boolean>("sound.enabled", true) !== false;
-  const praise = (i: number) => {
-    play("finish");
-    setShown((s) => ({ n: (s?.n ?? 0) + 1, i }));
-  };
-  const now = shown ? PRAISE[shown.i] : null;
+  const [holding, setHolding] = useState<number | null>(null);
+  const [ghost, setGhost] = useState<{ x: number; y: number } | null>(null);
+  const [stickers, setStickers] = useState<Sticker[]>([]);
+  const [burst, setBurst] = useState(0);
   const dir = useDir();
   const box = useRef<HTMLSpanElement>(null);
+  const layer = useRef<HTMLDivElement>(null);
   // B opens the menu, as a click on the button does (the menu then takes the keyboard).
   useShortcuts({ praise: () => box.current?.querySelector<HTMLButtonElement>(".nb-dropdown-btn")?.click() });
+  const pick = (i: number) => {
+    setHolding(i);
+    setGhost({ x: window.innerWidth / 2, y: window.innerHeight / 2 });
+    announce(t("sticker.placeHow", { name: t(PRAISE[i].key) }));
+    requestAnimationFrame(() => layer.current?.focus());
+  };
+  const stick = (x: number, y: number) => {
+    if (holding === null) return;
+    const i = holding;
+    play("finish");
+    // The sticker's place on the page itself, so it stays put when the page scrolls.
+    setStickers((all) => [
+      ...all,
+      { id: Date.now(), i, x: x + window.scrollX, y: y + window.scrollY, turn: Math.round(Math.random() * 24 - 12) },
+    ]);
+    setBurst((n) => n + 1);
+    setHolding(null);
+    setGhost(null);
+    announce(t("sticker.placed", { name: t(PRAISE[i].key) }));
+    box.current?.querySelector<HTMLButtonElement>(".nb-dropdown-btn")?.focus();
+  };
+  const drop = () => {
+    setHolding(null);
+    setGhost(null);
+    box.current?.querySelector<HTMLButtonElement>(".nb-dropdown-btn")?.focus();
+  };
+  const onKey = (e: React.KeyboardEvent) => {
+    if (!ghost) return;
+    const step = e.shiftKey ? 120 : 40;
+    const at = {
+      ArrowLeft: { x: ghost.x - step, y: ghost.y },
+      ArrowRight: { x: ghost.x + step, y: ghost.y },
+      ArrowUp: { x: ghost.x, y: ghost.y - step },
+      ArrowDown: { x: ghost.x, y: ghost.y + step },
+    }[e.key];
+    if (at) {
+      e.preventDefault();
+      setGhost({
+        x: Math.min(Math.max(24, at.x), window.innerWidth - 24),
+        y: Math.min(Math.max(24, at.y), window.innerHeight - 24),
+      });
+    } else if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      stick(ghost.x, ghost.y);
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      drop();
+    }
+  };
+  const held = holding === null ? null : PRAISE[holding];
   return (
     <span ref={box} className="nb-contents">
-      {/* One "Reward" button in every view; its menu holds the four praises, so the bar stays short. */}
+      {/* One "Reward" button in every view; its menu holds the stickers, so the bar stays short. */}
       <Dropdown
         label={t("cards.praise")}
         className="nb-praise-menu"
@@ -62,22 +117,83 @@ export function PraiseBar() {
               key: p.icon,
               label: t(p.key),
               icon: <Icon name={p.icon} size={24} />,
-              onSelect: () => praise(i),
+              onSelect: () => pick(i),
             })),
           },
+          ...(stickers.length
+            ? [
+                {
+                  items: [
+                    {
+                      key: "clear",
+                      label: t("sticker.clear", { n: t.num(stickers.length) }),
+                      icon: <Icon name="trash" size={22} />,
+                      onSelect: () => {
+                        setStickers([]);
+                        announce(t("sticker.cleared"));
+                      },
+                    },
+                  ],
+                },
+              ]
+            : []),
         ]}
       />
-      {shown && now && (
-        <>
-          {celebrate && <Celebrate burst={1000 + shown.n} big />}
-          <span className="nb-praise-wrap" role="status">
-            <span key={shown.n} className="nb-praise-pop nb-anim-cheer" style={pillVars(now.palette)}>
-              <Icon name={now.icon} size={72} />
-              <span>{t(now.key)}</span>
-            </span>
-          </span>
-        </>
-      )}
+      {/* Nothing until the first sticker, so the server's page and the first client render agree. */}
+      {(stickers.length > 0 || held || burst > 0) &&
+        createPortal(
+          <>
+            {stickers.length > 0 && (
+              <div className="nb-sticker-layer" aria-hidden="true">
+                {stickers.map((s) => (
+                  <span
+                    key={s.id}
+                    className="nb-sticker nb-anim-pop"
+                    style={
+                      {
+                        ...pillVars(PRAISE[s.i].palette),
+                        left: s.x,
+                        top: s.y,
+                        "--turn": `${s.turn}deg`,
+                      } as React.CSSProperties
+                    }
+                  >
+                    <Icon name={PRAISE[s.i].icon} size={64} />
+                  </span>
+                ))}
+              </div>
+            )}
+            {held && ghost && (
+              // While a sticker is in hand, the whole screen takes the press that sticks it.
+              <div
+                ref={layer}
+                className="nb-sticker-place"
+                role="application"
+                tabIndex={-1}
+                aria-label={t("sticker.placeHow", { name: t(held.key) })}
+                onPointerMove={(e) => setGhost({ x: e.clientX, y: e.clientY })}
+                onPointerDown={(e) => {
+                  e.preventDefault();
+                  stick(e.clientX, e.clientY);
+                }}
+                onKeyDown={onKey}
+              >
+                <span className="nb-sticker-hint" aria-hidden="true">
+                  {t("sticker.hint")}
+                </span>
+                <span
+                  className="nb-sticker nb-sticker-ghost"
+                  aria-hidden="true"
+                  style={{ ...pillVars(held.palette), left: ghost.x, top: ghost.y }}
+                >
+                  <Icon name={held.icon} size={64} />
+                </span>
+              </div>
+            )}
+            {celebrate && burst > 0 && <Celebrate key={burst} burst={1000 + burst} />}
+          </>,
+          document.body,
+        )}
     </span>
   );
 }

@@ -19,6 +19,20 @@ type Run = { total: number; mode: Mode; endAt: number | null; left: number; up: 
 
 const RUN_KEY = "nur-albayan.timer.run";
 const LAST_KEY = "nur-albayan.timer.last";
+/** Where the teacher dragged the running timer, and the countdown's ticking: kept on this device. */
+const POS_KEY = "nur-albayan.timer.pos";
+const TICK_KEY = "nur-albayan.timer.tick";
+type Tick = "none" | "last5" | "every";
+type Pos = { x: number; y: number };
+/** A dragged timer stays whole on the screen, whatever its size now. */
+const clampPos = (p: Pos, el: HTMLElement | null): Pos => {
+  const w = el?.offsetWidth ?? 220;
+  const h = el?.offsetHeight ?? 56;
+  return {
+    x: Math.min(Math.max(4, p.x), Math.max(4, window.innerWidth - w - 4)),
+    y: Math.min(Math.max(4, p.y), Math.max(4, window.innerHeight - h - 4)),
+  };
+};
 
 const read = <T,>(store: "local" | "session", key: string): T | null => {
   try {
@@ -62,6 +76,12 @@ export function ClassTimer() {
   const [secs, setSecs] = useState(0);
   const [mode, setMode] = useState<Mode>("alert");
   const runRef = useRef(run);
+  const [tickMode, setTickMode] = useState<Tick>("last5");
+  const tickRef = useRef<Tick>("last5");
+  const lastSecond = useRef<number | null>(null);
+  const [pos, setPos] = useState<Pos | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ dx: number; dy: number; id: number } | null>(null);
 
   useEffect(() => {
     const load = () =>
@@ -79,7 +99,14 @@ export function ClassTimer() {
   useEffect(() => {
     const kept = read<Run>("session", RUN_KEY);
     const last = read<{ seconds: number; mode: Mode }>("local", LAST_KEY);
+    const tick = read<Tick>("local", TICK_KEY);
+    const at = read<Pos>("local", POS_KEY);
     queueMicrotask(() => {
+      if (tick === "none" || tick === "every" || tick === "last5") {
+        setTickMode(tick);
+        tickRef.current = tick;
+      }
+      if (at && Number.isFinite(at.x) && Number.isFinite(at.y)) setPos(at);
       if (kept) setRun(kept);
       if (last) {
         setMins(Math.floor(last.seconds / 60));
@@ -104,7 +131,15 @@ export function ClassTimer() {
       const at = Date.now();
       setNow(at);
       const r = runRef.current;
-      if (!r || r.endAt === null || r.up || leftOf(r, at) > 0) return;
+      if (!r || r.endAt === null || r.up) return;
+      const left = leftOf(r, at);
+      // The countdown ticks (every second, or its last five) so the class hears the time running out.
+      if (left > 0 && left !== lastSecond.current) {
+        lastSecond.current = left;
+        const how = tickRef.current;
+        if (how === "every" || (how === "last5" && left <= 5)) playCue(sounds, "tick", left <= 5 ? 90 : 45);
+      }
+      if (left > 0) return;
       save({ ...r, endAt: null, left: 0, up: true });
       playCue(sounds, "timeup", 90);
       if (r.mode === "end") {
@@ -116,6 +151,13 @@ export function ClassTimer() {
     const id = window.setInterval(tick, 250);
     return () => window.clearInterval(id);
   }, [run]);
+
+  useEffect(() => {
+    if (!pos) return;
+    const fit = () => setPos((p) => (p ? clampPos(p, box.current) : p));
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [pos]);
 
   const rest = path.replace(new RegExp(`^/${locale.code}`), "");
   const here = rest.startsWith("/cards") || rest.startsWith("/games");
@@ -145,6 +187,55 @@ export function ClassTimer() {
     setCover(false);
   };
   const shown = (s: number) => clock(s, t.num);
+  const place = (p: Pos) => {
+    const at = clampPos(p, box.current);
+    setPos(at);
+    write("local", POS_KEY, at);
+  };
+  const setTick = (v: Tick) => {
+    setTickMode(v);
+    tickRef.current = v;
+    write("local", TICK_KEY, v);
+  };
+  // The timer is dragged by its face (not its buttons) with a mouse, a pen or a finger.
+  const onDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest("button") || !box.current) return;
+    const r = box.current.getBoundingClientRect();
+    drag.current = { dx: e.clientX - r.left, dy: e.clientY - r.top, id: e.pointerId };
+    box.current.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  };
+  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    setPos(clampPos({ x: e.clientX - d.dx, y: e.clientY - d.dy }, box.current));
+  };
+  const onUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!drag.current || drag.current.id !== e.pointerId) return;
+    drag.current = null;
+    if (pos) write("local", POS_KEY, pos);
+  };
+  // The keyboard moves it too: its handle takes the arrow keys (Shift for long steps) and Home puts it back.
+  const onKey = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    const step = e.shiftKey ? 80 : 20;
+    const r = box.current?.getBoundingClientRect();
+    if (!r) return;
+    const from = pos ?? { x: r.left, y: r.top };
+    const moves: Record<string, Pos> = {
+      ArrowLeft: { x: from.x - step, y: from.y },
+      ArrowRight: { x: from.x + step, y: from.y },
+      ArrowUp: { x: from.x, y: from.y - step },
+      ArrowDown: { x: from.x, y: from.y + step },
+    };
+    if (e.key === "Home") {
+      e.preventDefault();
+      setPos(null);
+      write("local", POS_KEY, null);
+    } else if (moves[e.key]) {
+      e.preventDefault();
+      place(moves[e.key]);
+    }
+  };
 
   return (
     <>
@@ -162,12 +253,32 @@ export function ClassTimer() {
 
       {run && (
         <div
+          ref={box}
           className="nb-timer"
           role="timer"
           aria-label={t("timer.title")}
           data-state={run.up ? "up" : left <= 10 ? "end" : run.endAt === null ? "paused" : undefined}
+          data-moved={pos ? "" : undefined}
+          // Physical sides only: in a right-to-left page "inline end" is the left, and would undo `left`.
+          style={pos ? { left: pos.x, top: pos.y, right: "auto", bottom: "auto" } : undefined}
+          onPointerDown={onDown}
+          onPointerMove={onMove}
+          onPointerUp={onUp}
+          onPointerCancel={onUp}
         >
-          <Icon name="timer" size={26} />
+          <button
+            type="button"
+            className="nb-timer-btn nb-timer-grip"
+            title={t("timer.move")}
+            aria-label={t("timer.moveHow")}
+            onKeyDown={onKey}
+            onDoubleClick={() => {
+              setPos(null);
+              write("local", POS_KEY, null);
+            }}
+          >
+            <Icon name="timer" size={26} />
+          </button>
           <span className="nb-timer-time" dir="ltr">
             {shown(left)}
           </span>
@@ -312,6 +423,20 @@ export function ClassTimer() {
                 options={[
                   { value: "alert", label: t("timer.endAlert") },
                   { value: "end", label: t("timer.endActivity") },
+                ]}
+              />
+            </div>
+            <div className="nb-stack-sm">
+              <span className="nb-label">{t("timer.tick")}</span>
+              <Seg
+                label={t("timer.tick")}
+                value={tickMode}
+                onChange={setTick}
+                wide
+                options={[
+                  { value: "none", label: t("timer.tickNone") },
+                  { value: "last5", label: t("timer.tickLast5") },
+                  { value: "every", label: t("timer.tickEvery") },
                 ]}
               />
             </div>

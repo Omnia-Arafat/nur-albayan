@@ -126,6 +126,45 @@
           "ms": 420
         }
       ]
+    },
+    "tick": {
+      "wave": "square",
+      "notes": [
+        {
+          "hz": 1200,
+          "ms": 35
+        }
+      ]
+    },
+    "light-red": {
+      "wave": "sawtooth",
+      "notes": [
+        {
+          "hz": 220,
+          "ms": 160
+        },
+        {
+          "hz": 180,
+          "ms": 260
+        }
+      ]
+    },
+    "light-green": {
+      "wave": "sine",
+      "notes": [
+        {
+          "hz": 660,
+          "ms": 110
+        },
+        {
+          "hz": 880,
+          "ms": 110
+        },
+        {
+          "hz": 1175,
+          "ms": 220
+        }
+      ]
     }
   },
   "gapMs": 18,

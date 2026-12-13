@@ -8,6 +8,7 @@ import { useT } from "@/components/app/app-data";
 import { freehand } from "@/components/book/freehand";
 import { Icon } from "@/components/book/icon";
 import { tokenVar } from "@/components/book/word";
+import { TrafficLight } from "./traffic-light";
 import { TEACH_TOOLS, type TeachTool, type TeachToolsView } from "@/modules/teach/tools";
 import { cssVar } from "@/modules/theme/css";
 import { opening } from "@/components/app/opening";
@@ -1091,6 +1092,8 @@ export function TeachTools() {
                   <Icon name="board" size={24} />
                 </button>
               )}
+              <span className="nb-teach-sep" aria-hidden="true" />
+              <TrafficLight />
               {chosen !== null && (
                 <button
                   type="button"
