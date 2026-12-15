@@ -61,10 +61,16 @@ type Pinned = { a?: Anchor; el?: number[]; o?: [number, number, number] };
 
 /** The book page's element at a child-index path, if it is still there. */
 function elementAt(path: number[]): Element | null {
-  let el: Element | null = document.querySelector(ANCHOR.book);
-  for (const i of path) el = el?.children[i] ?? null;
-  return el;
+  let el: Element | ShadowRoot | null = document.querySelector(ANCHOR.book);
+  for (const i of path)
+    el = i === INTO_SHADOW ? ((el as Element | null)?.shadowRoot ?? null) : (el?.children[i] ?? null);
+  return el instanceof Element ? el : null;
 }
+/** A step of a pinned path that goes into an element's shadow root (a page the book package draws whole). */
+const INTO_SHADOW = -1;
+/** The element holding this one: its parent, or the host of the shadow root it sits in. */
+const holder = (el: Element): Element | null =>
+  el.parentElement ?? (el.parentNode instanceof ShadowRoot ? el.parentNode.host : null);
 /** Where a shape's units sit on the screen now: its element's frame, else its anchor's. */
 function frameFor(s: Pinned): Frame | null {
   if (!s.el || !s.o) return frameOf(s.a ?? "main");
@@ -308,11 +314,19 @@ function pin(s: Shape, ctx: CanvasRenderingContext2D): Shape {
   if (s.a !== "book" || s.el || !root || !f) return s;
   const b = boundsOf(s, ctx);
   const box = { l: f.x + b.l * f.k, top: f.y + b.top * f.k, r: f.x + b.r * f.k, b: f.y + b.b * f.k };
-  const under = document
-    .elementsFromPoint((box.l + box.r) / 2, (box.top + box.b) / 2)
-    .find((e) => e !== root && root.contains(e));
+  const cx = (box.l + box.r) / 2;
+  const cy = (box.top + box.b) / 2;
+  let under = document.elementsFromPoint(cx, cy).find((e) => e !== root && root.contains(e)) ?? null;
+  // Down into the book package's drawing, where a whole page can sit in one shadow root.
+  // (A shadow root's elementsFromPoint also lists what lies over it, such as this canvas: keep only its own.)
+  while (under?.shadowRoot) {
+    const inside = under.shadowRoot;
+    const inner = inside.elementsFromPoint(cx, cy).find((e) => e.getRootNode() === inside);
+    if (!inner) break;
+    under = inner;
+  }
   const room = 12;
-  let el: Element | null = under ?? null;
+  let el: Element | null = under;
   while (el && el !== root) {
     const r = el.getBoundingClientRect();
     if (
@@ -323,14 +337,18 @@ function pin(s: Shape, ctx: CanvasRenderingContext2D): Shape {
       r.bottom + room >= box.b
     )
       break;
-    el = el.parentElement;
+    el = holder(el);
   }
   // A box of many cards or lines (a row, a section) changes shape when the page reflows: a drawing round it stays on
   // the page, scaled with its width, rather than on that box.
   if (!el || el === root || el.getBoundingClientRect().height > Math.max(200, (box.b - box.top) * 2)) return s;
   const path: number[] = [];
-  for (let n: Element = el; n !== root && n.parentElement; n = n.parentElement)
-    path.unshift(Array.prototype.indexOf.call(n.parentElement.children, n));
+  for (let n: Element | null = el; n && n !== root; n = holder(n)) {
+    const up = n.parentNode as Element | ShadowRoot | null;
+    if (!up) return s;
+    path.unshift(Array.prototype.indexOf.call(up.children, n));
+    if (up instanceof ShadowRoot) path.unshift(INTO_SHADOW);
+  }
   const r = el.getBoundingClientRect();
   const o: [number, number, number] = [(r.right - f.x) / f.k, (r.top - f.y) / f.k, r.height / f.k];
   return { ...mapShape(s, (x, y) => [x - o[0], y - o[1]]), el: path, o };
