@@ -2165,6 +2165,15 @@
     "cards.reader": "الطالب الذي يقرأ الآن",
     "cards.goLabel": "رقم الصفحة",
     "cards.goOpen": "افتح",
-    "cards.goMissing": "لا توجد صفحة بهذا الرقم في الكتاب."
+    "cards.goMissing": "لا توجد صفحة بهذا الرقم في الكتاب.",
+    "nav.student": "الطالب",
+    "nav.studentMenu": "أقسام الطالب",
+    "nav.help": "مساعدة",
+    "nav.starsN": "{n} نجمة",
+    "nav.starsN.zero": "لا نجوم بعد",
+    "nav.starsN.one": "نجمة واحدة",
+    "nav.starsN.two": "نجمتان",
+    "nav.starsN.few": "{n} نجوم",
+    "nav.helpMenu": "الدليل والإبلاغ واللغة"
   }
 }

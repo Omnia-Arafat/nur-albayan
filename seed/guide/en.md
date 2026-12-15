@@ -43,17 +43,19 @@ There are three main ways to use the platform:
 ## 3. A map of the screen
 
 The top bar holds:
-- **Stars and streak:** all the stars earned and the number of days in a row the reader has read (in a lesson, the mistakes bank or a game); tapping them opens the badges page.
-- **Language switch:** Arabic or English.
-- **Guide button:** opens this guide from any page.
+- **Cards:** the book’s pages, where the site opens.
+- **The “Student” button:** it shows the reader’s stars and opens a menu of their sections: games, review, the mistake bank, my words and my badges.
+- **Teacher dashboard:** for teachers and administrators only.
+- **The “Help” button:** a menu with the user guide, reporting a problem, and switching to the other language.
+- **Settings.**
 - **Reader badge:** the reader’s letter in their colour, with their level number; tapping it opens the profile.
 
-The main navigation has six sections:
+The site has six sections:
 
 ### 1. Cards (the book’s pages)
 The home screen when the site opens:
-- **Mistake bank practice:** at the top, to review the words waiting to be mastered.
-- **The book’s pages, by stage:** each page shows its number, title, a small picture of it as in the book, number of cards, how much has been read, its stars, and “Done” once it is read.
+- **At the top:** “Open page …” to go on from where the reader stopped, a “Reading now” list when the device has more than one reader, a “Page number” box with an Open button to go to any page, and buttons to open or fold every unit.
+- **The book’s pages, by stage:** on a first visit only the reader’s current unit is open, and each unit opens or folds from its title; each page shows its number, title, a small picture of it as in the book, number of cards, how much has been read, its stars, and “Done” once it is read.
 - **Placement test invitation:** for a newcomer who does not know where to start.
 
 #### The stages of the book

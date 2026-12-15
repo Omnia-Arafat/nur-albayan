@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
 import { Icon } from "@/components/book/icon";
 import { tokenVar } from "@/components/book/word";
@@ -12,25 +12,29 @@ import { useDevice } from "@/modules/progress/store";
 import { useMe } from "./account";
 import { useApp, useT } from "./app-data";
 import { useStickyHeader } from "./sticky-header";
-import { ReportIssue } from "@/components/app/report-issue";
+import { ReportDialog } from "@/components/app/report-issue";
+import { Dropdown } from "@/components/book/controls";
 import { useSkillLevel } from "@/components/app/skill-level";
 import { useHideScores } from "@/components/app/sound";
 import { Num } from "@/components/book/parts";
 
-/** Sections in the header's tab strip: route, label key and icon. The profile is the avatar at the end. */
-const TABS = [
-  { path: "/cards", key: "nav.cards", icon: "grid-3" },
+/** The book's pages: the one tab of its own in the header. */
+const CARDS = { path: "/cards", key: "nav.cards", icon: "grid-3" };
+/** The learner's own sections, under one "Student" menu in the header (with their stars on its button). */
+const STUDENT = [
   { path: "/games", key: "nav.games", icon: "cards" },
   { path: "/review", key: "nav.review", icon: "review" },
   { path: "/mistakes", key: "nav.mistakes", icon: "box" },
   { path: "/album", key: "nav.album", icon: "album" },
   { path: "/badges", key: "nav.badges", icon: "crown" },
 ];
+const TABS = [CARDS, ...STUDENT];
 
 /**
- * The site header, one clean row: the book's name, the sections, then the learner's stars and days in one
- * chip, a button to the other language and the learner's avatar (with their level) that opens the profile.
- * On narrow screens the sections drop to a second row that scrolls sideways.
+ * The site header, one clean row: the book's name; the book's pages and the "Student" menu (games, review, mistake
+ * bank, my words, badges, with the learner's stars on its button); then the dashboard for staff, a "Help" menu (the
+ * guide, reporting a problem, the language), the settings and the learner's avatar (with their level) that opens
+ * the profile. On narrow screens the two sections drop to a second row.
  */
 export function Header() {
   const { locale, locales } = useApp();
@@ -48,6 +52,12 @@ export function Header() {
   const hideScores = useHideScores();
   // A teacher or an admin has their dashboard one tap away from every screen.
   const staff = useMe().me?.viewer;
+  const router = useRouter();
+  const { catalog } = useApp();
+  const [reporting, setReporting] = useState(false);
+  // The projector board fills the screen and has no bar; the administrator may switch reports off.
+  const canReport = !/\/board(\/|$)/.test(path) && catalog.settings["issues.enabled"] !== false;
+  const inStudent = STUDENT.includes(current as (typeof STUDENT)[number]);
 
   useEffect(() => {
     strip.current
@@ -64,36 +74,47 @@ export function Header() {
         <span className="nb-hd-name">{t("brand.name")}</span>
       </Link>
       <nav className="nb-hd-nav" aria-label={t("nav.label")} ref={strip}>
-        {TABS.map((x) => {
-          const on = x === current;
-          return (
-            <Link
-              key={x.key}
-              href={t.href(x.path)}
-              className="nb-hd-tab nb-tr-state nb-tr-press"
-              aria-current={on ? "page" : undefined}
-            >
-              <Icon name={x.icon} size={22} tone={on ? undefined : "gray"} />
-              <span>{t(x.key)}</span>
-            </Link>
-          );
-        })}
+        <Link
+          href={t.href(CARDS.path)}
+          className="nb-hd-tab nb-tr-state nb-tr-press"
+          aria-current={current === CARDS ? "page" : undefined}
+        >
+          <Icon name={CARDS.icon} size={22} tone={current === CARDS ? undefined : "gray"} />
+          <span>{t(CARDS.key)}</span>
+        </Link>
+        <Dropdown
+          label={t("nav.studentMenu")}
+          className={`nb-hd-menu${inStudent ? " on" : ""}`}
+          trigger={
+            <>
+              <Icon name="profile" size={22} tone={inStudent ? undefined : "gray"} />
+              <span>{t("nav.student")}</span>
+              {!hideScores && (
+                <span className="nb-hd-stars">
+                  <Icon name="star" size={16} />
+                  <b aria-hidden="true">
+                    <Num n={stars} />
+                  </b>
+                  <span className="nb-sr-only">{t("nav.starsN", { n: t.num(stars) })}</span>
+                </span>
+              )}
+            </>
+          }
+          groups={[
+            {
+              items: STUDENT.map((x) => ({
+                key: x.key,
+                label: t(x.key),
+                icon: <Icon name={x.icon} size={22} />,
+                hint: x.path === "/badges" && !hideScores ? t("nav.starsN", { n: t.num(stars) }) : undefined,
+                current: x === current,
+                onSelect: () => router.push(t.href(x.path)),
+              })),
+            },
+          ]}
+        />
       </nav>
       <div className="nb-hd-end">
-        {!hideScores && (
-          <Link
-            href={t.href("/badges")}
-            className="nb-hd-score nb-tr-press"
-            aria-label={`${t.num(stars)} ${t("stats.stars")}`}
-          >
-            <span>
-              <Icon name="star" size={18} />
-              <b>
-                <Num n={stars} />
-              </b>
-            </span>
-          </Link>
-        )}
         {staff?.staff && (
           <Link
             href={t.href(staff.roleKey === "admin" ? "/admin" : "/teacher")}
@@ -105,15 +126,51 @@ export function Header() {
             <span aria-hidden="true">{t(staff.roleKey === "admin" ? "staff.admin" : "staff.teacher")}</span>
           </Link>
         )}
-        <ReportIssue className="nb-hd-lang nb-hd-help" />
-        <Link
-          href={t.href("/guide")}
-          className="nb-hd-lang nb-hd-help nb-tr-press"
-          aria-label={t("guide.open")}
-          title={t("guide.open")}
-        >
-          <Icon name="question" size={20} />
-        </Link>
+        <Dropdown
+          label={t("nav.helpMenu")}
+          className="nb-hd-menu nb-hd-menu-help"
+          title={t("nav.help")}
+          trigger={
+            <>
+              <Icon name="question" size={20} />
+              <span className="nb-hd-menu-word">{t("nav.help")}</span>
+            </>
+          }
+          groups={[
+            {
+              items: [
+                {
+                  key: "guide",
+                  label: t("guide.open"),
+                  icon: <Icon name="question" size={22} />,
+                  current: rest.startsWith("/guide"),
+                  onSelect: () => router.push(t.href("/guide")),
+                },
+                ...(canReport
+                  ? [
+                      {
+                        key: "report",
+                        label: t("report.button"),
+                        icon: <Icon name="flag" size={22} />,
+                        onSelect: () => setReporting(true),
+                      },
+                    ]
+                  : []),
+                ...others.map((l) => ({
+                  key: `lang-${l.code}`,
+                  label: t("lang.switchTo", { name: l.name }),
+                  icon: (
+                    <b lang={l.code} aria-hidden="true">
+                      {l.code.toUpperCase()}
+                    </b>
+                  ),
+                  onSelect: () => router.push(`/${l.code}${rest}`),
+                })),
+              ],
+            },
+          ]}
+        />
+        {reporting && <ReportDialog onClose={() => setReporting(false)} />}
         <Link
           href={t.href("/settings")}
           className="nb-hd-lang nb-hd-help nb-tr-press"
@@ -123,18 +180,6 @@ export function Header() {
         >
           <Icon name="settings" size={20} />
         </Link>
-        {others.map((l) => (
-          <Link
-            key={l.code}
-            href={`/${l.code}${rest}`}
-            className="nb-hd-lang nb-tr-press"
-            lang={l.code}
-            hrefLang={l.code}
-            aria-label={t("lang.switchTo", { name: l.name })}
-          >
-            {l.code.toUpperCase() === "AR" ? l.name : l.code.toUpperCase()}
-          </Link>
-        ))}
         <Link
           href={t.href("/profile")}
           className="nb-hd-me nb-tr-press"

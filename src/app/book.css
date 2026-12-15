@@ -1094,10 +1094,6 @@ html[data-offline] .nb-app{padding-bottom:110px}
 .nb-hd-tab:hover{background:var(--nb-color-paper)}
 .nb-hd-tab[aria-current="page"]{background:var(--nb-color-pill-lavender-fill);border-color:var(--nb-color-pill-lavender-line);color:var(--nb-color-purple-deep);font-weight:900}
 .nb-hd-end{flex:none;display:flex;align-items:center;gap:8px}
-.nb-hd-score{display:inline-flex;align-items:center;gap:10px;height:40px;box-sizing:border-box;padding-inline:12px;border-radius:999px;background:var(--nb-color-pill-yellow-fill);border:2px solid var(--nb-color-pill-yellow-line);color:var(--nb-color-ink);text-decoration:none;font-size:15px}
-.nb-hd-score>span{display:inline-flex;align-items:center;gap:4px}
-.nb-hd-score>span+span{padding-inline-start:10px;border-inline-start:2px solid var(--nb-color-pill-yellow-line)}
-.nb-hd-score b{font-weight:900}
 .nb-hd-lang{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;box-sizing:border-box;padding-inline:10px;border-radius:999px;border:2px solid var(--nb-color-pill-lavender-line);background:var(--nb-color-surface);color:var(--nb-color-purple-deep);font-weight:900;font-size:14px;text-decoration:none}
 .nb-hd-me{display:flex;text-decoration:none;border-radius:12px}
 @container nb (max-width: 1180px){
@@ -1111,10 +1107,8 @@ html[data-offline] .nb-app{padding-bottom:110px}
 .nb-hd-name{font-size:19px}
 .nb-hd-nav{margin-inline:-12px;padding-inline:12px}
 .nb-hd-tab{height:38px;font-size:14px;padding-inline:8px 12px}
-.nb-hd-score{height:38px;padding-inline:10px;gap:8px;font-size:14px}
-.nb-hd-score>span+span{padding-inline-start:8px}
 .nb-hd-lang{height:38px;min-width:38px;padding-inline:8px}
-.nb-hd-staff{padding-inline:0;width:38px}.nb-hd-staff>span{display:none}
+.nb-hd-staff{padding-inline:0;width:38px}.nb-hd-staff>span:not(.nb-icon){display:none}
 }
 .nb-cards-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .nb-cards-head-end{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-inline-start:auto}
@@ -1596,8 +1590,6 @@ ol.nb-ladder{list-style:none;margin-block:0}
 .nb-header.nb-hd,.nb-hd-end{gap:4px}
 .nb-hd-end>.nb-hd-lang{min-width:36px;height:36px;padding-inline:6px;font-size:13px}
 .nb-hd-end>.nb-hd-help,.nb-hd-end>.nb-hd-staff{width:36px}
-.nb-hd-score{height:36px;padding-inline:8px;gap:6px}
-.nb-hd-score>span+span{padding-inline-start:6px}
 }
 /* A phone: "Back" in the lesson bar is its arrow alone (its name stays for a screen reader), so the page box
    beside it keeps its room. */
@@ -1843,4 +1835,17 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 .nb-cards-num:has(.nb-scan-thumb){width:60px;height:84px}
 .nb-cards-head-tools .nb-select-box{flex:1 1 100%}
 .nb-cards-fold-all{margin-inline-start:0}
+}
+/* The header's menus ("Student", "Help") look like its tabs; the Student one shows the learner's stars. */
+.nb-hd-menu .nb-dropdown-btn{display:inline-flex;align-items:center;gap:6px;height:42px;min-height:42px;box-sizing:border-box;padding-inline:10px 12px;border-radius:999px;border:2px solid transparent;background:none;font:inherit;font-weight:800;font-size:15px;white-space:nowrap;color:var(--nb-color-ink-muted);cursor:pointer}
+.nb-hd-menu .nb-dropdown-btn:hover{background:var(--nb-color-paper)}
+.nb-hd-menu .nb-dropdown-face{display:inline-flex;flex-direction:row;align-items:center;gap:6px;text-align:start}
+.nb-hd-menu.on .nb-dropdown-btn{background:var(--nb-color-pill-lavender-fill);border-color:var(--nb-color-pill-lavender-line);color:var(--nb-color-purple-deep);font-weight:900}
+.nb-hd-stars{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;background:var(--nb-color-pill-yellow-fill);border:2px solid var(--nb-color-pill-yellow-line);color:var(--nb-color-ink);font-size:14px}
+.nb-hd-menu-help .nb-dropdown-btn{height:40px;min-height:40px;border-color:var(--nb-color-pill-lavender-line);background:var(--nb-color-surface);color:var(--nb-color-purple-deep);font-weight:900;font-size:14px}
+@container nb (max-width: 640px){
+.nb-hd-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nb-hd-menu .nb-dropdown-btn{width:100%;justify-content:center;height:auto;min-height:44px}
+.nb-hd-menu-help .nb-dropdown-btn{width:auto;min-height:38px;height:38px}
+.nb-hd-menu-word{display:none}
 }

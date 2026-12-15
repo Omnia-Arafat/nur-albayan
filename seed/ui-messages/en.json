@@ -2122,6 +2122,13 @@
     "cards.reader": "Reading now",
     "cards.goLabel": "Page number",
     "cards.goOpen": "Open",
-    "cards.goMissing": "There is no page with this number in the book."
+    "cards.goMissing": "There is no page with this number in the book.",
+    "nav.student": "Student",
+    "nav.studentMenu": "Student sections",
+    "nav.help": "Help",
+    "nav.starsN": "{n} stars",
+    "nav.starsN.one": "1 star",
+    "nav.starsN.two": "2 stars",
+    "nav.helpMenu": "Guide, reporting and language"
   }
 }
