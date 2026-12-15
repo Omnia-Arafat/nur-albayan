@@ -1,0 +1,2 @@
+ALTER TABLE "students" ADD COLUMN "kept_by_profile_id" uuid;--> statement-breakpoint
+ALTER TABLE "students" ADD CONSTRAINT "students_kept_by_profile_id_profiles_id_fk" FOREIGN KEY ("kept_by_profile_id") REFERENCES "public"."profiles"("id") ON DELETE cascade ON UPDATE no action;

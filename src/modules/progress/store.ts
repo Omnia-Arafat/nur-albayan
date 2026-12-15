@@ -21,6 +21,9 @@ function read(): DeviceState {
   return cache;
 }
 
+/** The device's profiles as they stand now, outside a component. */
+export const readDevice = () => read();
+
 export function writeDevice(next: DeviceState) {
   cache = next;
   try {

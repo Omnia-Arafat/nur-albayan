@@ -358,3 +358,41 @@ export async function progressSnapshot(db: Db, studentId: string, today = new Da
     album: Object.fromEntries(album.map((w) => [w.itemId, { page: w.page, at: w.at }])),
   });
 }
+
+/** The readers a teacher's or an admin's account keeps from its devices, each as a device profile to bring in. */
+export async function keptReaders(db: Db, profileId: string, today = new Date()) {
+  const rows = await db.select({ id: s.students.id }).from(s.students).where(eq(s.students.keptByProfileId, profileId));
+  const out: { studentId: string; profile: LocalProfile }[] = [];
+  for (const r of rows) {
+    const profile = await progressSnapshot(db, r.id, today);
+    if (profile) out.push({ studentId: r.id, profile });
+  }
+  return out;
+}
+
+/**
+ * Keeps one reader from a teacher's or an admin's device in that account (safe to repeat): the reader is found by its
+ * device id, and made the first time. Null when that device id is already another account's or a class student's.
+ */
+export async function keepReader(db: Db, profileId: string, device: LocalProfile, today = new Date()) {
+  const [found] = await db.select().from(s.students).where(eq(s.students.deviceProfileId, device.id));
+  if (found && found.keptByProfileId !== profileId) return null;
+  // The account's own reader: the name is the one the teacher gives it on their device.
+  if (found && found.displayName !== device.name)
+    await db.update(s.students).set({ displayName: device.name }).where(eq(s.students.id, found.id));
+  const student =
+    found ??
+    (
+      await db
+        .insert(s.students)
+        .values({
+          displayName: device.name,
+          useFirstLetter: true,
+          keptByProfileId: profileId,
+          deviceProfileId: device.id,
+          claimedAt: today,
+        })
+        .returning()
+    )[0];
+  return claimDeviceProgress(db, { studentId: student.id }, device, today);
+}

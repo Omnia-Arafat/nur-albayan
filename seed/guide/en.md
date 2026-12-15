@@ -12,8 +12,8 @@ The platform brings the book “Nur Al-Bayan for learning to read and recite the
 ### Learning by hearing and reciting
 The Qur’an and Arabic reading are learned by reciting to a teacher. The platform helps, guides and keeps the learner company; it does not replace the teacher or the parent. A person who is present decides whether a reading is right: the child reads aloud, and the adult with them judges whether it was correct or needs another try.
 
-### Open to everyone
-Every page, game and level of the book is open to every visitor straight away, with no account or sign-in. A learner’s results and progress are saved in the browser on the device they use.
+### Signing in and keeping progress
+The administrator decides in the settings whether the book’s pages and games open to visitors without an account, or only to people who sign in. Whoever signs in has their readers’ progress kept in their account, on any device they sign in from; what is read without an account stays in the browser on that one device.
 
 ---
 
@@ -21,9 +21,9 @@ Every page, game and level of the book is open to every visitor straight away, w
 
 There are three main ways to use the platform:
 
-### Independent reader (no account)
-- What everyone gets when they open the site: learning starts at once, with no email or password.
-- Pages read, points, stars and the words left in the mistake bank are saved on the device.
+### Visitor without an account (when the administrator allows it)
+- Learning starts at once, with no email or password, if the administrator has opened the site to visitors.
+- Pages read, points, stars and the words left in the mistake bank are saved on this device only, until they sign in and it moves to their account.
 - The profile screen can hold several readers on one device, so brothers and sisters can share a computer or tablet, each with their own name, letter, colour, reading companion and record.
 
 ### Learner in a class
@@ -35,6 +35,7 @@ There are three main ways to use the platform:
 
 ### Teacher and class
 - The site is made for teachers first: **whoever makes an account with an email** (a password, a sign-in link sent by email, or a Google account) has a teacher account at once. Signing in opens the **teacher dashboard**, and its button is in the top bar of every page.
+- The readers a teacher adds on their device from the profile are kept in their account with their progress, by themselves. Readers already on the device before signing in move to the account at the first sign-in, with nothing lost, and they appear on any other device the teacher signs in from.
 - The teacher dashboard lets teachers and class leaders open classes, add learners and follow their progress, run grading sessions, use teaching tools on screen, the class timer and the projector board.
 
 ---
@@ -320,7 +321,7 @@ A countdown for the whole activity, in the cards and the games, on the teacher�
 For whoever runs the platform:
 - **Platform overview:** learners, teachers and classes, lessons read, reading accuracy and badges earned.
 - **People and roles:** switch accounts on and change their roles; every new account starts as a teacher, and older accounts keep their role until the administrator changes it.
-- **Reports:** what visitors sent with the “Report a problem” button, newest first, filtered by status and kind. Each report shows its number, the page it came from, who sent it (or “A visitor without an account”), their email if they gave one, the device and settings details, and the screenshot if one was attached; the administrator sets its status: new, in progress or solved.
+- **Reports:** what visitors sent with the “Report a problem” button, newest first, filtered by status and kind. Each report shows its number, the page it came from, who sent it and their role, as their account says (or “A visitor without an account”), the device and settings details, and the screenshot if one was attached; the administrator sets its status: new, in progress or solved.
 - **Platform settings:** the defaults for every teacher and class, the games shown on the site, the teaching tools and the class timer; with a short announcement at the top of the site, the language for a new visitor (the default, or their device’s), and the “Report a problem” button (on or off, reports per hour, and whether screenshots are accepted).
 - **Badges and levels:** badge names and conditions.
 - **Interface texts:** every word in the app, in every language, edited here (the level names among them).
@@ -386,10 +387,8 @@ The report automatically includes the page you are on, the type of device and br
 
 ## 13. Tips and frequently asked questions
 
-### How do I keep my children’s records safe without an account?
-Records for an independent reader live in the browser, so clearing browsing data wipes them. To avoid that:
-1. Save a backup file from the profile from time to time.
-2. Or keep the reader’s progress in an account, where it is safe and reaches all your devices.
+### How do I keep my children’s records safe?
+Sign in with your account: every reader’s progress is kept there and reaches all your devices. What is read without an account lives in the browser, and clearing browsing data wipes it, so save a backup file for it from the profile from time to time.
 
 ### Where should my child start if they can read a little?
 With the **placement test** in the profile: it suggests the right page in a few minutes.

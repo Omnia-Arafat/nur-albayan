@@ -11,7 +11,7 @@ import {
   mergeRemote,
   progressKey,
 } from "@/modules/progress/local";
-import { updateProfile, useDevice, writeDevice } from "@/modules/progress/store";
+import { readDevice, updateProfile, useDevice, writeDevice } from "@/modules/progress/store";
 import { opening } from "@/components/app/opening";
 
 /** How long after the last change the profile is saved, so a lesson's reads go up together. */
@@ -27,8 +27,36 @@ async function snapshot(): Promise<Snapshot | null> {
   return { studentId: d.studentId, profile: parsed?.success ? parsed.data : null };
 }
 
-async function upload(p: LocalProfile): Promise<string | null> {
-  const r = await fetch("/api/v1/me/progress", {
+/**
+ * A teacher's or an admin's account keeps every reader of its devices (each found by its device id); a learner's
+ * account keeps its one reader. Asked of the visit's shared answer, so it costs no request of its own.
+ */
+let keeps: Promise<boolean> | null = null;
+const keepsReaders = () =>
+  (keeps ??= opening<AccountLink>("me", "/api/v1/me").then((me) => me?.viewer?.staff === true));
+
+/** The readers a teacher's or an admin's account keeps, each with the student that holds it there. */
+async function keptReaders(): Promise<{ studentId: string; profile: LocalProfile }[] | null> {
+  const r = await fetch("/api/v1/me/readers", { cache: "no-store" }).catch(() => null);
+  if (!r?.ok) return null;
+  const d = (await r.json()) as { readers: { studentId: string; profile: unknown }[] };
+  return d.readers.flatMap((x) => {
+    const parsed = localProfile.safeParse(x.profile);
+    return parsed.success ? [{ studentId: x.studentId, profile: parsed.data }] : [];
+  });
+}
+
+/** This reader as its account holds it: a teacher's reader by its device id, a learner's as the account's own. */
+async function remoteOf(p: LocalProfile, kept: boolean): Promise<Snapshot | null> {
+  if (!kept) return snapshot();
+  const all = await keptReaders();
+  if (!all) return null;
+  const mine = all.find((x) => x.profile.id === p.id || x.studentId === p.link?.studentId);
+  return mine ? { studentId: mine.studentId, profile: mine.profile } : { studentId: null, profile: null };
+}
+
+async function upload(p: LocalProfile, kept?: boolean): Promise<string | null> {
+  const r = await fetch((kept ?? (await keepsReaders())) ? "/api/v1/me/readers" : "/api/v1/me/progress", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(p),
@@ -48,20 +76,54 @@ const markSaved = (id: string, sent: LocalProfile, studentId: string) =>
  * the profile belongs to another account.
  */
 export async function syncProfile(p: LocalProfile): Promise<boolean> {
-  const remote = await snapshot();
+  const kept = await keepsReaders();
+  return syncWith(p, kept, await remoteOf(p, kept));
+}
+
+async function syncWith(p: LocalProfile, kept: boolean, remote: Snapshot | null): Promise<boolean> {
   if (!remote) return false;
   if (p.link && remote.studentId && p.link.studentId !== remote.studentId) return false;
-  const merged = remote.profile ? mergeRemote(p, remote.profile) : p;
+  // A teacher's reader keeps the name given on the device; a learner's account keeps its own.
+  const merged = remote.profile ? { ...mergeRemote(p, remote.profile), ...(kept ? { name: p.name } : {}) } : p;
   // A change made on this device while the account answered (settings, picture, colour) is kept.
   updateProfile(p.id, (q) =>
     q.prefsAt !== p.prefsAt
       ? { ...merged, settings: q.settings, avatar: q.avatar, colorTokenKey: q.colorTokenKey, prefsAt: q.prefsAt }
       : merged,
   );
-  const studentId = await upload(merged);
+  const studentId = await upload(merged, kept);
   if (!studentId) return false;
   markSaved(p.id, merged, studentId);
   return true;
+}
+
+/**
+ * Once a teacher or an admin signs in, every reader on this device is kept in the account, and the readers the
+ * account keeps from their other devices come to this one. Each reader is sent once a visit; the active one then
+ * keeps saving as it reads (see ProgressSync).
+ */
+const keptThisVisit = new Set<string>();
+async function keepAllReaders(state: DeviceState): Promise<void> {
+  const all = await keptReaders();
+  if (!all) return;
+  const here = new Set(state.profiles.map((p) => p.id));
+  const linked = new Set(state.profiles.flatMap((p) => (p.link ? [p.link.studentId] : [])));
+  const missing = all.filter((x) => !here.has(x.profile.id) && !linked.has(x.studentId));
+  if (missing.length) {
+    const latest = readDevice();
+    writeDevice({
+      ...latest,
+      profiles: [...latest.profiles, ...missing.map((x) => linkedTo(x.profile, x.studentId))],
+      activeId: latest.activeId ?? missing[0].profile.id,
+    });
+  }
+  const mine = new Set(all.map((x) => x.studentId));
+  for (const p of state.profiles) {
+    if (keptThisVisit.has(p.id) || (p.link && !mine.has(p.link.studentId))) continue;
+    keptThisVisit.add(p.id);
+    const held = all.find((x) => x.profile.id === p.id || x.studentId === p.link?.studentId);
+    await syncWith(p, true, held ?? { studentId: null, profile: null });
+  }
 }
 
 /** What the site knows of the person signed in, as far as linking a device profile goes. */
@@ -120,6 +182,13 @@ export function ProgressSync() {
   useEffect(() => {
     void autoLink(account, me);
   }, [account, me]);
+  const device = useDevice();
+  const staff = account?.viewer?.staff === true;
+  useEffect(() => {
+    if (staff) void keepAllReaders(device);
+    // Once a visit for the readers already here; a reader added later is kept as it is made (its id is new).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [staff, device.profiles.length]);
   const key = me?.link ? progressKey(me) : null;
   const owner = useRef<{ profile: string; ok: boolean } | null>(null);
   // Bumped when the connection comes back, so a save that failed offline is sent again.

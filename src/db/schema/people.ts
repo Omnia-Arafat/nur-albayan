@@ -88,6 +88,11 @@ export const students = pgTable("students", {
   }),
   /** The device-local profile this student was claimed from. */
   deviceProfileId: text("device_profile_id").unique(),
+  /**
+   * The account that keeps this reader: a teacher or an admin whose device holds readers of its own (not a class
+   * student, and not an account of its own). Each reader on that device is one such student, found by its device id.
+   */
+  keptByProfileId: uuid("kept_by_profile_id").references(() => profiles.id, { onDelete: "cascade" }),
   claimedAt: timestamp("claimed_at", { withTimezone: true }),
   /**
    * The learner's own choices from their device, so another device opens the same way: settings (sound on,

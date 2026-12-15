@@ -48,11 +48,13 @@ export function Profile() {
     };
   }, [linked]);
   const ownName = !linked || classTeacher === null;
-  // Signed in with this reader kept in the account: the page says so instead of "saved on this device", and the
-  // backup file (for readers with no account) goes once every reader on the device is kept in an account.
+  // Signed in: the page says the readers are kept in the account instead of "saved on this device", and the backup
+  // file (for readers with no account) goes. A teacher's or an admin's account keeps every reader of the device; a
+  // learner's keeps its own.
   const { me: account } = useMe();
+  const signedIn = Boolean(account?.viewer);
+  const keepsAll = account?.viewer?.staff === true;
   const inAccount = Boolean(account?.viewer && me?.link && account.student?.id === me.link.studentId);
-  const allKept = Boolean(account?.viewer) && device.profiles.every((p) => p.link);
   const friend = useCompanion();
   const remove = () => {
     if (!me) return;
@@ -66,7 +68,11 @@ export function Profile() {
       <section className="nb-card nb-anim-rise">
         <h1 className="nb-h1">{t("profile.who")}</h1>
         <p className="nb-muted nb-m0">
-          {inAccount && me ? t("profile.inAccount", { name: me.name }) : t("profile.local")}
+          {keepsAll
+            ? t("profile.keptAll")
+            : inAccount && me
+              ? t("profile.inAccount", { name: me.name })
+              : t("profile.local")}
         </p>
         <div className="nb-people">
           {device.profiles.map((p) => (
@@ -100,7 +106,7 @@ export function Profile() {
               <Icon name="profile" size={36} tone="lavender" />
             </span>
             <b>{t("profile.add")}</b>
-            <span className="nb-muted">{t("profile.noAccount")}</span>
+            <span className="nb-muted">{t(keepsAll ? "profile.addKept" : "profile.noAccount")}</span>
           </button>
         </div>
         <Link href={t.href("/placement")} className="nb-btn nb-btn-quiet nb-w-auto">
@@ -241,7 +247,7 @@ export function Profile() {
           )}
           <AccountCard />
           <SaveBook />
-          {!allKept && <DeviceBackupCard />}
+          {!signedIn && <DeviceBackupCard />}
         </aside>
       </div>
     </main>

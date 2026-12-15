@@ -345,7 +345,10 @@ export function AccountCard() {
   const device = useDevice();
   const profile = active(device);
   const [state, setState] = useState<"idle" | "busy" | "failed">("idle");
-  const mine = Boolean(profile?.link && me?.student && profile.link.studentId === me.student.id);
+  // A teacher's or an admin's account keeps every reader of the device (see `keepAllReaders`); a learner's its own.
+  const mine = Boolean(
+    profile?.link && (me?.viewer?.staff || (me?.student && profile.link.studentId === me.student.id)),
+  );
   const elsewhere = Boolean(profile?.link && me?.student && profile.link.studentId !== me.student.id);
   const run = async (job: () => Promise<boolean>) => {
     setState("busy");
