@@ -130,7 +130,6 @@ export function Ladder({ from }: { from: string }) {
       tools={tools}
       score={points}
       progress={{ done: climbed.length, total: words.length }}
-      busy={tries > 0 && !atPeak}
       onNewRound={() => setRound(round + 1)}
     >
       <section className="nb-card nb-anim-rise nb-game-board nb-ladder-card">

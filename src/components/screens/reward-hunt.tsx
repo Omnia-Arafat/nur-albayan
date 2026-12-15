@@ -102,7 +102,6 @@ export function RewardHunt({ game, from }: { game: RewardGame; from: string }) {
       from={from}
       score={r.score}
       progress={{ done: r.hauls.length, total: deck.length }}
-      busy={r.hauls.length > 0 && !finished}
       onNewRound={homework ? undefined : () => setRound(round + 1)}
     >
       <section className="nb-card nb-anim-rise nb-game-board nb-hunt-room" style={pillVars(pal)}>

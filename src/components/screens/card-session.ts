@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 import { useApp, useT } from "@/components/app/app-data";
 import { cheerFarida } from "@/components/app/farida";
@@ -9,7 +9,7 @@ import { useGames } from "@/components/app/games";
 import { useScoring, useSettings, useSound } from "@/components/app/sound";
 import type { Lesson } from "@/modules/content/service";
 import { PLAYABLE } from "@/modules/games/screens";
-import { active, type CardRead, earnedBadges, finishLesson } from "@/modules/progress/local";
+import { active, type CardRead, type Draft, earnedBadges, finishLesson, withDraft } from "@/modules/progress/local";
 import { skillLevelOf, unitsOf } from "@/modules/progress/skill";
 import { updateProfile, useDevice } from "@/modules/progress/store";
 import { summarize } from "@/modules/scoring/engine";
@@ -79,8 +79,13 @@ export const useLessonSetting = useSettings;
  *
  * `running` is true while the deck is on screen (the speed timer only counts then).
  * `breaksOn` lets a screen switch the in-deck breaks off for this session.
+ * `keep` saves the challenge as it goes, so leaving never asks: by setting lesson.leaveMode, after every card
+ * (the learner comes back to it), or by finishing with the cards read when the screen is left.
  */
-export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { running: boolean; breaksOn?: boolean }) {
+export function useCardSession(
+  lesson: Lesson,
+  { running, breaksOn = true, keep = false }: { running: boolean; breaksOn?: boolean; keep?: boolean },
+) {
   const { catalog, feedback, lessons } = useApp();
   const t = useT();
   const device = useDevice();
@@ -98,6 +103,8 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
   // A short session deals this many cards of the page ("all": the whole page). Each finished session moves on
   // to the next cards, so a page is covered over a few sessions, and counts as read once all are covered.
   const perSession = Number(setting<string>("lesson.sessionLength", "all")) || 0;
+  // Leaving a challenge half read: "resume" keeps it to come back to, "finish" ends it with the cards read.
+  const leaveMode = keep ? (setting<string>("lesson.leaveMode", "resume") === "finish" ? "finish" : "resume") : null;
 
   const [round, setRound] = useState(1);
   const [i, setI] = useState(0);
@@ -106,6 +113,8 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
   const [burst, setBurst] = useState(0);
   const [breakGame, setBreakGame] = useState<string | null>(null);
   const [onBreak, setOnBreak] = useState(false);
+  // A challenge taken up again: its cards as they were dealt (in their order and kinds), not a new deal.
+  const [dealt, setDealt] = useState<Draft["deck"] | null>(null);
   // Cards of this page already read in earlier short sessions, taken while no card has been read yet (the device
   // loads after the first paint), so finishing this session does not change its cards under the result screen.
   const coveredNow = active(device)?.passes[String(lesson.bookPage)]?.covered ?? 0;
@@ -132,6 +141,13 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
   );
   const short = perSession > 0 && all.length > perSession;
   const cards = useMemo(() => {
+    if (dealt) {
+      const byId = new Map(all.map((c) => [c.it.id, c]));
+      return dealt.flatMap(({ id, type }) => {
+        const c = byId.get(id);
+        return c ? [{ ...c, it: { ...c.it, cardType: type } }] : [];
+      });
+    }
     // The next cards after those already covered; the last part of a page may be shorter.
     const start = coveredAtStart % all.length;
     const part = short ? all.slice(start, start + perSession) : all;
@@ -142,7 +158,7 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
       const drawn = randomKind(seed, n);
       return { ...c, it: { ...c.it, cardType: drawn === "speed" && !speedOn ? "normal" : drawn } };
     });
-  }, [all, short, shuffle, round, seed, speedOn, perSession, coveredAtStart]);
+  }, [all, short, shuffle, round, seed, speedOn, perSession, coveredAtStart, dealt]);
   const card = cards[i];
 
   // Breaks fall inside the deck (the one at the end is offered on the result screen).
@@ -213,6 +229,7 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
       },
     ];
     setReads(nextReads);
+    if (leaveMode === "resume" && i + 1 < cards.length) keepDraft(nextReads, i + 1);
     if (res === "correct") {
       setBurst((n) => n + 1);
       // Every ten right answers in a row, Farida comes to cheer.
@@ -230,8 +247,20 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
     finish(nextReads);
   };
 
+  /** This page's half-read challenge, as kept on the device (only while its cards are still those of the page). */
+  const page = lesson.bookPage;
+  const kept = leaveMode === "resume" ? active(device)?.drafts[String(page)] : undefined;
+  const draft = kept && kept.deck.length && kept.deck.every((d) => all.some((c) => c.it.id === d.id)) ? kept : null;
+
+  /** Saves where the learner is: the cards as dealt, the next card and the grades so far. */
+  const keepDraft = (nextReads: CardRead[], at: number) => {
+    const me = ensureProfile(device, catalog, t("profile.defaultName"));
+    const deck = cards.map((c) => ({ id: c.it.id, type: c.it.cardType }));
+    updateProfile(me.id, (p) => withDraft(p, page, { deck, i: at, reads: nextReads, at: new Date().toISOString() }));
+  };
+
   /** Fold the reads into the active device profile (one is created on first use) and show the result. */
-  const finish = (nextReads: CardRead[]) => {
+  const finish = (nextReads: CardRead[], quiet = false) => {
     if (!rules) return;
     const me = ensureProfile(device, catalog, t("profile.defaultName"));
     const part = short ? { cards: cards.length, total: all.length } : undefined;
@@ -242,7 +271,9 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
       ...done.profile,
       badges: [...new Set([...me.badges, ...badges])],
     };
-    updateProfile(me.id, () => profile);
+    // The challenge is done: a half-read copy of it is not offered again.
+    updateProfile(me.id, () => withDraft(profile, page, null));
+    if (quiet) return;
     // A new level, else a page done well (two stars or more, as the result title says), brings Farida.
     const level = (p: typeof me) => skillLevelOf(unitsOf(lessons, p)).current;
     const now = level(profile);
@@ -259,6 +290,7 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
   };
 
   const restart = () => {
+    setDealt(null);
     setReads([]);
     setI(0);
     setResult(null);
@@ -266,7 +298,48 @@ export function useCardSession(lesson: Lesson, { running, breaksOn = true }: { r
     setRound(round + 1);
   };
 
+  /** Take up the half-read challenge where it was left. */
+  const takeUp = () => {
+    if (!draft) return;
+    setDealt(draft.deck);
+    setReads(draft.reads);
+    setI(Math.min(draft.i, draft.deck.length - 1));
+    setResult(null);
+    setOnBreak(false);
+  };
+  /** Drop the half-read challenge and deal a new one. */
+  const startOver = () => {
+    const me = active(device);
+    if (me) updateProfile(me.id, (p) => withDraft(p, page, null));
+    restart();
+  };
+
+  // "Finish" mode: leaving the screen (another page, closing the tab) ends the challenge with the cards read, quietly.
+  const leaveRef = useRef<() => void>(() => {});
+  useEffect(() => {
+    leaveRef.current = () => {
+      if (leaveMode !== "finish" || !reads.length || result) return;
+      finish(reads, true);
+      restart();
+    };
+  });
+  useEffect(() => {
+    const go = () => leaveRef.current();
+    window.addEventListener("pagehide", go);
+    return () => {
+      window.removeEventListener("pagehide", go);
+      go();
+    };
+  }, []);
+
   return {
+    leaveMode,
+    /** The half-read challenge to take up ("resume" mode): the card to go on from and how many there are. */
+    draft: draft ? { n: Math.min(draft.i, draft.deck.length - 1) + 1, total: draft.deck.length } : null,
+    takeUp,
+    startOver,
+    /** "Finish" mode: end the challenge with the cards read, without its result screen (the learner is leaving). */
+    finishQuietly: () => leaveRef.current(),
     cards,
     card,
     i,

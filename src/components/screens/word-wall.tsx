@@ -192,7 +192,6 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
       from={from}
       score={r.points}
       progress={{ done: read, total: board.length }}
-      busy={read > 0 && !finished}
       onNewRound={() => {
         setReport(false);
         setRound(round + 1);

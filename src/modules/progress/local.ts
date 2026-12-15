@@ -45,6 +45,19 @@ const mistake = z.object({
   updatedAt: z.string(),
 });
 
+/** One card's grade in a challenge, as a half-read challenge keeps it (see CardRead). */
+const cardRead = z.object({
+  itemId: z.string(),
+  cardTypeKey: z.string(),
+  segments: z.array(z.object({ text: z.string(), role: z.string() })),
+  script: z.enum(["naskh", "uthmani"]).optional(),
+  card: z.string().optional(),
+  result: z.enum(["correct", "wrong"]),
+  gradedBy: z.enum(["self", "teacher"]),
+  timedOut: z.boolean().optional(),
+  noPenalty: z.boolean().optional(),
+});
+
 export const localProfile = z.object({
   id: z.string(),
   name: z.string(),
@@ -88,6 +101,22 @@ export const localProfile = z.object({
             noPenalty: z.boolean().optional(),
           }),
         ),
+      }),
+    )
+    .default({}),
+  /**
+   * A lesson challenge left half read (setting lesson.leaveMode "resume"), by book page: its cards in order with
+   * the kind each was dealt, where the learner was, and the grades so far. Saved after every card and dropped when
+   * the challenge ends or starts over. Kept on the device; a sync keeps it as it is.
+   */
+  drafts: z
+    .record(
+      z.string(),
+      z.object({
+        deck: z.array(z.object({ id: z.string(), type: z.string() })),
+        i: z.number(),
+        reads: z.array(cardRead),
+        at: z.string(),
       }),
     )
     .default({}),
@@ -190,20 +219,19 @@ export function effortTotals(p: LocalProfile) {
 
 export const totalStars = (p: LocalProfile) => Object.values(p.records).reduce((n, r) => n + r.stars, 0);
 
-export type CardRead = {
-  itemId: string;
-  cardTypeKey: string;
-  segments: { text: string; role: string }[];
-  script?: "naskh" | "uthmani";
-  /** The dataset card id, when the word comes from nur-albayan-dataset. */
-  card?: string;
-  result: "correct" | "wrong";
-  gradedBy: "self" | "teacher";
-  /** A speed card read after its timer ran out. */
-  timedOut?: boolean;
-  /** The lesson ran with "no penalty", so a miss costs nothing. */
-  noPenalty?: boolean;
-};
+/**
+ * One card's grade in a challenge. `card` is the dataset card id, when the word comes from nur-albayan-dataset;
+ * `timedOut` marks a speed card read after its timer ran out; `noPenalty` a lesson run with "no penalty", where a
+ * miss costs nothing.
+ */
+export type CardRead = z.infer<typeof cardRead>;
+export type Draft = LocalProfile["drafts"][string];
+
+/** The profile with this page's half-read challenge kept (or dropped, with null). */
+export function withDraft(p: LocalProfile, page: number, draft: Draft | null): LocalProfile {
+  const rest = Object.fromEntries(Object.entries(p.drafts).filter(([k]) => k !== String(page)));
+  return { ...p, drafts: draft ? { ...rest, [String(page)]: draft } : rest };
+}
 
 /**
  * Fold a finished lesson session into the profile: record, mistake bank, reading day.

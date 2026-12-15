@@ -173,6 +173,22 @@
     "position": 3
   },
   {
+    "key": "lesson.leaveMode",
+    "type": "enum",
+    "defaultValue": "resume",
+    "group": "lesson",
+    "allowedScopes": [
+      "platform",
+      "teacher",
+      "classroom"
+    ],
+    "position": 4,
+    "options": [
+      "resume",
+      "finish"
+    ]
+  },
+  {
     "key": "lesson.remediationDrillMode",
     "type": "enum",
     "defaultValue": "loop",

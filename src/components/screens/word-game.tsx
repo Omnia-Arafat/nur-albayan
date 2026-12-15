@@ -21,7 +21,7 @@ import { seededShuffle } from "@/lib/random";
 import type { NurCard } from "@/modules/content/service";
 
 import { HomeworkHead, useHomework } from "./homework-context";
-import { LeaveDialog, StageBar, useLeaveGuard, useStageFocus } from "./stage";
+import { StageBar, useStageFocus } from "./stage";
 import { useLessonLoad } from "./use-lesson";
 
 /** A word the games can show: the lesson's own drillable items, or banked mistakes. */
@@ -157,7 +157,6 @@ export function GameShell({
   onNewRound,
   score,
   progress,
-  busy = false,
   children,
 }: {
   gameKey: string;
@@ -170,8 +169,6 @@ export function GameShell({
   score?: number;
   /** Words done of the round's words: the bar's progress line. */
   progress?: { done: number; total: number };
-  /** A round under way: leaving asks first. */
-  busy?: boolean;
   children: React.ReactNode;
 }) {
   useToolUse(`game.${gameKey}`);
@@ -188,7 +185,6 @@ export function GameShell({
   const query = useSearchParams();
   const missed = usePageMistakes(from);
   const onlyMissed = query.get("missed") === "1";
-  const { leaving, guard, guardLink, stay, leave } = useLeaveGuard(busy && !homework);
   /** This room's link with query values changed (null drops one). */
   const href = (to: string, set: Record<string, string | null> = {}) => {
     const q = new URLSearchParams(query.toString());
@@ -199,8 +195,7 @@ export function GameShell({
     }
     return t.href(`/games/${to}?${q.toString()}`);
   };
-  const go = (to: string, set?: Record<string, string | null>) =>
-    guard(() => router.replace(href(to, set), { scroll: false }));
+  const go = (to: string, set?: Record<string, string | null>) => router.replace(href(to, set), { scroll: false });
   // Games of the same kind share one menu, so a child can switch game without leaving the room.
   const kin =
     game && !homework
@@ -268,7 +263,7 @@ export function GameShell({
             key: "round",
             label: t("games.newRound"),
             icon: <Icon name="review" size={22} tone={pal} />,
-            onSelect: () => guard(onNewRound),
+            onSelect: onNewRound,
           },
         ]
       : []),
@@ -311,7 +306,6 @@ export function GameShell({
       {game && <h1 className="nb-sr-only">{game.name}</h1>}
       <StageBar
         homework={homework}
-        guardLink={guardLink}
         back={homework ? undefined : { label: t("nav.games"), href: backHref }}
         page={page}
         menu={homework ? undefined : menu}
@@ -339,16 +333,6 @@ export function GameShell({
         </section>
       ) : (
         children
-      )}
-      {leaving && (
-        <LeaveDialog
-          title={t("games.exit.title")}
-          text={t("games.exit.text", { n: t.num(progress?.done ?? 0), total: t.num(progress?.total ?? 0) })}
-          leaveLabel={t("games.exit.leave")}
-          stayLabel={t("games.exit.resume")}
-          onLeave={leave}
-          onStay={stay}
-        />
       )}
     </main>
   );

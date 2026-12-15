@@ -30,7 +30,7 @@ import { ClassReadingBanner, ClassSessionEnd, useClassReader } from "./class-rea
 import { NoteText, SectionView } from "./page-view";
 import { HomeworkAssign } from "./homework-assign";
 import { Result } from "./result";
-import { LeaveDialog, StageBar, useLeaveGuard, useStageFocus } from "./stage";
+import { StageBar, useStageFocus } from "./stage";
 
 type Stage = "menu" | "page" | "rules" | "deck";
 
@@ -87,6 +87,7 @@ export function CardsLesson({
   const session = useCardSession(lesson, {
     running: stage === "deck",
     breaksOn,
+    keep: true,
   });
   const { cards, card, i, toCard, reads, result, grade, timed, left, cheer, burst, celebrate } = session;
   // A break first shows how the reading went so far and offers the game; it is played only on "play".
@@ -130,9 +131,14 @@ export function CardsLesson({
     maximumFractionDigits: 1,
   }).format(session.tenths / 10);
 
-  // Leaving a challenge half read asks first: keep what was read, leave without it, or go on reading.
-  const busy = stage === "deck" && reads.length > 0 && !result;
-  const { leaving, guard, guardLink, stay, leave } = useLeaveGuard(busy);
+  // Leaving a challenge half read never asks: it was kept after every card (setting "resume"), or it ends here with
+  // the cards read ("finish"; the back button shows its result, any other way out saves it quietly).
+  const halfRead = stage === "deck" && reads.length > 0 && !result;
+  const away = (go: () => void) => {
+    session.finishQuietly();
+    go();
+  };
+  const back = () => (halfRead && session.leaveMode === "finish" ? session.finishEarly() : toMenu());
 
   // A homework is done the first time its challenge ends with a result; the teacher sees when.
   const doneSent = useRef(false);
@@ -173,11 +179,10 @@ export function CardsLesson({
 
   // The card keeps the keyboard focus, so Enter and space grade it instead of pressing the last button clicked.
   const deck = useRef<HTMLElement>(null);
-  // Closing the leave question gives the card the focus back too (not the link that opened it).
   useEffect(() => {
-    if (stage === "deck" && !leaving && !document.activeElement?.closest(".nb-numnav"))
+    if (stage === "deck" && !document.activeElement?.closest(".nb-numnav"))
       deck.current?.focus({ preventScroll: true });
-  }, [stage, i, leaving]);
+  }, [stage, i]);
 
   // Each new card says its word, and only its word: the card's number, its kind and the score stay on the page for
   // whoever looks for them. A reader's focus stays on the card's region, which is not read again by itself.
@@ -201,6 +206,16 @@ export function CardsLesson({
   };
   const start = () => {
     session.restart();
+    setStage("deck");
+  };
+  // A challenge left half read on this page: go on from its card, or deal a new one.
+  const half = session.draft;
+  const goOn = () => {
+    session.takeUp();
+    setStage("deck");
+  };
+  const startOver = () => {
+    session.startOver();
     setStage("deck");
   };
   const toMenu = () => {
@@ -284,7 +299,7 @@ export function CardsLesson({
           ? {
               "cards.right": () => grade("correct"),
               "cards.again": () => grade("wrong"),
-              "cards.back": () => guard(toMenu),
+              "cards.back": back,
               "book.next": () => toCard(i + 1),
               "book.prev": () => toCard(i - 1),
               "book.first": () => toCard(0),
@@ -363,7 +378,6 @@ export function CardsLesson({
       {/* The lesson bar: back to every lesson, score, learner, the page box and (in the challenge) the card box. */}
       <StageBar
         homework={Boolean(homework)}
-        guardLink={guardLink}
         back={
           homework && stage === "page"
             ? undefined
@@ -371,16 +385,16 @@ export function CardsLesson({
               ? { label: t("cards.backToAll"), href: t.href("/cards") }
               : {
                   label: t(homework ? "homework.backToPage" : "cards.backToMenu"),
-                  onClick: () => (stage === "deck" ? guard(toMenu) : setStage(home)),
+                  onClick: () => (stage === "deck" ? back() : setStage(home)),
                 }
         }
         page={{
           id: "nb-cards-page",
           value: lesson.bookPage,
           last: pages.at(-1)?.bookPage ?? lesson.bookPage,
-          onGo: (n) => guard(() => openPage(n)),
-          onPrev: prev !== null ? () => guard(() => router.push(t.href(`/cards/${prev}`))) : null,
-          onNext: next !== null ? () => guard(() => router.push(t.href(`/cards/${next}`))) : null,
+          onGo: (n) => openPage(n),
+          onPrev: prev !== null ? () => router.push(t.href(`/cards/${prev}`)) : null,
+          onNext: next !== null ? () => router.push(t.href(`/cards/${next}`)) : null,
         }}
         menu={
           inDeck && (
@@ -446,7 +460,7 @@ export function CardsLesson({
                             label: x.label,
                             hint: x.hint,
                             icon: <Icon name={x.icon} size={22} />,
-                            onSelect: () => guard(() => goSection(x.value)),
+                            onSelect: () => away(() => goSection(x.value)),
                           })),
                       },
                     ]),
@@ -500,17 +514,26 @@ export function CardsLesson({
                 <button
                   type="button"
                   className="nb-cards-tile nb-cards-tile-main nb-tr-press nb-anim-shine"
-                  onClick={start}
+                  onClick={half ? goOn : start}
                 >
                   <span className="nb-cards-tile-icon">
                     <Icon name="flag" size={34} colours={{ fill: "color.surface", line: "color.surface" }} />
                   </span>
                   <span className="nb-cards-tile-text">
-                    <b>{t("cards.byCard")}</b>
-                    <small>{t("cards.byCardHint", { n: cards.length })}</small>
+                    <b>{t(half ? "cards.goOn" : "cards.byCard")}</b>
+                    <small>
+                      {half
+                        ? t("cards.goOnHint", { n: t.num(half.n), total: t.num(half.total) })
+                        : t("cards.byCardHint", { n: cards.length })}
+                    </small>
                   </span>
                 </button>
                 <div className="nb-cards-start-opt">
+                  {half && (
+                    <button type="button" className="nb-btn nb-btn-quiet nb-w-auto" onClick={startOver}>
+                      <Icon name="undo" size={20} /> {t("cards.startOver")}
+                    </button>
+                  )}
                   <Switch label={t("cards.breaks")} checked={breaksOn} onChange={setBreaksOn} />
                 </div>
               </div>
@@ -899,22 +922,6 @@ export function CardsLesson({
           {celebrate && burst > 0 && <Celebrate burst={burst} />}
           <ReadGrade onGrade={grade} />
         </section>
-      )}
-
-      {leaving && (
-        <LeaveDialog
-          title={t("cards.exit.title")}
-          text={t("cards.exit.text", { n: reads.length, total: cards.length })}
-          saveLabel={t("cards.exit.save")}
-          leaveLabel={t("cards.exit.discard")}
-          stayLabel={t("cards.exit.resume")}
-          onSave={() => {
-            stay();
-            session.finishEarly();
-          }}
-          onLeave={leave}
-          onStay={stay}
-        />
       )}
     </main>
   );
