@@ -2161,6 +2161,10 @@
     "avatar.color.color.ink": "أسود",
     "profile.side": "الحساب والإعدادات",
     "teacher.lessonDefaults": "دروسي",
-    "teacher.lessonDefaultsIntro": "ما تختاره هنا يصير الوضع الافتراضي في دروسك على جهازك وفي فصولك، ما لم يغيّره إعداد الفصل أو القارئ نفسه."
+    "teacher.lessonDefaultsIntro": "ما تختاره هنا يصير الوضع الافتراضي في دروسك على جهازك وفي فصولك، ما لم يغيّره إعداد الفصل أو القارئ نفسه.",
+    "cards.reader": "الطالب الذي يقرأ الآن",
+    "cards.goLabel": "رقم الصفحة",
+    "cards.goOpen": "افتح",
+    "cards.goMissing": "لا توجد صفحة بهذا الرقم في الكتاب."
   }
 }

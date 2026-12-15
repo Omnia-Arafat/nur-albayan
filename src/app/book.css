@@ -929,7 +929,7 @@ html[data-offline] .nb-app{padding-bottom:110px}
 /* The page grid: each page a tile with its number, its badges, the title and a footer that opens it. */
 .nb-cards-home{max-width:1240px}
 .nb-cards-stage{display:flex;flex-direction:column;gap:14px}
-.nb-cards-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.nb-cards-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .nb-cards-list>li{display:flex}
 .nb-cards-row{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"num title" "num sub" "tags tags" "foot foot";grid-template-rows:auto 1fr auto auto;column-gap:12px;row-gap:6px;align-items:start;padding:14px 16px 12px;border-radius:26px;background:var(--nb-color-surface);border:2px solid var(--nb-color-border);border-block-start:8px solid var(--line);box-shadow:0 5px 0 var(--nb-color-border);color:var(--nb-color-ink);text-decoration:none;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
 .nb-cards-row:hover{transform:translateY(-3px);border-color:var(--line);box-shadow:0 8px 0 var(--line)}
@@ -940,8 +940,8 @@ html[data-offline] .nb-app{padding-bottom:110px}
 .nb-cards-row-tags{grid-area:tags;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px}
 .nb-cards-row-tags:empty{display:none}
 .nb-cards-row-stars{display:flex;gap:2px}
-.nb-cards-row-title{grid-area:title;align-self:center;font-weight:900;font-size:19px;line-height:1.45}
-.nb-cards-row-sub{grid-area:sub;font-weight:700;font-size:15px;line-height:1.5;color:var(--nb-color-purple)}
+.nb-cards-row-title{grid-area:title;align-self:center;font-weight:900;font-size:21px;line-height:1.45}
+.nb-cards-row-sub{grid-area:sub;font-weight:700;font-size:17px;line-height:1.5;color:var(--nb-color-purple)}
 .nb-cards-row-foot{grid-area:foot;padding-block-start:8px;border-block-start:2px dashed var(--nb-color-divider);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:800;color:var(--nb-color-ink-muted)}
 
 /* The lesson bar replaces the site header for the whole cards lesson: all pages, the pager (previous, this
@@ -1119,6 +1119,14 @@ html[data-offline] .nb-app{padding-bottom:110px}
 .nb-cards-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .nb-cards-head-end{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-inline-start:auto}
 .nb-cards-head-end>.nb-btn{min-height:44px}
+.nb-cards-head-end>.nb-btn-ok{min-height:52px;font-size:18px;padding-inline:22px}
+.nb-cards-head-tools{flex-basis:100%;display:flex;align-items:flex-end;gap:12px 16px;flex-wrap:wrap}
+.nb-cards-head-tools .nb-select-box{min-width:200px;flex:0 1 260px}
+.nb-cards-go{display:flex;flex-direction:column;gap:4px}
+.nb-cards-go-row{display:flex;gap:8px;align-items:center}
+.nb-cards-go .nb-input{width:7em;min-height:44px}
+.nb-cards-fold-all{display:flex;gap:8px;flex-wrap:wrap;margin-inline-start:auto}
+.nb-cards-fold-all>.nb-btn,.nb-cards-go-row>.nb-btn{min-height:44px}
 /* Page menu: the page card stays light (the bar has the page number); the tiles fill their column evenly,
    and a lone rules or games tile takes the whole row. */
 .nb-cards-menu{align-items:stretch}
@@ -1562,7 +1570,7 @@ ol.nb-ladder{list-style:none;margin-block:0}
 .nb-scan-zoom{min-width:64px;font-size:18px}
 .nb-scan-thumb{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .nb-cards-tile-scan .nb-cards-tile-icon{width:52px;height:72px;overflow:hidden;padding:0}
-.nb-cards-num:has(.nb-scan-thumb){position:relative;width:58px;height:82px;padding:0;overflow:hidden;border-width:2px;border-radius:10px;background:var(--nb-color-surface)}
+.nb-cards-num:has(.nb-scan-thumb){position:relative;width:76px;height:106px;padding:0;overflow:hidden;border-width:2px;border-radius:10px;background:var(--nb-color-surface)}
 .nb-scan-done{position:absolute;inset-block-end:2px;inset-inline-end:2px;display:flex;border-radius:50%;background:var(--nb-color-surface)}
 /* Settings pages (learner, teacher, admin): cards flow in columns so short groups do not leave gaps; the DOM order (what a screen reader follows) stays the group order. */
 .nb-settings-grid{columns:340px 3;column-gap:20px;margin-block-end:-20px}
@@ -1830,3 +1838,9 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 :root:has(.nb-timer) main:not(.nb-cards-play){padding-block-end:140px}
 }
 @container nb (max-width: 640px){:root:has(.nb-timer) .nb-cards-play{--nb-float-room:0px}}
+/* The cards home on a phone: page pictures a little smaller, and the tools line wraps under the title line. */
+@container nb (max-width: 640px){
+.nb-cards-num:has(.nb-scan-thumb){width:60px;height:84px}
+.nb-cards-head-tools .nb-select-box{flex:1 1 100%}
+.nb-cards-fold-all{margin-inline-start:0}
+}

@@ -1,19 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useSyncExternalStore } from "react";
+import { useRouter } from "next/navigation";
+import { useId, useState, useSyncExternalStore } from "react";
 
+import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
+import { Select } from "@/components/book/controls";
+import { typedNumber } from "@/components/book/number-nav";
 import { pageScan } from "@/modules/book/page-image";
 import { Icon } from "@/components/book/icon";
 import { Ribbon, Tag } from "@/components/book/parts";
 import { pillVars } from "@/components/book/word";
 import { active } from "@/modules/progress/local";
-import { useDevice } from "@/modules/progress/store";
+import { useDevice, writeDevice } from "@/modules/progress/store";
 
 import { bookMap, isDone } from "./journey";
 
-// The units this browser has folded away, by stage position (a JSON list); none on a first visit, so all open.
+// The units this browser has folded away, by stage position (a JSON list). On a first visit (nothing stored) every
+// unit is folded but the reader's current one.
 const FOLDED = "nur-albayan.cards.folded";
 const listeners = new Set<() => void>();
 const readFolded = () => {
@@ -35,9 +40,10 @@ const subscribe = (l: () => void) => {
   listeners.add(l);
   return () => listeners.delete(l);
 };
-const parseFolded = (raw: string): number[] => {
+const parseFolded = (raw: string): number[] | null => {
+  if (!raw) return null;
   try {
-    const v: unknown = JSON.parse(raw || "[]");
+    const v: unknown = JSON.parse(raw);
     return Array.isArray(v) ? v.filter((x): x is number => typeof x === "number") : [];
   } catch {
     return [];
@@ -62,12 +68,33 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
     ? (all.slice(lastDone + 1).find((p) => !isDone(me, p.bookPage)) ?? all.find((p) => !isDone(me, p.bookPage)))
     : undefined;
   const foldedRaw = useSyncExternalStore(subscribe, readFolded, () => "");
-  const folded = new Set(parseFolded(foldedRaw));
+  // The reader's current unit: the one holding the page to go on from, else the first.
+  const currentStage = (next && stages.find((st) => st.units.some((u) => u.pages.includes(next)))) ?? stages[0];
+  const folded = new Set(
+    parseFolded(foldedRaw) ?? stages.map((st) => st.position).filter((pos) => pos !== currentStage?.position),
+  );
   const toggle = (position: number) => {
     const nextSet = new Set(folded);
     if (nextSet.has(position)) nextSet.delete(position);
     else nextSet.add(position);
     writeFolded([...nextSet]);
+  };
+
+  const device = useDevice();
+  const router = useRouter();
+  // Go straight to a page by its number (typed in the book's digits or Latin ones).
+  const goId = useId();
+  const [goTo, setGoTo] = useState("");
+  const [goError, setGoError] = useState(false);
+  const go = (e: React.FormEvent) => {
+    e.preventDefault();
+    const n = typedNumber(goTo);
+    if (!lessons.some((l) => l.bookPage === n)) {
+      setGoError(true);
+      announce(t("cards.goMissing"));
+      return;
+    }
+    router.push(t.href(`/cards/${n}`));
   };
 
   return (
@@ -84,17 +111,60 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
               {t("cards.continueOpen", { page: t.num(next.bookPage) })} <Icon name="forward" size={22} />
             </Link>
           )}
-          <button type="button" className="nb-btn nb-btn-soft nb-w-auto" onClick={() => writeFolded([])}>
-            {t("cards.expandAll")}
-          </button>
-          <button
-            type="button"
-            className="nb-btn nb-btn-soft nb-w-auto"
-            onClick={() => writeFolded(stages.map((st) => st.position))}
-          >
-            {t("cards.collapseAll")}
-          </button>
         </span>
+        {/* The second line: who reads now, a page to open by its number, and the units opened or folded. */}
+        <div className="nb-cards-head-tools">
+          {device.profiles.length > 1 && me && (
+            <Select
+              label={t("cards.reader")}
+              value={me.id}
+              options={device.profiles.map((p) => ({ value: p.id, label: p.name }))}
+              onChange={(id) => writeDevice({ ...device, activeId: id })}
+            />
+          )}
+          <form className="nb-cards-go" onSubmit={go}>
+            <label className="nb-label" htmlFor={goId}>
+              {t("cards.goLabel")}
+            </label>
+            <span className="nb-cards-go-row">
+              <input
+                id={goId}
+                className="nb-input"
+                inputMode="numeric"
+                autoComplete="off"
+                enterKeyHint="go"
+                size={4}
+                value={goTo}
+                aria-invalid={goError || undefined}
+                aria-describedby={goError ? `${goId}-err` : undefined}
+                onChange={(e) => {
+                  setGoTo(e.target.value);
+                  setGoError(false);
+                }}
+              />
+              <button type="submit" className="nb-btn nb-btn-quiet nb-w-auto">
+                {t("cards.goOpen")}
+              </button>
+            </span>
+            {goError && (
+              <span id={`${goId}-err`} className="nb-error nb-small">
+                {t("cards.goMissing")}
+              </span>
+            )}
+          </form>
+          <span className="nb-cards-fold-all">
+            <button type="button" className="nb-btn nb-btn-quiet nb-w-auto" onClick={() => writeFolded([])}>
+              {t("cards.expandAll")}
+            </button>
+            <button
+              type="button"
+              className="nb-btn nb-btn-quiet nb-w-auto"
+              onClick={() => writeFolded(stages.map((st) => st.position))}
+            >
+              {t("cards.collapseAll")}
+            </button>
+          </span>
+        </div>
       </div>
 
       {stages.map((st, si) => {

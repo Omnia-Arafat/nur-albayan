@@ -2118,6 +2118,10 @@
     "teacherSays.seconds.one": "1 second",
     "teacherSays.seconds.two": "2 seconds",
     "teacher.lessonDefaults": "My lessons",
-    "teacher.lessonDefaultsIntro": "What you choose here is the default in your lessons on your device and in your classes, unless a class or the reader sets its own."
+    "teacher.lessonDefaultsIntro": "What you choose here is the default in your lessons on your device and in your classes, unless a class or the reader sets its own.",
+    "cards.reader": "Reading now",
+    "cards.goLabel": "Page number",
+    "cards.goOpen": "Open",
+    "cards.goMissing": "There is no page with this number in the book."
   }
 }
