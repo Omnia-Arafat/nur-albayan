@@ -3,7 +3,7 @@ import { TeacherSettings } from "@/components/staff/teacher-settings";
 import { listClassrooms } from "@/modules/classroom/service";
 import { titled } from "@/modules/i18n/title";
 import { settingsAt } from "@/modules/settings/service";
-import { LESSON_DEFAULTS, LOCKED_KEY } from "@/modules/settings/shared";
+import { isReaderDefault, LOCKED_KEY } from "@/modules/settings/shared";
 import { teachToolsFor, timerFor } from "@/modules/teach/service";
 import { getCard } from "@/modules/teachers/service";
 
@@ -21,13 +21,19 @@ export default async function Page({ params, searchParams }: PageProps<"/[locale
     timerFor(db, viewer),
     getCard(db, viewer.profileId),
   ]);
+  const defaults = mine.filter(isReaderDefault);
+  // A class setting not set for the class shows what its students get from the teacher's own settings.
+  const fromTeacher = new Map(defaults.filter((d) => d.isSet).map((d) => [d.key, d.value]));
+  const forClass = settings
+    .filter((s) => s.type !== "json" || s.key === "games.hidden" || s.key === LOCKED_KEY)
+    .map((s) => (s.isSet || !fromTeacher.has(s.key) ? s : { ...s, value: fromTeacher.get(s.key) }));
   return (
     <TeacherSettings
       classes={classes.map((c) => ({ id: c.id, name: c.name, students: Number(c.students) }))}
       current={current ? { id: current.id, name: current.name } : null}
-      // JSON settings have no control here, except the class's games and its locked settings.
-      settings={settings.filter((s) => s.type !== "json" || s.key === "games.hidden" || s.key === LOCKED_KEY)}
-      lessonDefaults={mine.filter((s) => (LESSON_DEFAULTS as readonly string[]).includes(s.key))}
+      // JSON settings have no control here, except the games shown and the class's locked settings.
+      settings={forClass}
+      defaults={defaults}
       tools={tools}
       timer={timer}
       card={card}

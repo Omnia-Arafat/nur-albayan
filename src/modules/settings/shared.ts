@@ -3,8 +3,16 @@
 /** A class's list of settings its learners cannot change for themselves. */
 export const LOCKED_KEY = "class.locked";
 
-/** The lesson settings a teacher sets for themselves, as the default in their lessons and classes. */
-export const LESSON_DEFAULTS = ["games.breaksEnabled"] as const;
+/** Groups a teacher sets in their own sections (teaching tools, the timer), or that belong to a class (the lock). */
+const OWN_SECTIONS = ["teach", "timer", "lock"];
+
+/**
+ * Whether a setting is one a teacher sets for all their readers at once (their own device's and their classes'
+ * students'): every reader, lesson and game setting, but not the teaching tools, the timer, or a class's lists
+ * (its hidden games and its lock).
+ */
+export const isReaderDefault = (d: { type: string; group: string }) =>
+  !OWN_SECTIONS.includes(d.group) && d.type !== "json";
 
 /** The settings a teacher may lock for a class: those a learner can otherwise change on their settings page. */
 export const LOCKABLE = [

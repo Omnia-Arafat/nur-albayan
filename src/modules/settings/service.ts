@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, asc, eq, isNull, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, isNull, sql } from "drizzle-orm";
 
 import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
@@ -8,6 +8,7 @@ import * as s from "@/db/schema";
 import shipped from "../../../seed/settings.json";
 import { TIMER_MAX, TIMER_PRESETS } from "../teach/timer";
 import { TEACH_HIDDEN, TEACH_TOOLS } from "../teach/tools";
+import { DEVICE_SETTINGS } from "../progress/local";
 import { LOCKABLE, LOCKED_KEY, TEXT_MAX } from "./shared";
 
 export type Scope = (typeof s.settingScope.enumValues)[number];
@@ -158,5 +159,82 @@ export async function setSetting(db: Db, scope: Scope, scopeId: string | null, k
       target: [s.settings.scope, s.settings.scopeId, s.settings.key],
       set: { value: sql`excluded.value`, updatedAt: sql`now()` },
     });
+  return { ok: true as const, value: v.value };
+}
+
+/** Settings a teacher may set for one student: those the student may set for themselves, less the device's own. */
+const forOneStudent = (d: Definition) =>
+  d.allowedScopes.includes("student") && d.type !== "json" && !(DEVICE_SETTINGS as readonly string[]).includes(d.key);
+
+/**
+ * One student's settings for their teacher's report: each setting a teacher may set for them, with what the class
+ * gives them (the class's value, else its teacher's, else the platform's, else the default) and the student's own
+ * choice if they made one, which wins.
+ */
+export async function studentSettings(db: Db, classroomId: string, studentId: string) {
+  const defs = (await definitions(db)).filter(forOneStudent);
+  const [[room], [student]] = await Promise.all([
+    db.select({ teacher: s.classrooms.ownerTeacherId }).from(s.classrooms).where(eq(s.classrooms.id, classroomId)),
+    db.select({ settings: s.students.settings }).from(s.students).where(eq(s.students.id, studentId)),
+  ]);
+  const rows = defs.length
+    ? await db
+        .select()
+        .from(s.settings)
+        .where(
+          inArray(
+            s.settings.key,
+            defs.map((d) => d.key),
+          ),
+        )
+    : [];
+  const at = (scope: Scope, id: string | null, key: string) =>
+    rows.find((r) => r.scope === scope && r.scopeId === id && r.key === key)?.value;
+  const own = student?.settings ?? {};
+  return defs.map((d) => {
+    const fromClass =
+      at("classroom", classroomId, d.key) ??
+      (room ? at("teacher", room.teacher, d.key) : undefined) ??
+      at("platform", null, d.key) ??
+      d.defaultValue;
+    const mine = Object.hasOwn(own, d.key);
+    return {
+      key: d.key,
+      type: d.type,
+      group: d.group,
+      options: d.options,
+      min: d.min,
+      max: d.max,
+      step: d.step,
+      value: mine ? own[d.key] : fromClass,
+      fromClass,
+      own: mine,
+    };
+  });
+}
+
+/**
+ * Sets one of a student's own settings for them (null takes it out, so the class's value applies again). It is
+ * stamped as their latest change, so their devices take it at their next sync.
+ */
+export async function setStudentSetting(db: Db, studentId: string, key: string, value: unknown) {
+  const def = (await definitions(db)).find((d) => d.key === key);
+  if (!def || !forOneStudent(def)) return { ok: false as const, error: "not a setting for one student" };
+  if (value === null) {
+    await db
+      .update(s.students)
+      .set({ settings: sql`${s.students.settings} - ${key}`, prefsChangedAt: new Date() })
+      .where(eq(s.students.id, studentId));
+    return { ok: true as const, value: null };
+  }
+  const v = validate(def, value);
+  if (!v.ok) return v;
+  await db
+    .update(s.students)
+    .set({
+      settings: sql`${s.students.settings} || ${JSON.stringify({ [key]: v.value })}::jsonb`,
+      prefsChangedAt: new Date(),
+    })
+    .where(eq(s.students.id, studentId));
   return { ok: true as const, value: v.value };
 }

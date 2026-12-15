@@ -15,12 +15,21 @@ import type { StudentReport } from "@/modules/classroom/report";
 import type { HomeworkRow } from "@/modules/homework/shared";
 
 import { NotesRecord } from "./note-box";
+import { type StudentSettingView, StudentSettings } from "./student-settings";
 import { HomeworkGroups } from "./teacher-homework";
 
 /** Accuracy at or above this reads as on track (the same display threshold as the overview). */
 const ON_TRACK = 0.8;
 
-export function StudentDetail({ report, homework }: { report: StudentReport; homework: HomeworkRow[] }) {
+export function StudentDetail({
+  report,
+  homework,
+  settings,
+}: {
+  report: StudentReport;
+  homework: HomeworkRow[];
+  settings: StudentSettingView[];
+}) {
   const t = useT();
   const { locale, catalog } = useApp();
   const router = useRouter();
@@ -152,6 +161,10 @@ export function StudentDetail({ report, homework }: { report: StudentReport; hom
               <HomeworkGroups rows={homework} student level={3} onSaid={setHwSaid} />
             )}
           </section>
+
+          <div className="nb-no-print">
+            <StudentSettings classroomId={classroom.id} studentId={student.id} name={student.name} items={settings} />
+          </div>
 
           <section className="nb-card nb-anim-rise">
             <h2 className="nb-h2">{t("report.lessons")}</h2>

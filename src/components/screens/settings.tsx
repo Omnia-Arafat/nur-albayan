@@ -2,6 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import Link from "next/link";
+
+import { useMe } from "@/components/app/account";
 import { useApp, useT } from "@/components/app/app-data";
 import { ensureProfile } from "@/components/app/profiles";
 import { useLockedSettings, useSetting } from "@/components/app/sound";
@@ -49,6 +52,7 @@ export function LearnerSettings() {
   const device = useDevice();
   const me = active(device);
   const locked = useLockedSettings();
+  const staff = useMe().me?.viewer?.staff === true;
   const [confirm, setConfirm] = useState(false);
   const [done, setDone] = useState(false);
   const resetBtn = useRef<HTMLButtonElement>(null);
@@ -135,6 +139,12 @@ export function LearnerSettings() {
         <h1 className="nb-h1">{me ? t("settings.title", { name: me.name }) : t("nav.settings")}</h1>
         <p className="nb-muted nb-m0">{t(me ? "settings.intro" : "settings.introDevice")}</p>
         {locked.length > 0 && <p className="nb-muted nb-m0">{t("settings.someLocked")}</p>}
+        {staff && (
+          <p className="nb-m0">
+            {t("settings.forTeacher")}{" "}
+            <Link href={t.href("/teacher/settings")}>{t("settings.teacherLink")}</Link>
+          </p>
+        )}
       </section>
       <div className="nb-settings-grid">
         <section className="nb-card nb-anim-rise" aria-labelledby="nb-set-display">

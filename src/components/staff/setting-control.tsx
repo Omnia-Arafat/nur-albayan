@@ -54,9 +54,12 @@ export function SettingControl({
   endpoint,
   lockedTools = [],
   nested,
+  onSaved,
 }: {
   setting: SettingView;
   endpoint: string;
+  /** Told the value once the server took it (switches, steppers and dropdowns). */
+  onSaved?: (value: unknown) => void;
   /** Inside a group that has its own heading (h3), so a list's heading is an h4. */
   nested?: boolean;
   /** Teaching tools the site leaves out, which a teacher cannot bring back (not listed). */
@@ -67,7 +70,7 @@ export function SettingControl({
   if (setting.key === TEACH_HIDDEN) return <HiddenTools setting={setting} endpoint={endpoint} locked={lockedTools} />;
   if (setting.key === LOCKED_KEY) return <LockedSettings setting={setting} endpoint={endpoint} />;
   if (setting.type === "string") return <TextSetting setting={setting} endpoint={endpoint} />;
-  return <ValueControl setting={setting} endpoint={endpoint} />;
+  return <ValueControl setting={setting} endpoint={endpoint} onSaved={onSaved} />;
 }
 
 /** A short text (the site's announcement): typed, then saved with its own button so nothing goes out half written. */
@@ -178,7 +181,15 @@ function LockedSettings({ setting, endpoint }: { setting: SettingView; endpoint:
   );
 }
 
-function ValueControl({ setting, endpoint }: { setting: SettingView; endpoint: string }) {
+function ValueControl({
+  setting,
+  endpoint,
+  onSaved,
+}: {
+  setting: SettingView;
+  endpoint: string;
+  onSaved?: (value: unknown) => void;
+}) {
   const t = useT();
   const [value, setValue] = useState(setting.value);
   const [error, setError] = useState<string | null>(null);
@@ -194,6 +205,7 @@ function ValueControl({ setting, endpoint }: { setting: SettingView; endpoint: s
     });
     if (r.ok && setting.group === "teach") window.dispatchEvent(new Event("nb-teach-tools"));
     if (r.ok && setting.group === "timer") window.dispatchEvent(new Event("nb-timer"));
+    if (r.ok) onSaved?.(v);
     if (!r.ok) {
       setValue(before);
       setError(

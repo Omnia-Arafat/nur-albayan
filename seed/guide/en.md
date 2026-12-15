@@ -87,7 +87,7 @@ The achievements page: the current level and what is left for the next, the effo
 
 The **profile** opens from the reader badge in the top bar. It is where you pick the active reader or add a new one, change the letter, colour and companion, take the placement test, use an account, save the book for offline use, and make backups.
 
-**Settings** open from their button in the top bar or from the profile. They belong to the active reader on this device, in three parts:
+**Settings** open from their button in the top bar or from the profile. They belong to the active reader on this device, in three parts. For a teacher signed in, the top bar’s settings button opens the teacher’s settings instead, and one reader’s settings open from “Settings” in the profile:
 - **Display and reading:** the day or night look, the text size, wider space between words and lines, the digits, higher contrast, colouring the syllables, a mark under colours, and less motion.
 - **Lesson and review:** the card session length (the whole page, or 10 or 20 cards, each session going on from where the last stopped; the page counts as read only once all its cards are read), the speed challenge countdown and its seconds, game breaks, how mistakes are reviewed, and hiding points and rankings for a child who finds competing hard.
 - **Sound:** the cheering sounds and their volume.
@@ -281,8 +281,9 @@ The teacher dashboard has what a teacher needs to run classes:
 - **Print the class report.**
 
 ### Teacher settings
-The **Settings** page in the teacher’s menu:
-- **The chosen class’s settings:** grouped into the lesson (the speed countdown and its seconds, session length, shuffling, no penalty, how mistakes are reviewed, and how many right reads in a row take a word out of the mistake bank), display, sound, games (game breaks and the games shown to the class), and points and levels (the leaderboard and hiding points).
+The **Settings** page in the teacher’s menu, which the top bar’s settings button also opens for a teacher, is one screen in this order:
+- **My settings for all readers:** every reader, lesson and game setting, applying to each reader on the teacher’s device and to the students in their classes. A reader may change them for themselves unless the teacher locked them, and their choice wins.
+- **The chosen class’s settings:** folded under “Open the settings of …”, for what this class needs differently from the teacher’s settings; what is set here wins over the teacher’s settings for this class. Grouped into the lesson (the speed countdown and its seconds, session length, shuffling, no penalty, how mistakes are reviewed, and how many right reads in a row take a word out of the mistake bank), display, sound, games (game breaks and the games shown to the class), and points and levels (the leaderboard and hiding points).
 - **Locked settings:** the teacher locks any of the reader’s settings, and every learner in the class gets it as set, without changing it for themselves.
 - **Teaching tools and the class timer:** the teacher’s own, following them into every class.
 
@@ -294,6 +295,8 @@ The teacher picks the class, then the learner, then the page. The learner reads 
 - **Pages read:** with stars, times read and last reading, and a **“Start over”** button to reopen a single page as if it had not been read, without touching their points or the rest of their record.
 - **Words to review:** a **“Mastered”** button beside each word, when the teacher has checked it aloud, and **“Master all”** to empty the bank at once.
 - **Recent days:** readings per day, how many were right, and how many were with the teacher.
+- **Homework:** the homework the teacher set under this learner’s name, late first, then waiting, then done, each with a button to copy its link. The **Homework** page in the menu runs in the same order, under a heading for each state.
+- **This student’s settings:** first what differs from the class’s settings, each with “Back to the class’s setting”; then a button that opens all their settings, so the teacher can change what this learner alone needs (a larger text, say). The change reaches the learner’s device the next time it connects.
 - **New PIN:** four to six digits, if the learner forgot theirs.
 - **Print the report:** a tidy document to print or save as PDF for the parents.
 

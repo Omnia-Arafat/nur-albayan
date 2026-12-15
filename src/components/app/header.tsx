@@ -171,11 +171,12 @@ export function Header() {
           ]}
         />
         {reporting && <ReportDialog onClose={() => setReporting(false)} />}
+        {/* A teacher's settings are one screen in their dashboard; a reader's own are in "My profile". */}
         <Link
-          href={t.href("/settings")}
+          href={t.href(staff?.staff ? "/teacher/settings" : "/settings")}
           className="nb-hd-lang nb-hd-help nb-tr-press"
           aria-label={t("nav.settings")}
-          aria-current={rest.startsWith("/settings") ? "page" : undefined}
+          aria-current={!staff?.staff && rest.startsWith("/settings") ? "page" : undefined}
           title={t("nav.settings")}
         >
           <Icon name="settings" size={20} />
