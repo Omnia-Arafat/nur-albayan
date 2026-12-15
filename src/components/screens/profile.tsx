@@ -6,7 +6,6 @@ import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 
 import { AccountCard, useMe } from "@/components/app/account";
-import { DeviceBackupCard } from "@/components/app/backup";
 import { SaveBook } from "@/components/app/offline";
 import { useApp, useT } from "@/components/app/app-data";
 import { useCompanion } from "@/components/app/farida";
@@ -51,11 +50,9 @@ export function Profile({ top }: { top?: ReactNode } = {}) {
     };
   }, [linked]);
   const ownName = !linked || classTeacher === null;
-  // Signed in: the page says the readers are kept in the account instead of "saved on this device", and the backup
-  // file (for readers with no account) goes. A teacher's or an admin's account keeps every reader of the device; a
-  // learner's keeps its own.
+  // Signed in: the page says the readers are kept in the account instead of "saved on this device". A teacher's or
+  // an admin's account keeps every reader of the device; a learner's keeps its own.
   const { me: account } = useMe();
-  const signedIn = Boolean(account?.viewer);
   const keepsAll = account?.viewer?.staff === true;
   const inAccount = Boolean(account?.viewer && me?.link && account.student?.id === me.link.studentId);
   const friend = useCompanion();
@@ -244,7 +241,6 @@ export function Profile({ top }: { top?: ReactNode } = {}) {
         <aside className="nb-col-side" aria-label={t("profile.side")}>
           <AccountCard />
           <SaveBook />
-          {!signedIn && <DeviceBackupCard />}
         </aside>
       </div>
     </main>

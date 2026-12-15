@@ -647,7 +647,6 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-design-cols .nb-design-preview .nb-h2,.nb-design-cols .nb-design-text,.nb-design-cols .nb-design-tags{display:none}
 .nb-design-cols .nb-design-sample{padding:10px;gap:8px}
 }
-.nb-backup-actions{flex-wrap:wrap;gap:8px;margin-block:4px}
 /* ---------- classroom board (second screen) ---------- */
 /* ---------- search box ---------- */
 .nb-search-box{position:relative;display:block}
