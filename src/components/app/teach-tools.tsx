@@ -17,7 +17,8 @@ import { opening } from "@/components/app/opening";
 const INKS = ["color.red", "color.blue", "color.green.deep", "color.purple.deep", "color.yellow", "color.ink"] as const;
 /** Line widths in CSS pixels: thin and thick; the highlighter is wider and see-through. */
 const WIDTHS = [4, 9] as const;
-const HIGHLIGHT = 22;
+/** The highlighter's thin and thick widths. */
+const HIGHLIGHTS = [16, 28] as const;
 const LASER_MS = 900;
 /** Room left around a lit or marked word, in CSS pixels. */
 const PAD = 6;
@@ -84,7 +85,8 @@ type Box = Pinned & {
   x2: number;
   y2: number;
 };
-type Text = Pinned & { t: "text"; ink: string; size: number; x: number; y: number; s: string };
+/** Written text: `x` is where its lines start, their right end in Arabic (`dir` "rtl") and their left end otherwise. */
+type Text = Pinned & { t: "text"; ink: string; size: number; x: number; y: number; s: string; dir?: "rtl" | "ltr" };
 /** A curtain: an opaque cover over part of the page, pulled open edge by edge. Kept with l < r and t < b. */
 type Cover = Pinned & { t: "cover"; l: number; top: number; r: number; b: number };
 /** A word coloured in, like a highlighter pen over it (page coordinates). */
@@ -161,6 +163,16 @@ function saveShapes(path: string, shapes: Shape[]) {
 }
 
 const colour = (token: string) => getComputedStyle(document.documentElement).getPropertyValue(cssVar(token)).trim();
+const fontOf = (size: number) => `700 ${size}px ${getComputedStyle(document.body).fontFamily}`;
+
+/** The box a text covers (its anchor's units): it runs left of its point in Arabic, right of it otherwise. */
+function textBox(s: Text, ctx: CanvasRenderingContext2D): Area {
+  ctx.font = fontOf(s.size);
+  const lines = s.s.split("\n");
+  const w = Math.max(...lines.map((l) => ctx.measureText(l).width));
+  const l = s.dir === "rtl" ? s.x - w : s.x;
+  return { l, top: s.y, r: l + w, b: s.y + lines.length * s.size * 1.3 };
+}
 
 function paint(ctx: CanvasRenderingContext2D, s: Shape, done = true) {
   if (s.t === "mark") {
@@ -216,8 +228,11 @@ function paint(ctx: CanvasRenderingContext2D, s: Shape, done = true) {
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
   if (s.t === "text") {
-    ctx.font = `700 ${s.size}px ${getComputedStyle(document.body).fontFamily}`;
+    ctx.font = fontOf(s.size);
     ctx.textBaseline = "top";
+    // Set outright: the canvas would otherwise take the page's direction, while the box round it is reckoned here.
+    ctx.direction = s.dir ?? "ltr";
+    ctx.textAlign = s.dir === "rtl" ? "right" : "left";
     s.s.split("\n").forEach((line, i) => ctx.fillText(line, s.x, s.y + i * s.size * 1.3));
     return;
   }
@@ -243,7 +258,8 @@ function paint(ctx: CanvasRenderingContext2D, s: Shape, done = true) {
   ctx.stroke();
 }
 
-/** True when the point (page coordinates) is on the shape, for the eraser. */
+/** True when the point (page coordinates) is on the shape, for the eraser and choosing. A hollow square or ellipse
+ * is only its outline, so a drawing inside it can still be reached. */
 function hits(s: Shape, x: number, y: number, ctx: CanvasRenderingContext2D, r = 14) {
   if (s.t === "cover" || s.t === "mark") return x >= s.l && x <= s.r && y >= s.top && y <= s.b;
   if (s.t === "pen" || s.t === "highlighter") {
@@ -251,10 +267,8 @@ function hits(s: Shape, x: number, y: number, ctx: CanvasRenderingContext2D, r =
     return false;
   }
   if (s.t === "text") {
-    ctx.font = `700 ${s.size}px ${getComputedStyle(document.body).fontFamily}`;
-    const lines = s.s.split("\n");
-    const w = Math.max(...lines.map((l) => ctx.measureText(l).width));
-    return x > s.x - r && x < s.x + w + r && y > s.y - r && y < s.y + lines.length * s.size * 1.3 + r;
+    const b = textBox(s, ctx);
+    return x > b.l - r && x < b.r + r && y > b.top - r && y < b.b + r;
   }
   const { x1, y1, x2, y2 } = s as Box;
   const [l, rr, t, b] = [Math.min(x1, x2), Math.max(x1, x2), Math.min(y1, y2), Math.max(y1, y2)];
@@ -264,7 +278,13 @@ function hits(s: Shape, x: number, y: number, ctx: CanvasRenderingContext2D, r =
     const k = Math.max(0, Math.min(1, ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy || 1)));
     return Math.hypot(x1 + k * dx - x, y1 + k * dy - y) < r;
   }
-  return x > l - r && x < rr + r && y > t - r && y < b + r;
+  const near = x > l - r && x < rr + r && y > t - r && y < b + r;
+  if (s.t === "square") return near && !(x > l + r && x < rr - r && y > t + r && y < b - r);
+  const rx = (rr - l) / 2;
+  const ry = (b - t) / 2;
+  // A very flat ellipse is all outline.
+  if (rx < r || ry < r) return near;
+  return Math.abs(Math.hypot((x - l - rx) / rx, (y - t - ry) / ry) - 1) * Math.min(rx, ry) < r;
 }
 
 /** The box round a shape, in its anchor's units. */
@@ -276,12 +296,7 @@ function boundsOf(s: Shape, ctx: CanvasRenderingContext2D): Area {
     const h = s.w / 2;
     return { l: Math.min(...xs) - h, top: Math.min(...ys) - h, r: Math.max(...xs) + h, b: Math.max(...ys) + h };
   }
-  if (s.t === "text") {
-    ctx.font = `700 ${s.size}px ${getComputedStyle(document.body).fontFamily}`;
-    const lines = s.s.split("\n");
-    const w = Math.max(...lines.map((l) => ctx.measureText(l).width));
-    return { l: s.x, top: s.y, r: s.x + w, b: s.y + lines.length * s.size * 1.3 };
-  }
+  if (s.t === "text") return textBox(s, ctx);
   const { x1, y1, x2, y2 } = s as Box;
   return { l: Math.min(x1, x2), top: Math.min(y1, y2), r: Math.max(x1, x2), b: Math.max(y1, y2) };
 }
@@ -310,7 +325,9 @@ function pin(s: Shape, ctx: CanvasRenderingContext2D): Shape {
       break;
     el = el.parentElement;
   }
-  if (!el || el === root) return s;
+  // A box of many cards or lines (a row, a section) changes shape when the page reflows: a drawing round it stays on
+  // the page, scaled with its width, rather than on that box.
+  if (!el || el === root || el.getBoundingClientRect().height > Math.max(200, (box.b - box.top) * 2)) return s;
   const path: number[] = [];
   for (let n: Element = el; n !== root && n.parentElement; n = n.parentElement)
     path.unshift(Array.prototype.indexOf.call(n.parentElement.children, n));
@@ -352,8 +369,8 @@ const coverAt = (shapes: Shape[], pointIn: (s: Shape) => { x: number; y: number 
   return -1;
 };
 
-/** The edge of a cover a grab at (x, y) takes: the nearest one, when the grab is close to it. */
-function edgeAt(c: Cover, x: number, y: number): Edge | null {
+/** The edge of a cover a grab at (x, y) takes: the nearest one, when the grab is within `room` (the cover's units). */
+function edgeAt(c: Cover, x: number, y: number, room: number): Edge | null {
   const d: [Edge, number][] = [
     ["l", x - c.l],
     ["r", c.r - x],
@@ -361,7 +378,7 @@ function edgeAt(c: Cover, x: number, y: number): Edge | null {
     ["b", c.b - y],
   ];
   const [edge, dist] = d.sort((a, b) => a[1] - b[1])[0];
-  return dist <= EDGE ? edge : null;
+  return dist <= room ? edge : null;
 }
 
 /** True when the element's text is one word: no space inside, and short. */
@@ -388,6 +405,19 @@ function wordAt(x: number, y: number, canvas: HTMLCanvasElement | null): Area | 
       el = inner;
     }
     if (!el) return null;
+    const pad = (r: DOMRect): Area => ({ l: r.left - PAD, top: r.top - PAD, r: r.right + PAD, b: r.bottom + PAD });
+    // The book's words are pictures of their letters (svg.nb-qw) in the package's shadow root, with no text to find:
+    // a spelling cell is taken whole, else the word the picture belongs to.
+    const host = el.matches(".nur-bayan")
+      ? el
+      : el.querySelectorAll(".nur-bayan").length === 1
+        ? el.querySelector(".nur-bayan")
+        : null;
+    const drawn = el.closest(".nb-cell") ?? el.closest(".nb-text") ?? host?.shadowRoot?.querySelector(".nb-text");
+    if (drawn) {
+      const r = (drawn.matches(".nb-cell") ? drawn : pieceOf(drawn, el, x)).getBoundingClientRect();
+      if (r.width) return pad(r);
+    }
     const doc = document as Document & {
       caretPositionFromPoint?: (
         x: number,
@@ -432,11 +462,69 @@ function wordAt(x: number, y: number, canvas: HTMLCanvasElement | null): Area | 
       rect = oneWord(el) && r.width < window.innerWidth * 0.6 ? r : null;
     }
     if (!rect || !rect.width) return null;
-    return { l: rect.left - PAD, top: rect.top - PAD, r: rect.right + PAD, b: rect.bottom + PAD };
+    return pad(rect);
   } finally {
     if (canvas) canvas.style.pointerEvents = before;
   }
 }
+
+/**
+ * The word a point on a drawn book text falls in. A text read as one word (a word card, or a word cut into
+ * syllables "ثَــ - ــثَ") is taken whole; in a line of several words, the picture of the word under the point
+ * (or the nearest one).
+ */
+function pieceOf(text: Element, el: Element, x: number): Element {
+  const spoken = text.parentElement?.querySelector(".sr-only")?.textContent ?? "";
+  if (
+    spoken
+      .replace(/\s*-\s*/g, "")
+      .trim()
+      .split(/\s+/).length <= 1
+  )
+    return text;
+  const own = el.closest("svg.nb-qw");
+  if (own) return own;
+  let best: Element = text;
+  let gap = Infinity;
+  for (const w of text.querySelectorAll("svg.nb-qw")) {
+    const r = w.getBoundingClientRect();
+    const d = x < r.left ? r.left - x : x > r.right ? x - r.right : 0;
+    if (d < gap) [best, gap] = [w, d];
+  }
+  return best;
+}
+
+/** Which part of a screen is showing (a lesson's stage or card), from the page's `data-teach-scope`. */
+function useTeachScope() {
+  const [scope, setScope] = useState<string | null>(null);
+  useEffect(() => {
+    const read = () => setScope(document.querySelector("[data-teach-scope]")?.getAttribute("data-teach-scope") ?? null);
+    read();
+    const watch = new MutationObserver(read);
+    watch.observe(document.body, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ["data-teach-scope"],
+    });
+    return () => watch.disconnect();
+  }, []);
+  return scope;
+}
+
+/** A box being typed in: where its text starts (screen pixels), its direction, and the text it changes, if any. */
+type Typing = {
+  id: number;
+  x: number;
+  y: number;
+  dir: "rtl" | "ltr";
+  edit?: number;
+  value?: string;
+  ink?: string;
+  size?: number;
+};
+/** The room between a typing box's edge and its text (border and padding), so the text stays where it was typed. */
+const TYPE_IN = { x: 8, y: 4 };
 
 /** The grip at a chosen shape's corner that resizes it, in screen pixels. */
 const HANDLE = 14;
@@ -450,7 +538,10 @@ const HANDLE = 14;
  */
 export function TeachTools() {
   const t = useT();
-  const path = usePathname();
+  const pathname = usePathname();
+  // Each screen keeps its own drawings, and within a lesson each stage and card its own.
+  const scope = useTeachScope();
+  const path = scope ? `${pathname}#${scope}` : pathname;
   const [view, setView] = useState<TeachToolsView | null>(null);
   const [open, setOpen] = useState(false);
   const [tool, setTool] = useState<Tool>("pointer");
@@ -465,7 +556,13 @@ export function TeachTools() {
   const [future, setFuture] = useState<Shape[][]>([]);
   /** The shape chosen with the select tool, by its place in `shapes`. */
   const [sel, setSel] = useState<number | null>(null);
-  const [typing, setTyping] = useState<{ x: number; y: number } | null>(null);
+  const [typing, setTyping] = useState<Typing | null>(null);
+  /** The box whose text is still to be placed (a box closed another way places nothing). */
+  const openBox = useRef(0);
+  const boxCount = useRef(0);
+  const typeBox = useRef<HTMLTextAreaElement>(null);
+  /** An eraser sweep under way: the drawings before it, so the whole sweep is one undo step. */
+  const sweep = useRef<Shape[] | null>(null);
   const [board, setBoard] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
   const live = useRef<Shape | null>(null);
@@ -521,12 +618,15 @@ export function TeachTools() {
   const active = tool !== "pointer" && tool !== "select" && !tools.includes(tool as TeachTool) ? "pointer" : tool;
   const spotOn = active === "spotlight";
   const chosen = active === "select" && sel !== null && shapes[sel] ? sel : null;
+  const editing = typing?.edit ?? null;
 
   const redraw = useCallback(() => {
     const c = canvas.current;
     if (!c) return;
-    const w = window.innerWidth;
-    const h = window.innerHeight;
+    // The canvas's own size on the screen (it fills the window but for a scroll bar), in CSS pixels.
+    const box = c.getBoundingClientRect();
+    const w = box.width || window.innerWidth;
+    const h = box.height || window.innerHeight;
     const ctx = freshCanvas(c, w, h);
     if (!ctx) return;
     const dpr = window.devicePixelRatio || 1;
@@ -536,7 +636,8 @@ export function TeachTools() {
       if (f) ctx.setTransform(dpr * f.k, 0, 0, dpr * f.k, dpr * f.x, dpr * f.y);
       return f;
     };
-    for (const s of shapes) if (inFrame(s)) paint(ctx, s);
+    // A text being changed shows in its box, not under it.
+    shapes.forEach((s, i) => i !== editing && inFrame(s) && paint(ctx, s));
     if (live.current && inFrame(live.current)) paint(ctx, live.current, false);
     // The chosen shape: a dashed box round it and a grip at its corner to resize it.
     const picked = chosen !== null ? shapes[chosen] : null;
@@ -578,7 +679,8 @@ export function TeachTools() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (spotOn && hole) {
       ctx.globalAlpha = 0.78;
-      ctx.fillStyle = colour("color.ink");
+      // Dim with a dark colour in both themes: at night the ink is light and the paper dark.
+      ctx.fillStyle = colour(document.documentElement.dataset.theme === "dark" ? "color.paper" : "color.ink");
       ctx.beginPath();
       ctx.rect(0, 0, w, h);
       ctx.roundRect(
@@ -592,7 +694,7 @@ export function TeachTools() {
       ctx.globalAlpha = 1;
     }
     if (laser.current.length) frame.current = requestAnimationFrame(() => again.current());
-  }, [shapes, spotOn, lit, chosen]);
+  }, [shapes, spotOn, lit, chosen, editing]);
   useEffect(() => {
     again.current = redraw;
   }, [redraw]);
@@ -602,6 +704,8 @@ export function TeachTools() {
     const on = () => redraw();
     window.addEventListener("scroll", on, { passive: true });
     window.addEventListener("resize", on);
+    // A phone's browser bars come and go without a window resize.
+    window.visualViewport?.addEventListener("resize", on);
     // The page's content can change size without the window doing so (a picture loads, the book page is drawn).
     const sizes = new ResizeObserver(on);
     sizes.observe(document.body);
@@ -609,6 +713,7 @@ export function TeachTools() {
     return () => {
       window.removeEventListener("scroll", on);
       window.removeEventListener("resize", on);
+      window.visualViewport?.removeEventListener("resize", on);
       sizes.disconnect();
       cancelAnimationFrame(frame.current);
     };
@@ -630,13 +735,29 @@ export function TeachTools() {
     root.dataset.board = "";
     if (!document.fullscreenElement) root.requestFullscreen?.().catch(() => {});
     const left = () => !document.fullscreenElement && setBoard(false);
+    // Esc leaves board mode also where there is no full screen (an iPhone's browser, or a refused request).
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && !document.fullscreenElement && setBoard(false);
     document.addEventListener("fullscreenchange", left);
+    document.addEventListener("keydown", esc);
     return () => {
       delete root.dataset.board;
       document.removeEventListener("fullscreenchange", left);
+      document.removeEventListener("keydown", esc);
       if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
     };
   }, [boardOn]);
+
+  // One pen at a time: a tool in hand or board mode puts the book page's own pen down, and taking that pen up puts
+  // these tools down.
+  const busyHere = boardOn || active !== "pointer";
+  useEffect(() => {
+    if (busyHere) window.dispatchEvent(new Event("nb-teach-busy"));
+  }, [busyHere]);
+  useEffect(() => {
+    const off = () => setTool("pointer");
+    window.addEventListener("nb-pen-on", off);
+    return () => window.removeEventListener("nb-pen-on", off);
+  }, []);
 
   /** The frame of an anchor, or of a shape (its element's when it is pinned to one). */
   const frameAny = (x: Anchor | Pinned) =>
@@ -666,7 +787,35 @@ export function TeachTools() {
     if (active === "text") {
       // Keep the click from taking the keyboard away from the box it opens.
       e.preventDefault();
-      if (!typing) setTyping({ x: cx, y: cy });
+      const ctx = ctx2d();
+      const on = ctx ? shapes.findLastIndex((s) => s.t === "text" && hitsAt(s, cx, cy, ctx)) : -1;
+      // A box already open keeps its text; a click away from any text opens the next box there.
+      if (typing) {
+        place(typing.id, typeBox.current?.value ?? "");
+        if (on < 0) openAt(cx, cy);
+        return;
+      }
+      if (on >= 0) {
+        // A tap on a text written before opens it again to change it.
+        const s = shapes[on] as Text;
+        const f = frameFor(s);
+        if (!f) return;
+        const dir = s.dir ?? "ltr";
+        const id = ++boxCount.current;
+        openBox.current = id;
+        setTyping({
+          id,
+          x: f.x + s.x * f.k + (dir === "rtl" ? TYPE_IN.x : -TYPE_IN.x),
+          y: f.y + s.y * f.k - TYPE_IN.y,
+          dir,
+          edit: on,
+          value: s.s,
+          ink: s.ink,
+          size: s.size * f.k,
+        });
+        return;
+      }
+      openAt(cx, cy);
       return;
     }
     if (active === "mark") {
@@ -729,7 +878,7 @@ export function TeachTools() {
       if (i >= 0) {
         const c = shapes[i] as Cover;
         const p = unitsIn(c, cx, cy);
-        pull.current = { i, edge: edgeAt(c, p.x, p.y), x: p.x, y: p.y, from: c };
+        pull.current = { i, edge: edgeAt(c, p.x, p.y, EDGE / scaleOf(c)), x: p.x, y: p.y, from: c };
         return;
       }
       const a = anchorAt(cx, cy);
@@ -741,8 +890,10 @@ export function TeachTools() {
     if (active === "laser") {
       const p = unitsIn("main", cx, cy);
       laser.current.push({ x: p.x, y: p.y, at: e.timeStamp });
-    } else if (active === "eraser") erase(cx, cy);
-    else if (active !== "pointer") {
+    } else if (active === "eraser") {
+      sweep.current = shapes;
+      erase(cx, cy);
+    } else if (active !== "pointer") {
       const a = anchorAt(cx, cy);
       const k = scaleOf(a);
       const p = unitsIn(a, cx, cy);
@@ -752,7 +903,7 @@ export function TeachTools() {
           t: active,
           a,
           ink,
-          w: (active === "highlighter" ? HIGHLIGHT : width) / k,
+          w: (active === "highlighter" ? HIGHLIGHTS[width === WIDTHS[0] ? 0 : 1] : width) / k,
           pts: [p.x, p.y],
           ...(e.pointerType === "pen" ? { pr: [e.pressure || 0.5] } : {}),
         };
@@ -785,7 +936,13 @@ export function TeachTools() {
       const dy = p.y - gr.y;
       let next: Shape;
       if (gr.mode === "move") next = mapShape(gr.from, (x, y) => [x + dx, y + dy]);
-      else {
+      else if (gr.from.t === "arrow") {
+        // An arrow's end nearest the grip follows the pointer and the other stays, so a level or upright arrow can
+        // be lengthened and turned too.
+        const a = gr.from;
+        next =
+          a.x2 + a.y2 >= a.x1 + a.y1 ? { ...a, x2: a.x2 + dx, y2: a.y2 + dy } : { ...a, x1: a.x1 + dx, y1: a.y1 + dy };
+      } else {
         // Resizing from the corner grip keeps the opposite corner where it is.
         const { l, top, r, b } = gr.box;
         const sx = Math.max(0.05, (r - l + dx) / Math.max(1, r - l));
@@ -835,6 +992,16 @@ export function TeachTools() {
     redraw();
   };
   const up = () => {
+    const swept = sweep.current;
+    sweep.current = null;
+    if (swept) {
+      // One undo step for the whole sweep of the eraser.
+      if (swept !== shapes) {
+        setPast((p) => [...p.slice(-49), swept]);
+        setFuture([]);
+      }
+      return;
+    }
     const d = litDrag.current;
     if (d) {
       // A drag lights the area dragged round (a line, an example); a tap lights the word tapped, or nothing.
@@ -882,6 +1049,11 @@ export function TeachTools() {
       const k = scaleOf(s);
       if ((s.r - s.l) * k < OPEN * 2 || (s.b - s.top) * k < OPEN * 2) return redraw();
     }
+    // A click that did not draw a shape out leaves none behind.
+    if (s && (s.t === "arrow" || s.t === "square" || s.t === "ellipse")) {
+      const k = scaleOf(s);
+      if (Math.max(Math.abs(s.x2 - s.x1), Math.abs(s.y2 - s.y1)) * k < 6) return redraw();
+    }
     if (s) commit([...shapes, s]);
   };
   const erase = (cx: number, cy: number) => {
@@ -890,19 +1062,52 @@ export function TeachTools() {
     const left = shapes.filter((s) => !hitsAt(s, cx, cy, ctx));
     if (left.length !== shapes.length) {
       setSel(null);
-      commit(left);
+      // During a sweep the undo step is taken once, when it ends.
+      if (sweep.current) setShapes(left);
+      else commit(left);
     }
   };
-  const place = (text: string) => {
-    if (typing && text.trim()) {
-      const a = anchorAt(typing.x, typing.y);
-      const p = unitsIn(a, typing.x, typing.y);
-      commit([
-        ...shapes,
-        { t: "text", a, ink, size: (width === WIDTHS[0] ? 24 : 36) / scaleOf(a), x: p.x, y: p.y, s: text },
-      ]);
-    }
+  /** Opens a typing box at a point, kept inside the window, its text running the page's way. */
+  const openAt = (cx: number, cy: number) => {
+    const dir = document.documentElement.dir === "rtl" ? "rtl" : "ltr";
+    const wide = document.documentElement.clientWidth;
+    // Room for the box (its width before any typing), so it opens whole inside the window.
+    const room = Math.min(wide - 16, 300);
+    const x = dir === "rtl" ? Math.min(wide - 8, Math.max(room, cx)) : Math.max(8, Math.min(wide - room, cx));
+    const id = ++boxCount.current;
+    openBox.current = id;
+    setTyping({ id, x, y: Math.max(8, Math.min(window.innerHeight - 60, cy)), dir });
+  };
+  /** Places a typing box's text (or changes the text it was opened on), once. */
+  const place = (id: number, text: string) => {
+    const box = typing;
+    if (!box || id !== openBox.current || box.id !== id) return;
+    openBox.current = 0;
     setTyping(null);
+    if (box.edit !== undefined) {
+      const old = shapes[box.edit];
+      if (old?.t !== "text" || text === old.s) return;
+      if (!text.trim()) return commit(shapes.filter((_, i) => i !== box.edit));
+      return commit(shapes.map((s, i) => (i === box.edit ? { ...old, s: text } : s)));
+    }
+    if (!text.trim()) return;
+    const tx = box.x + (box.dir === "rtl" ? -TYPE_IN.x : TYPE_IN.x);
+    const ty = box.y + TYPE_IN.y;
+    const a = anchorAt(tx, ty);
+    const p = unitsIn(a, tx, ty);
+    commit([
+      ...shapes,
+      {
+        t: "text",
+        a,
+        dir: box.dir,
+        ink,
+        size: (width === WIDTHS[0] ? 24 : 36) / scaleOf(a),
+        x: p.x,
+        y: p.y,
+        s: text,
+      },
+    ]);
   };
   const undo = () => {
     if (!past.length) return;
@@ -950,7 +1155,12 @@ export function TeachTools() {
     const el = e.target as HTMLElement | null;
     if (el?.isContentEditable || el?.closest?.("input, textarea, select")) return;
     const mod = e.ctrlKey || e.metaKey;
-    const k = e.key.toLowerCase();
+    // A letter by its own name on a Latin keyboard (QWERTY, AZERTY...), and by its place on any other (Arabic).
+    const k = /^[a-z]$/i.test(e.key)
+      ? e.key.toLowerCase()
+      : /^Key[A-Z]$/.test(e.code)
+        ? e.code.slice(3).toLowerCase()
+        : e.key.toLowerCase();
     const arrows: Record<string, [number, number]> = {
       ArrowLeft: [-1, 0],
       ArrowRight: [1, 0],
@@ -1025,20 +1235,32 @@ export function TeachTools() {
       />
       {typing && (
         <textarea
+          ref={typeBox}
           className="nb-teach-type"
-          // A new box for each click, so it opens empty and takes the keyboard.
-          key={`${typing.x}:${typing.y}`}
+          // A new box for each click, so it opens with its own text and takes the keyboard.
+          key={typing.id}
           autoFocus
           rows={1}
+          dir={typing.dir}
+          defaultValue={typing.value}
           aria-label={t("teach.typeHere")}
           placeholder={t("teach.typeHere")}
-          style={{ left: typing.x, top: typing.y, color: tokenVar(ink), fontSize: width === WIDTHS[0] ? 24 : 36 }}
-          onBlur={(e) => place(e.currentTarget.value)}
+          style={{
+            // Its text starts where the click was: the box grows leftward in Arabic.
+            ...(typing.dir === "rtl" ? { right: document.documentElement.clientWidth - typing.x } : { left: typing.x }),
+            top: typing.y,
+            color: tokenVar(typing.ink ?? ink),
+            fontSize: typing.size ?? (width === WIDTHS[0] ? 24 : 36),
+          }}
+          onBlur={(e) => place(typing.id, e.currentTarget.value)}
           onKeyDown={(e) => {
             if (e.key === "Enter" && !e.shiftKey) {
               e.preventDefault();
-              place(e.currentTarget.value);
-            } else if (e.key === "Escape") setTyping(null);
+              place(typing.id, e.currentTarget.value);
+            } else if (e.key === "Escape") {
+              openBox.current = 0;
+              setTyping(null);
+            }
           }}
         />
       )}
@@ -1100,36 +1322,6 @@ export function TeachTools() {
                   <Icon name="eraser" size={24} />
                 </button>
               )}
-              {INKED.includes(active) && (
-                <>
-                  <span className="nb-teach-sep" aria-hidden="true" />
-                  <div className="nb-teach-inks" role="radiogroup" aria-label={t("teach.colour")}>
-                    {INKS.map((c) => (
-                      <button
-                        key={c}
-                        type="button"
-                        role="radio"
-                        aria-checked={ink === c}
-                        aria-label={t(`teach.ink.${c}`)}
-                        title={t(`teach.ink.${c}`)}
-                        className="nb-teach-ink"
-                        style={{ background: tokenVar(c) }}
-                        onClick={() => setInk(c)}
-                      />
-                    ))}
-                  </div>
-                  <button
-                    type="button"
-                    className="nb-teach-btn nb-teach-width"
-                    aria-pressed={width === WIDTHS[1]}
-                    title={t("teach.thick")}
-                    aria-label={t("teach.thick")}
-                    onClick={() => setWidth(width === WIDTHS[0] ? WIDTHS[1] : WIDTHS[0])}
-                  >
-                    <span style={{ height: width, background: tokenVar(ink) }} />
-                  </button>
-                </>
-              )}
             </div>
             <div className="nb-teach-foot">
               <button
@@ -1165,6 +1357,39 @@ export function TeachTools() {
                 <Icon name="trash" size={24} />
               </button>
             </div>
+          </div>
+        )}
+        {open && INKED.includes(active) && (
+          // Colours and width beside the bar, always in sight: not at the end of its scrolling list.
+          <div className="nb-teach-sub">
+            <div className="nb-teach-inks" role="radiogroup" aria-label={t("teach.colour")}>
+              {INKS.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  role="radio"
+                  aria-checked={ink === c}
+                  aria-label={t(`teach.ink.${c}`)}
+                  title={t(`teach.ink.${c}`)}
+                  className="nb-teach-ink"
+                  style={{ background: tokenVar(c) }}
+                  onClick={() => setInk(c)}
+                />
+              ))}
+            </div>
+            {/* A coloured word has no width to choose. */}
+            {active !== "mark" && (
+              <button
+                type="button"
+                className="nb-teach-btn nb-teach-width"
+                aria-pressed={width === WIDTHS[1]}
+                title={t("teach.thick")}
+                aria-label={t("teach.thick")}
+                onClick={() => setWidth(width === WIDTHS[0] ? WIDTHS[1] : WIDTHS[0])}
+              >
+                <span style={{ height: width, background: tokenVar(ink) }} />
+              </button>
+            )}
           </div>
         )}
       </aside>

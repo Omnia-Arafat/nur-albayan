@@ -49,6 +49,14 @@ function paint(ctx: CanvasRenderingContext2D, s: Stroke, w: number, h: number, d
   ctx.fill(freehand(pts, (s.erase ? ERASER : WIDTH) * w, { even: s.erase, done }));
 }
 
+/** True when nothing is left drawn on the canvas. */
+function blank(c: HTMLCanvasElement | null) {
+  const data = c?.getContext("2d")?.getImageData(0, 0, c.width, c.height).data;
+  if (!data) return false;
+  for (let i = 3; i < data.length; i += 4) if (data[i]) return false;
+  return true;
+}
+
 /**
  * A pen for writing on a book page: a teacher circles a letter or underlines a word, by finger, stylus or
  * mouse. The drawing is kept on this device for each page (and in a signed-in teacher's account) and can be undone or cleared. While the pen is
@@ -138,6 +146,13 @@ export function PenArea({ page, children }: { page: string; children: React.Reac
     return () => ro.disconnect();
   }, [redraw]);
 
+  // One pen at a time: taking up a teaching tool (or board mode, which hides this bar) puts this pen down.
+  useEffect(() => {
+    const off = () => setOn(false);
+    window.addEventListener("nb-teach-busy", off);
+    return () => window.removeEventListener("nb-teach-busy", off);
+  }, []);
+
   useEffect(() => {
     if (!on) return;
     const key = (e: KeyboardEvent) => e.key === "Escape" && setOn(false);
@@ -174,7 +189,9 @@ export function PenArea({ page, children }: { page: string; children: React.Reac
     e.stopPropagation();
     const s = drawing.current;
     drawing.current = null;
-    save([...strokes, { ...s, pts: s.pts.map((x) => Math.round(x * 10000) / 10000) }]);
+    const next = [...strokes, { ...s, pts: s.pts.map((x) => Math.round(x * 10000) / 10000) }];
+    // Once the eraser has rubbed everything out, nothing is kept: no hidden strokes behind an empty page.
+    save(s.erase && blank(canvas.current) ? [] : next);
   };
 
   return (
@@ -185,7 +202,10 @@ export function PenArea({ page, children }: { page: string; children: React.Reac
           className="nb-btn nb-btn-quiet nb-pen-toggle"
           aria-pressed={on}
           onClick={() => {
-            if (!on) track("pen");
+            if (!on) {
+              track("pen");
+              window.dispatchEvent(new Event("nb-pen-on"));
+            }
             setOn(!on);
           }}
         >

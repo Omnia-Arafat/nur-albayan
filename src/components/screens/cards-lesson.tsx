@@ -343,6 +343,16 @@ export function CardsLesson({
   return (
     <main
       className={`nb-page nb-lesson nb-focus nb-cards-lesson${stage === "deck" && !session.onBreak ? " nb-cards-play" : ""}`}
+      // The teaching tools keep a drawing for each stage and each card, so one card's notes never sit on the next.
+      data-teach-scope={
+        stage === "deck"
+          ? session.onBreak
+            ? "break"
+            : `card:${cardId ?? i}`
+          : stage === "rules"
+            ? `rules:${rule}`
+            : stage
+      }
     >
       {/* The menu and the full page show the lesson's title as their heading; the other stages name it here. */}
       {stage !== "menu" && stage !== "page" && (
