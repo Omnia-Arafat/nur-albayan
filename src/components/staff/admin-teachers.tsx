@@ -1,6 +1,9 @@
 "use client";
 
+import Link from "next/link";
+
 import { useApp, useNumbering, useT } from "@/components/app/app-data";
+import { Icon } from "@/components/book/icon";
 import { Tag, PageHead } from "@/components/book/parts";
 import type { TeacherFacts } from "@/modules/teachers/shared";
 
@@ -87,6 +90,13 @@ export function AdminTeachers({ teachers }: { teachers: TeacherFacts[] }) {
               ) : (
                 <Tag palette="yellow">{t("teachers.noCard")}</Tag>
               )}
+              <Link
+                href={`${t.href("/admin/notices")}?to=${f.id}`}
+                className="nb-btn nb-btn-soft nb-w-auto nb-self-start"
+                aria-label={t("teachers.messageTo", { name: f.name })}
+              >
+                <Icon name="share" size={20} /> {t("teachers.message")}
+              </Link>
             </li>
           ))}
         </ul>

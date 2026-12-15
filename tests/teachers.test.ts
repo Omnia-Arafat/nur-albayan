@@ -46,7 +46,16 @@ describe("message conditions", () => {
     expect(meets(facts({ lastActive: null, joinedAt: "2026-03-14T00:00:00Z" }), [away], now)).toBe(false);
   });
   it("checks a message before it is sent", () => {
-    const ok = { bodyAr: "", bodyEn: "", buttonAr: "", buttonEn: "", buttonUrl: "", display: "popup", conditions: [] };
+    const ok = {
+      bodyAr: "",
+      bodyEn: "",
+      buttonAr: "",
+      buttonEn: "",
+      buttonUrl: "",
+      display: "popup",
+      conditions: [],
+      to: [],
+    };
     expect(noticeInput.safeParse(ok).success).toBe(false);
     expect(noticeInput.safeParse({ ...ok, bodyAr: "x" }).success).toBe(true);
     expect(noticeInput.safeParse({ ...ok, bodyAr: "x", buttonUrl: "/ar/teacher" }).success).toBe(false);
@@ -105,6 +114,7 @@ describe("usage counts and messages", () => {
       buttonUrl: "",
       display: "banner",
       conditions: [{ field: "toolUses", tool: "board", op: "gte", value: 1 }],
+      to: [],
     });
     expect(sent).toBe(1);
     expect(await myNotices(db, b, "en")).toEqual([]);
@@ -112,6 +122,24 @@ describe("usage counts and messages", () => {
     expect(n.body).toBe("Hello");
     expect(await markNotice(db, a, n.id, "close")).toBe(true);
     const [row] = await listNotices(db);
-    expect(row).toMatchObject({ sent: 1, seen: 1, clicked: 0 });
+    expect(row).toMatchObject({ sent: 1, seen: 1, clicked: 0, to: [] });
+  });
+
+  it("sends a message to a teacher by name, whatever the conditions say", async () => {
+    const sent = await publishNotice(db, a, {
+      bodyAr: "",
+      bodyEn: "Just you",
+      buttonAr: "",
+      buttonEn: "",
+      buttonUrl: "",
+      display: "popup",
+      conditions: [{ field: "toolUses", tool: "board", op: "gte", value: 1 }],
+      to: [b],
+    });
+    expect(sent).toBe(1);
+    expect((await myNotices(db, b, "en"))[0].body).toBe("Just you");
+    expect((await myNotices(db, a, "en")).map((n) => n.body)).not.toContain("Just you");
+    const row = (await listNotices(db)).find((n) => n.bodyEn === "Just you")!;
+    expect(row).toMatchObject({ to: [b], conditions: [], sent: 1 });
   });
 });

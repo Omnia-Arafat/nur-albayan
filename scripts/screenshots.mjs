@@ -2,8 +2,8 @@
  * Takes a full-page screenshot of every page of the site, on a desktop and a phone screen, for visual review.
  *
  *   pnpm dev                                  # the local site, with its sample admin, teacher and classes
- *   node scripts/screenshots.cjs              # English, into screenshots/
- *   BASE=http://localhost:3460 LOCALE=ar OUT=shots node scripts/screenshots.cjs
+ *   node scripts/screenshots.mjs              # English, into screenshots/
+ *   BASE=http://localhost:3460 LOCALE=ar OUT=shots node scripts/screenshots.mjs
  *
  * Pages are seen as two people: a visitor (the learner's pages) and the sample teacher, who signs in with the local
  * sign-in cookie that only a local dev server accepts. Pages that look like another one already taken (a second tab of
@@ -11,11 +11,12 @@
  * book page's worksheet) are found by following the site's own links, so new ones are picked up without editing this
  * list. Writes one JPEG per page and screen, and manifest.json listing them.
  *
- * Needs Playwright with a Chromium (`require("playwright")`).
+ * Needs Playwright with a Chromium.
  */
-const { chromium } = require("playwright");
-const fs = require("node:fs");
-const path = require("node:path");
+import fs from "node:fs";
+import path from "node:path";
+
+import { chromium } from "playwright";
 
 const BASE = (process.env.BASE || "http://localhost:3000").replace(/\/$/, "");
 const LOCALE = process.env.LOCALE || "en";

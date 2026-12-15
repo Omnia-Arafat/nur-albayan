@@ -120,10 +120,31 @@ export const noticeInput = z
     buttonUrl: z.union([z.literal(""), link]),
     display: z.enum(["popup", "banner"]),
     conditions: z.array(condition).max(10),
+    /** Particular teachers by id: when any are named, the message goes to them alone and the conditions are not used. */
+    to: z.array(z.string().uuid()).max(200),
   })
   .refine((n) => n.bodyAr || n.bodyEn, { message: "write the message", path: ["bodyAr"] })
   .refine((n) => !n.buttonUrl || n.buttonAr || n.buttonEn, { message: "name the button", path: ["buttonAr"] });
 export type NoticeInput = z.infer<typeof noticeInput>;
+
+/** The teachers a message goes to: the named ones, or else those who meet every condition. */
+export const recipients = (teachers: TeacherFacts[], n: Pick<NoticeInput, "conditions" | "to">) =>
+  n.to.length ? teachers.filter((f) => n.to.includes(f.id)) : teachers.filter((f) => meets(f, n.conditions));
+
+/**
+ * A message's conditions column holds either its conditions or, for one sent to particular teachers, one
+ * `{ teacher: id }` entry per teacher (so no new column is needed). These two read and write that column.
+ */
+export const storedConditions = (n: Pick<NoticeInput, "conditions" | "to">): unknown[] =>
+  n.to.length ? n.to.map((teacher) => ({ teacher })) : n.conditions;
+export function readConditions(stored: unknown[]): Pick<NoticeInput, "conditions" | "to"> {
+  const to = stored.flatMap((c) =>
+    c && typeof c === "object" && typeof (c as { teacher?: unknown }).teacher === "string"
+      ? [(c as { teacher: string }).teacher]
+      : [],
+  );
+  return to.length ? { conditions: [], to } : { conditions: stored as Condition[], to: [] };
+}
 
 /** A message as a teacher gets it, in their language (the other language when theirs is empty). */
 export type TeacherNotice = {

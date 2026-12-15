@@ -8,11 +8,12 @@ import { today } from "@/modules/usage/service";
 import { isGame, MIN_GROUP, RARE_SHARE, TOOLS } from "@/modules/usage/tools";
 
 import {
-  type Condition,
   EMPTY_CARD,
   inLocale,
-  meets,
   type NoticeInput,
+  readConditions,
+  recipients,
+  storedConditions,
   type TeacherCardInput,
   type TeacherFacts,
   type TeacherNotice,
@@ -191,7 +192,7 @@ export async function listNotices(db: Db): Promise<NoticeRow[]> {
     buttonEn: n.buttonEn ?? "",
     buttonUrl: n.buttonUrl ?? "",
     display: n.display,
-    conditions: n.conditions as Condition[],
+    ...readConditions(n.conditions),
     sentAt: n.createdAt.toISOString(),
     sent: Number(sent),
     seen: Number(seen),
@@ -199,9 +200,9 @@ export async function listNotices(db: Db): Promise<NoticeRow[]> {
   }));
 }
 
-/** Sends a message to the teachers who meet its conditions now; returns how many got it. */
+/** Sends a message to the teachers it names, or else to those who meet its conditions now; returns how many got it. */
 export async function publishNotice(db: Db, authorId: string, input: NoticeInput): Promise<number> {
-  const to = (await teacherFacts(db)).filter((f) => meets(f, input.conditions)).map((f) => f.id);
+  const to = recipients(await teacherFacts(db), input).map((f) => f.id);
   if (!to.length) return 0;
   await db.transaction(async (tx) => {
     const [n] = await tx
@@ -213,7 +214,7 @@ export async function publishNotice(db: Db, authorId: string, input: NoticeInput
         buttonEn: input.buttonEn || null,
         buttonUrl: input.buttonUrl || null,
         display: input.display,
-        conditions: input.conditions,
+        conditions: storedConditions(input),
         authorId,
       })
       .returning({ id: s.teacherNotices.id });
