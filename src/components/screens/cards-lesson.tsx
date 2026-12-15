@@ -551,6 +551,9 @@ export function CardsLesson({
                 <b>{t("cards.fullPage")}</b>
                 <small>{t("cards.fullPageHint")}</small>
               </span>
+              <span className="nb-cards-tile-go" aria-hidden="true">
+                <Icon name="forward" size={24} tone="lavender" />
+              </span>
             </button>
             {rules.length > 0 && (
               <button
@@ -568,6 +571,9 @@ export function CardsLesson({
                 <span className="nb-cards-tile-text">
                   <b>{t("cards.rules")}</b>
                   <small>{t("cards.ruleCount", { n: rules.length })}</small>
+                </span>
+                <span className="nb-cards-tile-go" aria-hidden="true">
+                  <Icon name="forward" size={24} tone="lavender" />
                 </span>
               </button>
             )}

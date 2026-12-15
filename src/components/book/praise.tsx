@@ -108,7 +108,7 @@ export function PraiseBar() {
         keyshortcuts={ariaKeys("praise", dir)}
         trigger={
           <b>
-            <Icon name="star" size={22} /> {t("cards.praiseLabel")}
+            <Icon name="trophy" size={22} /> {t("cards.praiseLabel")}
           </b>
         }
         groups={[

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { useT } from "@/components/app/app-data";
+import { copyText } from "@/components/app/clipboard";
 import { SearchField } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
 import { Tag, PageHead } from "@/components/book/parts";
@@ -92,6 +93,7 @@ function ClassRow({ room }: { room: Room }) {
   const [mode, setMode] = useState<"view" | "rename" | "archive">("view");
   const [name, setName] = useState(room.name);
   const [error, setError] = useState(false);
+  const [copied, setCopied] = useState("");
   const patch = async (data: { name?: string; archived?: boolean }) => {
     setError(false);
     const r = await fetch(`/api/v1/classrooms/${room.id}`, {
@@ -141,6 +143,19 @@ function ClassRow({ room }: { room: Room }) {
               <code className="nb-class-code" dir="ltr">
                 {room.joinCode}
               </code>
+              <button
+                type="button"
+                className="nb-btn nb-btn-quiet"
+                aria-label={t("classes.copyCodeAria", { code: room.joinCode })}
+                onClick={async () =>
+                  setCopied(t((await copyText(room.joinCode)) ? "classes.codeCopied" : "classes.copyFailed"))
+                }
+              >
+                {t("classes.copyCode")}
+              </button>
+              <span role="status" className="nb-small nb-muted">
+                {copied}
+              </span>
               <Tag palette="gray">{t("classes.students", { n: t.num(room.students) })}</Tag>
             </span>
           </>
@@ -172,7 +187,7 @@ function ClassRow({ room }: { room: Room }) {
             <button type="button" className="nb-btn nb-btn-quiet" onClick={() => setMode("rename")}>
               {t("classes.rename")}
             </button>
-            <button type="button" className="nb-btn nb-btn-quiet" onClick={() => setMode("archive")}>
+            <button type="button" className="nb-btn nb-btn-quiet nb-btn-risk" onClick={() => setMode("archive")}>
               {t("classes.archive")}
             </button>
           </div>

@@ -20,7 +20,7 @@ export function Dua() {
     <p className="nb-dua" dir="rtl" lang="ar">
       {text}
       <span className="nb-dua-by">
-        — {credits.duaBy} · <Link href={t.href("/credits")}>{t("credits.title")}</Link>
+        — <bdi>{credits.duaBy}</bdi> · <Link href={t.href("/credits")}>{t("credits.title")}</Link>
       </span>
     </p>
   );

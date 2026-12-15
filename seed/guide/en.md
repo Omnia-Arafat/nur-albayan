@@ -10,7 +10,7 @@ A guide for the teacher, and for any parent who sits with the child as a teacher
 The platform shows the ninety-five pages of the book "Nur Al-Bayan for learning to read and recite the Quran" as they are in print: in the order of its stages, with its Uthmani script, its vowel marks, and the colours that mark each lesson's focus.
 
 ### You are the judge
-The platform does not listen to the child. The child reads aloud and you judge: **"Correct"** when the reading is sound, and **"Try again"** when the child makes a mistake or hesitates. Stars, points and the mistakes bank are all built on your judgement.
+The platform does not listen to the child. The child reads aloud and you judge: **"Correct"** when the reading is sound, and **"Try again"** when the child makes a mistake or hesitates. Stars, points and the practice box are all built on your judgement.
 
 ### Where progress is kept
 - When you are signed in, the progress of every reader on your device is kept in your account, and you find them on any device you sign in from.
@@ -41,7 +41,7 @@ The platform does not listen to the child. The child reads aloud and you judge: 
 - **Who is reading now:** choose the reader before you open the lesson; the list also has your class students, so the chosen student's reading is saved in their record.
 - **Open page …:** to go on where the reader stopped, or type a page number and press "Open".
 - **The book's pages by stage:** each page with its thumbnail, card count, what has been read and its stars.
-- **Needs review:** the pages with the fewest stars, and the number of words waiting in the mistakes bank.
+- **Needs review:** the pages with the fewest stars, and the number of words waiting in the practice box.
 
 ### The book's stages
 1. **Introduction** (page 1) and **the alphabet** (page 2).
@@ -59,18 +59,18 @@ The platform does not listen to the child. The child reads aloud and you judge: 
 
 Opening any page shows its menu:
 - **Card by card:** the reading challenge, with the **game breaks** switch for this challenge under it.
-- **Full page:** the page as it is in the book.
+- **Interactive page:** the page's words laid out as in the book.
 - **Lesson rules** (on pages that have rules): slides explaining the rule, ending with a "Start the challenge" button.
 - **Word games:** with this page's words.
 - **Worksheet:** the page's words in random order for printing, as a grading table or as cards to cut.
-- **Page image from the book:** as in print, with zoom.
+- **Printed book scan:** as in print, with zoom.
 - **Letter shapes** (on page 6): each letter at the start, middle and end of a word, with a quiz after every five letters.
 - **Notes for teachers and parents:** what the book's author wrote on the page.
 - **Share with a parent:** copies the page link with a ready line ("Today's homework is page …").
 
 The **"Back"** button at the start of the bar takes you from any section to the page menu, and from the menu to all lessons.
 
-### Full page
+### Interactive page
 The page appears with its grids, tables, Quranic sentences and colours. The **"Write on the page"** button lets you write with a finger, pen or mouse in colours, with an eraser and undo; the writing is kept for each page in your account.
 
 ### Card by card: the challenge and grading
@@ -98,7 +98,7 @@ The site asks you nothing when you leave; the challenge is saved by itself accor
 ### The result screen
 - **Stars:** three for 90% accuracy or more, two for 70% to 89%, and one below that.
 - The share of correct readings, points, correct words, and a comparison with the previous lesson and the week's and month's average.
-- The words that need review, now in the mistakes bank.
+- The words that need review, now in the practice box.
 - **Short sessions:** if you set the session length to 10 or 20 cards, the page counts as read only after the last session completes its cards.
 - Then: the next lesson, reviewing the words, repeating the page, or a game break.
 
@@ -130,7 +130,7 @@ A light you show on the screen to manage talking in the circle: green to talk, y
 ## 6. Games
 
 ### Word games
-They take their words from a page you choose, from the mistakes bank, or from a page's mistakes. You judge each word as in the challenge, and the end of the round shows what was read correctly and what needs review:
+They take their words from a page you choose, from the practice box, or from a page's mistakes. You judge each word as in the challenge, and the end of the round shows what was read correctly and what needs review:
 1. **Boxes:** the student opens a box and reads what is in it.
 2. **Curtain:** raises a curtain and reads what is behind it.
 3. **Wheel:** spins it and reads the word it stops on.
@@ -146,12 +146,12 @@ In your settings you can hide any game from your students, and turn game breaks 
 
 ---
 
-## 7. The mistakes bank
+## 7. The practice box
 
-- Every word the reader stumbles on in the challenge or the games goes into their bank, found in **"My words"**.
-- A word leaves the bank only when it is read correctly **three times in a row** (you can change the number in your settings); a mistake in between resets the count to zero.
+- Every word the reader stumbles on in the challenge or the games goes into their practice box, found in **"My words"**.
+- A word leaves the box only when it is read correctly **three times in a row** (you can change the number in your settings); a mistake in between resets the count to zero.
 - **Review modes:** a repeating cycle until all words are correct (the default), a single pass, or repeating a word straight away until it is correct.
-- If you have checked a word orally, delete it from the bank, or mark it mastered in the student's report.
+- If you have checked a word orally, delete it from the box, or mark it mastered in the student's report.
 
 "My words" also has the **words album**: every word the student has read correctly, ordered by the book's pages.
 
@@ -160,7 +160,7 @@ In your settings you can hide any game from your students, and turn game breaks 
 ## 8. Levels, badges and certificates
 
 - **A level is a skill, not points:** the student reaches a new level whenever they complete a unit of the book (read all its pages). If they ask why their level has not gone up despite many points, it is because they have not finished their unit yet.
-- **Badges:** such as the first step, ten pages, a full week, and mastering twenty words from the bank.
+- **Badges:** such as the first step, ten pages, a full week, and mastering twenty words from the box.
 - **Certificates:** each stage has a completion certificate with the student's name, and yours if they are in your class, to print and give to the family.
 - **Class leaderboard:** if you turn it on for your class, students see their class ranking by points. You can hide points and ranking from those who dislike competition.
 
@@ -176,7 +176,7 @@ For a new student who already reads a little: thirty cards from the whole book, 
 
 ### The "My students" page
 The first page of the teacher dashboard:
-- Average correct reading, lessons done, words in the mistakes banks, and who read today.
+- Average correct reading, lessons done, words in the practice boxes, and who read today.
 - **Add a student:** by name, with a username and a PIN of four to six digits if you want them to sign in themselves.
 - **Students table:** where each one has reached, their reading rate, and their waiting words. Their name opens their report, and the **"Start"** button opens a grading session with them on the page they reached.
 - **Most missed words:** to review together.
@@ -208,7 +208,7 @@ From the **Homework** page in the teacher dashboard you create homework for a pa
 The settings button in the top bar opens one screen:
 - **Classes:** the "Use classes" switch.
 - **My settings for all readers:** they apply to every reader on your device and to your class students:
-  - **Lesson:** session length, the speed timer and its seconds, shuffling cards, no penalty for mistakes, leaving the challenge before the end, mistakes review mode, and how many correct readings take a word out of the bank.
+  - **Lesson:** session length, the speed timer and its seconds, shuffling cards, no penalty for mistakes, leaving the challenge before the end, mistakes review mode, and how many correct readings take a word out of the box.
   - **Display:** theme, font size, spacing, contrast, colouring syllables as in the book, and reduced motion.
   - **Games:** game breaks, and visible games.
   - **Points:** the leaderboard, and hiding points.

@@ -192,6 +192,29 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
         </div>
       </div>
 
+      {/* A learner who has not read yet is offered the placement test first, above the units, then its suggested start page. */}
+      {!started && (
+        <section className="nb-placement-band nb-anim-rise" style={pillVars("lavender")}>
+          <Icon name="flag" size={36} />
+          <p className="nb-m0">
+            {me?.placement ? t("placement.yourStart", { page: me.placement.start }) : t("placement.invite")}
+          </p>
+          <span className="nb-row">
+            {me?.placement && (
+              <Link href={t.href(`/cards/${me.placement.start}`)} className="nb-btn nb-btn-ok nb-w-auto">
+                {t("placement.open", { page: me.placement.start })}
+              </Link>
+            )}
+            <Link
+              href={t.href("/placement")}
+              className={`nb-btn ${me?.placement ? "nb-btn-soft" : "nb-btn-ok"} nb-w-auto`}
+            >
+              {me?.placement ? t("placement.retake") : t("placement.take")}
+            </Link>
+          </span>
+        </section>
+      )}
+
       {(weak.length > 0 || practice > 0) && (
         <section className="nb-card nb-review-band nb-anim-rise" aria-labelledby="nb-review-title">
           <h2 className="nb-h3 nb-m0" id="nb-review-title">
@@ -325,7 +348,7 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
                       </span>
                       {done && <span className="nb-sr-only">{t("cards.pageDone")}</span>}
                       <span className="nb-cards-row-foot">
-                        <span>{p.drillable > 0 ? t("cards.count", { n: p.drillable }) : t("cards.fullPage")}</span>
+                        <span>{p.drillable > 0 ? t("cards.count", { n: p.drillable }) : t("cards.wholePage")}</span>
                         <Icon name="forward" size={24} tone="lavender" />
                       </span>
                     </Link>
@@ -342,26 +365,6 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
           </section>
         );
       })}
-
-      {/* A learner who has not read yet is offered the placement test (after the units), then its suggested start page. */}
-      {!started && (
-        <section className="nb-placement-band nb-anim-rise" style={pillVars("lavender")}>
-          <Icon name="flag" size={36} />
-          <p className="nb-m0">
-            {me?.placement ? t("placement.yourStart", { page: me.placement.start }) : t("placement.invite")}
-          </p>
-          <span className="nb-row">
-            {me?.placement && (
-              <Link href={t.href(`/cards/${me.placement.start}`)} className="nb-btn nb-btn-ok nb-w-auto">
-                {t("placement.open", { page: me.placement.start })}
-              </Link>
-            )}
-            <Link href={t.href("/placement")} className="nb-btn nb-btn-soft nb-w-auto">
-              {me?.placement ? t("placement.retake") : t("placement.take")}
-            </Link>
-          </span>
-        </section>
-      )}
     </main>
   );
 }

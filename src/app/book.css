@@ -74,6 +74,8 @@ a{color:var(--nb-color-purple-deep)}a:hover{color:var(--nb-color-purple-night)}
 
 .nb-btn-soft{background:var(--nb-color-surface);color:var(--nb-color-purple-deep);border-color:var(--nb-color-pill-lavender-line)}
 .nb-btn-quiet{background:transparent;color:var(--nb-color-purple-deep);border-color:transparent;min-height:44px;padding-inline:8px}
+.nb-btn-quiet.nb-btn-risk{color:var(--nb-color-danger)}
+.nb-cert-locked{display:flex;flex-direction:column;align-items:center;gap:12px}.nb-cert-locked .nb-meter{width:min(100%,360px)}
 .nb-btn-ok:hover{color:var(--nb-color-surface)}
 /* segmented pill (book's segmented pills with grey dividers) */
 .nb-seg{display:inline-flex;align-items:stretch;min-height:48px;box-sizing:border-box;border-radius:999px;border:2px solid var(--nb-color-pill-lavender-line);background:var(--nb-color-surface);overflow:hidden;max-width:100%}

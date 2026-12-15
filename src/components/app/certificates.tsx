@@ -98,11 +98,32 @@ export function Certificate({ me, position }: { me: LocalProfile | null; positio
 
   if (!me || !stage || !earned(stage))
     return (
-      <section className="nb-card nb-anim-rise nb-center">
+      <section className="nb-card nb-anim-rise nb-center nb-cert-locked">
         <Icon name="lock" size={56} tone="gray" />
         <h1 className="nb-h1">{stage ? t("cert.headingOf", { unit: stage.title }) : t("cert.heading")}</h1>
         <p className="nb-sub">{t("cert.locked")}</p>
-        <Link href={t.href("/badges")} className="nb-btn nb-btn-soft nb-w-auto">
+        {/* How far the stage is, and its next unread page, so the way to the certificate is one press away. */}
+        {me && stage && (
+          <>
+            <Meter
+              value={stage.done / stage.pages.length}
+              palette="lime"
+              label={t("cert.pages", { n: t.num(stage.done), total: t.num(stage.pages.length) })}
+            />
+            <span className="nb-muted">
+              {t("cert.pages", { n: t.num(stage.done), total: t.num(stage.pages.length) })}
+            </span>
+            <Link
+              href={t.href(
+                `/cards/${stage.pages.find((p) => !me.records[String(p)]?.completedCount) ?? stage.pages[0]}`,
+              )}
+              className="nb-btn nb-btn-ok nb-w-auto"
+            >
+              {t("cert.next")} <Icon name="forward" size={22} />
+            </Link>
+          </>
+        )}
+        <Link href={t.href("/badges")} className="nb-btn nb-btn-quiet nb-w-auto">
           {t("cert.back")}
         </Link>
       </section>

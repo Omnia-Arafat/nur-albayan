@@ -155,7 +155,7 @@ export function StudentDetail({
               <div>
                 <h1 className="nb-h1 nb-m0">{student.name}</h1>
                 <p className="nb-muted nb-m0">
-                  {classroom.name}
+                  <bdi>{classroom.name}</bdi>
                   {student.username && (
                     <>
                       {" · "}
@@ -271,7 +271,11 @@ export function StudentDetail({
                             </span>
                           </span>
                         ) : (
-                          <button type="button" className="nb-btn nb-btn-quiet" onClick={() => setConfirm(l.lessonId)}>
+                          <button
+                            type="button"
+                            className="nb-btn nb-btn-quiet nb-btn-risk"
+                            onClick={() => setConfirm(l.lessonId)}
+                          >
                             {t("report.reset")}
                           </button>
                         )}

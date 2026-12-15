@@ -6,7 +6,7 @@ import { announce } from "@/components/app/announce";
 import { useT } from "@/components/app/app-data";
 import { Select } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
-import { AGES, HEARD_FROM, PLATFORMS, type TeacherCardInput } from "@/modules/teachers/shared";
+import { AGES, HEARD_FROM, OFFERED_PLATFORMS, type TeacherCardInput } from "@/modules/teachers/shared";
 
 type Heard = (typeof HEARD_FROM)[number] | "none";
 
@@ -39,7 +39,7 @@ export function TeacherCardForm({ card }: { card: TeacherCardInput }) {
       <p className="nb-muted nb-m0">{t("card.intro")}</p>
       <fieldset className="nb-checks">
         <legend className="nb-label">{t("card.platforms")}</legend>
-        {PLATFORMS.map((p) => (
+        {OFFERED_PLATFORMS.map((p) => (
           <label key={p} className="nb-check">
             <input
               type="checkbox"

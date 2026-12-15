@@ -78,7 +78,7 @@ export function ManageStudent({
       ) : (
         <button
           type="button"
-          className="nb-btn nb-btn-quiet nb-w-auto nb-self-start"
+          className="nb-btn nb-btn-quiet nb-btn-risk nb-w-auto nb-self-start"
           aria-label={t("teacher.confirmRemove", { name: student.name })}
           onClick={() => setConfirm(true)}
         >

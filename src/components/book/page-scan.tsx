@@ -8,6 +8,7 @@ import { useT } from "@/components/app/app-data";
 import { pageScan } from "@/modules/book/page-image";
 
 import { Dialog } from "./dialog";
+import { Icon } from "./icon";
 import { pillVars } from "./word";
 
 const ZOOMS = [1, 1.5, 2, 3];
@@ -40,6 +41,9 @@ export function PageScanTile({ page }: { page: number }) {
         <span className="nb-cards-tile-text">
           <b>{t("scan.open")}</b>
           <small>{t("scan.hint")}</small>
+        </span>
+        <span className="nb-cards-tile-go" aria-hidden="true">
+          <Icon name="forward" size={24} tone="lavender" />
         </span>
       </button>
       {open && <PageScanDialog page={page} onClose={() => setOpen(false)} />}

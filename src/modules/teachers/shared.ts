@@ -5,6 +5,8 @@ import { isTool } from "@/modules/usage/tools";
 /* ---------- the teacher's card ---------- */
 
 export const PLATFORMS = ["zoom", "meet", "teams", "skype", "whatsapp", "inPerson", "other"] as const;
+/** The ones the form offers: Skype has closed, but answers saved with it still read. */
+export const OFFERED_PLATFORMS = PLATFORMS.filter((p) => p !== "skype");
 export const AGES = ["under6", "6to9", "10to12", "teens", "adults"] as const;
 export const HEARD_FROM = ["friend", "social", "search", "institution", "other"] as const;
 

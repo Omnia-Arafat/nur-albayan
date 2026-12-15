@@ -14,9 +14,18 @@ const inAWeek = () => localDay(new Date(Date.now() + 7 * 86_400_000));
 
 /**
  * "Assign as homework", on a page's menu for teachers: the learner's name and a due day give one link to this one
- * page. The link is said in a status line with a button to copy it.
+ * page. The link is said in a status line with a button to copy it. Without `bookPage` (the homework list) the
+ * teacher also types the page, one of `pages`, and `onMade` lets the list show the new row.
  */
-export function HomeworkAssign({ bookPage }: { bookPage: number }) {
+export function HomeworkAssign({
+  bookPage,
+  pages,
+  onMade,
+}: {
+  bookPage?: number;
+  pages?: number[];
+  onMade?: () => void;
+}) {
   const t = useT();
   const { locale, catalog } = useApp();
   const id = useId();
@@ -27,7 +36,8 @@ export function HomeworkAssign({ bookPage }: { bookPage: number }) {
   const [game, setGame] = useState<HomeworkGame>("challenge");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [made, setMade] = useState<{ name: string; url: string } | null>(null);
+  const [pageText, setPageText] = useState("");
+  const [made, setMade] = useState<{ name: string; url: string; page: number } | null>(null);
   const [copied, setCopied] = useState<boolean | null>(null);
 
   useEffect(() => {
@@ -46,31 +56,34 @@ export function HomeworkAssign({ bookPage }: { bookPage: number }) {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return setError(t("homework.needName"));
+    const page = bookPage ?? Number(pageText);
+    if (!(pages ?? [page]).includes(page)) return setError(t("homework.needPage"));
     setBusy(true);
     setError("");
     setCopied(null);
     const res = await fetch("/api/v1/homework", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ studentName: name.trim(), bookPage, dueOn: due, game }),
+      body: JSON.stringify({ studentName: name.trim(), bookPage: page, dueOn: due, game }),
     }).catch(() => null);
     setBusy(false);
     if (!res?.ok) return setError(t("homework.failed"));
     const h = (await res.json()) as HomeworkRow;
-    setMade({ name: h.studentName, url: window.location.origin + homeworkPath(locale.code, h.token) });
+    setMade({ name: h.studentName, url: window.location.origin + homeworkPath(locale.code, h.token), page });
     setName("");
+    onMade?.();
   };
 
   return (
     <div className="nb-homework-assign">
       <button
         type="button"
-        className="nb-btn nb-btn-soft nb-w-auto"
+        className={`nb-btn ${bookPage === undefined ? "nb-btn-ok" : "nb-btn-soft"} nb-w-auto`}
         aria-expanded={open}
         aria-controls={`${id}-form`}
         onClick={() => setOpen(!open)}
       >
-        <Icon name="certificate" size={22} /> {t("homework.assign")}
+        <Icon name="certificate" size={22} /> {t(bookPage === undefined ? "homework.new" : "homework.assign")}
       </button>
       <div id={`${id}-form`} hidden={!open}>
         <form className="nb-stack-sm" onSubmit={submit} noValidate>
@@ -86,6 +99,22 @@ export function HomeworkAssign({ bookPage }: { bookPage: number }) {
               onChange={(e) => setName(e.target.value)}
             />
           </label>
+          {bookPage === undefined && pages && (
+            <label className="nb-field">
+              <span className="nb-label">{t("homework.pageNumber", { last: t.num(Math.max(...pages)) })}</span>
+              <input
+                className="nb-input"
+                type="number"
+                inputMode="numeric"
+                min={Math.min(...pages)}
+                max={Math.max(...pages)}
+                value={pageText}
+                required
+                aria-invalid={error === t("homework.needPage") || undefined}
+                onChange={(e) => setPageText(e.target.value)}
+              />
+            </label>
+          )}
           <label className="nb-field">
             <span className="nb-label">{t("homework.dueOn")}</span>
             <input
@@ -115,7 +144,7 @@ export function HomeworkAssign({ bookPage }: { bookPage: number }) {
         <div role="status" className="nb-homework-made">
           {made && (
             <>
-              <p className="nb-m0">{t("homework.made", { name: made.name, page: t.num(bookPage) })}</p>
+              <p className="nb-m0">{t("homework.made", { name: made.name, page: t.num(made.page) })}</p>
               <label className="nb-field">
                 <span className="nb-label">{t("homework.link")}</span>
                 <input className="nb-input" dir="ltr" readOnly value={made.url} onFocus={(e) => e.target.select()} />
