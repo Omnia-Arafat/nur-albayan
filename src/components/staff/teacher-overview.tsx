@@ -97,7 +97,7 @@ export function TeacherOverview({
               </button>
             </span>
           </div>
-          <div className="nb-grid nb-kpis">
+          <div className="nb-grid nb-kpis nb-kpis-4">
             {kpi.map((k) => (
               <div key={k.label} className="nb-kpi" style={pillVars(k.pal)}>
                 <Icon name={k.icon} size={30} tone={k.pal} />

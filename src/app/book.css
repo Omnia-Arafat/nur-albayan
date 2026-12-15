@@ -457,7 +457,7 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-teacher-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:14px;align-items:end}
 .nb-kpis{--min:200px}
 .nb-kpi{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:12px 14px;border-radius:18px;background:var(--fill);border:2px solid var(--line)}
-.nb-kpi svg{grid-row:1 / 3}
+.nb-kpi svg,.nb-kpi>.nb-icon{grid-row:1 / 4}
 .nb-kpi b{font-size:24px;font-weight:900;line-height:1.2}
 .nb-kpi span{font-size:13px;font-weight:700;color:var(--nb-color-ink-muted)}
 .nb-meter-cell .nb-meter{width:80px;flex:none}
@@ -493,7 +493,7 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 @container nb (max-width: 640px){
 .nb-teacher-top{grid-template-columns:minmax(0,1fr)}
 .nb-kpis{--min:130px}
-.nb-kpi{grid-template-columns:minmax(0,1fr)}.nb-kpi svg{grid-row:auto}
+.nb-kpi{grid-template-columns:minmax(0,1fr)}.nb-kpi svg,.nb-kpi>.nb-icon{grid-row:auto}
 .nb-staff-header .nb-btn-quiet{padding-inline:4px}
 .nb-person-row{flex-wrap:wrap}
 .nb-person-tools{flex:1 1 100%;flex-wrap:wrap}
@@ -1888,3 +1888,11 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 .nb-cards-score{min-height:40px}
 }
 .nb-cards-tiles>.nb-homework-assign{grid-column:1/-1}
+/* Staff pages: the side column grows with the page, so nothing at its foot hides behind an inner scroll. */
+.nb-staff-cols>.nb-col-side{position:static;max-height:none;overflow:visible}
+/* Four figures sit four to a row, or two and two: never three and one alone. */
+.nb-card:has(>.nb-kpis-4){container-type:inline-size}
+.nb-kpis-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@container (max-width: 640px){.nb-kpis-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Homework tables: the link column keeps one width and place in every section. */
+@container nb (min-width: 641px){.nb-hw-table{table-layout:fixed;width:100%}.nb-hw-table :is(th,td):last-child{width:10rem}}

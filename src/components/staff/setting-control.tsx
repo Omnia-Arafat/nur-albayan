@@ -402,7 +402,7 @@ function TimerPresets({ setting, endpoint }: { setting: SettingView; endpoint: s
                 disabled={times.length <= 1}
                 onClick={() => save(times.filter((y) => y !== x))}
               >
-                <Icon name="stop" size={14} />
+                <Icon name="cross" size={18} />
               </button>
             </span>
           </li>

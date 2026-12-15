@@ -35,7 +35,7 @@ const TABS = [CARDS, ...STUDENT];
  * the profile. On narrow screens the two sections drop to a second row.
  */
 export function Header() {
-  const { locale, locales } = useApp();
+  const { locale } = useApp();
   const t = useT();
   const path = usePathname();
   const rest = path.replace(new RegExp(`^/${locale.code}`), "");
@@ -46,15 +46,10 @@ export function Header() {
   const me = active(device);
   const level = useSkillLevel(me).current;
   const stars = me ? totalStars(me) : 0;
-  const others = locales.filter((l) => l.code !== locale.code);
   const hideScores = useHideScores();
   // A teacher or an admin has their dashboard one tap away from every screen.
   const staff = useMe().me?.viewer;
   const router = useRouter();
-  const { catalog } = useApp();
-  const [reporting, setReporting] = useState(false);
-  // The projector board fills the screen and has no bar; the administrator may switch reports off.
-  const canReport = !/\/board(\/|$)/.test(path) && catalog.settings["issues.enabled"] !== false;
   const inStudent = STUDENT.includes(current as (typeof STUDENT)[number]);
 
   useEffect(() => {
@@ -124,51 +119,7 @@ export function Header() {
             <span aria-hidden="true">{t(staff.roleKey === "admin" ? "staff.admin" : "staff.teacher")}</span>
           </Link>
         )}
-        <Dropdown
-          label={t("nav.helpMenu")}
-          className="nb-hd-menu nb-hd-menu-help"
-          title={t("nav.help")}
-          trigger={
-            <>
-              <Icon name="question" size={20} />
-              <span className="nb-hd-menu-word">{t("nav.help")}</span>
-            </>
-          }
-          groups={[
-            {
-              items: [
-                {
-                  key: "guide",
-                  label: t("guide.open"),
-                  icon: <Icon name="question" size={22} />,
-                  current: rest.startsWith("/guide"),
-                  onSelect: () => router.push(t.href("/guide")),
-                },
-                ...(canReport
-                  ? [
-                      {
-                        key: "report",
-                        label: t("report.button"),
-                        icon: <Icon name="flag" size={22} />,
-                        onSelect: () => setReporting(true),
-                      },
-                    ]
-                  : []),
-                ...others.map((l) => ({
-                  key: `lang-${l.code}`,
-                  label: t("lang.switchTo", { name: l.name }),
-                  icon: (
-                    <b lang={l.code} aria-hidden="true">
-                      {l.code.toUpperCase()}
-                    </b>
-                  ),
-                  onSelect: () => router.push(`/${l.code}${rest}`),
-                })),
-              ],
-            },
-          ]}
-        />
-        {reporting && <ReportDialog onClose={() => setReporting(false)} />}
+        <HelpMenu />
         {/* A teacher's settings are one screen in their dashboard; a reader's own are in "My profile". */}
         <Link
           href={t.href(staff?.staff ? "/teacher/settings" : "/profile?part=settings")}
@@ -188,6 +139,68 @@ export function Header() {
         </Link>
       </div>
     </header>
+  );
+}
+
+/** The "Help" menu: the guide, reporting a problem and the other languages (the learner's and the staff's header). */
+export function HelpMenu() {
+  const { locale, locales, catalog } = useApp();
+  const t = useT();
+  const router = useRouter();
+  const path = usePathname();
+  const rest = path.replace(new RegExp(`^/${locale.code}`), "");
+  const others = locales.filter((l) => l.code !== locale.code);
+  const [reporting, setReporting] = useState(false);
+  // The projector board fills the screen and has no bar; the administrator may switch reports off.
+  const canReport = !/\/board(\/|$)/.test(path) && catalog.settings["issues.enabled"] !== false;
+  return (
+    <>
+      <Dropdown
+        label={t("nav.helpMenu")}
+        className="nb-hd-menu nb-hd-menu-help"
+        title={t("nav.help")}
+        trigger={
+          <>
+            <Icon name="question" size={20} />
+            <span className="nb-hd-menu-word">{t("nav.help")}</span>
+          </>
+        }
+        groups={[
+          {
+            items: [
+              {
+                key: "guide",
+                label: t("guide.open"),
+                icon: <Icon name="question" size={22} />,
+                current: rest.startsWith("/guide"),
+                onSelect: () => router.push(t.href("/guide")),
+              },
+              ...(canReport
+                ? [
+                    {
+                      key: "report",
+                      label: t("report.button"),
+                      icon: <Icon name="flag" size={22} />,
+                      onSelect: () => setReporting(true),
+                    },
+                  ]
+                : []),
+              ...others.map((l) => ({
+                key: `lang-${l.code}`,
+                label: t("lang.switchTo", { name: l.name }),
+                icon: (
+                  <b lang={l.code} aria-hidden="true">
+                    {l.code.toUpperCase()}
+                  </b>
+                ),
+                onSelect: () => router.push(`/${l.code}${rest}`),
+              })),
+            ],
+          },
+        ]}
+      />
+      {reporting && <ReportDialog onClose={() => setReporting(false)} />}
+    </>
   );
 }
 

@@ -167,7 +167,7 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
                   setGoError(false);
                 }}
               />
-              <button type="submit" className="nb-btn nb-btn-quiet nb-w-auto">
+              <button type="submit" className="nb-btn nb-btn-soft nb-w-auto">
                 {t("cards.goOpen")}
               </button>
             </span>
@@ -178,12 +178,12 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
             )}
           </form>
           <span className="nb-cards-fold-all">
-            <button type="button" className="nb-btn nb-btn-quiet nb-w-auto" onClick={() => writeFolded([])}>
+            <button type="button" className="nb-btn nb-btn-soft nb-w-auto" onClick={() => writeFolded([])}>
               {t("cards.expandAll")}
             </button>
             <button
               type="button"
-              className="nb-btn nb-btn-quiet nb-w-auto"
+              className="nb-btn nb-btn-soft nb-w-auto"
               onClick={() => writeFolded(stages.map((st) => st.position))}
             >
               {t("cards.collapseAll")}

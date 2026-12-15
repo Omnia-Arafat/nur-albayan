@@ -59,7 +59,7 @@ export function Certificates({ me }: { me: LocalProfile }) {
               ) : (
                 <Link
                   href={t.href(`/cards/${s.pages.find((p) => !me.records[String(p)]?.completedCount) ?? s.pages[0]}`)}
-                  className="nb-chip-btn nb-tr-press"
+                  className="nb-btn nb-btn-soft nb-btn-share"
                 >
                   {t("cert.next")}
                 </Link>

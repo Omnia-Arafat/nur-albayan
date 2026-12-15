@@ -62,7 +62,7 @@ export function HomeworkGroups({
             </H>
             <div className="nb-scroll-x">
               {/* The heading names the table, so the screen reader does not say it twice. */}
-              <table className="nb-table nb-table-wide nb-table-stack" aria-labelledby={`${id}-${status}`}>
+              <table className="nb-table nb-table-wide nb-table-stack nb-hw-table" aria-labelledby={`${id}-${status}`}>
                 <thead>
                   <tr>
                     {!student && <th scope="col">{t("homework.colStudent")}</th>}

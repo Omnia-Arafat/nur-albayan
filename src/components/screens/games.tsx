@@ -74,8 +74,15 @@ export function Games({ page }: { page: number | null }) {
   return (
     <main className="nb-page">
       <section className="nb-card nb-anim-rise">
-        <h1 className="nb-h1">{t("games.title")}</h1>
-        <p className="nb-sub">{t("games.intro")}</p>
+        <div className="nb-spread">
+          <div>
+            <h1 className="nb-h1">{t("games.title")}</h1>
+            <p className="nb-sub">{t("games.intro")}</p>
+          </div>
+          <span className="nb-hide-phone nb-flex">
+            <Icon name="cards" size={64} tone="lavender" />
+          </span>
+        </div>
         <div className="nb-games-tools">
           <Select
             label={t("games.source")}

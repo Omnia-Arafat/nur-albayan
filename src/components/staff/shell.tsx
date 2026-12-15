@@ -7,7 +7,7 @@ import { useEffect, useRef } from "react";
 import { useApp, useT } from "@/components/app/app-data";
 import { useStickyHeader } from "@/components/app/sticky-header";
 import { Icon } from "@/components/book/icon";
-import { ReportIssue } from "@/components/app/report-issue";
+import { HelpMenu } from "@/components/app/header";
 
 /** Menu entries name message keys, so the server can pass them without translating. */
 export type NavEntry = { group: string } | { path: string; label: string; icon: string };
@@ -24,7 +24,7 @@ export function StaffShell({
   nav: NavEntry[];
   children: React.ReactNode;
 }) {
-  const { locale, locales } = useApp();
+  const { locale } = useApp();
   const t = useT();
   const bar = useStickyHeader<HTMLElement>();
   const router = useRouter();
@@ -60,20 +60,7 @@ export function StaffShell({
           </span>
         </Link>
         <div className="nb-tools">
-          <ReportIssue className="nb-hd-lang nb-hd-help" />
-          <div className="nb-lang" role="group" aria-label={t("lang.label")}>
-            {locales.map((l) => (
-              <Link
-                key={l.code}
-                href={`/${l.code}${rest}`}
-                aria-current={l.code === locale.code ? "true" : undefined}
-                lang={l.code}
-                hrefLang={l.code}
-              >
-                {l.name}
-              </Link>
-            ))}
-          </div>
+          <HelpMenu />
           <span className="nb-profile nb-staff-who">
             <span className="nb-avatar nb-staff-avatar" aria-hidden="true">
               <span className="nb-avatar-letter">{Array.from(viewer.displayName)[0]}</span>
