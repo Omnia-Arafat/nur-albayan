@@ -22,6 +22,7 @@ export function TeacherSettings({
   classes,
   current,
   settings,
+  lessonDefaults,
   tools,
   timer,
   card,
@@ -29,6 +30,7 @@ export function TeacherSettings({
   classes: { id: string; name: string; students: number }[];
   current: { id: string; name: string } | null;
   settings: SettingView[];
+  lessonDefaults: SettingView[];
   tools: TeachToolsView;
   timer: TimerView;
   card: TeacherCardInput;
@@ -80,6 +82,17 @@ export function TeacherSettings({
         </section>
       )}
       <div className="nb-settings-grid">
+        {lessonDefaults.length > 0 && (
+          <section className="nb-card nb-anim-rise nb-stack" aria-labelledby="nb-lesson-defaults">
+            <h2 id="nb-lesson-defaults" className="nb-h2 nb-m0">
+              <Icon name="book" size={26} /> {t("teacher.lessonDefaults")}
+            </h2>
+            <p className="nb-muted nb-m0">{t("teacher.lessonDefaultsIntro")}</p>
+            {lessonDefaults.map((s) => (
+              <SettingControl key={s.key} setting={s} endpoint="/api/v1/me/lesson-defaults" />
+            ))}
+          </section>
+        )}
         <TeachToolsSettings view={tools} />
         <TimerSettings view={timer} />
       </div>

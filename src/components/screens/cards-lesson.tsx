@@ -78,7 +78,10 @@ export function CardsLesson({
       ? "menu"
       : "page",
   );
-  const [breaksOn, setBreaksOn] = useState(() => setting<boolean>("games.breaksEnabled", true) !== false);
+  // Breaks follow the settings (the reader's own, else the class's or its teacher's, which may arrive after the page
+  // opens) until the switch on this page is turned.
+  const [breaksChoice, setBreaksOn] = useState<boolean | null>(null);
+  const breaksOn = breaksChoice ?? setting<boolean>("games.breaksEnabled", true) !== false;
   const session = useCardSession(lesson, {
     running: stage === "deck",
     breaksOn,

@@ -3,6 +3,9 @@
 /** A class's list of settings its learners cannot change for themselves. */
 export const LOCKED_KEY = "class.locked";
 
+/** The lesson settings a teacher sets for themselves, as the default in their lessons and classes. */
+export const LESSON_DEFAULTS = ["games.breaksEnabled"] as const;
+
 /** The settings a teacher may lock for a class: those a learner can otherwise change on their settings page. */
 export const LOCKABLE = [
   "display.themeMode",

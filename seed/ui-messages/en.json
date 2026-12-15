@@ -2116,6 +2116,8 @@
     "settings.secondsN.one": "1 second",
     "settings.secondsN.two": "2 seconds",
     "teacherSays.seconds.one": "1 second",
-    "teacherSays.seconds.two": "2 seconds"
+    "teacherSays.seconds.two": "2 seconds",
+    "teacher.lessonDefaults": "My lessons",
+    "teacher.lessonDefaultsIntro": "What you choose here is the default in your lessons on your device and in your classes, unless a class or the reader sets its own."
   }
 }

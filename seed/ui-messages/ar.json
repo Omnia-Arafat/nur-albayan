@@ -2159,6 +2159,8 @@
     "avatar.color.color.tag.lesson": "مرجاني",
     "avatar.color.color.danger": "أحمر",
     "avatar.color.color.ink": "أسود",
-    "profile.side": "الحساب والإعدادات"
+    "profile.side": "الحساب والإعدادات",
+    "teacher.lessonDefaults": "دروسي",
+    "teacher.lessonDefaultsIntro": "ما تختاره هنا يصير الوضع الافتراضي في دروسك على جهازك وفي فصولك، ما لم يغيّره إعداد الفصل أو القارئ نفسه."
   }
 }

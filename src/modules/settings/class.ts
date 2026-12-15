@@ -35,8 +35,10 @@ export async function classSettingsFor(db: Db, viewer: Viewer): Promise<Record<s
         .orderBy(asc(s.classrooms.createdAt))
     : [];
   const classes = [...joined, ...owned];
-  if (!classes.length) return {};
-  const teachers = [...new Set(classes.map((c) => c.teacher))];
+  // A teacher's own choices (breaks in lessons, say) apply on their device even before they have a class.
+  const own = viewer.permissions.includes("classrooms.manage") ? [viewer.profileId] : [];
+  if (!classes.length && !own.length) return {};
+  const teachers = [...new Set([...own, ...classes.map((c) => c.teacher)])];
   const rows = await db
     .select()
     .from(s.settings)
