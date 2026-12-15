@@ -486,6 +486,27 @@ export function CardsLesson({
           </div>
 
           <div className="nb-cards-tiles" role="group" aria-label={t("cards.menu")}>
+            {cards.length > 0 && (
+              // The challenge is the page's main step; its game breaks are set right under it.
+              <div className="nb-cards-start">
+                <button
+                  type="button"
+                  className="nb-cards-tile nb-cards-tile-main nb-tr-press nb-anim-shine"
+                  onClick={start}
+                >
+                  <span className="nb-cards-tile-icon">
+                    <Icon name="flag" size={34} colours={{ fill: "color.surface", line: "color.surface" }} />
+                  </span>
+                  <span className="nb-cards-tile-text">
+                    <b>{t("cards.byCard")}</b>
+                    <small>{t("cards.byCardHint", { n: cards.length })}</small>
+                  </span>
+                </button>
+                <div className="nb-cards-start-opt">
+                  <Switch label={t("cards.breaks")} checked={breaksOn} onChange={setBreaksOn} />
+                </div>
+              </div>
+            )}
             <button
               type="button"
               className="nb-cards-tile nb-cards-tile-page nb-tr-press"
@@ -500,22 +521,6 @@ export function CardsLesson({
                 <small>{t("cards.fullPageHint")}</small>
               </span>
             </button>
-            {cards.length > 0 && (
-              <button
-                type="button"
-                className="nb-cards-tile nb-cards-tile-main nb-tr-press nb-anim-shine"
-                onClick={start}
-              >
-                <span className="nb-cards-tile-icon">
-                  <Icon name="flag" size={34} colours={{ fill: "color.surface", line: "color.surface" }} />
-                </span>
-                <span className="nb-cards-tile-text">
-                  <b>{t("cards.byCard")}</b>
-                  <small>{t("cards.byCardHint", { n: cards.length })}</small>
-                </span>
-                <Icon name="forward" size={26} colours={{ fill: "color.surface", line: "color.surface" }} />
-              </button>
-            )}
             {rules.length > 0 && (
               <button
                 type="button"
@@ -548,6 +553,9 @@ export function CardsLesson({
                   <b>{t("lesson.wordGames")}</b>
                   <small>{t("cards.gamesHint")}</small>
                 </span>
+                <span className="nb-cards-tile-go" aria-hidden="true">
+                  <Icon name="forward" size={24} tone="lavender" />
+                </span>
               </Link>
             )}
             {cards.length > 0 && (
@@ -562,6 +570,9 @@ export function CardsLesson({
                 <span className="nb-cards-tile-text">
                   <b>{t("sheet.title")}</b>
                   <small>{t("sheet.hint")}</small>
+                </span>
+                <span className="nb-cards-tile-go" aria-hidden="true">
+                  <Icon name="forward" size={24} tone="lavender" />
                 </span>
               </Link>
             )}
@@ -579,14 +590,11 @@ export function CardsLesson({
                   <b>{t("shapes.title")}</b>
                   <small>{t("shapes.hint")}</small>
                 </span>
+                <span className="nb-cards-tile-go" aria-hidden="true">
+                  <Icon name="forward" size={24} tone="lavender" />
+                </span>
               </Link>
             )}
-            <div className="nb-cards-tile nb-cards-tile-switch" style={pillVars("lime")}>
-              <span className="nb-cards-tile-icon">
-                <Icon name="cards" size={32} />
-              </span>
-              <Switch label={t("cards.breaks")} checked={breaksOn} onChange={setBreaksOn} />
-            </div>
             <HomeworkAssign bookPage={lesson.bookPage} />
           </div>
         </section>
@@ -806,7 +814,7 @@ export function CardsLesson({
             </div>
           )}
           <button type="button" className="nb-btn nb-btn-soft nb-drill-back" onClick={() => setDrill(null)}>
-            {t("cards.drill.back", { n: t.num(i + 1) })} <Icon name="forward" size={20} />
+            {t("cards.drill.back", { n: t.num(i + 1) })} <Icon name="forward" size={24} tone="lavender" />
           </button>
         </section>
       )}

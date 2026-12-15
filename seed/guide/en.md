@@ -97,15 +97,15 @@ The achievements page: the current level and what is left for the next, **My rec
 
 ## 4. A page and its reading session
 
-Opening any page of the book shows its menu:
-- **Full page:** read the page as it is in the book.
-- **The page in the book:** a picture of the page as the printed book shows it, in a window where it can be zoomed in or out (100% to 300%), with an “Open the picture on its own” link to see it on a page of its own.
+Opening any page of the book shows its menu. It starts with the large green **“Card by card”** button, with the **game breaks** switch right under it; the other buttons follow, all of one size and shape, each told apart by its icon’s colour. Those that open another page (word games, the worksheet, letter shapes) end with a small arrow; those that open something on this page have none. The order is the same on a computer, on a phone and for a screen reader:
 - **Card by card:** the reading challenge, with its number of cards.
+- **Game breaks switch:** turns the breaks on or off for this challenge.
+- **Full page:** read the page as it is in the book.
 - **Word games:** play with this page’s words.
 - **Worksheet:** the page’s words in random order, to print.
+- **The page in the book:** a picture of the page as the printed book shows it, in a window where it can be zoomed in or out (100% to 300%), with an “Open the picture on its own” link to see it on a page of its own.
 - **Letter shapes (page 6 only):** an extra activity showing each letter at the start, middle and end of a word.
 - **Guidance for teachers and parents:** the author’s teaching notes for the page.
-- **Game breaks switch:** turns the breaks on or off for this challenge.
 - **Share with a parent:** copies or shares the page’s link with a ready line (“today’s homework is page …”).
 
 On pages that have rules, the menu also offers **Lesson rules**: slides that explain the page’s rule one at a time and end with a “Start the challenge” button.
