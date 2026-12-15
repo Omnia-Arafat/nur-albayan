@@ -552,5 +552,15 @@
       "platform"
     ],
     "position": 2
+  },
+  {
+    "key": "teacher.classes",
+    "type": "boolean",
+    "defaultValue": false,
+    "group": "classes",
+    "allowedScopes": [
+      "teacher"
+    ],
+    "position": 0
   }
 ]

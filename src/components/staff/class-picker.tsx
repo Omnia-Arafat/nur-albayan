@@ -16,7 +16,7 @@ export function ClassPicker({
   classes,
   current,
 }: {
-  classes: { id: string; name: string; students: number }[];
+  classes: { id: string; name: string; students: number; own?: boolean }[];
   current: string;
 }) {
   const t = useT();
@@ -25,6 +25,8 @@ export function ClassPicker({
   useEffect(() => {
     document.cookie = `${CLASS_COOKIE}=${current}; path=/; max-age=31536000; samesite=lax`;
   }, [current]);
+  // A teacher who works without classes has one group, their own readers: there is nothing to pick.
+  if (classes.some((c) => c.own)) return null;
   return (
     <Select
       label={t("teacher.class")}

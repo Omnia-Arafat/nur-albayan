@@ -480,7 +480,7 @@ export function CardsLesson({
       />
 
       {withStudent && (stage === "menu" || stage === "page") && (
-        <ClassReadingBanner room={withStudent.room} name={withStudent.name} />
+        <ClassReadingBanner room={withStudent.room} name={withStudent.name} own={withStudent.own} />
       )}
       {stage === "menu" && (
         <section className="nb-cards-menu nb-anim-rise" aria-labelledby="nb-cards-title">

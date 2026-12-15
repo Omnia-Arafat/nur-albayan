@@ -2146,6 +2146,22 @@
     "report.startSession": "Start a grading session",
     "classReading.with": "You are reading with {name} of {class}.",
     "classReading.saved": "What they read goes to their record, graded by you.",
-    "cards.readerOfClass": "{name} ({class})"
+    "cards.readerOfClass": "{name} ({class})",
+    "setting.teacher.classes": "Use classes",
+    "setting.group.classes": "Classes",
+    "teacher.myReaders": "My readers",
+    "teacher.classesIntro": "Most lessons are one student per session, so classes start off: your pages show the readers kept in your account, with their reports and grading sessions. Turn classes on if you teach groups with a join code; turning them off deletes no class and no student.",
+    "teacher.classesNowOn": "Classes are on. Your pages now show your classes.",
+    "teacher.classesNowOff": "Classes are off. Your pages show the readers kept in your account.",
+    "teacher.printReaders": "Print my readers' report",
+    "teacher.noReaders": "No readers in your account yet. Add one with “Add student”.",
+    "teacher.pickHintOwn": "Pick a reader from the list to see their report, or pick “Add student”.",
+    "classReading.withOwn": "You are reading with {name}.",
+    "studentSettings.introOwn": "What you change here is for {name} alone and wins over your settings for all readers; it reaches their device the next time it connects.",
+    "studentSettings.sameOwn": "{name} reads with your settings for all readers as they are.",
+    "studentSettings.differsOwn": "{setting}: {value} (your setting for all readers: {class})",
+    "studentSettings.backOwn": "Back to your setting for all readers",
+    "studentSettings.backForOwn": "Back to your setting for all readers for: {setting}",
+    "studentSettings.backDoneOwn": "“{setting}” is back to your setting for all readers: {value}."
   }
 }

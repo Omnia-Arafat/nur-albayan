@@ -185,15 +185,27 @@ export function autoLink(me: AccountLink, p: LocalProfile | null): Promise<boole
  * Makes a class student the reader on this teacher's device: their record comes from the class (a reader already
  * here for them is used again, and brought up to date by the sync). False when the class does not answer.
  */
-export async function readWithStudent(room: NonNullable<LocalProfile["room"]>): Promise<boolean> {
+export async function readWithStudent(room: NonNullable<LocalProfile["room"]>, kept = false): Promise<boolean> {
   const state = readDevice();
-  const here = state.profiles.find((p) => p.room?.studentId === room.studentId);
+  // A class student read with before, or a reader kept in the teacher's account (who stays a reader of their own).
+  const here =
+    state.profiles.find((p) => p.room?.studentId === room.studentId) ??
+    state.profiles.find((p) => !p.room && p.link?.studentId === room.studentId);
   if (here) {
     writeDevice({
       ...state,
       activeId: here.id,
-      profiles: state.profiles.map((p) => (p.id === here.id ? { ...p, room } : p)),
+      profiles: state.profiles.map((p) => (p.id === here.id && p.room ? { ...p, room } : p)),
     });
+    return true;
+  }
+  // A reader kept in the teacher's account comes as the account holds it (its own id), a reader of their own.
+  if (kept) {
+    const mine = (await keptReaders())?.find((x) => x.studentId === room.studentId);
+    if (!mine) return false;
+    const latest = readDevice();
+    const p = linkedTo(mine.profile, room.studentId);
+    writeDevice({ ...latest, profiles: [...latest.profiles.filter((x) => x.id !== p.id), p], activeId: p.id });
     return true;
   }
   const remote = await classSnapshot(room);

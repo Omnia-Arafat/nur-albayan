@@ -14,19 +14,52 @@ import { useDevice } from "@/modules/progress/store";
 
 export type Room = NonNullable<LocalProfile["room"]>;
 
-/** The class student the teacher reads with on this device, or null for any other reader. */
-export function useClassReader(): { room: Room; name: string } | null {
+let keptIds: { group: string; ids: Promise<Set<string>> } | null = null;
+/** The readers in a teacher's own group (asked once a page). */
+const keptIn = (group: string) => {
+  if (keptIds?.group !== group)
+    keptIds = {
+      group,
+      ids: fetch(`/api/v1/classrooms/${group}/students`, { cache: "no-store" })
+        .then((r) => (r.ok ? (r.json() as Promise<{ id: string }[]>) : []))
+        .then((rows) => new Set(rows.map((r) => r.id)))
+        .catch(() => new Set<string>()),
+    };
+  return keptIds.ids;
+};
+
+/**
+ * The student the teacher reads with on this device: a class student, or (for a teacher who works without classes)
+ * a reader kept in their account. Null for any other reader.
+ */
+export function useClassReader(): { room: Room; name: string; own: boolean } | null {
+  const t = useT();
   const me = active(useDevice());
-  return me?.room ? { room: me.room, name: me.name } : null;
+  const group = useMe().me?.viewer?.ownGroup ?? null;
+  const studentId = !me?.room && group ? (me?.link?.studentId ?? null) : null;
+  const [kept, setKept] = useState<string | null>(null);
+  useEffect(() => {
+    if (!group || !studentId) return;
+    let live = true;
+    void keptIn(group).then((ids) => live && setKept(ids.has(studentId) ? studentId : null));
+    return () => {
+      live = false;
+    };
+  }, [group, studentId]);
+  if (me?.room) return { room: me.room, name: me.name, own: false };
+  if (me && group && studentId && kept === studentId)
+    return { room: { classroomId: group, studentId, className: t("teacher.myReaders") }, name: me.name, own: true };
+  return null;
 }
 
 /** Said above the lesson while a teacher reads with a class student: whose record it goes to, and the board. */
-export function ClassReadingBanner({ room, name }: { room: Room; name: string }) {
+export function ClassReadingBanner({ room, name, own }: { room: Room; name: string; own: boolean }) {
   const t = useT();
   return (
     <div className="nb-card nb-class-reading" role="note">
       <p className="nb-m0">
-        <b>{t("classReading.with", { name, class: room.className })}</b> {t("classReading.saved")}
+        <b>{own ? t("classReading.withOwn", { name }) : t("classReading.with", { name, class: room.className })}</b>{" "}
+        {t("classReading.saved")}
       </p>
       <button type="button" className="nb-btn nb-btn-quiet nb-w-auto" onClick={() => openBoard(t.href("/board"))}>
         <Icon name="columns" size={20} tone="lavender" /> {t("board.open")}
@@ -114,8 +147,9 @@ export function ClassSessionEnd({
 export function useReadWith() {
   const t = useT();
   const router = useRouter();
+  const own = useMe().me?.viewer?.ownGroup;
   return async (room: Room, page: number) => {
-    if (!(await readWithStudent(room))) return false;
+    if (!(await readWithStudent(room, room.classroomId === own))) return false;
     router.push(t.href(`/cards/${page}`));
     return true;
   };
@@ -125,7 +159,9 @@ export type ClassStudent = Room & { name: string };
 
 /** The students of a signed-in teacher's classes, to read with on this device (empty for anyone else). */
 export function useClassStudents(): ClassStudent[] {
-  const staff = useMe().me?.viewer?.staff === true;
+  const viewer = useMe().me?.viewer;
+  // Without classes, the teacher's readers are on the device already, as readers of their own.
+  const staff = viewer?.staff === true && !viewer.ownGroup;
   const [list, setList] = useState<ClassStudent[]>([]);
   useEffect(() => {
     if (!staff) return;

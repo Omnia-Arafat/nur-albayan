@@ -270,7 +270,12 @@ For a newcomer who can already read a little: thirty cards from across the book,
 
 The teacher dashboard has what a teacher needs to run classes:
 
-### Classes and learners
+### Working without classes (the default)
+Most lessons are one student per session, so classes start off. The teacher dashboard then shows **“My readers”**: the readers kept in the teacher’s account (each reader added on their device or from the Students page), each with their full report, their settings, grading sessions and the teacher’s notes on them. The teacher’s settings for all readers are theirs, and there is no leaderboard and no class code.
+
+On the **Settings** page the teacher turns on **“Use classes”** if they teach groups with a join code; classes then show in their pages and menu. Turning it off deletes no class and no learner, and a teacher who already had a class keeps classes on.
+
+### Classes and learners (when classes are on)
 - **Classes:** open a class for each group; each class has a class code learners join with, and can be renamed or archived.
 - **Learners:** add a learner by name, with an optional user name and four-digit PIN so they can keep their results in an account; move a learner to another class or remove them from the class.
 
@@ -282,6 +287,7 @@ The teacher dashboard has what a teacher needs to run classes:
 
 ### Teacher settings
 The **Settings** page in the teacher’s menu, which the top bar’s settings button also opens for a teacher, is one screen in this order:
+- **Classes:** the “Use classes” switch (see “Working without classes” above).
 - **My settings for all readers:** every reader, lesson and game setting, applying to each reader on the teacher’s device and to the students in their classes. A reader may change them for themselves unless the teacher locked them, and their choice wins.
 - **The chosen class’s settings:** folded under “Open the settings of …”, for what this class needs differently from the teacher’s settings; what is set here wins over the teacher’s settings for this class. Grouped into the lesson (the speed countdown and its seconds, session length, shuffling, no penalty, how mistakes are reviewed, and how many right reads in a row take a word out of the mistake bank), display, sound, games (game breaks and the games shown to the class), and points and levels (the leaderboard and hiding points).
 - **Locked settings:** the teacher locks any of the reader’s settings, and every learner in the class gets it as set, without changing it for themselves.

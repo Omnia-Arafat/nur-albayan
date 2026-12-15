@@ -4,9 +4,11 @@ import { and, eq } from "drizzle-orm";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
-import { getDb } from "@/db/client";
+import { type Db, getDb } from "@/db/client";
 import * as s from "@/db/schema";
 import { can, getViewer } from "@/modules/auth/viewer";
+import { teacherGroups } from "@/modules/classroom/service";
+import { cachedMessages } from "@/modules/site/cached";
 
 import { CLASS_COOKIE } from "./class-cookie";
 
@@ -27,4 +29,15 @@ export async function requireStaff(locale: string, permission: string) {
 export async function pickClass<T extends { id: string }>(classes: T[], asked: unknown): Promise<T | undefined> {
   const want = typeof asked === "string" ? asked : (await cookies()).get(CLASS_COOKIE)?.value;
   return classes.find((c) => c.id === want) ?? classes[0];
+}
+
+/**
+ * The groups a teacher page picks from: their classes, or (working without classes) the one group of the readers
+ * kept in their account, named for the page's language.
+ */
+export async function groupsFor(db: Db, viewer: { profileId: string; roleKey: string }, locale: string) {
+  const groups = await teacherGroups(db, viewer);
+  if (!groups.some((g) => g.own)) return groups;
+  const name = (await cachedMessages(locale)).app?.["teacher.myReaders"] ?? "";
+  return groups.map((g) => (g.own ? { ...g, name } : g));
 }

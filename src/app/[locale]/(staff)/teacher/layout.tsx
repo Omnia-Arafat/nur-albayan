@@ -1,4 +1,5 @@
 import { requireStaff } from "@/components/staff/access";
+import { classesOn } from "@/modules/classroom/service";
 import { type NavEntry, StaffShell } from "@/components/staff/shell";
 import { TeacherNoticesHost } from "@/components/staff/teacher-notices";
 
@@ -14,10 +15,15 @@ const NAV: NavEntry[] = [
 ];
 
 export default async function TeacherLayout({ children, params }: LayoutProps<"/[locale]/teacher">) {
-  const { viewer, roleLabel } = await requireStaff((await params).locale, "classrooms.manage");
+  const { db, viewer, roleLabel } = await requireStaff((await params).locale, "classrooms.manage");
+  // A teacher who works without classes has no classes page in the list (it still opens from settings).
+  const on = await classesOn(db, viewer);
+  const mine = on
+    ? NAV
+    : NAV.flatMap((e): NavEntry[] => ("group" in e ? [{ group: "teacher.myReaders" }] : e.path === "/teacher/classes" ? [] : [e]));
   const nav = viewer.permissions.includes("content.edit")
-    ? [...NAV, { group: "staff.groupPlatform" }, { path: "/admin/overview", label: "staff.admin", icon: "book" }]
-    : NAV;
+    ? [...mine, { group: "staff.groupPlatform" }, { path: "/admin/overview", label: "staff.admin", icon: "book" }]
+    : mine;
   return (
     <StaffShell title="staff.teacher" viewer={{ displayName: viewer.displayName, roleLabel }} nav={nav}>
       <TeacherNoticesHost />

@@ -1,6 +1,6 @@
 import { pickClass, requireStaff } from "@/components/staff/access";
 import { TeacherSettings } from "@/components/staff/teacher-settings";
-import { listClassrooms } from "@/modules/classroom/service";
+import { classesOn, listClassrooms } from "@/modules/classroom/service";
 import { titled } from "@/modules/i18n/title";
 import { settingsAt } from "@/modules/settings/service";
 import { isReaderDefault, LOCKED_KEY } from "@/modules/settings/shared";
@@ -11,7 +11,9 @@ export const generateMetadata = titled("staff.settings");
 
 export default async function Page({ params, searchParams }: PageProps<"/[locale]/teacher/settings">) {
   const { db, viewer } = await requireStaff((await params).locale, "classrooms.manage");
-  const classes = await listClassrooms(db, viewer);
+  const on = await classesOn(db, viewer);
+  // Without classes there is no class to set: the teacher's own settings are their readers'.
+  const classes = on ? await listClassrooms(db, viewer) : [];
   const asked = (await searchParams).class;
   const current = await pickClass(classes, asked);
   const [settings, mine, tools, timer, card] = await Promise.all([
@@ -29,6 +31,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[locale
     .map((s) => (s.isSet || !fromTeacher.has(s.key) ? s : { ...s, value: fromTeacher.get(s.key) }));
   return (
     <TeacherSettings
+      classesOn={on}
       classes={classes.map((c) => ({ id: c.id, name: c.name, students: Number(c.students) }))}
       current={current ? { id: current.id, name: current.name } : null}
       // JSON settings have no control here, except the games shown and the class's locked settings.

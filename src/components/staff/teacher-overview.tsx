@@ -22,7 +22,7 @@ export function TeacherOverview({
   overview,
   leaders,
 }: {
-  classes: { id: string; name: string; students: number }[];
+  classes: { id: string; name: string; students: number; own?: boolean }[];
   overview: Overview | null;
   leaders: LeaderRow[] | null;
 }) {
@@ -38,6 +38,8 @@ export function TeacherOverview({
       </section>
     );
   const { kpis, students, hardest, classroom } = overview;
+  // A teacher who works without classes sees their own readers: no class to print or to set.
+  const own = classes.some((c) => c.own);
   const kpi = [
     {
       icon: "check",
@@ -57,8 +59,8 @@ export function TeacherOverview({
             <div>
               <h1 className="nb-h1">{t("staff.overview")}</h1>
               <p className="nb-muted nb-m0">
-                {t("teacher.lastDays", { n: t.num(overview.days) })} ·{" "}
-                {t("teacher.joinCode", { code: classroom.joinCode })}
+                {t("teacher.lastDays", { n: t.num(overview.days) })}
+                {classroom.joinCode && <> · {t("teacher.joinCode", { code: classroom.joinCode })}</>}
               </p>
             </div>
             <span className="nb-row nb-center-y nb-no-print">
@@ -71,7 +73,7 @@ export function TeacherOverview({
                   window.print();
                 }}
               >
-                <Icon name="book" size={22} /> {t("teacher.print")}
+                <Icon name="book" size={22} /> {t(own ? "teacher.printReaders" : "teacher.print")}
               </button>
             </span>
           </div>
@@ -172,7 +174,7 @@ export function TeacherOverview({
           href={`${t.href("/teacher/settings")}?class=${classroom.id}`}
           className="nb-btn nb-btn-soft nb-w-auto nb-self-start nb-no-print"
         >
-          <Icon name="settings" size={22} /> {t("teacher.classSettings")}
+          <Icon name="settings" size={22} /> {t(own ? "staff.settings" : "teacher.classSettings")}
         </Link>
       </aside>
     </div>

@@ -18,13 +18,17 @@ export function StudentSettings({
   studentId,
   name,
   items,
+  ownGroup = false,
 }: {
   classroomId: string;
   studentId: string;
   name: string;
   items: StudentSettingView[];
+  /** A reader in the teacher's own group (no classes): what they fall back to is the teacher's own settings. */
+  ownGroup?: boolean;
 }) {
   const t = useT();
+  const own = (key: string) => (ownGroup ? `${key}Own` : key);
   const endpoint = `/api/v1/classrooms/${classroomId}/students/${studentId}/settings`;
   const [list, setList] = useState(items);
   // A control is drawn again (with the class's value) after "back to the class's setting".
@@ -51,7 +55,7 @@ export function StudentSettings({
     if (!r?.ok) return setSaid(t("report.failed"));
     change(s.key, (x) => ({ ...x, own: false, value: x.fromClass }));
     setDrawn((d) => ({ ...d, [s.key]: (d[s.key] ?? 0) + 1 }));
-    setSaid(t("studentSettings.backDone", { setting: label(s.key), value: shown(s, s.fromClass) }));
+    setSaid(t(own("studentSettings.backDone"), { setting: label(s.key), value: shown(s, s.fromClass) }));
     // Its button is gone: the list's heading takes the focus, so the reader stays in the list.
     heading.current?.focus();
   };
@@ -62,15 +66,15 @@ export function StudentSettings({
       <h2 className="nb-h2 nb-m0" id="nb-student-settings" ref={heading} tabIndex={-1}>
         {t("studentSettings.title")}
       </h2>
-      <p className="nb-muted nb-m0">{t("studentSettings.intro", { name })}</p>
+      <p className="nb-muted nb-m0">{t(own("studentSettings.intro"), { name })}</p>
       {differ.length === 0 ? (
-        <p className="nb-m0">{t("studentSettings.same", { name })}</p>
+        <p className="nb-m0">{t(own("studentSettings.same"), { name })}</p>
       ) : (
         <ul className="nb-keylist">
           {differ.map((s) => (
             <li key={s.key} className="nb-spread">
               <span>
-                {t("studentSettings.differs", {
+                {t(own("studentSettings.differs"), {
                   setting: label(s.key),
                   value: shown(s, s.value),
                   class: shown(s, s.fromClass),
@@ -79,10 +83,10 @@ export function StudentSettings({
               <button
                 type="button"
                 className="nb-btn nb-btn-quiet nb-w-auto"
-                aria-label={t("studentSettings.backFor", { setting: label(s.key) })}
+                aria-label={t(own("studentSettings.backFor"), { setting: label(s.key) })}
                 onClick={() => void back(s)}
               >
-                {t("studentSettings.back")}
+                {t(own("studentSettings.back"))}
               </button>
             </li>
           ))}

@@ -6,6 +6,7 @@ import { and, asc, count, eq, gte, inArray, isNull, sql } from "drizzle-orm";
 
 import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
+import { CLASSES_KEY } from "@/modules/settings/shared";
 
 export type StudentRow = {
   id: string;
@@ -55,21 +56,71 @@ export async function listClassrooms(db: Db, viewer: { profileId: string; roleKe
   return rows;
 }
 
-/** Whether this viewer may see and manage the classroom. */
+/**
+ * A teacher who works without classes has one group: the readers kept in their account, named by the teacher's own
+ * profile id (a class id never equals a profile id). Its pages and routes are the classes' own.
+ */
+export const isOwnGroup = (viewer: { profileId: string }, classroomId: string) => classroomId === viewer.profileId;
+
+/**
+ * Whether a teacher works with classes: their own choice, else yes when they already have a class (so nothing
+ * they used disappears), else no.
+ */
+export async function classesOn(db: Db, viewer: { profileId: string }) {
+  const [row] = await db
+    .select({ value: s.settings.value })
+    .from(s.settings)
+    .where(
+      and(eq(s.settings.scope, "teacher"), eq(s.settings.scopeId, viewer.profileId), eq(s.settings.key, CLASSES_KEY)),
+    );
+  if (row) return row.value === true;
+  const [c] = await db
+    .select({ id: s.classrooms.id })
+    .from(s.classrooms)
+    .where(and(eq(s.classrooms.ownerTeacherId, viewer.profileId), isNull(s.classrooms.archivedAt)))
+    .limit(1);
+  return Boolean(c);
+}
+
+/**
+ * What a teacher's pages pick from: their classes, or (working without classes) the one group of the readers kept
+ * in their account, flagged `own`.
+ */
+export async function teacherGroups(db: Db, viewer: { profileId: string; roleKey: string }) {
+  if (await classesOn(db, viewer)) return (await listClassrooms(db, viewer)).map((c) => ({ ...c, own: false }));
+  const [n] = await db.select({ n: count() }).from(s.students).where(eq(s.students.keptByProfileId, viewer.profileId));
+  return [{ id: viewer.profileId, name: "", joinCode: "", students: n?.n ?? 0, own: true }];
+}
+
+/** Whether this viewer may see and manage the classroom (or it is their own group of readers). */
 export async function ownsClassroom(db: Db, viewer: { profileId: string; roleKey: string }, classroomId: string) {
+  if (isOwnGroup(viewer, classroomId)) return true;
   const [c] = await db.select().from(s.classrooms).where(eq(s.classrooms.id, classroomId));
   return Boolean(c && (viewer.roleKey === "admin" || c.ownerTeacherId === viewer.profileId));
 }
 
+/** Whether the id names a class (else it is a teacher's own group of readers). */
+const isClass = async (db: Db, classroomId: string) =>
+  (await db.select({ id: s.classrooms.id }).from(s.classrooms).where(eq(s.classrooms.id, classroomId))).length > 0;
+
+/** The students of a class, or of a teacher's own group (the readers kept in their account). */
 export async function classroomStudents(db: Db, classroomId: string): Promise<StudentRow[]> {
-  const rows = await db
-    .select({ st: s.students, av: s.avatars, col: s.avatarColors })
-    .from(s.classroomMembers)
-    .innerJoin(s.students, eq(s.students.id, s.classroomMembers.studentId))
-    .leftJoin(s.avatars, eq(s.avatars.id, s.students.avatarId))
-    .leftJoin(s.avatarColors, eq(s.avatarColors.id, s.students.avatarColorId))
-    .where(eq(s.classroomMembers.classroomId, classroomId))
-    .orderBy(asc(s.students.displayName));
+  const rows = (await isClass(db, classroomId))
+    ? await db
+        .select({ st: s.students, av: s.avatars, col: s.avatarColors })
+        .from(s.classroomMembers)
+        .innerJoin(s.students, eq(s.students.id, s.classroomMembers.studentId))
+        .leftJoin(s.avatars, eq(s.avatars.id, s.students.avatarId))
+        .leftJoin(s.avatarColors, eq(s.avatarColors.id, s.students.avatarColorId))
+        .where(eq(s.classroomMembers.classroomId, classroomId))
+        .orderBy(asc(s.students.displayName))
+    : await db
+        .select({ st: s.students, av: s.avatars, col: s.avatarColors })
+        .from(s.students)
+        .leftJoin(s.avatars, eq(s.avatars.id, s.students.avatarId))
+        .leftJoin(s.avatarColors, eq(s.avatarColors.id, s.students.avatarColorId))
+        .where(eq(s.students.keptByProfileId, classroomId))
+        .orderBy(asc(s.students.displayName));
   const ids = rows.map((r) => r.st.id);
   if (!ids.length) return [];
   const [reached, acc, streaks, bank, [fallbackColour]] = await Promise.all([
@@ -117,8 +168,9 @@ export async function classroomStudents(db: Db, classroomId: string): Promise<St
 
 /** The teacher's overview for one classroom over the last `days` days. */
 export async function classroomOverview(db: Db, classroomId: string, days = 7): Promise<Overview | null> {
-  const [c] = await db.select().from(s.classrooms).where(eq(s.classrooms.id, classroomId));
-  if (!c) return null;
+  // A teacher's own group of readers has no class row: no name and no join code.
+  const [row] = await db.select().from(s.classrooms).where(eq(s.classrooms.id, classroomId));
+  const c = row ?? { id: classroomId, name: "", joinCode: "" };
   const students = await classroomStudents(db, classroomId);
   const ids = students.map((x) => x.id);
   const since = new Date(Date.now() - days * 86_400_000);
@@ -210,6 +262,8 @@ export async function addStudent(
   input: {
     classroomId: string;
     teacherId: string;
+    /** The teacher's own group of readers: the new reader is kept in their account, in no class. */
+    own?: boolean;
     displayName: string;
     username?: string;
     pin?: string;
@@ -228,9 +282,10 @@ export async function addStudent(
         avatarColorId: input.avatarColorId ?? null,
         useFirstLetter: !input.avatarId,
         createdByTeacherId: input.teacherId,
+        keptByProfileId: input.own ? input.teacherId : null,
       })
       .returning();
-    await tx.insert(s.classroomMembers).values({ classroomId: input.classroomId, studentId: st.id });
+    if (!input.own) await tx.insert(s.classroomMembers).values({ classroomId: input.classroomId, studentId: st.id });
     return st;
   });
 }
@@ -241,12 +296,18 @@ export async function removeStudent(db: Db, classroomId: string, studentId: stri
     .where(and(eq(s.classroomMembers.classroomId, classroomId), eq(s.classroomMembers.studentId, studentId)));
 }
 
+/** Whether the student is in the class, or (for a teacher's own group) a reader kept in that teacher's account. */
 export async function isMember(db: Db, classroomId: string, studentId: string) {
   const [m] = await db
     .select()
     .from(s.classroomMembers)
     .where(and(eq(s.classroomMembers.classroomId, classroomId), eq(s.classroomMembers.studentId, studentId)));
-  return Boolean(m);
+  if (m) return true;
+  const [kept] = await db
+    .select({ id: s.students.id })
+    .from(s.students)
+    .where(and(eq(s.students.id, studentId), eq(s.students.keptByProfileId, classroomId)));
+  return Boolean(kept);
 }
 
 // Join codes skip letters and digits that read alike (0/O, 1/I/L), since children type them.

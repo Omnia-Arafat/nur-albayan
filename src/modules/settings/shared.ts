@@ -3,8 +3,14 @@
 /** A class's list of settings its learners cannot change for themselves. */
 export const LOCKED_KEY = "class.locked";
 
-/** Groups a teacher sets in their own sections (teaching tools, the timer), or that belong to a class (the lock). */
-const OWN_SECTIONS = ["teach", "timer", "lock"];
+/**
+ * Groups a teacher sets in their own sections (teaching tools, the timer, whether they use classes), or that belong
+ * to a class (the lock).
+ */
+const OWN_SECTIONS = ["teach", "timer", "lock", "classes"];
+
+/** Whether a teacher works with classes (join codes, students signing in) or only with the readers in their account. */
+export const CLASSES_KEY = "teacher.classes";
 
 /**
  * Whether a setting is one a teacher sets for all their readers at once (their own device's and their classes'

@@ -17,7 +17,7 @@ import { autoLink, autoPending, bringToDevice, syncProfile } from "./sync";
 export type Methods = { email: boolean; local: boolean; social: string[]; student: boolean };
 
 type Me = {
-  viewer: { name: string; roleKey: string; staff: boolean } | null;
+  viewer: { name: string; roleKey: string; staff: boolean; ownGroup?: string | null } | null;
   student: { id: string; claimedAt: string | null } | null;
   methods: Methods;
 };

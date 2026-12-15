@@ -133,7 +133,8 @@ export async function classSetting(db: Db, classroomId: string, key: string): Pr
   const at = (scope: Scope, id: string | null) => rows.find((r) => r.scope === scope && r.scopeId === id)?.value;
   return (
     at("classroom", classroomId) ??
-    (room ? at("teacher", room.teacher) : undefined) ??
+    // A teacher's own group of readers is named by the teacher: their own settings are its teacher's.
+    at("teacher", room ? room.teacher : classroomId) ??
     at("platform", null) ??
     (await definitions(db)).find((d) => d.key === key)?.defaultValue
   );
@@ -194,7 +195,7 @@ export async function studentSettings(db: Db, classroomId: string, studentId: st
   return defs.map((d) => {
     const fromClass =
       at("classroom", classroomId, d.key) ??
-      (room ? at("teacher", room.teacher, d.key) : undefined) ??
+      at("teacher", room ? room.teacher : classroomId, d.key) ??
       at("platform", null, d.key) ??
       d.defaultValue;
     const mine = Object.hasOwn(own, d.key);

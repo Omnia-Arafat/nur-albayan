@@ -25,7 +25,7 @@ export function TeacherStudents({
   current,
   students,
 }: {
-  classes: { id: string; name: string; students: number }[];
+  classes: { id: string; name: string; students: number; own?: boolean }[];
   current: string | null;
   students: StudentRow[];
 }) {
@@ -48,6 +48,8 @@ export function TeacherStudents({
     if (focusOn) heading.current?.focus();
   }, [focusOn]);
 
+  // A teacher's own readers are in no class: none to move to, and they stay in the teacher's account.
+  const own = classes.some((c) => c.own);
   if (!current)
     return (
       <section className="nb-card">
@@ -115,9 +117,13 @@ export function TeacherStudents({
         <h1 className="nb-h1">{t("staff.students")}</h1>
         <ClassPicker classes={classes} current={current} />
       </div>
-      <p className="nb-muted nb-m0">{students.length ? t("teacher.pickHint") : t("teacher.noStudents")}</p>
+      <p className="nb-muted nb-m0">
+        {students.length
+          ? t(own ? "teacher.pickHintOwn" : "teacher.pickHint")
+          : t(own ? "teacher.noReaders" : "teacher.noStudents")}
+      </p>
       <Select
-        label={t("teacher.pickStudent")}
+        label={t(own ? "teacher.myReaders" : "teacher.pickStudent")}
         value={chosen}
         options={[
           { value: "", label: t("teacher.pickPrompt") },
@@ -204,7 +210,7 @@ export function TeacherStudents({
               onChange={(to) => to && void move(student.id, to)}
             />
           )}
-          {confirm ? (
+          {own ? null : confirm ? (
             <div className="nb-stack-sm" role="group" aria-labelledby="nb-students-confirm">
               <p className="nb-m0" id="nb-students-confirm">
                 {t("teacher.confirmRemove", { name: student.name })}

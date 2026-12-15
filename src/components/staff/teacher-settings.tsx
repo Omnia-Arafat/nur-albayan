@@ -3,8 +3,11 @@
 import { TeacherCardForm } from "@/components/staff/teacher-card-form";
 import type { TeacherCardInput } from "@/modules/teachers/shared";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 import { useT } from "@/components/app/app-data";
+import { Switch } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
 import type { TimerView } from "@/modules/teach/timer";
 import type { TeachToolsView } from "@/modules/teach/tools";
@@ -21,6 +24,7 @@ import { TimerSettings } from "./timer-settings";
  * student's report.
  */
 export function TeacherSettings({
+  classesOn,
   classes,
   current,
   settings,
@@ -29,6 +33,7 @@ export function TeacherSettings({
   timer,
   card,
 }: {
+  classesOn: boolean;
   classes: { id: string; name: string; students: number }[];
   current: { id: string; name: string } | null;
   settings: SettingView[];
@@ -38,11 +43,33 @@ export function TeacherSettings({
   card: TeacherCardInput;
 }) {
   const t = useT();
+  const router = useRouter();
+  const [said, setSaid] = useState("");
+  const setClasses = async (on: boolean) => {
+    const r = await fetch("/api/v1/me/classes", {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ on }),
+    }).catch(() => null);
+    if (!r?.ok) return setSaid(t("classes.failed"));
+    setSaid(on ? t("teacher.classesNowOn") : t("teacher.classesNowOff"));
+    router.refresh();
+  };
   return (
     <div className="nb-stack-lg">
       <section className="nb-card nb-anim-rise">
         <h1 className="nb-h1">{t("staff.settings")}</h1>
         <p className="nb-muted nb-m0">{t("teacher.settingsIntro")}</p>
+      </section>
+      <section className="nb-card nb-anim-rise" aria-labelledby="nb-classes-mode">
+        <h2 className="nb-h2 nb-m0" id="nb-classes-mode">
+          {t("setting.group.classes")}
+        </h2>
+        <p className="nb-muted nb-m0">{t("teacher.classesIntro")}</p>
+        <Switch label={t("setting.teacher.classes")} checked={classesOn} onChange={(on) => void setClasses(on)} />
+        <p className="nb-muted nb-m0" role="status">
+          {said}
+        </p>
       </section>
       <section className="nb-card nb-anim-rise nb-overflow-visible" aria-labelledby="nb-my-defaults">
         <h2 className="nb-h2 nb-m0" id="nb-my-defaults">
@@ -60,7 +87,7 @@ export function TeacherSettings({
           ))}
         </div>
       </section>
-      {current ? (
+      {!classesOn ? null : current ? (
         <section className="nb-card nb-anim-rise nb-overflow-visible" aria-labelledby="nb-class-settings">
           <div className="nb-teacher-top">
             <div>

@@ -27,10 +27,13 @@ export function StudentDetail({
   report,
   homework,
   settings,
+  ownGroup = false,
 }: {
   report: StudentReport;
   homework: HomeworkRow[];
   settings: StudentSettingView[];
+  /** A reader kept in the teacher's account (the teacher works without classes). */
+  ownGroup?: boolean;
 }) {
   const t = useT();
   const { locale, catalog, lessons } = useApp();
@@ -190,7 +193,13 @@ export function StudentDetail({
           </section>
 
           <div className="nb-no-print">
-            <StudentSettings classroomId={classroom.id} studentId={student.id} name={student.name} items={settings} />
+            <StudentSettings
+              classroomId={classroom.id}
+              studentId={student.id}
+              name={student.name}
+              items={settings}
+              ownGroup={ownGroup}
+            />
           </div>
 
           <section className="nb-card nb-anim-rise">

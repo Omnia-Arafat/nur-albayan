@@ -49,9 +49,11 @@ export async function studentReport(
   locale: string,
   days = 14,
 ): Promise<StudentReport | null> {
-  const [c] = await db.select().from(s.classrooms).where(eq(s.classrooms.id, classroomId));
+  // A teacher's own group of readers has no class row (and no name).
+  const [row] = await db.select().from(s.classrooms).where(eq(s.classrooms.id, classroomId));
+  const c = row ?? { id: classroomId, name: "" };
   const student = (await classroomStudents(db, classroomId)).find((x) => x.id === studentId);
-  if (!c || !student) return null;
+  if (!student) return null;
   const since = new Date(Date.now() - days * 86_400_000);
   const [records, bankRows, [xp], [mastered], daily, [effort]] = await Promise.all([
     db

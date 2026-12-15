@@ -2191,6 +2191,22 @@
     "report.startSession": "ابدأ جلسة تصحيح",
     "classReading.with": "تقرأ الآن مع {name} من {class}.",
     "classReading.saved": "ما يقرؤه يُحفظ في سجله بتصحيحك.",
-    "cards.readerOfClass": "{name} ({class})"
+    "cards.readerOfClass": "{name} ({class})",
+    "setting.teacher.classes": "استخدم الفصول",
+    "setting.group.classes": "الفصول",
+    "teacher.myReaders": "قرّائي",
+    "teacher.classesIntro": "أغلب الدروس طالب واحد في كل جلسة، فالفصول مطفأة في البداية: تعرض صفحاتك القرّاء المحفوظين في حسابك، بتقاريرهم وجلسات تصحيحهم. شغّلها إن كنت تعلّم مجموعات لها رمز انضمام؛ وإطفاؤها لا يحذف فصولك ولا طلابها.",
+    "teacher.classesNowOn": "شُغّلت الفصول. صفحاتك تعرض فصولك الآن.",
+    "teacher.classesNowOff": "أُطفئت الفصول. صفحاتك تعرض قرّاءك المحفوظين في حسابك.",
+    "teacher.printReaders": "اطبع تقرير قرّائي",
+    "teacher.noReaders": "لا قرّاء في حسابك بعد. أضف قارئًا من «إضافة طالب».",
+    "teacher.pickHintOwn": "اختر من القائمة قارئًا لترى تقريره، أو اختر «إضافة طالب».",
+    "classReading.withOwn": "تقرأ الآن مع {name}.",
+    "studentSettings.introOwn": "ما تغيّره هنا يخصّ {name} وحده ويغلب إعداداتك لكل القرّاء، ويصل إلى جهازه حين يتصل في المرة القادمة.",
+    "studentSettings.sameOwn": "يقرأ {name} بإعداداتك لكل القرّاء كما هي.",
+    "studentSettings.differsOwn": "{setting}: {value} (إعدادك لكل القرّاء: {class})",
+    "studentSettings.backOwn": "ارجع إلى إعدادك لكل القرّاء",
+    "studentSettings.backForOwn": "ارجع إلى إعدادك لكل القرّاء في: {setting}",
+    "studentSettings.backDoneOwn": "رجع «{setting}» إلى إعدادك لكل القرّاء: {value}."
   }
 }

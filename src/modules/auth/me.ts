@@ -8,6 +8,7 @@ import { supabaseConfigured } from "@/lib/supabase/server";
 import { socialProviders } from "@/modules/auth/redirect";
 import { studentSignInReady } from "@/modules/auth/student-session";
 import { localSignIn, type Viewer } from "@/modules/auth/viewer";
+import { classesOn } from "@/modules/classroom/service";
 
 /** Who is signed in (if anyone) and which sign-in methods this site offers: GET /api/v1/me, and the boot. */
 export async function meFor(db: Db, viewer: Viewer | null) {
@@ -28,11 +29,15 @@ export async function meFor(db: Db, viewer: Viewer | null) {
         .orderBy(desc(s.classroomMembers.joinedAt))
         .limit(1)
     : [];
+  // A teacher who works without classes has one group, the readers kept in their account, named by their id.
+  const teaches = viewer?.permissions.includes("classrooms.manage");
+  const ownGroup = viewer && teaches && !(await classesOn(db, viewer)) ? viewer.profileId : null;
   return {
     viewer: viewer && {
       name: viewer.displayName,
       roleKey: viewer.roleKey,
       staff: viewer.permissions.includes("reports.view"),
+      ownGroup,
     },
     student: student ?? null,
     teacher: teacher?.name ?? null,

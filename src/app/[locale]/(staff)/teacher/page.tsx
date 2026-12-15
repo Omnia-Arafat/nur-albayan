@@ -1,25 +1,27 @@
-import { pickClass, requireStaff } from "@/components/staff/access";
+import { groupsFor, pickClass, requireStaff } from "@/components/staff/access";
 import { TeacherOverview } from "@/components/staff/teacher-overview";
 import { classLeaderboard, leaderboardOn } from "@/modules/classroom/leaderboard";
-import { classroomOverview, listClassrooms } from "@/modules/classroom/service";
+import { classroomOverview } from "@/modules/classroom/service";
 import { titled } from "@/modules/i18n/title";
 
 export const generateMetadata = titled("staff.overview");
 
 export default async function Page({ params, searchParams }: PageProps<"/[locale]/teacher">) {
-  const { db, viewer } = await requireStaff((await params).locale, "classrooms.manage");
-  const classes = await listClassrooms(db, viewer);
+  const { locale } = await params;
+  const { db, viewer } = await requireStaff(locale, "classrooms.manage");
+  const classes = await groupsFor(db, viewer, locale);
   const asked = (await searchParams).class;
   const current = await pickClass(classes, asked);
   const [overview, leaders] = current
     ? await Promise.all([
         classroomOverview(db, current.id),
-        leaderboardOn(db, current.id).then((on) => (on ? classLeaderboard(db, current.id) : null)),
+        // A teacher's own readers are not a class: they have no leaderboard.
+        current.own ? null : leaderboardOn(db, current.id).then((on) => (on ? classLeaderboard(db, current.id) : null)),
       ])
     : [null, null];
   return (
     <TeacherOverview
-      classes={classes.map((c) => ({ id: c.id, name: c.name, students: Number(c.students) }))}
+      classes={classes.map((c) => ({ id: c.id, name: c.name, students: Number(c.students), own: c.own }))}
       overview={overview}
       leaders={leaders}
     />

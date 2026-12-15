@@ -21,7 +21,7 @@ export function TeacherGrade({
   students,
   asked,
 }: {
-  classes: { id: string; name: string; students: number }[];
+  classes: { id: string; name: string; students: number; own?: boolean }[];
   current: { id: string; name: string } | null;
   students: { id: string; name: string; reachedPage: number | null }[];
   /** A student the link names (from their report). */

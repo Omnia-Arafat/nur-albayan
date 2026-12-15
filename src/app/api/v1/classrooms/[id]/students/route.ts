@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { body, guard, privateJson, problem } from "@/lib/api";
-import { addStudent, classroomStudents, ownsClassroom } from "@/modules/classroom/service";
+import { addStudent, classroomStudents, isOwnGroup, ownsClassroom } from "@/modules/classroom/service";
 
 const newStudent = z.object({
   displayName: z.string().trim().min(1).max(40),
@@ -37,6 +37,7 @@ export async function POST(req: Request, ctx: RouteContext<"/api/v1/classrooms/[
     const st = await addStudent(g.db, {
       classroomId: id,
       teacherId: g.viewer.profileId,
+      own: isOwnGroup(g.viewer, id),
       displayName: b.data.displayName,
       username: b.data.username?.toLowerCase() || undefined,
       pin: b.data.pin || undefined,
