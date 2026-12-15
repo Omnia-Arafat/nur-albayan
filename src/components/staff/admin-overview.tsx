@@ -1,8 +1,8 @@
 "use client";
 
+import { Kpis, PageHead } from "@/components/book/parts";
 import { useT } from "@/components/app/app-data";
 import { Icon } from "@/components/book/icon";
-import { pillVars } from "@/components/book/word";
 import type { PlatformOverview } from "@/modules/admin/service";
 
 /** The admin's first screen: how many people use the platform, how much of the book is live, recent reading. */
@@ -26,24 +26,12 @@ export function AdminOverview({ data }: { data: PlatformOverview }) {
     },
     { icon: "trophy", pal: "pink", value: t.num(data.badgesEarned), label: "adminHome.badges" },
   ];
-  const tiles = (list: typeof people) => (
-    <div className="nb-grid nb-kpis nb-kpis-6">
-      {list.map((k) => (
-        <div key={k.label} className="nb-kpi" style={pillVars(k.pal)}>
-          <Icon name={k.icon} size={30} tone={k.pal} />
-          <b>{k.value}</b>
-          <span>{t(k.label)}</span>
-        </div>
-      ))}
-    </div>
-  );
+  const tiles = (list: typeof people) => <Kpis layout="six" items={list.map((k) => ({ ...k, label: t(k.label) }))} />;
   return (
     <div className="nb-stack-lg">
-      <section className="nb-card nb-anim-rise">
-        <h1 className="nb-h1">{t("adminHome.title")}</h1>
-        <p className="nb-sub">{t("adminHome.people")}</p>
+      <PageHead title={t("adminHome.title")} intro={t("adminHome.people")}>
         {tiles(people)}
-      </section>
+      </PageHead>
       <section className="nb-card nb-anim-rise">
         <h2 className="nb-h2">{t("teacher.lastDays", { n: t.num(data.days) })}</h2>
         {tiles(reading)}

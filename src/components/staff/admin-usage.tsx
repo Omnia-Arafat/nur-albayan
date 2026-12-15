@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import { useApp, useNumbering, useT } from "@/components/app/app-data";
 import { Seg } from "@/components/book/controls";
-import { Tag } from "@/components/book/parts";
+import { Tag, PageHead } from "@/components/book/parts";
 import type { UsageSummary } from "@/modules/teachers/service";
 import { MIN_GROUP } from "@/modules/usage/tools";
 
@@ -27,9 +27,7 @@ export function AdminUsage({ data }: { data: UsageSummary }) {
   const rare = data.tools.filter((r) => r.rare).length;
   return (
     <div className="nb-stack-lg">
-      <section className="nb-card nb-anim-rise">
-        <h1 className="nb-h1">{t("usage.title")}</h1>
-        <p className="nb-sub">{t("usage.intro", { n: t.num(data.days) })}</p>
+      <PageHead title={t("usage.title")} intro={t("usage.intro", { n: t.num(data.days) })}>
         <p className="nb-muted nb-m0">{t("usage.activeTeachers", { n: t.num(data.activeTeachers) })}</p>
         <Seg
           label={t("usage.show")}
@@ -40,7 +38,7 @@ export function AdminUsage({ data }: { data: UsageSummary }) {
             { value: "rare", label: t("usage.showRare", { n: t.num(rare) }) },
           ]}
         />
-      </section>
+      </PageHead>
       <section className="nb-card nb-anim-rise">
         <div className="nb-scroll-x">
           <table className="nb-table nb-table-wide nb-table-stack">

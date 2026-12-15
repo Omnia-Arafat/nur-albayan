@@ -4,7 +4,7 @@ import { track } from "@/components/app/usage";
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { useT } from "@/components/app/app-data";
-import { freehand } from "@/components/book/freehand";
+import { freehand, freshCanvas } from "@/components/book/freehand";
 import { Icon } from "@/components/book/icon";
 import { tokenVar } from "@/components/book/word";
 import { cssVar } from "@/modules/theme/css";
@@ -121,17 +121,10 @@ export function PenArea({ page, children }: { page: string; children: React.Reac
     const c = canvas.current;
     const b = box.current;
     if (!c || !b) return;
-    const dpr = window.devicePixelRatio || 1;
     const w = b.clientWidth;
     const h = b.clientHeight;
-    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
-      c.width = Math.round(w * dpr);
-      c.height = Math.round(h * dpr);
-    }
-    const ctx = c.getContext("2d");
+    const ctx = freshCanvas(c, w, h);
     if (!ctx) return;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, w, h);
     for (const s of strokes) paint(ctx, s, w, h);
     if (drawing.current) paint(ctx, drawing.current, w, h, false);
   }, [strokes]);

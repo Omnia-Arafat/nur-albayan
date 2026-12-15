@@ -36,3 +36,20 @@ export function freehand(
   path.closePath();
   return path;
 }
+
+/**
+ * Sizes a drawing canvas to `w`×`h` CSS pixels at the screen's density and clears it, ready to draw in CSS pixels.
+ * Returns null when the browser gives no 2D context.
+ */
+export function freshCanvas(c: HTMLCanvasElement, w: number, h: number) {
+  const dpr = window.devicePixelRatio || 1;
+  if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+  }
+  const ctx = c.getContext("2d");
+  if (!ctx) return null;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  return ctx;
+}

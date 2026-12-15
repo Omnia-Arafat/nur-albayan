@@ -12,7 +12,7 @@ import { pillVars } from "@/components/book/word";
 import { ariaKeys } from "@/modules/keyboard/keys";
 import { type Hand, HANDS, outcome, type Outcome, randomHand } from "@/modules/games/rps";
 
-import { type Break, Frame, SIDE, Setup, StopButton, toSetup, useBreak } from "./break-games";
+import { type Break, Frame, SIDE, Setup, StopButton, EndButtons, toSetup, useBreak } from "./break-games";
 
 const TONE: Record<Hand, string> = { rock: "lavender", paper: "sky", scissors: "mint" };
 
@@ -208,16 +208,7 @@ function RpsBoard({ b }: { b: Break }) {
           {t("rps.next")}
         </button>
       )}
-      {step === "end" && (
-        <div className="nb-row nb-center nb-wrap">
-          <button ref={next} type="button" className="nb-btn nb-btn-ok nb-btn-big" onClick={again}>
-            {t("break.again")}
-          </button>
-          <button type="button" className="nb-btn nb-btn-soft nb-btn-big" onClick={() => toSetup(b)}>
-            <Icon name="tools" /> {t("break.settings")}
-          </button>
-        </div>
-      )}
+      {step === "end" && <EndButtons againRef={next} onAgain={again} onSetup={() => toSetup(b)} />}
       {!done && <StopButton onSetup={() => toSetup(b)} />}
     </section>
   );

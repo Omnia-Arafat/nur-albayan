@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { useApp, useNumbering, useT } from "@/components/app/app-data";
-import { Seg } from "@/components/book/controls";
+import { Seg, PinInput } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
 import { tokenVar } from "@/components/book/word";
 import { active } from "@/modules/progress/local";
@@ -14,6 +14,8 @@ import { opening } from "@/components/app/opening";
 
 import { autoLink, autoPending, bringToDevice, syncProfile } from "./sync";
 
+/** Ends the signed-in session; the caller decides where to go next. */
+export const signOut = () => fetch("/api/v1/auth/session", { method: "DELETE" });
 export type Methods = { email: boolean; local: boolean; social: string[]; student: boolean };
 
 type Me = {
@@ -234,7 +236,7 @@ export function StudentSignIn({ onSignedIn }: { onSignedIn: () => void }) {
   const [form, setForm] = useState({ joinCode: "", username: "", pin: "" });
   const [state, setState] = useState<{ busy?: boolean; error?: "wrong" | "locked" }>({});
   const field = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) =>
-    setForm({ ...form, [k]: k === "pin" ? e.target.value.replace(/\D/g, "") : e.target.value });
+    setForm({ ...form, [k]: e.target.value });
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
     setState({ busy: true });
@@ -280,18 +282,14 @@ export function StudentSignIn({ onSignedIn }: { onSignedIn: () => void }) {
       </label>
       <label className="nb-field">
         <span className="nb-label">{t("student.pin")}</span>
-        <input
-          className="nb-input nb-input-code"
-          type="password"
-          inputMode="numeric"
-          dir="ltr"
+        <PinInput
+          secret
           name="pin"
           autoComplete="current-password"
           required
           minLength={4}
-          maxLength={6}
           value={form.pin}
-          onChange={field("pin")}
+          onChange={(pin) => setForm({ ...form, pin })}
         />
       </label>
       {state.error && (
@@ -368,8 +366,8 @@ export function AccountCard() {
     dateStyle: "medium",
     timeStyle: "short",
   });
-  const signOut = async () => {
-    await fetch("/api/v1/auth/session", { method: "DELETE" });
+  const leave = async () => {
+    await signOut();
     reload();
   };
   // An account is a teacher's: signing in here opens the dashboard (an account made before as a learner's stays).
@@ -460,7 +458,7 @@ export function AccountCard() {
                 {t("account.toDashboard")}
               </Link>
             )}
-            <button type="button" className="nb-btn nb-btn-quiet" onClick={signOut}>
+            <button type="button" className="nb-btn nb-btn-quiet" onClick={leave}>
               {t("account.signOut")}
             </button>
           </div>

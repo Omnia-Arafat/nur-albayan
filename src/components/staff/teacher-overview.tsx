@@ -9,8 +9,8 @@ import { useReadWith } from "@/components/screens/class-reading";
 import { Leaderboard } from "@/components/app/leaderboard";
 import { Avatar } from "@/components/app/header";
 import { Icon } from "@/components/book/icon";
-import { Meter, Tag } from "@/components/book/parts";
-import { Pill, pillVars } from "@/components/book/word";
+import { Meter, Tag, Kpis, PageHead, PrintButton } from "@/components/book/parts";
+import { Pill } from "@/components/book/word";
 import type { LeaderRow } from "@/modules/classroom/leaderboard";
 import type { Overview } from "@/modules/classroom/service";
 
@@ -40,13 +40,11 @@ export function TeacherOverview({
   const [opening, setOpening] = useState<"busy" | "failed" | null>(null);
   if (!overview)
     return (
-      <section className="nb-card">
-        <h1 className="nb-h1">{t("staff.myStudents")}</h1>
-        <p className="nb-muted nb-m0">{t("teacher.noClass")}</p>
+      <PageHead title={t("staff.myStudents")} intro={t("teacher.noClass")}>
         <Link href={t.href("/teacher/classes")} className="nb-btn nb-btn-ok nb-w-auto nb-self-start">
           <Icon name="grid-3" size={22} /> {t("classes.manage")}
         </Link>
-      </section>
+      </PageHead>
     );
   const { kpis, students, hardest, classroom } = overview;
   // A teacher who works without classes sees their own readers: no class to print or to set.
@@ -74,39 +72,29 @@ export function TeacherOverview({
   return (
     <div className="nb-cols nb-staff-cols">
       <div className="nb-col-main">
-        <section className="nb-card nb-anim-rise nb-overflow-visible">
-          <div className="nb-teacher-top">
-            <div>
-              <h1 className="nb-h1">{t("staff.myStudents")}</h1>
-              <p className="nb-muted nb-m0">
-                {t("teacher.lastDays", { n: t.num(overview.days) })}
-                {classroom.joinCode && <> · {t("teacher.joinCode", { code: classroom.joinCode })}</>}
-              </p>
-            </div>
+        <PageHead
+          className="nb-overflow-visible"
+          row="nb-teacher-top"
+          title={t("staff.myStudents")}
+          intro={
+            <>
+              {t("teacher.lastDays", { n: t.num(overview.days) })}
+              {classroom.joinCode && <> · {t("teacher.joinCode", { code: classroom.joinCode })}</>}
+            </>
+          }
+          side={
             <span className="nb-row nb-center-y nb-no-print">
               <ClassPicker classes={classes} current={classroom.id} />
-              <button
-                type="button"
-                className="nb-btn nb-btn-soft nb-w-auto"
-                onClick={() => {
-                  track("reportPrint");
-                  window.print();
-                }}
-              >
-                <Icon name="book" size={22} /> {t(own ? "teacher.printReaders" : "teacher.print")}
-              </button>
+              <PrintButton
+                icon="book"
+                label={t(own ? "teacher.printReaders" : "teacher.print")}
+                onPrint={() => track("reportPrint")}
+              />
             </span>
-          </div>
-          <div className="nb-grid nb-kpis nb-kpis-4">
-            {kpi.map((k) => (
-              <div key={k.label} className="nb-kpi" style={pillVars(k.pal)}>
-                <Icon name={k.icon} size={30} tone={k.pal} />
-                <b>{k.value}</b>
-                <span>{t(k.label)}</span>
-              </div>
-            ))}
-          </div>
-        </section>
+          }
+        >
+          <Kpis layout="four" items={kpi.map((k) => ({ ...k, label: t(k.label) }))} />
+        </PageHead>
         <section className="nb-card nb-anim-rise">
           <div className="nb-spread">
             <h2 className="nb-h2">{t("staff.students")}</h2>

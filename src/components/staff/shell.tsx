@@ -7,7 +7,8 @@ import { useEffect, useRef } from "react";
 import { useApp, useT } from "@/components/app/app-data";
 import { useStickyHeader } from "@/components/app/sticky-header";
 import { Icon } from "@/components/book/icon";
-import { HelpMenu } from "@/components/app/header";
+import { signOut } from "@/components/app/account";
+import { Brand, HelpMenu } from "@/components/app/header";
 
 /** Menu entries name message keys, so the server can pass them without translating. */
 export type NavEntry = { group: string } | { path: string; label: string; icon: string };
@@ -41,25 +42,17 @@ export function StaffShell({
       ?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
   }, [current?.path]);
 
-  const signOut = async () => {
-    await fetch("/api/v1/auth/session", { method: "DELETE" });
+  const leave = async () => {
+    await signOut();
     router.push(t.href("/cards"));
     router.refresh();
   };
 
   return (
     <>
-      <header className="nb-header nb-staff-header" role="banner" ref={bar}>
-        <Link href={t.href("/cards")} className="nb-brand" style={{ textDecoration: "none" }}>
-          <span className="nb-logo">
-            <Icon name="book" size={30} />
-          </span>
-          <span className="nb-brand-text">
-            <span className="nb-brand-name">{t("brand.name")}</span>
-            <span className="nb-brand-tag nb-staff-tag">{t(title)}</span>
-          </span>
-        </Link>
-        <div className="nb-tools">
+      <header className="nb-header nb-hd nb-staff-header" role="banner" ref={bar}>
+        <Brand tag={t(title)} />
+        <div className="nb-hd-end">
           <HelpMenu />
           <span className="nb-profile nb-staff-who">
             <span className="nb-avatar nb-staff-avatar" aria-hidden="true">
@@ -70,7 +63,7 @@ export function StaffShell({
               <span className="nb-profile-sub">{viewer.roleLabel}</span>
             </span>
           </span>
-          <button type="button" className="nb-btn nb-btn-quiet" onClick={signOut}>
+          <button type="button" className="nb-btn nb-btn-quiet" onClick={leave}>
             {t("staff.signOut")}
           </button>
         </div>

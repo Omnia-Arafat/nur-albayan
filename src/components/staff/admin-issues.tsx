@@ -5,7 +5,7 @@ import { useState } from "react";
 import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
 import { Seg } from "@/components/book/controls";
-import { Tag } from "@/components/book/parts";
+import { Tag, PageHead } from "@/components/book/parts";
 import type { IssueRow } from "@/modules/issues/service";
 import { ISSUE_KINDS, ISSUE_STATUSES, type IssueStatus } from "@/modules/issues/shared";
 
@@ -24,9 +24,7 @@ export function AdminIssues({ rows }: { rows: IssueRow[] }) {
 
   return (
     <div className="nb-stack-lg">
-      <section className="nb-card nb-anim-rise">
-        <h1 className="nb-h1">{t("issues.title")}</h1>
-        <p className="nb-sub">{t("issues.intro")}</p>
+      <PageHead title={t("issues.title")} intro={t("issues.intro")}>
         <div className="nb-stack nb-issue-filters">
           <Seg
             label={t("issues.show")}
@@ -52,7 +50,7 @@ export function AdminIssues({ rows }: { rows: IssueRow[] }) {
             ]}
           />
         </div>
-      </section>
+      </PageHead>
       {shown.length ? (
         <ul className="nb-plain nb-stack">
           {shown.map((r) => (

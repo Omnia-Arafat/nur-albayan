@@ -1,5 +1,6 @@
 "use client";
 
+import { copyText } from "@/components/app/clipboard";
 import { useState } from "react";
 
 import { announce } from "@/components/app/announce";
@@ -30,14 +31,9 @@ export function ShareButton({ page }: { page: number }) {
         if ((e as Error).name === "AbortError") return;
       }
     }
-    try {
-      await navigator.clipboard.writeText(`${text}\n${url}`);
-      setState("copied");
-      announce(t("lesson.shareCopied"));
-    } catch {
-      setState("failed");
-      announce(t("lesson.shareFailed"));
-    }
+    const ok = await copyText(`${text}\n${url}`);
+    setState(ok ? "copied" : "failed");
+    announce(t(ok ? "lesson.shareCopied" : "lesson.shareFailed"));
     setTimeout(() => setState("idle"), 3000);
   };
   return (

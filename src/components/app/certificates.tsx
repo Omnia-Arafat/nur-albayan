@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 
 import { useApp, useNumbering, useT } from "@/components/app/app-data";
 import { Icon } from "@/components/book/icon";
-import { Meter } from "@/components/book/parts";
+import { Meter, PrintButton } from "@/components/book/parts";
 import { pillVars } from "@/components/book/word";
 import type { LocalProfile } from "@/modules/progress/local";
 import { type Unit, unitDone, unitsOf } from "@/modules/progress/skill";
@@ -114,9 +114,7 @@ export function Certificate({ me, position }: { me: LocalProfile | null; positio
         <Link href={t.href("/badges")} className="nb-btn nb-btn-quiet nb-w-auto">
           <Icon name="back" size={20} tone="lavender" /> {t("cert.back")}
         </Link>
-        <button type="button" className="nb-btn nb-btn-soft nb-w-auto" onClick={() => window.print()}>
-          <Icon name="certificate" size={22} /> {t("cert.print")}
-        </button>
+        <PrintButton icon="certificate" label={t("cert.print")} />
       </div>
       <article className="nb-cert" aria-label={t("cert.heading")}>
         <div className="nb-cert-in">

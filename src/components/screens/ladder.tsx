@@ -4,8 +4,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
-import { useDir, useGradeKeys, GradePair } from "@/components/app/keys";
-import { ariaKeys } from "@/modules/keyboard/keys";
+import { useGradeKeys, GradeButtons } from "@/components/app/keys";
 import { Avatar } from "@/components/app/header";
 import { ensureProfile } from "@/components/app/profiles";
 import { useScoring } from "@/components/app/sound";
@@ -63,7 +62,6 @@ export function Ladder({ from }: { from: string }) {
   }, [climbed.length, atPeak, key]);
   const pal = game?.fillTokenKey.split(".")[2] ?? "peach";
 
-  const dir = useDir();
   const grade = (result: "correct" | "wrong") => {
     if (!rules || !queue.length) return;
     const reachedPeak = result === "correct" && climbed.length + 1 === words.length;
@@ -199,7 +197,7 @@ export function Ladder({ from }: { from: string }) {
                 className="nb-btn nb-btn-ok nb-btn-big"
                 onClick={() => {
                   setRound(round + 1);
-                  requestAnimationFrame(() => document.querySelector<HTMLElement>("[data-ladder-grade]")?.focus());
+                  requestAnimationFrame(() => document.getElementById("nb-ladder-grade")?.focus());
                 }}
               >
                 {t("ladder.again")}
@@ -210,32 +208,7 @@ export function Ladder({ from }: { from: string }) {
           </RoundEnd>
         ) : (
           <div className="nb-row nb-row-btns nb-center nb-ladder-grade">
-            <GradePair
-              right={
-                <button
-                  type="button"
-                  data-ladder-grade=""
-                  className="nb-btn nb-btn-ok nb-btn-big"
-                  aria-keyshortcuts={ariaKeys("grade.right", dir)}
-                  disabled={!queue.length}
-                  onClick={() => grade("correct")}
-                >
-                  <Icon name="check" size={24} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
-                  {t("lesson.right")}
-                </button>
-              }
-              wrong={
-                <button
-                  type="button"
-                  className="nb-btn nb-btn-again nb-btn-big"
-                  aria-keyshortcuts={ariaKeys("grade.wrong", dir)}
-                  disabled={!queue.length}
-                  onClick={() => grade("wrong")}
-                >
-                  {t("lesson.again")}
-                </button>
-              }
-            />
+            <GradeButtons keys="grade" focusId="nb-ladder-grade" disabled={!queue.length} onGrade={grade} />
           </div>
         )}
         {peakBadge && (

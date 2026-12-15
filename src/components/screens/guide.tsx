@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHead } from "@/components/book/parts";
 import { useToolUse } from "@/components/app/usage";
 import { Fragment } from "react";
 
@@ -14,10 +15,7 @@ export function Guide({ blocks, lang, dir }: { blocks: Block[]; lang: string; di
   const [title, ...rest] = blocks[0]?.kind === "heading" && blocks[0].level === 1 ? blocks : [null, ...blocks];
   return (
     <main className="nb-page nb-guide" lang={lang} dir={dir}>
-      <section className="nb-card nb-anim-rise">
-        <h1 className="nb-h1">
-          {title && title.kind === "heading" ? <Runs content={title.content} /> : t("guide.title")}
-        </h1>
+      <PageHead title={title && title.kind === "heading" ? <Runs content={title.content} /> : t("guide.title")}>
         {sections.length > 0 && (
           <nav aria-label={t("guide.contents")} className="nb-guide-toc">
             <h2 className="nb-h2" id="nb-guide-contents" tabIndex={-1}>
@@ -34,7 +32,7 @@ export function Guide({ blocks, lang, dir }: { blocks: Block[]; lang: string; di
             </ol>
           </nav>
         )}
-      </section>
+      </PageHead>
       <article className="nb-card nb-guide-body">
         {rest.map((b, i) =>
           b ? (

@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHead } from "@/components/book/parts";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -42,10 +43,7 @@ export function AdminRewards({ data, locales }: { data: { badges: BadgeAdmin[] }
   const t = useT();
   return (
     <div className="nb-stack-lg">
-      <section className="nb-card nb-anim-rise">
-        <h1 className="nb-h1">{t("rewards.title")}</h1>
-        <p className="nb-sub">{t("rewards.intro")}</p>
-      </section>
+      <PageHead title={t("rewards.title")} intro={t("rewards.intro")} />
       <section className="nb-card nb-anim-rise">
         <h2 className="nb-h2">{t("rewards.levels")}</h2>
         <p className="nb-muted nb-m0">{t("rewards.levelsIntro")}</p>

@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHead } from "@/components/book/parts";
 import { useEffect, useState } from "react";
 
 import { useApp, useT } from "@/components/app/app-data";
@@ -139,10 +140,7 @@ export function TeacherInbox({ notices, embedded = false }: { notices: TeacherNo
   }
   return (
     <div className="nb-stack-lg">
-      <section className="nb-card nb-anim-rise">
-        <h1 className="nb-h1">{t("notices.inbox")}</h1>
-        <p className="nb-sub">{t("notices.inboxIntro")}</p>
-      </section>
+      <PageHead title={t("notices.inbox")} intro={t("notices.inboxIntro")} />
       {notices.length ? (
         <ul className="nb-stack" role="list">
           {notices.map((n) => (

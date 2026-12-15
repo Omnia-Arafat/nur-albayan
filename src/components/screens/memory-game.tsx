@@ -21,7 +21,18 @@ import {
   WORDS_THEME,
 } from "@/modules/games/memory-themes";
 
-import { type Break, Frame, type Mode, Setup, SIDE, StopButton, THINK_MS, toSetup, useBreak } from "./break-games";
+import {
+  type Break,
+  Frame,
+  type Mode,
+  Setup,
+  SIDE,
+  StopButton,
+  EndButtons,
+  THINK_MS,
+  toSetup,
+  useBreak,
+} from "./break-games";
 import { NoWords, shuffled, useGameWords } from "./word-game";
 
 /**
@@ -397,14 +408,7 @@ function MemoryBoard({
             {(!duel || duelEnd(r.by).cue === "win") && <Icon name="crown" size={28} />}{" "}
             <b>{duel ? duelEnd(r.by).text : t("break.memoryWin", { n: t.num(r.moves) })}</b>
           </p>
-          <div className="nb-row nb-center nb-wrap">
-            <button type="button" className="nb-btn nb-btn-ok nb-btn-big" onClick={again}>
-              {t("break.again")}
-            </button>
-            <button type="button" className="nb-btn nb-btn-soft nb-btn-big" onClick={() => toSetup(b)}>
-              <Icon name="tools" /> {t("break.settings")}
-            </button>
-          </div>
+          <EndButtons onAgain={again} onSetup={() => toSetup(b)} />
         </div>
       ) : (
         <StopButton onSetup={() => toSetup(b)} />

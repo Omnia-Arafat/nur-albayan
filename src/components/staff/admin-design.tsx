@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useT } from "@/components/app/app-data";
 import { Seg } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
-import { Ribbon, Tag } from "@/components/book/parts";
+import { Ribbon, Tag, PageHead } from "@/components/book/parts";
 import { Pill } from "@/components/book/word";
 import { cssVar } from "@/modules/theme/css";
 import type { ThemeColours } from "@/modules/admin/service";
@@ -49,9 +49,7 @@ export function AdminDesign({ themes, sample }: { themes: ThemeColours[]; sample
   return (
     <div className="nb-cols nb-staff-cols nb-design-cols">
       <div className="nb-col-main nb-stack-lg">
-        <section className="nb-card nb-anim-rise">
-          <h1 className="nb-h1">{t("design.title")}</h1>
-          <p className="nb-sub">{t("design.intro")}</p>
+        <PageHead title={t("design.title")} intro={t("design.intro")}>
           <Seg
             label={t("design.theme")}
             wide
@@ -62,7 +60,7 @@ export function AdminDesign({ themes, sample }: { themes: ThemeColours[]; sample
               label: t(x.mode === "dark" ? "design.night" : "design.day"),
             }))}
           />
-        </section>
+        </PageHead>
         <section className="nb-card nb-anim-rise">
           <h2 className="nb-h2">{t("design.base")}</h2>
           <ul className="nb-plain nb-colours">

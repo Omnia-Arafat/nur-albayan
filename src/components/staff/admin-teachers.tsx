@@ -1,7 +1,7 @@
 "use client";
 
 import { useApp, useNumbering, useT } from "@/components/app/app-data";
-import { Tag } from "@/components/book/parts";
+import { Tag, PageHead } from "@/components/book/parts";
 import type { TeacherFacts } from "@/modules/teachers/shared";
 
 /**
@@ -19,10 +19,7 @@ export function AdminTeachers({ teachers }: { teachers: TeacherFacts[] }) {
   const list = (keys: string[], ns: string) => keys.map((k) => t(`${ns}.${k}`)).join(t("a11y.sep"));
   return (
     <div className="nb-stack-lg">
-      <section className="nb-card nb-anim-rise">
-        <h1 className="nb-h1">{t("teachers.title")}</h1>
-        <p className="nb-sub">{t("teachers.intro", { n: t.num(teachers.length) })}</p>
-      </section>
+      <PageHead title={t("teachers.title")} intro={t("teachers.intro", { n: t.num(teachers.length) })} />
       {sorted.length ? (
         <ul className="nb-teacher-cards" role="list">
           {sorted.map((f) => (

@@ -324,21 +324,35 @@ export function Status({
           </span>
         )}
       </p>
-      {result && (
-        <div className="nb-row nb-center nb-wrap">
-          <button type="button" className="nb-btn nb-btn-ok nb-btn-big" onClick={onAgain}>
-            {t("break.again")}
-          </button>
-          <button type="button" className="nb-btn nb-btn-soft nb-btn-big" onClick={onSetup}>
-            <Icon name="tools" /> {t("break.settings")}
-          </button>
-        </div>
-      )}
+      {result && <EndButtons onAgain={onAgain} onSetup={onSetup} />}
     </div>
   );
 }
 
 /** Under the board while a round is on: leave it for the start screen. */
+/** A break game's end: play again, or back to the game's settings. Every break game ends with these two. */
+export function EndButtons({
+  onAgain,
+  onSetup,
+  againRef,
+}: {
+  onAgain: () => void;
+  onSetup: () => void;
+  againRef?: React.Ref<HTMLButtonElement>;
+}) {
+  const t = useT();
+  return (
+    <div className="nb-row nb-center nb-wrap">
+      <button ref={againRef} type="button" className="nb-btn nb-btn-ok nb-btn-big" onClick={onAgain}>
+        {t("break.again")}
+      </button>
+      <button type="button" className="nb-btn nb-btn-soft nb-btn-big" onClick={onSetup}>
+        <Icon name="tools" /> {t("break.settings")}
+      </button>
+    </div>
+  );
+}
+
 export function StopButton({ onSetup }: { onSetup: () => void }) {
   const t = useT();
   return (

@@ -7,7 +7,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
 import { Companion } from "@/components/app/farida";
-import { useDir, useShortcuts, GradePair } from "@/components/app/keys";
+import { useShortcuts, ReadGrade } from "@/components/app/keys";
 import { Celebrate } from "@/components/book/celebrate";
 import { Dropdown, Seg, Switch } from "@/components/book/controls";
 import { Dua } from "@/components/book/dua";
@@ -23,7 +23,6 @@ import { useTurnBack } from "@/components/book/turn";
 import { BigWord, pillVars, spoken, wordName } from "@/components/book/word";
 import type { RuleSlide } from "@/modules/content/rules";
 import type { Lesson } from "@/modules/content/service";
-import { ariaKeys } from "@/modules/keyboard/keys";
 import { hasShapes } from "@/modules/shapes/shapes";
 
 import { useCardSession, useLessonSetting } from "./card-session";
@@ -67,7 +66,6 @@ export function CardsLesson({
   const { catalog, lessons, locale } = useApp();
   const t = useT();
   const router = useRouter();
-  const dir = useDir();
   const setting = useLessonSetting();
   // A teacher reading with a class student: the session goes to the student's record, with the teacher's note.
   const reader = useClassReader();
@@ -778,33 +776,7 @@ export function CardsLesson({
                 </span>
                 <BigWord segments={drillCard.it.segments} card={drillCard.it.card} kind={drillCard.kind} />
               </div>
-              <div className="nb-focus-btns">
-                <GradePair
-                  right={
-                    <button
-                      type="button"
-                      className="nb-btn nb-btn-ok nb-btn-big"
-                      aria-keyshortcuts={ariaKeys("cards.right", dir)}
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => drillGrade("correct")}
-                    >
-                      <Icon name="check" size={26} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
-                      {t("lesson.right")}
-                    </button>
-                  }
-                  wrong={
-                    <button
-                      type="button"
-                      className="nb-btn nb-btn-again nb-btn-big"
-                      aria-keyshortcuts={ariaKeys("cards.again", dir)}
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => drillGrade("wrong")}
-                    >
-                      {t("lesson.again")}
-                    </button>
-                  }
-                />
-              </div>
+              <ReadGrade onGrade={drillGrade} />
             </>
           ) : (
             <div className="nb-band nb-center nb-anim-pop" role="status" style={pillVars("lime")}>
@@ -915,33 +887,7 @@ export function CardsLesson({
             </span>
           </div>
           {celebrate && burst > 0 && <Celebrate burst={burst} />}
-          <div className="nb-focus-btns">
-            <GradePair
-              right={
-                <button
-                  type="button"
-                  className="nb-btn nb-btn-ok nb-btn-big"
-                  aria-keyshortcuts={ariaKeys("cards.right", dir)}
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => grade("correct")}
-                >
-                  <Icon name="check" size={26} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
-                  {t("lesson.right")}
-                </button>
-              }
-              wrong={
-                <button
-                  type="button"
-                  className="nb-btn nb-btn-again nb-btn-big"
-                  aria-keyshortcuts={ariaKeys("cards.again", dir)}
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => grade("wrong")}
-                >
-                  {t("lesson.again")}
-                </button>
-              }
-            />
-          </div>
+          <ReadGrade onGrade={grade} />
         </section>
       )}
 

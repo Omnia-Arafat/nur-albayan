@@ -3,7 +3,8 @@
 import { useEffect, useEffectEvent, useState } from "react";
 
 import { Dialog } from "@/components/book/dialog";
-import { type Action, actionOf, capsFor, type Dir, ownsKey, SHORTCUT_GROUPS } from "@/modules/keyboard/keys";
+import { Icon } from "@/components/book/icon";
+import { type Action, actionOf, ariaKeys, capsFor, type Dir, ownsKey, SHORTCUT_GROUPS } from "@/modules/keyboard/keys";
 
 import { announce } from "./announce";
 import { useApp, useT } from "./app-data";
@@ -61,6 +62,65 @@ export function GradePair({ right, wrong }: { right: React.ReactNode; wrong: Rea
       {wrong}
       {right}
     </>
+  );
+}
+
+/**
+ * The "Right" and "Try again" pair, wherever a read is marked: a lesson, the mistakes bank, the placement test and
+ * the word games. `keys` names the shortcut set shown on the buttons ("cards" while reading cards, "grade" where a
+ * teacher marks). A tap keeps the focus where it was, so the keys go on working. `focusId` names the "Right" button,
+ * for a screen that moves the focus to it.
+ */
+export function GradeButtons({
+  onGrade,
+  keys = "cards",
+  disabled,
+  focusId,
+}: {
+  onGrade: (grade: "correct" | "wrong") => void;
+  keys?: "cards" | "grade";
+  disabled?: boolean;
+  focusId?: string;
+}) {
+  const t = useT();
+  const dir = useDir();
+  return (
+    <GradePair
+      right={
+        <button
+          id={focusId}
+          type="button"
+          className="nb-btn nb-btn-ok nb-btn-big"
+          aria-keyshortcuts={ariaKeys(keys === "cards" ? "cards.right" : "grade.right", dir)}
+          disabled={disabled}
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={() => onGrade("correct")}
+        >
+          <Icon name="check" size={26} colours={{ fill: "color.surface", line: "color.surface" }} /> {t("lesson.right")}
+        </button>
+      }
+      wrong={
+        <button
+          type="button"
+          className="nb-btn nb-btn-again nb-btn-big"
+          aria-keyshortcuts={ariaKeys(keys === "cards" ? "cards.again" : "grade.wrong", dir)}
+          disabled={disabled}
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={() => onGrade("wrong")}
+        >
+          {t("lesson.again")}
+        </button>
+      }
+    />
+  );
+}
+
+/** The grade pair under a card being read, in the strip that stays in reach at the foot of a phone's screen. */
+export function ReadGrade(props: React.ComponentProps<typeof GradeButtons>) {
+  return (
+    <div className="nb-focus-btns">
+      <GradeButtons {...props} />
+    </div>
   );
 }
 

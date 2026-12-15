@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHead } from "@/components/book/parts";
 import { TeacherCardForm } from "@/components/staff/teacher-card-form";
 import type { TeacherCardInput } from "@/modules/teachers/shared";
 import Link from "next/link";
@@ -57,10 +58,7 @@ export function TeacherSettings({
   };
   return (
     <div className="nb-stack-lg">
-      <section className="nb-card nb-anim-rise">
-        <h1 className="nb-h1">{t("staff.settings")}</h1>
-        <p className="nb-muted nb-m0">{t("teacher.settingsIntro")}</p>
-      </section>
+      <PageHead title={t("staff.settings")} intro={t("teacher.settingsIntro")} />
       <section className="nb-card nb-anim-rise" aria-labelledby="nb-classes-mode">
         <h2 className="nb-h2 nb-m0" id="nb-classes-mode">
           {t("setting.group.classes")}

@@ -8,7 +8,7 @@ import { useApp, useT } from "@/components/app/app-data";
 import { Companion } from "@/components/app/farida";
 import { Seg } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
-import { Tag } from "@/components/book/parts";
+import { Tag, PageHead } from "@/components/book/parts";
 import { Pill } from "@/components/book/word";
 import { WORDS_PER_ASK } from "@/lib/rate-limit";
 import type { Word } from "@/modules/content/service";
@@ -76,19 +76,13 @@ export function Album({ top }: { top?: ReactNode } = {}) {
   return (
     <main className="nb-page">
       {top}
-      <section className="nb-card nb-anim-rise">
-        <div className="nb-spread">
-          <div>
-            {top ? <h2 className="nb-h2">{t("album.title")}</h2> : <h1 className="nb-h1">{t("album.title")}</h1>}
-            <p className="nb-sub">{t("album.intro")}</p>
-          </div>
-          {/* Under "My words" its title carries this picture already. */}
-          {!top && (
-            <span className="nb-hide-phone nb-flex">
-              <Icon name="album" size={64} tone="sky" />
-            </span>
-          )}
-        </div>
+      <PageHead
+        level={top ? 2 : 1}
+        title={t("album.title")}
+        intro={t("album.intro")}
+        // Under "My words" its title carries this picture already.
+        icon={top ? undefined : { name: "album", tone: "sky" }}
+      >
         <div className="nb-row">
           <Tag palette="sky">
             <Icon name="book" size={18} tone="sky" /> {t("album.count", { n: ids.length })}
@@ -112,7 +106,7 @@ export function Album({ top }: { top?: ReactNode } = {}) {
             }}
           />
         )}
-      </section>
+      </PageHead>
       {list.length === 0 && (
         <section className="nb-card nb-friend-note">
           <Companion size={56} />

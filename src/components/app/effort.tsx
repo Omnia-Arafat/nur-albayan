@@ -1,8 +1,7 @@
 "use client";
 
+import { Kpis } from "@/components/book/parts";
 import { useApp, useT } from "@/components/app/app-data";
-import { Icon } from "@/components/book/icon";
-import { pillVars } from "@/components/book/word";
 import { dayKey, effortTotals, type LocalProfile } from "@/modules/progress/local";
 
 type T = ReturnType<typeof useT>;
@@ -49,15 +48,7 @@ export function EffortLog({ me }: { me: LocalProfile }) {
           ? t("effort.sentence", { time: duration(t, all.seconds), words: t.num(all.words), days: t.num(all.days) })
           : t("effort.none")}
       </p>
-      <div className="nb-grid nb-kpis nb-effort-kpis">
-        {stats.map((k) => (
-          <div key={k.label} className="nb-kpi" style={pillVars(k.pal)}>
-            <Icon name={k.icon} size={30} tone={k.pal} />
-            <b>{k.value}</b>
-            <span>{t(k.label)}</span>
-          </div>
-        ))}
-      </div>
+      <Kpis layout="wide" items={stats.map((k) => ({ ...k, label: t(k.label) }))} />
       <h3 className="nb-h3">{t("effort.week")}</h3>
       <ol className="nb-effort-week nb-plain">
         {week.map((d) => (

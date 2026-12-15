@@ -490,3 +490,32 @@ export function SearchField({
     </label>
   );
 }
+
+/**
+ * A learner's PIN: digits only, up to six, written left to right in a code font. Every PIN box (signing in, adding a
+ * learner, a new PIN) is this one, so they look and behave alike. Pass `secret` where it is typed to sign in.
+ */
+export function PinInput({
+  value,
+  onChange,
+  secret,
+  ...rest
+}: {
+  value: string;
+  onChange: (pin: string) => void;
+  secret?: boolean;
+} & Omit<React.InputHTMLAttributes<HTMLInputElement>, "value" | "onChange" | "type" | "className">) {
+  return (
+    <input
+      className="nb-input nb-input-code"
+      type={secret ? "password" : "text"}
+      inputMode="numeric"
+      dir="ltr"
+      autoComplete="off"
+      maxLength={6}
+      {...rest}
+      value={value}
+      onChange={(e) => onChange(e.target.value.replace(/\D/g, ""))}
+    />
+  );
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { PinInput } from "@/components/book/controls";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
@@ -80,15 +81,7 @@ export function AddStudent({ groupId }: { groupId: string }) {
           </label>
           <label className="nb-field">
             <span className="nb-label">{t("teacher.pin")}</span>
-            <input
-              className="nb-input"
-              dir="ltr"
-              inputMode="numeric"
-              autoComplete="off"
-              value={pin}
-              maxLength={6}
-              onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))}
-            />
+            <PinInput value={pin} onChange={setPin} />
           </label>
           {error && (
             <p className="nb-error nb-m0" role="alert">

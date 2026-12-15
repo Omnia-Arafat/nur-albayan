@@ -60,12 +60,7 @@ export function Header() {
 
   return (
     <header className="nb-header nb-hd" role="banner" ref={bar}>
-      <Link href={t.href("/cards")} className="nb-hd-brand" aria-label={t("brand.name")}>
-        <span className="nb-hd-logo">
-          <Icon name="book" size={26} />
-        </span>
-        <span className="nb-hd-name">{t("brand.name")}</span>
-      </Link>
+      <Brand />
       <nav className="nb-hd-nav" aria-label={t("nav.label")} ref={strip}>
         <Link
           href={t.href(CARDS.path)}
@@ -139,6 +134,22 @@ export function Header() {
         </Link>
       </div>
     </header>
+  );
+}
+
+/** The book's name and logo, linking home; `tag` names the area under it (the teacher's or admin's dashboard). */
+export function Brand({ tag, href = "/cards", className }: { tag?: string; href?: string; className?: string }) {
+  const t = useT();
+  return (
+    <Link href={t.href(href)} className={`nb-hd-brand${className ? ` ${className}` : ""}`}>
+      <span className="nb-hd-logo">
+        <Icon name="book" size={26} />
+      </span>
+      <span className="nb-hd-brand-text">
+        <span className="nb-hd-name">{t("brand.name")}</span>
+        {tag && <span className="nb-hd-tag">{tag}</span>}
+      </span>
+    </Link>
   );
 }
 

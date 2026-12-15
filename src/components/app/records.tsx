@@ -1,5 +1,6 @@
 "use client";
 
+import { Kpis } from "@/components/book/parts";
 import { useApp, useT } from "@/components/app/app-data";
 import { Icon } from "@/components/book/icon";
 import { pillVars } from "@/components/book/word";
@@ -192,16 +193,7 @@ export function PersonalRecords({ log, hideScores }: { log: LogEntry[]; hideScor
                 ? t("records.upWeek")
                 : t("records.keepWeek", { n: week.now.sessions })}
           </p>
-          <div className="nb-grid nb-kpis nb-effort-kpis">
-            {kpis.map((k) => (
-              <div key={k.label} className="nb-kpi" style={pillVars(k.pal)}>
-                <Icon name={k.icon} size={30} tone={k.pal} />
-                <b>{k.value}</b>
-                <span>{k.label}</span>
-                <span className="nb-muted nb-small">{k.sub}</span>
-              </div>
-            ))}
-          </div>
+          <Kpis layout="wide" items={kpis} />
           <h3 className="nb-h3" id="nb-records-compare">
             {t("records.compare")}
           </h3>

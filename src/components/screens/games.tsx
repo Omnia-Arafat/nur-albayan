@@ -9,7 +9,7 @@ import { useGames } from "@/components/app/games";
 import { useSetting } from "@/components/app/sound";
 import { Seg, Select } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
-import { Tag } from "@/components/book/parts";
+import { Tag, PageHead } from "@/components/book/parts";
 import { pillVars } from "@/components/book/word";
 import { PLAYABLE } from "@/modules/games/screens";
 import { active, openMistakes } from "@/modules/progress/local";
@@ -73,16 +73,7 @@ export function Games({ page }: { page: number | null }) {
   };
   return (
     <main className="nb-page">
-      <section className="nb-card nb-anim-rise">
-        <div className="nb-spread">
-          <div>
-            <h1 className="nb-h1">{t("games.title")}</h1>
-            <p className="nb-sub">{t("games.intro")}</p>
-          </div>
-          <span className="nb-hide-phone nb-flex">
-            <Icon name="cards" size={64} tone="lavender" />
-          </span>
-        </div>
+      <PageHead title={t("games.title")} intro={t("games.intro")} icon={{ name: "cards", tone: "lavender" }}>
         <div className="nb-games-tools">
           <Select
             label={t("games.source")}
@@ -107,7 +98,7 @@ export function Games({ page }: { page: number | null }) {
           </div>
         </div>
         <div className="nb-grid nb-grid-140 nb-games-grid">{games.filter((g) => g.kind === "wordwall").map(tile)}</div>
-      </section>
+      </PageHead>
       <section className="nb-card nb-anim-rise" style={{ animationDelay: "120ms" }}>
         <div className="nb-spread">
           <div className="nb-grow">

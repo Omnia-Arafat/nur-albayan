@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 
 import { useT } from "@/components/app/app-data";
 import { Seg } from "@/components/book/controls";
-import { Tag } from "@/components/book/parts";
+import { Tag, PageHead } from "@/components/book/parts";
 import type { MessageRow } from "@/modules/admin/service";
 import { placeholders } from "@/modules/i18n/placeholders";
 import { matchesSearch } from "@/modules/i18n/search";
@@ -46,9 +46,7 @@ export function AdminTexts({ rows, locales }: { rows: MessageRow[]; locales: Loc
 
   return (
     <div className="nb-stack-lg">
-      <section className="nb-card nb-anim-rise">
-        <h1 className="nb-h1">{t("texts.title")}</h1>
-        <p className="nb-sub">{t("texts.intro")}</p>
+      <PageHead title={t("texts.title")} intro={t("texts.intro")}>
         <div className="nb-texts-tools">
           <label className="nb-field">
             <span className="nb-label">{t("texts.search")}</span>
@@ -76,7 +74,7 @@ export function AdminTexts({ rows, locales }: { rows: MessageRow[]; locales: Loc
             ]}
           />
         </div>
-      </section>
+      </PageHead>
       {shown.length ? (
         <ul className="nb-plain nb-texts">
           {shown.slice(0, limit).map((r) => (

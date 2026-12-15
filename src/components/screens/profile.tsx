@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHead } from "@/components/book/parts";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
@@ -68,15 +69,17 @@ export function Profile({ top }: { top?: ReactNode } = {}) {
   return (
     <main className="nb-page">
       {top}
-      <section className="nb-card nb-anim-rise">
-        {top ? <h2 className="nb-h2">{t("profile.who")}</h2> : <h1 className="nb-h1">{t("profile.who")}</h1>}
-        <p className="nb-muted nb-m0">
-          {keepsAll
+      <PageHead
+        level={top ? 2 : 1}
+        title={t("profile.who")}
+        intro={
+          keepsAll
             ? t("profile.keptAll")
             : inAccount && me
               ? t("profile.inAccount", { name: me.name })
-              : t("profile.local")}
-        </p>
+              : t("profile.local")
+        }
+      >
         <div className="nb-people">
           {device.profiles.map((p) => (
             <button
@@ -115,7 +118,7 @@ export function Profile({ top }: { top?: ReactNode } = {}) {
         <Link href={t.href("/placement")} className="nb-btn nb-btn-quiet nb-w-auto">
           <Icon name="flag" size={20} /> {t("placement.take")}
         </Link>
-      </section>
+      </PageHead>
       <div className="nb-cols">
         {me && (
           <section className="nb-card nb-col-main nb-anim-rise">

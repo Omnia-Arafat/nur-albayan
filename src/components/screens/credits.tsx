@@ -2,7 +2,7 @@
 
 import { useT } from "@/components/app/app-data";
 import { Icon } from "@/components/book/icon";
-import { Tag } from "@/components/book/parts";
+import { Tag, PageHead } from "@/components/book/parts";
 
 import credits from "../../../seed/credits.json";
 
@@ -17,10 +17,7 @@ export function Credits() {
   const t = useT();
   return (
     <main className="nb-page nb-credits">
-      <section className="nb-card nb-anim-rise">
-        <h1 className="nb-h1">{t("credits.title")}</h1>
-        <p className="nb-sub">{t("credits.intro")}</p>
-      </section>
+      <PageHead title={t("credits.title")} intro={t("credits.intro")} />
       {credits.groups.map((g) => (
         <section key={g.key} className="nb-card nb-anim-rise">
           <h2 className="nb-h2">{t(`credits.group.${g.key}`)}</h2>

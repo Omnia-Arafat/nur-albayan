@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHead } from "@/components/book/parts";
 import { usePathname, useRouter } from "next/navigation";
 
 import { useT } from "@/components/app/app-data";
@@ -19,8 +20,7 @@ export function MyProfile({ part }: { part: ProfilePart }) {
   const router = useRouter();
   const path = usePathname();
   const top = (
-    <section className="nb-card nb-anim-rise">
-      <h1 className="nb-h1">{t("nav.profile")}</h1>
+    <PageHead title={t("nav.profile")}>
       <Seg
         label={t("words.show")}
         value={part}
@@ -30,7 +30,7 @@ export function MyProfile({ part }: { part: ProfilePart }) {
         ]}
         onChange={(v) => router.replace(v === "settings" ? `${path}?part=settings` : path, { scroll: false })}
       />
-    </section>
+    </PageHead>
   );
   return part === "settings" ? <LearnerSettings top={top} /> : <Profile top={top} />;
 }

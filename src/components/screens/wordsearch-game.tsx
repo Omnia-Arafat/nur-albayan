@@ -12,7 +12,7 @@ import { bareLetters, buildSearch, lineBetween, wordAt } from "@/modules/games/w
 import { seededRandom } from "@/lib/random";
 import { gridStep } from "@/modules/keyboard/grid";
 
-import { type Break, Frame, Setup, StopButton, toSetup, useBreak } from "./break-games";
+import { type Break, Frame, Setup, StopButton, EndButtons, toSetup, useBreak } from "./break-games";
 import { NoWords, shuffled, useGameWords } from "./word-game";
 
 /**
@@ -338,14 +338,7 @@ function SearchBoard({ b, words }: { b: Break; words: Hidden[] }) {
           <p className="nb-m0 nb-center nb-break-text nb-anim-pop">
             <Icon name="crown" size={28} /> <b>{t("ws.won")}</b>
           </p>
-          <div className="nb-row nb-center nb-wrap">
-            <button type="button" className="nb-btn nb-btn-ok nb-btn-big" onClick={again}>
-              {t("break.again")}
-            </button>
-            <button type="button" className="nb-btn nb-btn-soft nb-btn-big" onClick={() => toSetup(b)}>
-              <Icon name="tools" /> {t("break.settings")}
-            </button>
-          </div>
+          <EndButtons onAgain={again} onSetup={() => toSetup(b)} />
         </div>
       ) : (
         <StopButton onSetup={() => toSetup(b)} />

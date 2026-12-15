@@ -4,14 +4,13 @@ import { useState } from "react";
 
 import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
-import { useDir, useGradeKeys, GradePair } from "@/components/app/keys";
+import { useGradeKeys, GradeButtons } from "@/components/app/keys";
 import { ensureProfile } from "@/components/app/profiles";
 import { useSetting, useSound } from "@/components/app/sound";
 import { Icon } from "@/components/book/icon";
 import { Num } from "@/components/book/parts";
 import { Pill, pillVars, spoken } from "@/components/book/word";
 import { bestKey, rewardFor, type Reward, type RewardGame, type RewardMode } from "@/modules/games/rewards";
-import { ariaKeys } from "@/modules/keyboard/keys";
 import { active } from "@/modules/progress/local";
 import { updateProfile, useDevice } from "@/modules/progress/store";
 
@@ -30,7 +29,6 @@ type Haul = { id: string; reward: Reward | null };
 export function RewardHunt({ game, from }: { game: RewardGame; from: string }) {
   const { catalog } = useApp();
   const t = useT();
-  const dir = useDir();
   const device = useDevice();
   const me = active(device);
   const play = useSound();
@@ -154,31 +152,7 @@ export function RewardHunt({ game, from }: { game: RewardGame; from: string }) {
               />
             </div>
             <div className="nb-row nb-row-btns nb-center">
-              <GradePair
-                right={
-                  <button
-                    type="button"
-                    data-hunt-grade=""
-                    className="nb-btn nb-btn-ok nb-btn-big"
-                    aria-keyshortcuts={ariaKeys("grade.right", dir)}
-                    onClick={() => grade("correct")}
-                  >
-                    <Icon name="check" size={24} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
-                    {t("lesson.right")}
-                  </button>
-                }
-                wrong={
-                  <button
-                    type="button"
-                    className="nb-btn nb-btn-again nb-btn-big"
-                    aria-keyshortcuts={ariaKeys("grade.wrong", dir)}
-                    onClick={() => grade("wrong")}
-                  >
-                    <Icon name="review" size={24} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
-                    {t("lesson.again")}
-                  </button>
-                }
-              />
+              <GradeButtons keys="grade" focusId="nb-hunt-grade" onGrade={grade} />
             </div>
           </>
         ) : (
@@ -203,7 +177,7 @@ export function RewardHunt({ game, from }: { game: RewardGame; from: string }) {
                   className="nb-btn nb-btn-ok nb-btn-big"
                   onClick={() => {
                     setRound(round + 1);
-                    requestAnimationFrame(() => document.querySelector<HTMLElement>("[data-hunt-grade]")?.focus());
+                    requestAnimationFrame(() => document.getElementById("nb-hunt-grade")?.focus());
                   }}
                 >
                   {t("ladder.again")}

@@ -1,10 +1,11 @@
 "use client";
 
+import { PageHead } from "@/components/book/parts";
 import Link from "next/link";
 import { useId, useState, useSyncExternalStore } from "react";
 
 import { useApp, useNumbering, useT } from "@/components/app/app-data";
-import { copyLink } from "@/components/screens/homework-assign";
+import { copyText } from "@/components/app/clipboard";
 import { homeworkPath, localDay, statusOf, type HomeworkRow, type HomeworkStatus } from "@/modules/homework/shared";
 
 /** Late first, for they need the teacher most; then the ones still waiting; then the done ones. */
@@ -38,7 +39,7 @@ export function HomeworkGroups({
   const time = new Intl.DateTimeFormat(`${locale.code}-u-nu-${nu}`, { dateStyle: "medium", timeStyle: "short" });
   const dayName = (d: string) => day.format(new Date(`${d}T12:00:00`));
   const copy = async (h: HomeworkRow) => {
-    const ok = await copyLink(window.location.origin + homeworkPath(locale.code, h.token));
+    const ok = await copyText(window.location.origin + homeworkPath(locale.code, h.token));
     onSaid(t(ok ? "homework.copiedFor" : "homework.copyFailed", { name: h.studentName, page: t.num(h.bookPage) }));
   };
   const state = (h: HomeworkRow): HomeworkStatus => (today ? statusOf(h, today) : h.doneAt ? "done" : "waiting");
@@ -126,13 +127,11 @@ export function TeacherHomework({ rows }: { rows: HomeworkRow[] }) {
   const [said, setSaid] = useState("");
   return (
     <div className="nb-stack-lg">
-      <section className="nb-card nb-anim-rise">
-        <h1 className="nb-h1">{t("homework.pageTitle")}</h1>
-        <p className="nb-sub nb-m0">{t("homework.intro")}</p>
+      <PageHead title={t("homework.pageTitle")} intro={t("homework.intro")}>
         <p className="nb-muted nb-m0" role="status">
           {said}
         </p>
-      </section>
+      </PageHead>
       <section className="nb-card nb-anim-rise nb-stack-lg">
         {rows.length === 0 ? (
           <p className="nb-m0">{t("homework.none")}</p>

@@ -9,7 +9,7 @@ import { useApp, useT } from "@/components/app/app-data";
 import { useSkillLevel } from "@/components/app/skill-level";
 import { useHideScores } from "@/components/app/sound";
 import { Icon } from "@/components/book/icon";
-import { Meter, Tag } from "@/components/book/parts";
+import { Meter, Tag, PageHead } from "@/components/book/parts";
 import { pillVars } from "@/components/book/word";
 import { active } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
@@ -27,16 +27,15 @@ export function Badges() {
 
   return (
     <main className="nb-page">
-      <section className="nb-card nb-anim-rise">
-        <div className="nb-spread nb-nowrap">
-          <div>
-            <h1 className="nb-h1">{t("badges.level", { name: t(current.key) })}</h1>
-            <p className="nb-sub">{next ? t("level.toNext", { n: left, name: t(next.key) }) : t("level.top")}</p>
-          </div>
+      <PageHead
+        title={t("badges.level", { name: t(current.key) })}
+        intro={next ? t("level.toNext", { n: left, name: t(next.key) }) : t("level.top")}
+        side={
           <span className="nb-level nb-level-big" aria-hidden="true">
             {t.num(current.position)}
           </span>
-        </div>
+        }
+      >
         <Meter
           value={next?.unit ? next.unit.done / next.unit.pages.length : 1}
           palette="lime"
@@ -58,7 +57,7 @@ export function Badges() {
             );
           })}
         </ol>
-      </section>
+      </PageHead>
       {me && <PersonalRecords log={me.log} hideScores={hideScores} />}
       {me && <EffortLog me={me} />}
       {me && <Certificates me={me} />}

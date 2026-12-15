@@ -5,7 +5,7 @@ import { useState } from "react";
 
 import { useT } from "@/components/app/app-data";
 import { Select, Switch } from "@/components/book/controls";
-import { Tag } from "@/components/book/parts";
+import { Tag, PageHead } from "@/components/book/parts";
 
 type Data = {
   roles: { key: string; label: string }[];
@@ -32,20 +32,17 @@ export function AdminPeople({ data, me }: { data: Data; me: string }) {
   };
   return (
     <div className="nb-stack-lg">
-      <section className="nb-card nb-anim-rise">
-        <div className="nb-spread">
-          <div>
-            <h1 className="nb-h1">{t("admin.peopleTitle")}</h1>
-            <p className="nb-sub">{t("admin.peopleIntro")}</p>
-          </div>
-          <Tag palette="sky">{t("admin.studentsTotal", { n: t.num(data.studentCount) })}</Tag>
-        </div>
+      <PageHead
+        title={t("admin.peopleTitle")}
+        intro={t("admin.peopleIntro")}
+        side={<Tag palette="sky">{t("admin.studentsTotal", { n: t.num(data.studentCount) })}</Tag>}
+      >
         {error && (
           <p className="nb-error nb-m0" role="alert">
             {error}
           </p>
         )}
-      </section>
+      </PageHead>
       <section className="nb-card nb-anim-rise nb-overflow-visible">
         <ul className="nb-plain nb-people-list">
           {data.people.map((p) => (

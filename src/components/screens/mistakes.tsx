@@ -7,10 +7,10 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
 import { Companion } from "@/components/app/farida";
-import { useDir, useShortcuts, GradePair } from "@/components/app/keys";
+import { useShortcuts, ReadGrade } from "@/components/app/keys";
 import { useScoring, useSetting } from "@/components/app/sound";
 import { Icon } from "@/components/book/icon";
-import { Dots, Meter, Num } from "@/components/book/parts";
+import { Dots, Meter, Num, PageHead } from "@/components/book/parts";
 import { BigWord, Pill, pillVars, spoken } from "@/components/book/word";
 import {
   active,
@@ -23,7 +23,6 @@ import {
   reviewMistake,
   scriptOfMistake,
 } from "@/modules/progress/local";
-import { ariaKeys } from "@/modules/keyboard/keys";
 import { updateProfile, useDevice } from "@/modules/progress/store";
 
 type Mode = "loop" | "single_pass" | "instant_repeat";
@@ -62,7 +61,6 @@ export function Mistakes({ top }: { top?: ReactNode } = {}) {
   const badge = catalog.badges.find((b) => (b.criteria as { type?: string }).type === "words_mastered");
   const target = (badge?.criteria as { count?: number } | undefined)?.count ?? 0;
   const mastered = me ? masteredCount(me) : 0;
-  const dir = useDir();
   // The last word taken out by hand, so it can be put back.
   const [removed, setRemoved] = useState<Mistake | null>(null);
   const remove = (m: Mistake) => {
@@ -204,33 +202,7 @@ export function Mistakes({ top }: { top?: ReactNode } = {}) {
                 <BigWord segments={w.segments} card={w.card} />
               </div>
               <p className="nb-muted nb-center">{t("lesson.readAloud")}</p>
-              <div className="nb-row nb-row-btns nb-center">
-                <GradePair
-                  right={
-                    <button
-                      type="button"
-                      className="nb-btn nb-btn-ok nb-btn-big"
-                      aria-keyshortcuts={ariaKeys("cards.right", dir)}
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => grade("correct")}
-                    >
-                      <Icon name="check" size={26} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
-                      {t("lesson.right")}
-                    </button>
-                  }
-                  wrong={
-                    <button
-                      type="button"
-                      className="nb-btn nb-btn-again nb-btn-big"
-                      aria-keyshortcuts={ariaKeys("cards.again", dir)}
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => grade("wrong")}
-                    >
-                      {t("lesson.again")}
-                    </button>
-                  }
-                />
-              </div>
+              <ReadGrade onGrade={grade} />
               {won && (
                 <p className="nb-band nb-center nb-anim-pop" role="status" style={pillVars("yellow")}>
                   <Icon name="crown" size={28} /> <b>{t("result.newBadge", { name: won })}</b>
@@ -301,20 +273,12 @@ export function Mistakes({ top }: { top?: ReactNode } = {}) {
       {top}
       <div className="nb-cols">
         <div className="nb-col-main">
-          <section className="nb-card nb-anim-rise">
-            <div className="nb-spread">
-              <div>
-                {top ? (
-                  <h2 className="nb-h2">{t("mistakes.title")}</h2>
-                ) : (
-                  <h1 className="nb-h1">{t("mistakes.title")}</h1>
-                )}
-                <p className="nb-sub">{t("mistakes.intro", { n: need })}</p>
-              </div>
-              <span className="nb-hide-phone nb-flex">
-                <Icon name="box" size={64} tone="salmon" />
-              </span>
-            </div>
+          <PageHead
+            level={top ? 2 : 1}
+            title={t("mistakes.title")}
+            intro={t("mistakes.intro", { n: need })}
+            icon={{ name: "box", tone: "salmon" }}
+          >
             <div className="nb-row nb-legend">
               <span className="nb-row">
                 <Dots n={0} total={need} label={t("mistakes.new")} />
@@ -329,7 +293,7 @@ export function Mistakes({ top }: { top?: ReactNode } = {}) {
                 <span className="nb-muted">{t("mistakes.mastered")}</span>
               </span>
             </div>
-          </section>
+          </PageHead>
           {/* The way to review (and its start button) follows the intro on every screen, before the word lists, so a
               screen reader reaches it without going through every word. */}
           {open.length > 0 && startCard}

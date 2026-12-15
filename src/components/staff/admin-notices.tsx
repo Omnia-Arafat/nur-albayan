@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHead } from "@/components/book/parts";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -115,10 +116,7 @@ export function AdminNotices({ teachers, notices }: { teachers: TeacherFacts[]; 
 
   return (
     <div className="nb-stack-lg">
-      <section className="nb-card nb-anim-rise nb-stack">
-        <h1 className="nb-h1">{t("notices.title")}</h1>
-        <p className="nb-sub">{t("notices.intro")}</p>
-
+      <PageHead title={t("notices.title")} intro={t("notices.intro")} className="nb-stack">
         <h2 className="nb-h2">{t("notices.write")}</h2>
         <label className="nb-field">
           <span className="nb-label">{t("notices.bodyAr")}</span>
@@ -270,7 +268,7 @@ export function AdminNotices({ teachers, notices }: { teachers: TeacherFacts[]; 
         <button type="button" className="nb-btn nb-btn-ok nb-w-auto nb-self-start" onClick={ask} disabled={busy}>
           <Icon name="share" size={22} /> {t("notices.publish")}
         </button>
-      </section>
+      </PageHead>
 
       <section className="nb-card nb-anim-rise nb-stack">
         <h2 className="nb-h2">{t("notices.sentList")}</h2>

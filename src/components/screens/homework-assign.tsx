@@ -1,5 +1,6 @@
 "use client";
 
+import { copyText } from "@/components/app/clipboard";
 import { useEffect, useId, useState } from "react";
 
 import { useApp, useT } from "@/components/app/app-data";
@@ -10,16 +11,6 @@ import { HOMEWORK_GAMES, homeworkPath, localDay, type HomeworkGame, type Homewor
 
 /** A week from today, the due day a teacher most often picks. */
 const inAWeek = () => localDay(new Date(Date.now() + 7 * 86_400_000));
-
-/** Copies a link, saying whether it worked. */
-export async function copyLink(url: string) {
-  try {
-    await navigator.clipboard.writeText(url);
-    return true;
-  } catch {
-    return false;
-  }
-}
 
 /**
  * "Assign as homework", on a page's menu for teachers: the learner's name and a due day give one link to this one
@@ -132,7 +123,7 @@ export function HomeworkAssign({ bookPage }: { bookPage: number }) {
               <button
                 type="button"
                 className="nb-btn nb-btn-soft nb-w-auto"
-                onClick={async () => setCopied(await copyLink(made.url))}
+                onClick={async () => setCopied(await copyText(made.url))}
               >
                 {t("homework.copy")}
               </button>

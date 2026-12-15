@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHead } from "@/components/book/parts";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 
@@ -138,20 +139,18 @@ export function LearnerSettings({ top }: { top?: ReactNode } = {}) {
   return (
     <main className="nb-page">
       {top}
-      <section className="nb-card nb-anim-rise">
-        {top ? (
-          <h2 className="nb-h2">{me ? t("settings.title", { name: me.name }) : t("nav.settings")}</h2>
-        ) : (
-          <h1 className="nb-h1">{me ? t("settings.title", { name: me.name }) : t("nav.settings")}</h1>
-        )}
-        <p className="nb-muted nb-m0">{t(me ? "settings.intro" : "settings.introDevice")}</p>
+      <PageHead
+        level={top ? 2 : 1}
+        title={me ? t("settings.title", { name: me.name }) : t("nav.settings")}
+        intro={t(me ? "settings.intro" : "settings.introDevice")}
+      >
         {locked.length > 0 && <p className="nb-muted nb-m0">{t("settings.someLocked")}</p>}
         {staff && (
           <p className="nb-m0">
             {t("settings.forTeacher")} <Link href={t.href("/teacher/settings")}>{t("settings.teacherLink")}</Link>
           </p>
         )}
-      </section>
+      </PageHead>
       <div className="nb-settings-grid">
         <section className="nb-card nb-anim-rise" aria-labelledby="nb-set-display">
           <h2 className="nb-h2" id="nb-set-display">

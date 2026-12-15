@@ -6,8 +6,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
-import { useDir, useGradeKeys, GradePair } from "@/components/app/keys";
-import { ariaKeys } from "@/modules/keyboard/keys";
+import { useGradeKeys, ReadGrade } from "@/components/app/keys";
 import { ensureProfile } from "@/components/app/profiles";
 import { Icon } from "@/components/book/icon";
 import { Meter, Tag } from "@/components/book/parts";
@@ -64,7 +63,6 @@ export function Placement() {
   };
 
   const w = words[reads.length];
-  const dir = useDir();
   const testing = stage === "test" && Boolean(w);
   useGradeKeys(testing ? () => grade(true) : undefined, testing ? () => grade(false) : undefined);
   const right = reads.filter((r) => r.right).length;
@@ -140,33 +138,7 @@ export function Placement() {
             <BigWord segments={w.segments} card={w.card} />
           </div>
           <p className="nb-muted nb-center">{t("lesson.readAloud")}</p>
-          <div className="nb-focus-btns">
-            <GradePair
-              right={
-                <button
-                  type="button"
-                  className="nb-btn nb-btn-ok nb-btn-big"
-                  aria-keyshortcuts={ariaKeys("grade.right", dir)}
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => grade(true)}
-                >
-                  <Icon name="check" size={26} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
-                  {t("lesson.right")}
-                </button>
-              }
-              wrong={
-                <button
-                  type="button"
-                  className="nb-btn nb-btn-again nb-btn-big"
-                  aria-keyshortcuts={ariaKeys("grade.wrong", dir)}
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => grade(false)}
-                >
-                  {t("lesson.again")}
-                </button>
-              }
-            />
-          </div>
+          <ReadGrade keys="grade" onGrade={(g) => grade(g === "correct")} />
           <div className="nb-row nb-center nb-wrap">
             {reads.length > 0 && (
               <button type="button" className="nb-btn nb-btn-quiet" onClick={() => setReads(reads.slice(0, -1))}>

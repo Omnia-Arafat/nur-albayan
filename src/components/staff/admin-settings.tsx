@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHead } from "@/components/book/parts";
 import { useState } from "react";
 
 import { useT } from "@/components/app/app-data";
@@ -31,10 +32,7 @@ export function AdminSettings({ settings, games }: { settings: SettingView[]; ga
   if (!groups.some((g) => g.group === "games")) groups.push({ group: "games", items: [] });
   return (
     <div className="nb-stack-lg">
-      <section className="nb-card nb-anim-rise">
-        <h1 className="nb-h1">{t("admin.settingsTitle")}</h1>
-        <p className="nb-sub">{t("admin.settingsIntro")}</p>
-      </section>
+      <PageHead title={t("admin.settingsTitle")} intro={t("admin.settingsIntro")} />
       <div className="nb-settings-grid">
         {groups.map(({ group, items }) => (
           <section

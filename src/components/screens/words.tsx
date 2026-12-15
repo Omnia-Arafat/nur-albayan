@@ -1,10 +1,10 @@
 "use client";
 
+import { PageHead } from "@/components/book/parts";
 import { usePathname, useRouter } from "next/navigation";
 
 import { useT } from "@/components/app/app-data";
 import { Seg } from "@/components/book/controls";
-import { Icon } from "@/components/book/icon";
 import { active, openMistakes } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
 
@@ -25,16 +25,7 @@ export function Words({ part }: { part: WordsPart }) {
   const practice = me ? openMistakes(me).length : 0;
   const learned = Object.keys(me?.album ?? {}).length;
   const top = (
-    <section className="nb-card nb-anim-rise">
-      <div className="nb-spread">
-        <div>
-          <h1 className="nb-h1">{t("words.title")}</h1>
-          <p className="nb-sub">{t("words.intro")}</p>
-        </div>
-        <span className="nb-hide-phone nb-flex">
-          <Icon name="album" size={64} tone="sky" />
-        </span>
-      </div>
+    <PageHead title={t("words.title")} intro={t("words.intro")} icon={{ name: "album", tone: "sky" }}>
       <Seg
         label={t("words.show")}
         value={part}
@@ -44,7 +35,7 @@ export function Words({ part }: { part: WordsPart }) {
         ]}
         onChange={(v) => router.replace(v === "learned" ? `${path}?part=learned` : path, { scroll: false })}
       />
-    </section>
+    </PageHead>
   );
   return part === "learned" ? <Album top={top} /> : <Mistakes top={top} />;
 }

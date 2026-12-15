@@ -6,8 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { announce } from "@/components/app/announce";
 
 import { useApp, useT } from "@/components/app/app-data";
-import { useDir, useGradeKeys, GradePair } from "@/components/app/keys";
-import { ariaKeys } from "@/modules/keyboard/keys";
+import { useGradeKeys, GradeButtons } from "@/components/app/keys";
 import { Celebrate } from "@/components/book/celebrate";
 import { Dialog } from "@/components/book/dialog";
 import { Icon } from "@/components/book/icon";
@@ -395,8 +394,6 @@ function Reveal({
   inDialog?: boolean;
   onGrade: (r: "correct" | "wrong") => void;
 }) {
-  const t = useT();
-  const dir = useDir();
   useGradeKeys(
     () => onGrade("correct"),
     () => onGrade("wrong"),
@@ -433,29 +430,7 @@ function Reveal({
         size={40}
       />
       <div className="nb-row nb-row-btns nb-center">
-        <GradePair
-          right={
-            <button
-              type="button"
-              className="nb-btn nb-btn-ok nb-btn-big"
-              aria-keyshortcuts={ariaKeys("grade.right", dir)}
-              onClick={() => onGrade("correct")}
-            >
-              <Icon name="check" size={24} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
-              {t("lesson.right")}
-            </button>
-          }
-          wrong={
-            <button
-              type="button"
-              className="nb-btn nb-btn-again nb-btn-big"
-              aria-keyshortcuts={ariaKeys("grade.wrong", dir)}
-              onClick={() => onGrade("wrong")}
-            >
-              {t("lesson.again")}
-            </button>
-          }
-        />
+        <GradeButtons keys="grade" onGrade={onGrade} />
       </div>
     </div>
   );

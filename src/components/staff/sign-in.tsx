@@ -1,5 +1,7 @@
 "use client";
 
+import { Brand } from "@/components/app/header";
+import { PageHead } from "@/components/book/parts";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -7,7 +9,6 @@ import { useState } from "react";
 import { type Methods, SignInForm, StudentSignIn } from "@/components/app/account";
 import { useT } from "@/components/app/app-data";
 import { Seg } from "@/components/book/controls";
-import { Icon } from "@/components/book/icon";
 
 /** Staff sign-in. On the local database it lists the sample accounts; with Supabase it offers email (password or link) and any social providers. */
 export function SignIn({
@@ -47,15 +48,8 @@ export function SignIn({
   };
   return (
     <main className="nb-page nb-narrow nb-sign-in">
-      <Link href={t.href("/")} className="nb-brand nb-self-start" style={{ textDecoration: "none" }}>
-        <span className="nb-logo">
-          <Icon name="book" size={30} />
-        </span>
-        <span className="nb-brand-name">{t("brand.name")}</span>
-      </Link>
-      <section className="nb-card nb-anim-rise">
-        <h1 className="nb-h1">{t("signIn.heading")}</h1>
-        <p className="nb-sub">{t("signIn.lead")}</p>
+      <Brand href="/" className="nb-self-start" />
+      <PageHead title={t("signIn.heading")} intro={t("signIn.lead")}>
         {methods.student && (
           <Seg
             label={t("signIn.who")}
@@ -120,7 +114,7 @@ export function SignIn({
         <Link href={t.href("/cards")} className="nb-btn nb-btn-quiet nb-self-start">
           {t("staff.toApp")}
         </Link>
-      </section>
+      </PageHead>
     </main>
   );
 }

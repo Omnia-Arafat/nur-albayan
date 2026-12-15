@@ -1,5 +1,6 @@
 "use client";
 
+import { PinInput } from "@/components/book/controls";
 import { track } from "@/components/app/usage";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -9,8 +10,8 @@ import { studentPoints, useApp, useT } from "@/components/app/app-data";
 import { duration } from "@/components/app/effort";
 import { Avatar } from "@/components/app/header";
 import { Icon } from "@/components/book/icon";
-import { Meter, Tag } from "@/components/book/parts";
-import { Pill, pillVars } from "@/components/book/word";
+import { Meter, Tag, Kpis, PrintButton } from "@/components/book/parts";
+import { Pill } from "@/components/book/word";
 import type { StudentReport } from "@/modules/classroom/report";
 import { ProgressCompare } from "@/components/app/records";
 import type { HomeworkRow } from "@/modules/homework/shared";
@@ -139,16 +140,7 @@ export function StudentDetail({
                   <Icon name="check" size={22} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
                   {t("report.startSession")}
                 </button>
-                <button
-                  type="button"
-                  className="nb-btn nb-btn-soft nb-w-auto"
-                  onClick={() => {
-                    track("reportPrint");
-                    window.print();
-                  }}
-                >
-                  <Icon name="book" size={22} /> {t("report.print")}
-                </button>
+                <PrintButton icon="book" label={t("report.print")} onPrint={() => track("reportPrint")} />
               </span>
             </div>
             <p className="nb-m0 nb-no-print" role="status">
@@ -169,15 +161,7 @@ export function StudentDetail({
                 </p>
               </div>
             </div>
-            <div className="nb-grid nb-kpis nb-kpis-6">
-              {kpi.map((k) => (
-                <div key={k.label} className="nb-kpi" style={pillVars(k.pal)}>
-                  <Icon name={k.icon} size={30} tone={k.pal} />
-                  <b>{k.value}</b>
-                  <span>{t(k.label)}</span>
-                </div>
-              ))}
-            </div>
+            <Kpis layout="six" items={kpi.map((k) => ({ ...k, label: t(k.label) }))} />
           </section>
 
           <section className="nb-card nb-anim-rise nb-stack-lg" aria-labelledby="nb-hw-of">
@@ -387,15 +371,7 @@ export function StudentDetail({
               <p className="nb-muted nb-small nb-m0">{t("report.pinHelp")}</p>
               <label className="nb-field">
                 <span className="nb-label">{t("teacher.pin")}</span>
-                <input
-                  className="nb-input nb-input-code"
-                  dir="ltr"
-                  inputMode="numeric"
-                  autoComplete="off"
-                  value={pin}
-                  maxLength={6}
-                  onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))}
-                />
+                <PinInput value={pin} onChange={setPin} />
               </label>
               {pinNote && (
                 <p className="nb-muted nb-m0" role="status">

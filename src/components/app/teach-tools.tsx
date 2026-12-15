@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { useT } from "@/components/app/app-data";
-import { freehand } from "@/components/book/freehand";
+import { freehand, freshCanvas } from "@/components/book/freehand";
 import { Icon } from "@/components/book/icon";
 import { tokenVar } from "@/components/book/word";
 import { TrafficLight } from "./traffic-light";
@@ -525,17 +525,11 @@ export function TeachTools() {
   const redraw = useCallback(() => {
     const c = canvas.current;
     if (!c) return;
-    const dpr = window.devicePixelRatio || 1;
     const w = window.innerWidth;
     const h = window.innerHeight;
-    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
-      c.width = Math.round(w * dpr);
-      c.height = Math.round(h * dpr);
-    }
-    const ctx = c.getContext("2d");
+    const ctx = freshCanvas(c, w, h);
     if (!ctx) return;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, w, h);
+    const dpr = window.devicePixelRatio || 1;
     // Each shape is drawn in its anchor's place and scale as the anchor sits on the screen now.
     const inFrame = (x: Anchor | Pinned) => {
       const f = typeof x === "string" ? frameOf(x) : frameFor(x);

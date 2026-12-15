@@ -1,5 +1,6 @@
 "use client";
 
+import { PrintButton } from "@/components/book/parts";
 import { useToolUse } from "@/components/app/usage";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -54,9 +55,7 @@ export function Worksheet({ page, title, words }: { page: number; title: string;
         <button type="button" className="nb-btn nb-btn-soft nb-w-auto" onClick={() => setSeed(seed + 1)}>
           <Icon name="review" size={20} /> {t("sheet.shuffle")}
         </button>
-        <button type="button" className="nb-btn nb-btn-ok nb-w-auto" onClick={() => window.print()}>
-          <Icon name="sheet" size={20} colours={{ fill: "color.surface", line: "color.surface" }} /> {t("sheet.print")}
-        </button>
+        <PrintButton main icon="sheet" label={t("sheet.print")} />
       </div>
 
       <article className="nb-sheet" data-kind={kind}>

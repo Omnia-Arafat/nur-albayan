@@ -7,7 +7,7 @@ import { useState } from "react";
 import { useT } from "@/components/app/app-data";
 import { SearchField } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
-import { Tag } from "@/components/book/parts";
+import { Tag, PageHead } from "@/components/book/parts";
 import { matchesSearch } from "@/modules/i18n/search";
 
 type Room = { id: string; name: string; joinCode: string; students: number };
@@ -40,9 +40,7 @@ export function TeacherClasses({ classes }: { classes: Room[] }) {
 
   return (
     <div className="nb-cols nb-staff-cols">
-      <section className="nb-card nb-col-main nb-anim-rise">
-        <h1 className="nb-h1">{t("staff.classes")}</h1>
-        <p className="nb-sub">{t("classes.intro")}</p>
+      <PageHead title={t("staff.classes")} intro={t("classes.intro")} className="nb-col-main">
         {classes.length > 0 && (
           <div className="nb-class-search">
             <SearchField
@@ -66,7 +64,7 @@ export function TeacherClasses({ classes }: { classes: Room[] }) {
             {t("classes.noMatch", { query: query.trim() })}
           </p>
         )}
-      </section>
+      </PageHead>
       <aside className="nb-col-side">
         <form className="nb-card nb-anim-rise" onSubmit={create} noValidate>
           <h2 className="nb-h2">{t("classes.new")}</h2>
