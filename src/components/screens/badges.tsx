@@ -3,6 +3,7 @@
 import { useToolUse } from "@/components/app/usage";
 import { Certificates } from "@/components/app/certificates";
 import { EffortLog } from "@/components/app/effort";
+import { PersonalRecords } from "@/components/app/records";
 import { MyLeaderboards } from "@/components/app/leaderboard";
 import { useApp, useT } from "@/components/app/app-data";
 import { useSkillLevel } from "@/components/app/skill-level";
@@ -58,6 +59,7 @@ export function Badges() {
           })}
         </ol>
       </section>
+      {me && <PersonalRecords log={me.log} hideScores={hideScores} />}
       {me && <EffortLog me={me} />}
       {me && <Certificates me={me} />}
       <section className="nb-card nb-anim-rise">

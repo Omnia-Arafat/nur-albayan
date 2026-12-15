@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, desc, eq, inArray, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, isNotNull, sql } from "drizzle-orm";
 
 import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
@@ -8,6 +8,7 @@ import { applySession, masteryStep, pointsFor, summarize, withMastery } from "@/
 import { type ScoringRules, scoringRules } from "@/modules/scoring/profile";
 
 import { dayKey } from "./local";
+import { LOG_CAP, type LogEntry } from "./records";
 
 /**
  * One graded read. `cardTypeKey` is the kind the card was dealt as (drawn at random for each session on the device);
@@ -171,4 +172,35 @@ export async function recordSession(
 
     return { sessionId: session.id, duplicate: false, summary };
   });
+}
+
+/**
+ * A student's finished sessions as the device logs them (records.ts), oldest first: the page, the points
+ * and the right and wrong reads of each. Sessions graded in a class or by a teacher are kept here.
+ */
+export async function sessionLog(db: Db, studentId: string, limit = LOG_CAP): Promise<LogEntry[]> {
+  const rows = await db
+    .select({
+      at: s.sessions.finishedAt,
+      page: s.lessons.bookPage,
+      points: sql<number>`coalesce(sum(${s.attempts.points}), 0)`,
+      right: sql<number>`count(${s.attempts.id}) filter (where ${s.attempts.result} = 'correct')`,
+      wrong: sql<number>`count(${s.attempts.id}) filter (where ${s.attempts.result} = 'wrong')`,
+    })
+    .from(s.sessions)
+    .innerJoin(s.lessons, eq(s.lessons.id, s.sessions.lessonId))
+    .leftJoin(s.attempts, eq(s.attempts.sessionId, s.sessions.id))
+    .where(and(eq(s.sessions.studentId, studentId), isNotNull(s.sessions.finishedAt)))
+    .groupBy(s.sessions.id, s.sessions.finishedAt, s.lessons.bookPage)
+    .orderBy(desc(s.sessions.finishedAt))
+    .limit(limit);
+  return rows
+    .map((r) => ({
+      at: r.at!.toISOString(),
+      page: r.page,
+      points: Math.max(0, Number(r.points)),
+      right: Number(r.right),
+      wrong: Number(r.wrong),
+    }))
+    .reverse();
 }

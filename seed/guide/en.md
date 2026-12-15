@@ -80,7 +80,9 @@ The reader’s words on one page in two parts, chosen at its top:
 - **Learned (the words album):** every word read correctly goes into their album, sorted by the book’s pages, so they watch their library grow word by word. A separate view shows this week’s new words.
 
 ### 4. My badges
-The achievements page: the current level and what is left for the next, the effort log, certificates, badges, and the class leaderboard when the teacher has switched it on.
+The achievements page: the current level and what is left for the next, **My records**, the effort log, certificates, badges, and the class leaderboard when the teacher has switched it on.
+
+**My records:** the reader’s best day and best session (with its page and date), this week’s points beside last week’s, then the “My weeks and months” table comparing this week with last week and this month with last month: sessions, points, words right, accuracy and mistakes. A week here is the last seven days and a month the last thirty. A reader who hides points is measured by words read right instead.
 
 **“My profile”** opens from the reader badge in the top bar, with two buttons at its top: **“Reader”** and **“Settings”**. In “Reader” you pick the active reader or add a new one, change the letter, colour and companion, take the placement test, use an account, save the book for offline use, and make backups.
 
@@ -153,6 +155,7 @@ After the last card, the result appears:
 - **Stars:** three stars for 90 percent accuracy or more, two between 70 and 89 percent, and one below that.
 - **The numbers:** reading accuracy, points earned, correct words out of all cards, days in a row, and the current level.
 - **Level:** if this page completed a unit of the book, a “New level!” message appears, with a bar showing what is left of the next unit.
+- **Session summary:** one encouraging line with the best thing achieved (best session so far, more points than last time, more accurate reading, or fewer mistakes), read out with the result for a screen reader. Then a table puts this session beside the last one and the average session of the week and month: points, words right, accuracy and mistakes, with a bar beside the points to show the difference at a glance.
 - **Words to review:** listed, with a note that they went into the mistake bank.
 - **New badge:** if one was earned in this session.
 - **Short session:** with 10 or 20 cards a session and the page not yet covered, the screen says how many of its cards have been read; the page counts as read (its stars and level) only after the session that covers its last cards.
@@ -303,6 +306,7 @@ The teacher picks the class, then the learner, then the page, and presses “Ope
 - Where they have reached, their accuracy, points, streak, reading time, words read and words mastered.
 - **Pages read:** with stars, times read and last reading, and a **“Start over”** button to reopen a single page as if it had not been read, without touching their points or the rest of their record.
 - **Words to review:** a **“Mastered”** button beside each word, when the teacher has checked it aloud, and **“Master all”** to empty the bank at once.
+- **Compared with earlier sessions and weeks:** lines giving the change between the last session and the one before, the last 7 days and the 7 before, and the last 30 days and the 30 before (per session): points, accuracy and mistakes; with a table of all the numbers.
 - **Recent days:** readings per day, how many were right, and how many were with the teacher.
 - **Homework:** the homework the teacher set under this learner’s name, late first, then waiting, then done, each with a button to copy its link. The **Homework** page in the menu runs in the same order, under a heading for each state.
 - **This student’s settings:** first what differs from the class’s settings, each with “Back to the class’s setting”; then a button that opens all their settings, so the teacher can change what this learner alone needs (a larger text, say). The change reaches the learner’s device the next time it connects.

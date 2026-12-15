@@ -11,6 +11,8 @@ import { useHideScores } from "@/components/app/sound";
 import { Icon } from "@/components/book/icon";
 import { Meter, Ribbon, Ring, Tag } from "@/components/book/parts";
 import { Pill, pillVars } from "@/components/book/word";
+import { SessionRecap } from "@/components/app/records";
+import { cheerKey, sessionCompare } from "@/modules/progress/records";
 import type { Lesson } from "@/modules/content/service";
 import { type CardRead, type LocalProfile, scriptOfMistake } from "@/modules/progress/local";
 import type { SessionSummary } from "@/modules/scoring/engine";
@@ -70,7 +72,12 @@ export function Result({
       total: t.num(data.total),
     });
     const pass = data.pass && t("result.pass", { covered: t.num(data.pass.covered), total: t.num(data.pass.total) });
-    announce([said, reached && t("level.reached", { name: t(current.key) }), pass].filter(Boolean).join(" "));
+    // The session summary's line (better than last time, a new best...), said with the result.
+    const entry = profile.log.at(-1);
+    const measure = hideScores ? "right" : "points";
+    const c = entry && cheerKey(entry, sessionCompare(profile.log, entry, measure), measure);
+    const cheer = c && t(c.key, { n: c.n ?? 0 });
+    announce([said, reached && t("level.reached", { name: t(current.key) }), pass, cheer].filter(Boolean).join(" "));
   });
   useEffect(() => sayResult(), []);
 
@@ -141,6 +148,8 @@ export function Result({
           </div>
         )}
       </section>
+
+      <SessionRecap log={profile.log} hideScores={hideScores} />
 
       <section className="nb-card nb-anim-rise" style={{ animationDelay: "120ms" }}>
         <div className="nb-spread">

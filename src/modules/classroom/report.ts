@@ -5,6 +5,9 @@ import { and, asc, desc, eq, gte, inArray, isNull, isNotNull, sql, sum } from "d
 import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
 
+import type { LogEntry } from "@/modules/progress/records";
+import { sessionLog } from "@/modules/progress/server";
+
 import { classroomStudents, hashPin, type StudentRow } from "./service";
 
 export type StudentReport = {
@@ -39,6 +42,8 @@ export type StudentReport = {
   }[];
   /** One row per day with any graded read in the last `days` days, newest first. */
   days: { day: string; reads: number; correct: number; byTeacher: number }[];
+  /** Finished sessions, oldest first, for comparing sessions, weeks and months (records.ts). */
+  log: LogEntry[];
 };
 
 /** Everything a teacher sees about one student of their class: lessons, words to review and recent days. */
@@ -55,7 +60,7 @@ export async function studentReport(
   const student = (await classroomStudents(db, classroomId)).find((x) => x.id === studentId);
   if (!student) return null;
   const since = new Date(Date.now() - days * 86_400_000);
-  const [records, bankRows, [xp], [mastered], daily, [effort]] = await Promise.all([
+  const [records, bankRows, [xp], [mastered], daily, [effort], log] = await Promise.all([
     db
       .select({ r: s.lessonRecords, bookPage: s.lessons.bookPage })
       .from(s.lessonRecords)
@@ -97,6 +102,7 @@ export async function studentReport(
       })
       .from(s.effortDays)
       .where(eq(s.effortDays.studentId, studentId)),
+    sessionLog(db, studentId, 200),
   ]);
   const lessonIds = records.map((x) => x.r.lessonId);
   const itemIds = bankRows.map((x) => x.m.itemId);
@@ -152,6 +158,7 @@ export async function studentReport(
       correct: Number(d.correct),
       byTeacher: Number(d.byTeacher),
     })),
+    log,
   };
 }
 

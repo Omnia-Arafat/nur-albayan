@@ -7,6 +7,7 @@ import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
 
 import { dayKey, learnerSettings, type LocalProfile, localProfile, streakOf } from "./local";
+import { sessionLog } from "./server";
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -249,7 +250,7 @@ export async function progressSnapshot(db: Db, studentId: string, today = new Da
     st.avatarId ? db.select().from(s.avatars).where(eq(s.avatars.id, st.avatarId)) : [],
     st.avatarColorId ? db.select().from(s.avatarColors).where(eq(s.avatarColors.id, st.avatarColorId)) : [],
   ]);
-  const [records, words, badges, [games], [streak], readDays, effort, album] = await Promise.all([
+  const [records, words, badges, [games], [streak], readDays, effort, album, log] = await Promise.all([
     db
       .select({ r: s.lessonRecords, page: s.lessons.bookPage })
       .from(s.lessonRecords)
@@ -285,6 +286,7 @@ export async function progressSnapshot(db: Db, studentId: string, today = new Da
       .innerJoin(s.lessonSections, eq(s.lessonSections.id, s.items.sectionId))
       .innerJoin(s.lessons, eq(s.lessons.id, s.lessonSections.lessonId))
       .where(eq(s.albumWords.studentId, studentId)),
+    sessionLog(db, studentId),
   ]);
   const segs = words.length
     ? await db
@@ -356,6 +358,7 @@ export async function progressSnapshot(db: Db, studentId: string, today = new Da
     gamePoints: Number(games?.n ?? 0),
     effort: Object.fromEntries(effort.map((e) => [e.day, { seconds: e.seconds, words: e.words }])),
     album: Object.fromEntries(album.map((w) => [w.itemId, { page: w.page, at: w.at }])),
+    log,
   });
 }
 

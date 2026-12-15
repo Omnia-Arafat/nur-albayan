@@ -12,6 +12,7 @@ import { Icon } from "@/components/book/icon";
 import { Meter, Tag } from "@/components/book/parts";
 import { Pill, pillVars } from "@/components/book/word";
 import type { StudentReport } from "@/modules/classroom/report";
+import { ProgressCompare } from "@/components/app/records";
 import type { HomeworkRow } from "@/modules/homework/shared";
 
 import { useReadWith } from "@/components/screens/class-reading";
@@ -358,6 +359,8 @@ export function StudentDetail({
               <p className="nb-muted nb-m0">{t("report.noBank")}</p>
             )}
           </section>
+
+          <ProgressCompare log={report.log} />
 
           <section className="nb-card nb-anim-rise">
             <h2 className="nb-h2">{t("report.days", { n: 14 })}</h2>

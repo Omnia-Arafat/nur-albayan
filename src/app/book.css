@@ -1356,6 +1356,10 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 .nb-effort-week b{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .nb-effort-week .nb-muted{font-size:12px}
 .nb-effort-bar{display:block;inline-size:70%;min-block-size:4px;max-block-size:96px;border-radius:10px 10px 4px 4px;background:var(--nb-color-pill-peach-fill);border:2px solid var(--nb-color-pill-peach-line)}
+/* Session summary and personal records: the measured number with its bar. */
+.nb-cmp-cell{display:inline-flex;align-items:center;gap:8px}
+.nb-cmp-bar{display:inline-block;block-size:14px;border-radius:7px;background:var(--nb-color-pill-sky-fill);border:2px solid var(--nb-color-pill-sky-line);flex:none}
+.nb-kpi .nb-small{font-weight:700}
 /* Words album: the words read right, page by page. */
 .nb-album{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0}
 .nb-album li{display:flex;min-width:0;max-width:100%}

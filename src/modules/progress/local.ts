@@ -17,6 +17,8 @@ import { scriptOf } from "@/modules/book/text";
 import { mergeBest } from "@/modules/games/rewards";
 import type { ScoringRules } from "@/modules/scoring/profile";
 
+import { appendLog, logEntry, mergeLogs } from "./records";
+
 const record = z.object({
   bestScore: z.number(),
   latestScore: z.number(),
@@ -89,6 +91,8 @@ export const localProfile = z.object({
       }),
     )
     .default({}),
+  /** Every finished lesson session (newest last, capped): personal records and comparisons (records.ts). */
+  log: z.array(logEntry).default([]),
   settings: z.record(z.string(), z.unknown()).default({}),
   /** When the learner last changed their settings, picture or colour: on a sync the newer side wins. */
   prefsAt: z.string().optional(),
@@ -272,8 +276,15 @@ export function finishLesson(
     .filter((r) => r.result === "wrong")
     .filter((r, i, all) => all.findIndex((x) => x.itemId === r.itemId) === i);
   const right = reads.filter((r) => r.result === "correct" && !r.timedOut).map((r) => ({ itemId: r.itemId, bookPage }));
+  const log = appendLog(p.log, {
+    at: now.toISOString(),
+    page: bookPage,
+    points: summary.score,
+    right: summary.correct,
+    wrong: summary.wrong,
+  });
   const profile = addToAlbum(
-    addEffort({ ...p, records, mistakes, days, pagesByDay, passes }, { words: reads.length }, now),
+    addEffort({ ...p, records, mistakes, days, pagesByDay, passes, log }, { words: reads.length }, now),
     right,
     now,
   );
@@ -478,6 +489,7 @@ export function mergeRemote(local: LocalProfile, remote: LocalProfile): LocalPro
     pagesByDay,
     effort,
     album,
+    log: mergeLogs(local.log, remote.log),
     peaks: Math.max(local.peaks, remote.peaks),
     gamePoints: Math.max(local.gamePoints, remote.gamePoints),
   };
