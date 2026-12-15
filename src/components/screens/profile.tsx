@@ -167,7 +167,7 @@ export function Profile() {
                     type="button"
                     role="radio"
                     className="nb-pick-letter nb-tr-state"
-                    aria-label={`${t("profile.icons")} ${a.value}`}
+                    aria-label={t.has(`avatar.icon.${a.value}`) ? t(`avatar.icon.${a.value}`) : (a.value ?? "")}
                     aria-checked={me.avatar.kind === "icon" && me.avatar.value === a.value}
                     onClick={() => edit((p) => ({ ...p, avatar: { kind: "icon", value: a.value ?? "" } }))}
                   >
@@ -185,7 +185,9 @@ export function Profile() {
                     type="button"
                     role="radio"
                     className="nb-swatch nb-tr-state"
-                    aria-label={t("profile.colorN", { n: t.num(i + 1) })}
+                    aria-label={
+                      t.has(`avatar.color.${c}`) ? t(`avatar.color.${c}`) : t("profile.colorN", { n: t.num(i + 1) })
+                    }
                     aria-checked={me.colorTokenKey === c}
                     style={{ "--c": tokenVar(c) } as React.CSSProperties}
                     onClick={() => edit((p) => ({ ...p, colorTokenKey: c }))}
@@ -233,7 +235,7 @@ export function Profile() {
             )}
           </section>
         )}
-        <aside className="nb-col-side">
+        <aside className="nb-col-side" aria-label={t("profile.side")}>
           {me && (
             <section className="nb-card nb-anim-rise" aria-labelledby="nb-profile-settings">
               <h2 className="nb-h2" id="nb-profile-settings">

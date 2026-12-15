@@ -40,7 +40,12 @@ export function Review() {
           {read.map(({ l, r }) => (
             <li key={l.slug}>
               <Link href={t.href(`/cards/${l.bookPage}`)} className="nb-review-row nb-tr-press">
-                <span className="nb-review-page" style={pillVars(r!.stars >= most ? "lime" : "peach")}>
+                {/* Seen at a glance; a screen reader hears the page number once, in the line under the title. */}
+                <span
+                  className="nb-review-page"
+                  aria-hidden="true"
+                  style={pillVars(r!.stars >= most ? "lime" : "peach")}
+                >
                   {t.num(l.bookPage)}
                 </span>
                 <span className="nb-review-text">
@@ -52,7 +57,11 @@ export function Review() {
                     {t("review.times", { n: t.num(r!.completedCount) })}
                   </span>
                 </span>
-                <span className="nb-review-stars" role="img" aria-label={`${t.num(r!.stars)} / ${t.num(most)}`}>
+                <span
+                  className="nb-review-stars"
+                  role="img"
+                  aria-label={t("review.stars", { n: t.num(r!.stars), total: t.num(most) })}
+                >
                   {Array.from({ length: most }, (_, i) => (
                     <Icon key={i} name="star" size={20} tone={i < r!.stars ? undefined : "yellow"} />
                   ))}

@@ -2095,6 +2095,27 @@
     "sticker.clear": "Clear the stickers ({n})",
     "sticker.cleared": "Stickers cleared",
     "profile.addKept": "Kept in your account",
-    "profile.keptAll": "The readers on this device are kept in your account after every reading, and appear on any device you sign in from."
+    "profile.keptAll": "The readers on this device are kept in your account after every reading, and appear on any device you sign in from.",
+    "review.stars": "{n} stars of {total}",
+    "review.stars.one": "1 star of {total}",
+    "mistakes.reviewPage": "Review the words of page {page}",
+    "avatar.icon.book": "Book",
+    "avatar.icon.candle": "Candle",
+    "avatar.icon.star": "Star",
+    "avatar.icon.crown": "Crown",
+    "avatar.color.color.green.deep": "Green",
+    "avatar.color.color.teal.deep": "Teal",
+    "avatar.color.color.blue": "Blue",
+    "avatar.color.color.purple.deep": "Purple",
+    "avatar.color.color.purple": "Magenta",
+    "avatar.color.color.tag.lesson": "Coral",
+    "avatar.color.color.danger": "Red",
+    "avatar.color.color.ink": "Black",
+    "profile.side": "Account and settings",
+    "review.stars.two": "2 stars of {total}",
+    "settings.secondsN.one": "1 second",
+    "settings.secondsN.two": "2 seconds",
+    "teacherSays.seconds.one": "1 second",
+    "teacherSays.seconds.two": "2 seconds"
   }
 }

@@ -77,15 +77,14 @@ export function Badges() {
                 <span className="big">
                   <Icon name={b.iconKey} size={40} tone={on ? pal : "gray"} />
                 </span>
-                <b>{b.name}</b>
+                {/* The state comes first, so a screen reader says "earned: ..." or "not opened yet: ..." before the name. */}
+                <b>
+                  <span className="nb-sr-only">{t(on ? "badges.earned" : "badges.locked")}: </span>
+                  {b.name}
+                </b>
                 <span className="nb-muted nb-small">{b.description}</span>
-                <span className="nb-tile-state">
-                  <Icon
-                    name={on ? "check" : "lock"}
-                    size={18}
-                    tone={on ? "lime" : "gray"}
-                    title={on ? t("badges.earned") : t("badges.locked")}
-                  />
+                <span className="nb-tile-state" aria-hidden="true">
+                  <Icon name={on ? "check" : "lock"} size={18} tone={on ? "lime" : "gray"} />
                 </span>
               </li>
             );

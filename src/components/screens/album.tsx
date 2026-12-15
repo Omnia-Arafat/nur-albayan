@@ -1,7 +1,7 @@
 "use client";
 
 import { useToolUse } from "@/components/app/usage";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { useApp, useT } from "@/components/app/app-data";
 import { Companion } from "@/components/app/farida";
@@ -31,6 +31,11 @@ export function Album() {
   const [words, setWords] = useState<Map<string, Word>>(new Map());
   const [recent, setRecent] = useState(false);
   const [shown, setShown] = useState(PAGES_AT_ONCE);
+  const [firstNew, setFirstNew] = useState<number | null>(null);
+  const newHeading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (firstNew !== null) newHeading.current?.focus();
+  }, [firstNew, shown]);
   const album = useMemo(() => me?.album ?? {}, [me?.album]);
   const ids = Object.keys(album);
   const missing = ids.filter((id) => !words.has(id));
@@ -97,6 +102,7 @@ export function Album() {
             onChange={(v) => {
               setRecent(v === "recent");
               setShown(PAGES_AT_ONCE);
+              setFirstNew(null);
             }}
           />
         )}
@@ -108,13 +114,15 @@ export function Album() {
         </section>
       )}
       {pages.slice(0, shown).map((page, i) => {
+        // The first page that "show more pages" brought, which takes the focus so a screen reader goes on from there.
+        const first = i === firstNew;
         const l = lessons.find((x) => x.bookPage === page);
         const here = list.filter((id) => album[id].page === page);
         const pal = PALETTES[i % PALETTES.length];
         return (
           <section key={page} className="nb-card nb-anim-rise">
             <div className="nb-spread">
-              <h2 className="nb-h2">
+              <h2 className="nb-h2" ref={first ? newHeading : undefined} tabIndex={first ? -1 : undefined}>
                 {t("cards.pageName", { page })}
                 {l && (
                   <span className="nb-muted nb-album-sub" lang="ar">
@@ -143,7 +151,14 @@ export function Album() {
         );
       })}
       {pages.length > shown && (
-        <button type="button" className="nb-btn nb-btn-soft" onClick={() => setShown(shown + PAGES_AT_ONCE)}>
+        <button
+          type="button"
+          className="nb-btn nb-btn-soft"
+          onClick={() => {
+            setFirstNew(shown);
+            setShown(shown + PAGES_AT_ONCE);
+          }}
+        >
           {t("album.more", { n: pages.length - shown })}
         </button>
       )}

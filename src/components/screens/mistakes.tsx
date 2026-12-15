@@ -76,14 +76,35 @@ export function Mistakes() {
 
   // A badge won while reviewing (the 20 words mastered, say), named under the card until the next one.
   const [won, setWon] = useState<string | null>(null);
+  /** Each judgement of this review, newest last, so "previous card" takes the last one back. */
+  const [history, setHistory] = useState<{ queue: Mistake[]; miss: string | null; before: Mistake }[]>([]);
   const begin = (words: Mistake[]) => {
     setStarted(words.map((m) => m.itemId));
     setWon(null);
+    setHistory([]);
     setQueue(words);
+  };
+  // Back to the word before, with its judgement taken back: the word keeps the mastery it had before it. Its reading
+  // still counts in the effort log, as it was read.
+  const back = () => {
+    const last = history.at(-1);
+    if (!me || !last) return;
+    updateProfile(me.id, (p) => ({
+      ...p,
+      mistakes: { ...p.mistakes, [last.before.itemId]: { ...last.before, updatedAt: new Date().toISOString() } },
+    }));
+    setHistory(history.slice(0, -1));
+    setQueue(last.queue);
+    setMiss(last.miss);
+    setWon(null);
+    // The button goes once nothing is left to take back: the card keeps the focus, and the word is said again.
+    run.current?.focus({ preventScroll: true });
   };
   const grade = (result: "correct" | "wrong") => {
     if (!queue?.length || !me || !rules) return;
     const [w, ...rest] = queue;
+    const before = me.mistakes[w.itemId];
+    if (before) setHistory((h) => [...h, { queue, miss, before }]);
     // Mastering words here earns badges straight away, as a lesson or a game does.
     const withBadges = (p: typeof me) => {
       const next = reviewMistake(p, rules, w.itemId, result);
@@ -149,6 +170,16 @@ export function Mistakes() {
             <button type="button" className="nb-btn nb-btn-soft nb-btn-share" onClick={() => setQueue(null)}>
               <Icon name="back" size={20} /> {t("mistakes.exit")}
             </button>
+            {w && history.length > 0 && (
+              <button
+                type="button"
+                className="nb-btn nb-btn-soft nb-btn-share"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={back}
+              >
+                {t("lesson.prevCard")}
+              </button>
+            )}
             {w && <Dots n={streak} total={need} label={t("mistakes.mastery", { n: streak, total: need })} />}
           </div>
           {w ? (
@@ -292,8 +323,9 @@ export function Mistakes() {
               </span>
             </div>
           </section>
-          {/* On a phone the way to review (and its start button) follows the intro, before the word lists. */}
-          {open.length > 0 && <div className="nb-only-phone">{startCard}</div>}
+          {/* The way to review (and its start button) follows the intro on every screen, before the word lists, so a
+              screen reader reaches it without going through every word. */}
+          {open.length > 0 && startCard}
           {removed && (
             <div className="nb-undo nb-anim-pop" role="status">
               <span>{t("mistakes.removed")}</span>
@@ -348,12 +380,18 @@ export function Mistakes() {
                     </div>
                   ))}
                 </div>
+                <button
+                  type="button"
+                  className="nb-btn nb-btn-soft nb-w-auto nb-self-start"
+                  onClick={() => begin(words)}
+                >
+                  <Icon name="forward" size={20} /> {t("mistakes.reviewPage", { page })}
+                </button>
               </section>
             );
           })}
         </div>
         <aside className="nb-col-side">
-          <div className="nb-hide-phone">{startCard}</div>
           {badge && (
             <section className="nb-card">
               <div className="nb-spread">
