@@ -6,8 +6,28 @@ import { cleanBest, mergeBest } from "@/modules/games/rewards";
 import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
 
-import { dayKey, learnerSettings, type LocalProfile, localProfile, streakOf } from "./local";
+import {
+  dayKey,
+  type Draft,
+  draftEntry,
+  learnerSettings,
+  type LocalProfile,
+  localProfile,
+  mergeDrafts,
+  streakOf,
+} from "./local";
 import { sessionLog } from "./server";
+
+/** The account's half-read challenges, keeping only well-formed ones (the column is free JSON). */
+function cleanDrafts(raw: unknown): Record<string, Draft> {
+  if (!raw || typeof raw !== "object") return {};
+  return Object.fromEntries(
+    Object.entries(raw).flatMap(([page, d]) => {
+      const ok = draftEntry.safeParse(d);
+      return ok.success ? [[page, ok.data]] : [];
+    }),
+  );
+}
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -200,7 +220,12 @@ export async function claimDeviceProgress(
     // The learner's own choices. Settings, picture and colour follow the side changed last; the name stays the
     // account's. The placement test keeps its latest run, the ladder its highest climb.
     const [now] = await tx
-      .select({ prefsAt: s.students.prefsChangedAt, placement: s.students.placement, gameBest: s.students.gameBest })
+      .select({
+        prefsAt: s.students.prefsChangedAt,
+        placement: s.students.placement,
+        gameBest: s.students.gameBest,
+        drafts: s.students.drafts,
+      })
       .from(s.students)
       .where(eq(s.students.id, student.id));
     const changed: Partial<typeof s.students.$inferInsert> = {};
@@ -228,6 +253,10 @@ export async function claimDeviceProgress(
     const had = cleanBest(now?.gameBest);
     const best = mergeBest(had, cleanBest(device.gameBest));
     if (Object.entries(best).some(([k, v]) => had[k] !== v)) changed.gameBest = best;
+    // Half-read challenges: the newer copy of each page, so the learner goes on from any device.
+    const heldDrafts = cleanDrafts(now?.drafts);
+    const drafts = mergeDrafts(heldDrafts, device.drafts, today);
+    if (JSON.stringify(drafts) !== JSON.stringify(heldDrafts)) changed.drafts = drafts;
     if (Object.keys(changed).length) await tx.update(s.students).set(changed).where(eq(s.students.id, student.id));
     if (device.peaks > 0)
       await tx
@@ -321,6 +350,7 @@ export async function progressSnapshot(db: Db, studentId: string, today = new Da
     placement: st.placement ?? undefined,
     peaks: st.ladderPeaks,
     gameBest: cleanBest(st.gameBest),
+    drafts: cleanDrafts(st.drafts),
     pagesByDay: Object.fromEntries(effort.filter((e) => e.pages > 0).map((e) => [e.day, e.pages])),
     createdAt: st.createdAt.toISOString(),
     records: Object.fromEntries(

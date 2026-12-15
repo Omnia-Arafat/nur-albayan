@@ -107,6 +107,11 @@ export const students = pgTable("students", {
   ladderPeaks: integer("ladder_peaks").notNull().default(0),
   /** Best round score in the treasure and fishing games, by game and page ("treasure:5"); each key keeps its highest. */
   gameBest: jsonb("game_best").$type<Record<string, number>>().notNull().default({}),
+  /**
+   * Lesson challenges left half read, by book page, so the learner goes on from any device: { deck, i, reads, at }.
+   * A finished one stays a short while as an empty deck, so an older copy on another device does not bring it back.
+   */
+  drafts: jsonb("drafts").$type<Record<string, unknown>>().notNull().default({}),
   ...timestamps(),
 }).enableRLS();
 

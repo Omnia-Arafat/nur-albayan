@@ -1,0 +1,1 @@
+ALTER TABLE "students" ADD COLUMN "drafts" jsonb DEFAULT '{}'::jsonb NOT NULL;

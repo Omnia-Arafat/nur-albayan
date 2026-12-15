@@ -20,8 +20,8 @@ const { classSettingsFor } = await import("@/modules/settings/class");
 const { allGames, setGameEnabled } = await import("@/modules/games/admin");
 const { getCatalog } = await import("@/modules/catalog/service");
 const { saveNote, studentNotes } = await import("@/modules/classroom/notes");
-const { claimDeviceProgress } = await import("@/modules/progress/claim");
-const { newProfile } = await import("@/modules/progress/local");
+const { claimDeviceProgress, progressSnapshot } = await import("@/modules/progress/claim");
+const { mergeDrafts, mergeRemote, newProfile, withDraft } = await import("@/modules/progress/local");
 const { teachToolsFor } = await import("@/modules/teach/service");
 const { ensureAccount } = await import("@/modules/auth/account");
 const { checkStudentPin } = await import("@/modules/auth/student-session");
@@ -243,6 +243,48 @@ describe("uploading device progress to an account", () => {
     expect(xp.map((x) => x.amount)).toEqual([55]);
     const [streak] = await db.select().from(s.streaks).where(eq(s.streaks.studentId, first.studentId));
     expect(streak).toMatchObject({ current: 2, lastActiveDay: "2026-10-13" });
+  });
+
+  it("keeps a half-read challenge in the account, so it goes on from another device", async () => {
+    const accountId = crypto.randomUUID();
+    await db.insert(s.profiles).values({ id: accountId, displayName: "B", roleKey: "student" });
+    const item = drillable()[0];
+    const t0 = new Date(2026, 11, 15, 10);
+    const read = {
+      itemId: item.id,
+      cardTypeKey: "normal",
+      segments: [{ text: "x", role: "base" }],
+      result: "correct" as const,
+      gradedBy: "teacher" as const,
+    };
+    const draft = {
+      deck: [
+        { id: item.id, type: "golden" },
+        { id: "b", type: "normal" },
+      ],
+      i: 1,
+      reads: [read],
+    };
+    const phone = withDraft(
+      newProfile("phone", "Sara", { kind: "letter", value: "S" }, "color.pill.sky.fill", t0),
+      41,
+      { ...draft, at: t0.toISOString() },
+    );
+    const { studentId: sid } = await claimDeviceProgress(db, { profileId: accountId }, phone, t0);
+    // Another device (the tablet) brings the account's copy in: the same card, the same grades.
+    const remote = (await progressSnapshot(db, sid, t0))!;
+    expect(remote.drafts["41"]).toMatchObject({ i: 1, deck: draft.deck, reads: [read] });
+    const tablet = mergeRemote(newProfile("tablet", "Sara", { kind: "letter", value: "S" }, "color.blue", t0), remote);
+    expect(tablet.drafts["41"].i).toBe(1);
+
+    // Finished on the tablet later: the phone's older copy does not bring it back.
+    const t1 = new Date(2026, 11, 15, 11);
+    const done = withDraft(tablet, 41, null, t1);
+    await claimDeviceProgress(db, { profileId: accountId }, done, t1);
+    await claimDeviceProgress(db, { profileId: accountId }, phone, t1);
+    expect((await progressSnapshot(db, sid, t1))!.drafts["41"].deck).toEqual([]);
+    // Two months on, the finished mark itself is let go.
+    expect(mergeDrafts(done.drafts, {}, new Date(2027, 2, 1))).toEqual({});
   });
 
   it("teaching tools: the site's choice first, then the teacher's own", async () => {

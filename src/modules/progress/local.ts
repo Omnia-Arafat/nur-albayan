@@ -58,6 +58,13 @@ const cardRead = z.object({
   noPenalty: z.boolean().optional(),
 });
 
+export const draftEntry = z.object({
+  deck: z.array(z.object({ id: z.string(), type: z.string() })),
+  i: z.number(),
+  reads: z.array(cardRead),
+  at: z.string(),
+});
+
 export const localProfile = z.object({
   id: z.string(),
   name: z.string(),
@@ -106,20 +113,11 @@ export const localProfile = z.object({
     .default({}),
   /**
    * A lesson challenge left half read (setting lesson.leaveMode "resume"), by book page: its cards in order with
-   * the kind each was dealt, where the learner was, and the grades so far. Saved after every card and dropped when
-   * the challenge ends or starts over. Kept on the device; a sync keeps it as it is.
+   * the kind each was dealt, where the learner was, and the grades so far. Saved after every card; when the
+   * challenge ends or starts over it becomes an empty deck for a while, so a sync does not bring back an older copy.
+   * The account keeps them too (a sync keeps the newer of each page), so the learner goes on from any device.
    */
-  drafts: z
-    .record(
-      z.string(),
-      z.object({
-        deck: z.array(z.object({ id: z.string(), type: z.string() })),
-        i: z.number(),
-        reads: z.array(cardRead),
-        at: z.string(),
-      }),
-    )
-    .default({}),
+  drafts: z.record(z.string(), draftEntry).default({}),
   /** Every finished lesson session (newest last, capped): personal records and comparisons (records.ts). */
   log: z.array(logEntry).default([]),
   settings: z.record(z.string(), z.unknown()).default({}),
@@ -227,10 +225,30 @@ export const totalStars = (p: LocalProfile) => Object.values(p.records).reduce((
 export type CardRead = z.infer<typeof cardRead>;
 export type Draft = LocalProfile["drafts"][string];
 
-/** The profile with this page's half-read challenge kept (or dropped, with null). */
-export function withDraft(p: LocalProfile, page: number, draft: Draft | null): LocalProfile {
-  const rest = Object.fromEntries(Object.entries(p.drafts).filter(([k]) => k !== String(page)));
-  return { ...p, drafts: draft ? { ...rest, [String(page)]: draft } : rest };
+/** The profile with this page's half-read challenge kept (or, with null, marked done: an empty deck). */
+export function withDraft(p: LocalProfile, page: number, draft: Draft | null, now = new Date()): LocalProfile {
+  const done = { deck: [], i: 0, reads: [], at: now.toISOString() };
+  return { ...p, drafts: mergeDrafts({ ...p.drafts, [String(page)]: draft ?? done }, {}, now) };
+}
+
+/** How long a finished challenge's empty deck is kept, so that older copies elsewhere give way to it. */
+const DONE_KEPT_DAYS = 60;
+
+/** Two sides' half-read challenges: the newer of each page wins; finished ones are let go after a while. */
+export function mergeDrafts(
+  a: Record<string, Draft>,
+  b: Record<string, Draft>,
+  now = new Date(),
+): Record<string, Draft> {
+  const out: Record<string, Draft> = {};
+  const edge = new Date(now.getTime() - DONE_KEPT_DAYS * 86_400_000).toISOString();
+  for (const page of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    const x = a[page];
+    const y = b[page];
+    const newer = !x ? y : !y ? x : y.at > x.at ? y : x;
+    if (newer && (newer.deck.length > 0 || newer.at > edge)) out[page] = newer;
+  }
+  return out;
 }
 
 /**
@@ -518,6 +536,7 @@ export function mergeRemote(local: LocalProfile, remote: LocalProfile): LocalPro
     effort,
     album,
     log: mergeLogs(local.log, remote.log),
+    drafts: mergeDrafts(local.drafts, remote.drafts),
     peaks: Math.max(local.peaks, remote.peaks),
     gamePoints: Math.max(local.gamePoints, remote.gamePoints),
   };
