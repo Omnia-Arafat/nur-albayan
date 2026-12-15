@@ -44,18 +44,19 @@ There are three main ways to use the platform:
 
 The top bar holds:
 - **Cards:** the book’s pages, where the site opens.
-- **The “Student” button:** it shows the reader’s stars and opens a menu of their sections: games, review, the mistake bank, my words and my badges.
+- **The “Student” button:** it shows the reader’s stars and opens a menu of their sections: games, my words and my badges.
 - **Teacher dashboard:** for teachers and administrators only.
 - **The “Help” button:** a menu with the user guide, reporting a problem, and switching to the other language.
 - **Settings.**
 - **Reader badge:** the reader’s letter in their colour, with their level number; tapping it opens the profile.
 
-The site has six sections:
+The site has four sections:
 
 ### 1. Cards (the book’s pages)
 The home screen when the site opens:
 - **At the top:** “Open page …” to go on from where the reader stopped, a “Reading now” list when the device has more than one reader, a “Page number” box with an Open button to go to any page, and buttons to open or fold every unit.
 - **The book’s pages, by stage:** on a first visit only the reader’s current unit is open, and each unit opens or folds from its title; each page shows its number, title, a small picture of it as in the book, number of cards, how much has been read, its stars, and “Done” once it is read.
+- **Read again:** once the reader has read, this shows what to read again: the pages with fewest stars (weakest first, up to three), and how many words wait in “My words”, with a “Practise your words” button. A page opens like any other: reviewing is reading the lesson again.
 - **Placement test invitation:** for a newcomer who does not know where to start.
 
 #### The stages of the book
@@ -73,16 +74,12 @@ The learner follows the order of Nur Al-Bayan through nine stages:
 ### 2. Games
 Where the lessons’ words become interactive games, alongside light break games.
 
-### 3. Review
-Every page the learner has read, starting with the ones that need the most practice (fewest stars), with how many times each was read and a reminder of the words waiting in the mistake bank.
+### 3. My words
+The reader’s words on one page in two parts, chosen at its top:
+- **To practise (the mistake bank):** every word the reader stumbled on stays here until it is mastered, and its review starts here (see section 6).
+- **Learned (the words album):** every word read correctly goes into their album, sorted by the book’s pages, so they watch their library grow word by word. A separate view shows this week’s new words.
 
-### 4. Mistake bank
-Every word the reader stumbled on is kept here until it is mastered (see section 6).
-
-### 5. My words (the words album)
-Every word the learner reads correctly goes into their album, sorted by the book’s pages, so they watch their library grow word by word. A separate view shows this week’s new words.
-
-### 6. My badges
+### 4. My badges
 The achievements page: the current level and what is left for the next, the effort log, certificates, badges, and the class leaderboard when the teacher has switched it on.
 
 The **profile** opens from the reader badge in the top bar. It is where you pick the active reader or add a new one, change the letter, colour and companion, take the placement test, use an account, save the book for offline use, and make backups.

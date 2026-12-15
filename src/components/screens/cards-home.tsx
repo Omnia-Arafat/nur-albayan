@@ -12,7 +12,7 @@ import { pageScan } from "@/modules/book/page-image";
 import { Icon } from "@/components/book/icon";
 import { Ribbon, Tag } from "@/components/book/parts";
 import { pillVars } from "@/components/book/word";
-import { active } from "@/modules/progress/local";
+import { active, openMistakes } from "@/modules/progress/local";
 import { useDevice, writeDevice } from "@/modules/progress/store";
 
 import { readWithStudent } from "@/components/app/sync";
@@ -72,6 +72,14 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
   const next = started
     ? (all.slice(lastDone + 1).find((p) => !isDone(me, p.bookPage)) ?? all.find((p) => !isDone(me, p.bookPage)))
     : undefined;
+  // What to read again: the pages read with fewer stars than the most (weakest first), and the words to practise.
+  const most = Math.max(0, ...(catalog.scoring?.stars ?? []).map((s) => s.stars));
+  const weak = lessons
+    .map((l) => ({ l, r: me?.records[String(l.bookPage)] }))
+    .filter((x) => x.r && x.r.completedCount > 0 && x.r.stars < most)
+    .sort((a, b) => a.r!.stars - b.r!.stars || a.l.bookPage - b.l.bookPage)
+    .slice(0, 3);
+  const practice = me ? openMistakes(me).length : 0;
   const foldedRaw = useSyncExternalStore(subscribe, readFolded, () => "");
   // The reader's current unit: the one holding the page to go on from, else the first.
   const currentStage = (next && stages.find((st) => st.units.some((u) => u.pages.includes(next)))) ?? stages[0];
@@ -183,6 +191,54 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
           </span>
         </div>
       </div>
+
+      {(weak.length > 0 || practice > 0) && (
+        <section className="nb-card nb-review-band nb-anim-rise" aria-labelledby="nb-review-title">
+          <h2 className="nb-h3 nb-m0" id="nb-review-title">
+            {t("review.title")}
+          </h2>
+          {weak.length > 0 && (
+            <ul className="nb-plain nb-review-list">
+              {weak.map(({ l, r }) => (
+                <li key={l.slug}>
+                  <Link href={t.href(`/cards/${l.bookPage}`)} className="nb-review-row nb-tr-press">
+                    {/* Seen at a glance; a screen reader hears the page number once, in the line under the title. */}
+                    <span className="nb-review-page" aria-hidden="true" style={pillVars("peach")}>
+                      {t.num(l.bookPage)}
+                    </span>
+                    <span className="nb-review-text">
+                      <b className="nb-book-text" lang="ar">
+                        {l.title}
+                      </b>
+                      <span className="nb-muted nb-small">
+                        {t("review.page", { page: t.num(l.bookPage) })} ·{" "}
+                        {t("review.times", { n: t.num(r!.completedCount) })}
+                      </span>
+                    </span>
+                    <span
+                      className="nb-review-stars"
+                      role="img"
+                      aria-label={t("review.stars", { n: t.num(r!.stars), total: t.num(most) })}
+                    >
+                      {Array.from({ length: most }, (_, i) => (
+                        <Icon key={i} name="star" size={20} tone={i < r!.stars ? undefined : "yellow"} />
+                      ))}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+          {practice > 0 && (
+            <p className="nb-row nb-wrap nb-center-y nb-m0">
+              <span className="nb-muted">{t("review.bankText", { n: t.num(practice) })}</span>
+              <Link href={t.href("/words")} className="nb-btn nb-btn-ok nb-w-auto">
+                <Icon name="box" size={22} /> {t("review.toBank")}
+              </Link>
+            </p>
+          )}
+        </section>
+      )}
 
       {stages.map((st, si) => {
         const pal = catalog.palette[si % catalog.palette.length] ?? "yellow";

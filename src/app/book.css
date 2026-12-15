@@ -424,6 +424,7 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-swatch[aria-checked="true"]{box-shadow:0 0 0 3px var(--c)}
 .nb-band-danger{--fill:var(--nb-color-danger-soft);--line:var(--nb-color-danger);display:flex;flex-direction:column;gap:10px}
 .nb-review-list{display:flex;flex-direction:column;gap:10px}
+.nb-review-band{gap:12px}
 .nb-review-row{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 12px;border-radius:18px;border:2px solid var(--nb-color-border);background:var(--nb-color-surface);color:var(--nb-color-ink);text-decoration:none}
 .nb-review-page{flex:none;width:48px;height:48px;box-sizing:border-box;border-radius:14px;background:var(--fill);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px}
 .nb-review-text b{font-size:17px}

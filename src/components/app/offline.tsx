@@ -51,7 +51,7 @@ const SAVED_KEY = "nur-albayan.offline-saved";
 
 /** The pages and book data a learner needs offline, in this locale. */
 function bookUrls(locale: string, pages: number[]) {
-  const tabs = ["", "/games", "/review", "/mistakes", "/badges", "/profile"];
+  const tabs = ["", "/games", "/words", "/words?part=learned", "/badges", "/profile"];
   return [
     ...tabs.map((p) => `/${locale}${p}`),
     ...[...PLAYABLE].map((g) => `/${locale}/games/${g}`),

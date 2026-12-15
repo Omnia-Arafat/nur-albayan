@@ -1,8 +1,6 @@
-import { Mistakes } from "@/components/screens/mistakes";
-import { titled } from "@/modules/i18n/title";
+import { redirect } from "next/navigation";
 
-export const generateMetadata = titled("nav.mistakes");
-
-export default function Page() {
-  return <Mistakes />;
+/** Old links: this part now lives in /words. */
+export default async function Page(props: PageProps<"/[locale]/mistakes">) {
+  redirect(`/${(await props.params).locale}/words`);
 }

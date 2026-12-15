@@ -1,8 +1,6 @@
-import { Review } from "@/components/screens/review";
-import { titled } from "@/modules/i18n/title";
+import { redirect } from "next/navigation";
 
-export const generateMetadata = titled("nav.review");
-
-export default function Page() {
-  return <Review />;
+/** Old links: this part now lives in /cards. */
+export default async function Page(props: PageProps<"/[locale]/review">) {
+  redirect(`/${(await props.params).locale}/cards`);
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useToolUse } from "@/components/app/usage";
+import type { ReactNode } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { useApp, useT } from "@/components/app/app-data";
@@ -23,7 +24,8 @@ const PALETTES = ["sky", "lime", "peach", "lavender", "mint", "yellow", "pink"];
  * The words album: every word the learner has read right, page by page, so they see their library grow.
  * The newest ones (this week) can be shown on their own.
  */
-export function Album() {
+/** The words read right, page by page: inside "My words", under its `top` (the page's title and its two parts). */
+export function Album({ top }: { top?: ReactNode } = {}) {
   useToolUse("album");
   const { lessons } = useApp();
   const t = useT();
@@ -73,15 +75,19 @@ export function Album() {
 
   return (
     <main className="nb-page">
+      {top}
       <section className="nb-card nb-anim-rise">
         <div className="nb-spread">
           <div>
-            <h1 className="nb-h1">{t("album.title")}</h1>
+            {top ? <h2 className="nb-h2">{t("album.title")}</h2> : <h1 className="nb-h1">{t("album.title")}</h1>}
             <p className="nb-sub">{t("album.intro")}</p>
           </div>
-          <span className="nb-hide-phone nb-flex">
-            <Icon name="album" size={64} tone="sky" />
-          </span>
+          {/* Under "My words" its title carries this picture already. */}
+          {!top && (
+            <span className="nb-hide-phone nb-flex">
+              <Icon name="album" size={64} tone="sky" />
+            </span>
+          )}
         </div>
         <div className="nb-row">
           <Tag palette="sky">

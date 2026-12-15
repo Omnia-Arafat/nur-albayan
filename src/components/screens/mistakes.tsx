@@ -1,6 +1,7 @@
 "use client";
 
 import { useToolUse } from "@/components/app/usage";
+import type { ReactNode } from "react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { announce } from "@/components/app/announce";
@@ -41,7 +42,8 @@ const MODES: { value: Mode; key: string; icon: string }[] = [
   { value: "instant_repeat", key: "instant", icon: "timer" },
 ];
 
-export function Mistakes() {
+/** The mistake bank: inside "My words", under its `top` (the page's title and its two parts). */
+export function Mistakes({ top }: { top?: ReactNode } = {}) {
   useToolUse("mistakes");
   const { catalog, lessons } = useApp();
   const t = useT();
@@ -296,12 +298,17 @@ export function Mistakes() {
 
   return (
     <main className="nb-page">
+      {top}
       <div className="nb-cols">
         <div className="nb-col-main">
           <section className="nb-card nb-anim-rise">
             <div className="nb-spread">
               <div>
-                <h1 className="nb-h1">{t("mistakes.title")}</h1>
+                {top ? (
+                  <h2 className="nb-h2">{t("mistakes.title")}</h2>
+                ) : (
+                  <h1 className="nb-h1">{t("mistakes.title")}</h1>
+                )}
                 <p className="nb-sub">{t("mistakes.intro", { n: need })}</p>
               </div>
               <span className="nb-hide-phone nb-flex">

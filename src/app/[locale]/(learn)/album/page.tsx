@@ -1,8 +1,6 @@
-import { Album } from "@/components/screens/album";
-import { titled } from "@/modules/i18n/title";
+import { redirect } from "next/navigation";
 
-export const generateMetadata = titled("nav.album");
-
-export default function Page() {
-  return <Album />;
+/** Old links: this part now lives in /words. */
+export default async function Page(props: PageProps<"/[locale]/album">) {
+  redirect(`/${(await props.params).locale}/words?part=learned`);
 }

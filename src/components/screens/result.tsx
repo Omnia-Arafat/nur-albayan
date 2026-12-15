@@ -193,7 +193,7 @@ export function Result({
           </Link>
         )}
         {missed.length > 0 && !homework && (
-          <Link href={t.href("/mistakes")} className="nb-btn nb-btn-soft">
+          <Link href={t.href("/words")} className="nb-btn nb-btn-soft">
             <Icon name="box" size={24} /> {t("result.reviewWords")}
           </Link>
         )}

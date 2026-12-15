@@ -23,16 +23,14 @@ const CARDS = { path: "/cards", key: "nav.cards", icon: "grid-3" };
 /** The learner's own sections, under one "Student" menu in the header (with their stars on its button). */
 const STUDENT = [
   { path: "/games", key: "nav.games", icon: "cards" },
-  { path: "/review", key: "nav.review", icon: "review" },
-  { path: "/mistakes", key: "nav.mistakes", icon: "box" },
-  { path: "/album", key: "nav.album", icon: "album" },
+  { path: "/words", key: "nav.words", icon: "album" },
   { path: "/badges", key: "nav.badges", icon: "crown" },
 ];
 const TABS = [CARDS, ...STUDENT];
 
 /**
- * The site header, one clean row: the book's name; the book's pages and the "Student" menu (games, review, mistake
- * bank, my words, badges, with the learner's stars on its button); then the dashboard for staff, a "Help" menu (the
+ * The site header, one clean row: the book's name; the book's pages and the "Student" menu (games, my words (the
+ * mistake bank and the album), badges, with the learner's stars on its button); then the dashboard for staff, a "Help" menu (the
  * guide, reporting a problem, the language), the settings and the learner's avatar (with their level) that opens
  * the profile. On narrow screens the two sections drop to a second row.
  */
