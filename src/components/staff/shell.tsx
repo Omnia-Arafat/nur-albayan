@@ -88,7 +88,8 @@ export function StaffShell({
           </button>
         </div>
       </header>
-      <main className="nb-page nb-staff-page">
+      {/* The menu stands outside <main>, so "skip to content" lands on the page itself and not on the menu. */}
+      <div className="nb-page nb-staff-page">
         <div className="nb-dash">
           <nav className="nb-sidenav" aria-label={t("staff.menu")} ref={menu}>
             {nav.map((n, i) =>
@@ -109,9 +110,9 @@ export function StaffShell({
               ),
             )}
           </nav>
-          <div className="nb-col-main">{children}</div>
+          <main className="nb-col-main">{children}</main>
         </div>
-      </main>
+      </div>
     </>
   );
 }

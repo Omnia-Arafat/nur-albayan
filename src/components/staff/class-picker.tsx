@@ -1,11 +1,17 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 import { useT } from "@/components/app/app-data";
 import { Select } from "@/components/book/controls";
 
-/** The classroom dropdown on teacher pages; the choice lives in ?class= so pages stay shareable. */
+import { CLASS_COOKIE } from "./class-cookie";
+
+/**
+ * The classroom dropdown on teacher pages; the choice lives in ?class= so pages stay shareable, and in a cookie so the
+ * other teacher pages open on the same class.
+ */
 export function ClassPicker({
   classes,
   current,
@@ -16,6 +22,9 @@ export function ClassPicker({
   const t = useT();
   const router = useRouter();
   const path = usePathname();
+  useEffect(() => {
+    document.cookie = `${CLASS_COOKIE}=${current}; path=/; max-age=31536000; samesite=lax`;
+  }, [current]);
   return (
     <Select
       label={t("teacher.class")}

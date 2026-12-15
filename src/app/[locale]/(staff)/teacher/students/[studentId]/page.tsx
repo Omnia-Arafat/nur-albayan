@@ -4,6 +4,7 @@ import { requireStaff } from "@/components/staff/access";
 import { StudentDetail } from "@/components/staff/student-detail";
 import { studentReport } from "@/modules/classroom/report";
 import { isMember, listClassrooms } from "@/modules/classroom/service";
+import { homeworkOf, sameLearner } from "@/modules/homework/service";
 import { titled } from "@/modules/i18n/title";
 
 export const generateMetadata = titled("staff.students");
@@ -26,5 +27,9 @@ export default async function Page({ params, searchParams }: PageProps<"/[locale
   }
   const report = room && (await studentReport(db, room.id, studentId, locale));
   if (!report) notFound();
-  return <StudentDetail report={report} />;
+  // Homework knows its learner by the name the teacher typed, so this student's are the ones under their name.
+  const homework = (await homeworkOf(db, viewer.profileId)).filter((h) =>
+    sameLearner(h.studentName, report.student.name),
+  );
+  return <StudentDetail report={report} homework={homework} />;
 }

@@ -1,4 +1,4 @@
-import { requireStaff } from "@/components/staff/access";
+import { pickClass, requireStaff } from "@/components/staff/access";
 import { TeacherSettings } from "@/components/staff/teacher-settings";
 import { listClassrooms } from "@/modules/classroom/service";
 import { titled } from "@/modules/i18n/title";
@@ -13,7 +13,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[locale
   const { db, viewer } = await requireStaff((await params).locale, "classrooms.manage");
   const classes = await listClassrooms(db, viewer);
   const asked = (await searchParams).class;
-  const current = classes.find((c) => c.id === asked) ?? classes[0];
+  const current = await pickClass(classes, asked);
   const [settings, mine, tools, timer, card] = await Promise.all([
     current ? settingsAt(db, "classroom", current.id) : Promise.resolve([]),
     settingsAt(db, "teacher", viewer.profileId),

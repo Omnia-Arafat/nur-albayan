@@ -1195,12 +1195,7 @@
     "homework.colStudent": "الطالب",
     "homework.colPage": "الصفحة",
     "homework.colDue": "آخر يوم",
-    "homework.colStatus": "الحال",
     "homework.colLink": "الرابط",
-    "homework.status.done": "منجز",
-    "homework.status.waiting": "بانتظار الإنجاز",
-    "homework.status.late": "متأخر",
-    "homework.doneAt": "في {when}",
     "staff.homework": "الواجبات",
     "cards.reviewStage": "المعالجة والمراجعة",
     "cards.reviewTag": "بنك الأخطاء",
@@ -2174,6 +2169,13 @@
     "nav.starsN.one": "نجمة واحدة",
     "nav.starsN.two": "نجمتان",
     "nav.starsN.few": "{n} نجوم",
-    "nav.helpMenu": "الدليل والإبلاغ واللغة"
+    "nav.helpMenu": "الدليل والإبلاغ واللغة",
+    "homework.group.late": "متأخرة ({n})",
+    "homework.group.waiting": "بانتظار الإنجاز ({n})",
+    "homework.group.done": "منجزة ({n})",
+    "homework.colDone": "أُنجز في",
+    "homework.ofStudent": "واجباته",
+    "homework.byName": "الواجبات التي كتبتَ عليها اسم هذا الطالب، المتأخرة أولًا.",
+    "homework.noneFor": "لا واجبات باسم هذا الطالب. أنشئ واجبًا من صفحة في الكتاب واكتب اسمه كما هو هنا."
   }
 }

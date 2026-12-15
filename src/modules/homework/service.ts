@@ -40,6 +40,12 @@ export async function homeworkOf(db: Db, teacherProfileId: string) {
   return all.map(row);
 }
 
+/** Whether a name typed on a homework is this learner's name, ignoring case and extra spaces. */
+export const sameLearner = (typed: string, name: string) => {
+  const key = (x: string) => x.normalize("NFC").trim().replace(/\s+/g, " ").toLocaleLowerCase();
+  return key(typed) === key(name);
+};
+
 /** The homework a link opens, or null for a token that is not one. */
 export async function homeworkByToken(db: Db, token: string) {
   if (!/^[A-Za-z0-9_-]{16,64}$/.test(token)) return null;

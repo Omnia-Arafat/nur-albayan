@@ -12,13 +12,15 @@ import { Icon } from "@/components/book/icon";
 import { Meter, Tag } from "@/components/book/parts";
 import { Pill, pillVars } from "@/components/book/word";
 import type { StudentReport } from "@/modules/classroom/report";
+import type { HomeworkRow } from "@/modules/homework/shared";
 
 import { NotesRecord } from "./note-box";
+import { HomeworkGroups } from "./teacher-homework";
 
 /** Accuracy at or above this reads as on track (the same display threshold as the overview). */
 const ON_TRACK = 0.8;
 
-export function StudentDetail({ report }: { report: StudentReport }) {
+export function StudentDetail({ report, homework }: { report: StudentReport; homework: HomeworkRow[] }) {
   const t = useT();
   const { locale, catalog } = useApp();
   const router = useRouter();
@@ -29,6 +31,7 @@ export function StudentDetail({ report }: { report: StudentReport }) {
   const [error, setError] = useState<string | null>(null);
   const [pin, setPin] = useState("");
   const [pinNote, setPinNote] = useState<string | null>(null);
+  const [hwSaid, setHwSaid] = useState("");
 
   const date = new Intl.DateTimeFormat(`${locale.code}-u-nu-${locale.numberingSystem}`, {
     day: "numeric",
@@ -131,6 +134,23 @@ export function StudentDetail({ report }: { report: StudentReport }) {
                 </div>
               ))}
             </div>
+          </section>
+
+          <section className="nb-card nb-anim-rise nb-stack-lg" aria-labelledby="nb-hw-of">
+            <div className="nb-stack">
+              <h2 className="nb-h2 nb-m0" id="nb-hw-of">
+                {t("homework.ofStudent")}
+              </h2>
+              <p className="nb-muted nb-m0">{t("homework.byName")}</p>
+              <p className="nb-muted nb-m0 nb-no-print" role="status">
+                {hwSaid}
+              </p>
+            </div>
+            {homework.length === 0 ? (
+              <p className="nb-m0">{t("homework.noneFor")}</p>
+            ) : (
+              <HomeworkGroups rows={homework} student level={3} onSaid={setHwSaid} />
+            )}
           </section>
 
           <section className="nb-card nb-anim-rise">

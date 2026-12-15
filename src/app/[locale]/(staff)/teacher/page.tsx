@@ -1,4 +1,4 @@
-import { requireStaff } from "@/components/staff/access";
+import { pickClass, requireStaff } from "@/components/staff/access";
 import { TeacherOverview } from "@/components/staff/teacher-overview";
 import { classLeaderboard, leaderboardOn } from "@/modules/classroom/leaderboard";
 import { classroomOverview, listClassrooms } from "@/modules/classroom/service";
@@ -10,7 +10,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[locale
   const { db, viewer } = await requireStaff((await params).locale, "classrooms.manage");
   const classes = await listClassrooms(db, viewer);
   const asked = (await searchParams).class;
-  const current = classes.find((c) => c.id === asked) ?? classes[0];
+  const current = await pickClass(classes, asked);
   const [overview, leaders] = current
     ? await Promise.all([
         classroomOverview(db, current.id),

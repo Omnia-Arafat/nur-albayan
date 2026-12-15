@@ -1190,12 +1190,7 @@
     "homework.colStudent": "Student",
     "homework.colPage": "Page",
     "homework.colDue": "Due by",
-    "homework.colStatus": "Status",
     "homework.colLink": "Link",
-    "homework.status.done": "Done",
-    "homework.status.waiting": "Waiting",
-    "homework.status.late": "Late",
-    "homework.doneAt": "on {when}",
     "staff.homework": "Homework",
     "cards.reviewStage": "Remediation and review",
     "cards.reviewTag": "Mistake bank",
@@ -2129,6 +2124,13 @@
     "nav.starsN": "{n} stars",
     "nav.starsN.one": "1 star",
     "nav.starsN.two": "2 stars",
-    "nav.helpMenu": "Guide, reporting and language"
+    "nav.helpMenu": "Guide, reporting and language",
+    "homework.group.late": "Late ({n})",
+    "homework.group.waiting": "Waiting ({n})",
+    "homework.group.done": "Done ({n})",
+    "homework.colDone": "Done on",
+    "homework.ofStudent": "Homework",
+    "homework.byName": "Homework you set under this student's name, late first.",
+    "homework.noneFor": "No homework under this student's name. Set one from a book page and type the name as shown here."
   }
 }
