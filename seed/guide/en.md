@@ -294,7 +294,7 @@ The **Settings** page in the teacher’s menu, which the top bar’s settings bu
 - **Teaching tools and the class timer:** the teacher’s own, following them into every class.
 
 ### Grading session
-The teacher picks the class, then the learner, then the page, and presses “Open the lesson page”. The page’s own lesson opens with the learner as the reader on the teacher’s device, with all of it: the challenge, the games, the cards, reading a word and the mistakes review. The top of the page says whom the teacher is reading with, beside “Open the class board” to show the card large in another window.
+The teacher picks the class, then the learner, then the page, and presses “Open the lesson page”. The page’s own lesson opens with the learner as the reader on the teacher’s device, with all of it: the challenge, the games, the cards, reading a word and the mistakes review. The top of the page says whom the teacher is reading with, beside “Open the display board” to show the card large in another window.
 - Everything the learner reads goes to their record in the class, graded by the teacher, and their mistakes and pages come from their own record.
 - At the end of the challenge the session is saved, and the teacher writes a note on the page.
 - The teacher can also start a session from “Start a grading session” in the learner’s report (it opens on the page they reached), or by picking the learner in “Who is reading now” on the cards page.
@@ -321,9 +321,12 @@ A side bar, for teachers and administrators only, to write and point on any page
 
 In their settings the teacher chooses which tools they see, or hides the bar altogether.
 
-### Class board for large screens
-- For classes with a projector or a large screen: the teacher opens the “class board” in a window on the projector and starts a grading session in another window.
-- Each time the teacher moves to a new card, the word appears large and clear on the projector for the whole class.
+### Display board (for Zoom and large screens)
+The “display board” shows the word being read, large, in a window of its own. Opened before any lesson, it explains itself in three numbered steps:
+1. Share this window alone with the learner in Zoom (or show it on the classroom projector).
+2. Open the cards or a grading session in a second window for yourself, with the “Open the cards in a new tab” button.
+3. Each word you open there shows here, large.
+- Under the steps, a status line the screen reader says: “The board is waiting…”, then “The board is connected” once the lesson starts; nothing is said with each word, so the teacher is not talked over in the session.
 - The two windows talk to each other locally on the same device, with no network needed and no data leaving the device.
 
 ### Class timer
@@ -407,8 +410,8 @@ Sign in with your account: every reader’s progress is kept there and reaches a
 ### Where should my child start if they can read a little?
 With the **placement test** in the profile: it suggests the right page in a few minutes.
 
-### Why does the class board not follow the teacher?
-The class board talks locally between windows of the same device, so the grading session window and the class board window must be open in the same browser on the same computer. It does not work if the grading session is on the teacher’s phone and the projector is connected to another computer.
+### Why does the display board not follow the teacher?
+The display board talks locally between windows of the same device, so the grading session window and the display board window must be open in the same browser on the same computer. It does not work if the grading session is on the teacher’s phone and the projector is connected to another computer.
 
 ### When does a word leave the mistake bank?
 When the child reads it right three times in a row. A mistake along the way sets the count back to zero.

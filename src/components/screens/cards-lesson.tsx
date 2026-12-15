@@ -24,6 +24,8 @@ import { BigWord, pillVars, spoken, wordName } from "@/components/book/word";
 import type { RuleSlide } from "@/modules/content/rules";
 import type { Lesson } from "@/modules/content/service";
 import { ariaKeys } from "@/modules/keyboard/keys";
+import { active } from "@/modules/progress/local";
+import { useDevice } from "@/modules/progress/store";
 import { hasShapes } from "@/modules/shapes/shapes";
 
 import { useCardSession, useLessonSetting } from "./card-session";
@@ -71,6 +73,7 @@ export function CardsLesson({
   const setting = useLessonSetting();
   // A teacher reading with a class student: the session goes to the student's record, with the teacher's note.
   const reader = useClassReader();
+  const reading = active(useDevice());
   const withStudent = homework ? null : reader;
   // A page with no words to read (an introduction) opens on the page itself.
   // A homework has no menu: the page itself is its home, with the challenge one button away.
@@ -352,12 +355,13 @@ export function CardsLesson({
           {lesson.title}
         </h1>
       )}
-      {withStudent && (
+      {/* An open display board follows any lesson on this device (the windows talk on the device only). */}
+      {!homework && (
         <ClassBoard
           state={
             stage === "deck"
               ? {
-                  student: withStudent.name,
+                  student: withStudent?.name ?? reading?.name ?? "",
                   n: i + 1,
                   total: cards.length,
                   card: card

@@ -1046,9 +1046,8 @@
     "export.title": "Export the platform",
     "export.text": "Download the book's content, texts, colours, scoring, rewards and settings as one file. People and their progress are not included.",
     "export.download": "Download the export file",
-    "board.open": "Open the class board",
-    "board.toCards": "Open the cards",
-    "board.waiting": "Start a grading session in the other window; the word being read shows here.",
+    "board.open": "Open the display board",
+    "board.toCards": "Open the cards in a new tab",
     "colour.paper": "Page paper",
     "colour.surface": "Inside cards",
     "colour.ink": "Main ink",
@@ -1483,7 +1482,7 @@
     "sheet.notes": "Teacher's notes:",
     "sheet.parent": "Parent's signature: ______________",
     "a11y.skip": "Skip to content",
-    "board.pageTitle": "Class board",
+    "board.pageTitle": "Display board",
     "sheet.pageTitle": "Worksheet · page {page}",
     "break.versus": "{a} against {b}",
     "break.at": "row {r}, column {c}",
@@ -2162,6 +2161,11 @@
     "studentSettings.differsOwn": "{setting}: {value} (your setting for all readers: {class})",
     "studentSettings.backOwn": "Back to your setting for all readers",
     "studentSettings.backForOwn": "Back to your setting for all readers for: {setting}",
-    "studentSettings.backDoneOwn": "“{setting}” is back to your setting for all readers: {value}."
+    "studentSettings.backDoneOwn": "“{setting}” is back to your setting for all readers: {value}.",
+    "board.step1": "Share this window alone with the learner in Zoom.",
+    "board.step2": "Open the cards or a grading session in a second window for yourself.",
+    "board.step3": "Each word you open there shows here, large.",
+    "board.waitingStatus": "The board is waiting for a lesson open in another window on this device.",
+    "board.connected": "The board is connected: it now shows the lesson's words."
   }
 }

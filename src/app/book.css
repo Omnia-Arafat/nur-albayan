@@ -750,6 +750,10 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 /* ---------- classroom board (second screen) ---------- */
 .nb-board{min-height:100dvh;box-sizing:border-box;display:flex;flex-direction:column;gap:20px;padding:24px clamp(16px,4vw,48px);background:var(--nb-color-paper);color:var(--nb-color-ink)}
 .nb-board-wait{align-items:center;justify-content:center}
+.nb-board-help{max-width:640px;width:100%;align-items:center;text-align:center}
+.nb-board-steps{margin:0;padding-inline-start:1.6em;list-style:decimal;text-align:start;display:flex;flex-direction:column;gap:10px;font-size:1.15em;line-height:1.7}
+:lang(ar) .nb-board-steps{list-style-type:arabic-indic}
+.nb-board-steps li{padding-inline-start:.3em}
 .nb-board-top{font-size:clamp(18px,2.4vw,30px);font-weight:900}
 .nb-board-word{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--nb-font-naskh);font-weight:700;font-size:clamp(64px,min(20vw,32vh),260px);line-height:1.6;padding:2vw 4vw;border-radius:40px;background:var(--nb-color-surface);border:4px solid var(--line);box-shadow:inset 0 0 40px var(--fill)}
 .nb-board-done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-size:clamp(48px,8vw,120px)}
