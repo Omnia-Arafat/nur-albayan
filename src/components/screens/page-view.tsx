@@ -56,10 +56,23 @@ export function SectionView({ section, palette }: { section: Section; palette: s
     );
   }
   const variant = kind === "letter_tiles" ? "tiles" : kind === "sentences" || kind === "rule_table" ? "lines" : "words";
+  // Cells holding several forms in a row (أَ - ـأَ - أَ) need a whole row on a phone, or they break into two lines.
+  const long =
+    variant === "words" &&
+    section.items.some(
+      (it) =>
+        it.segments
+          .map((g) => g.text)
+          .join("")
+          .replace(/[\u064B-\u0652\s]/g, "").length > 7,
+    );
   return (
     <div className="nb-section">
       {label && <h3 className="nb-section-label">{label}</h3>}
-      <div className={`nb-word-grid nb-word-grid-${variant}`} style={{ "--cols": cols } as React.CSSProperties}>
+      <div
+        className={`nb-word-grid nb-word-grid-${variant}${long ? " nb-word-grid-long" : ""}`}
+        style={{ "--cols": cols } as React.CSSProperties}
+      >
         {section.items.map((it, i) => (
           <Pill
             key={it.id}

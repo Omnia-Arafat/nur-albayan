@@ -17,7 +17,9 @@ function fit(el: HTMLElement) {
   const room = el.clientWidth - parseFloat(cs.paddingInlineStart) - parseFloat(cs.paddingInlineEnd);
   if (room <= 0) return;
   const range = document.createRange();
-  range.selectNodeContents(el);
+  // Only the word as drawn: a pill also holds its text for screen readers, placed out of sight, which would
+  // stretch the measure from the word to wherever that copy sits (and shrink the word for nothing).
+  range.selectNodeContents(el.querySelector(":scope > .nb-pill-face") ?? el);
   // A box mid-animation is drawn scaled; undo that so the word is measured at its laid-out size.
   const drawn = el.getBoundingClientRect().width;
   const need = range.getBoundingClientRect().width * (drawn > 0 ? el.offsetWidth / drawn : 1);

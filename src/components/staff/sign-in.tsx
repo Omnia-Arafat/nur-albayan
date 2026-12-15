@@ -1,5 +1,6 @@
 "use client";
 
+import { initialOf } from "@/lib/initial";
 import { Brand } from "@/components/app/header";
 import { PageHead } from "@/components/book/parts";
 import Link from "next/link";
@@ -100,7 +101,7 @@ export function SignIn({
                   onClick={() => go(p)}
                 >
                   <span className="nb-big-avatar nb-staff-avatar" aria-hidden="true">
-                    <span className="nb-avatar-letter">{Array.from(p.name)[0]}</span>
+                    <span className="nb-avatar-letter">{initialOf(p.name)}</span>
                   </span>
                   <b dir="auto">{p.name}</b>
                   <span className="nb-muted">{t(p.roleKey === "admin" ? "staff.admin" : "staff.teacher")}</span>

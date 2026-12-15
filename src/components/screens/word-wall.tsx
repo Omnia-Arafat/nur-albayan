@@ -150,7 +150,9 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
         onClick={() => open(w.id)}
       >
         {shown ? (
-          <span className={game === "tiles" && isOpen ? "nb-anim-flip nb-flex" : "nb-flex"}>
+          <span
+            className={`nb-flex${game === "tiles" && isOpen ? " nb-anim-flip" : ""}${textOf(w).length > 16 ? " nb-wall-long" : ""}`}
+          >
             <Pill
               segments={w.segments}
               script={w.script}
@@ -158,7 +160,7 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
               kind={w.kind}
               palette={mark === "done" ? "lime" : "yellow"}
               // A whole verse in a honeycomb cell is set smaller, so it stays inside the cell's six sides.
-              size={game === "honeycomb" && textOf(w).length > 16 ? 18 : 24}
+              size={game === "honeycomb" ? (textOf(w).length > 16 ? 24 : 40) : 24}
               // Boxes keep one height on the board: a long verse shrinks to fit its box instead of stretching the row.
               {...(game === "boxes" || game === "curtain" ? { "data-fit-tall": "", "data-fit-min": "0.3" } : {})}
             />
@@ -426,7 +428,7 @@ function Reveal({
         card={word.card}
         kind={word.kind}
         palette="yellow"
-        size={40}
+        size={60}
       />
       <div className="nb-row nb-row-btns nb-center">
         <GradeButtons keys="grade" onGrade={onGrade} />

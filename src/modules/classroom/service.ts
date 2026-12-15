@@ -1,3 +1,4 @@
+import { initialOf } from "@/lib/initial";
 import "server-only";
 
 import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
@@ -145,7 +146,7 @@ export async function classroomStudents(db: Db, classroomId: string): Promise<St
   ]);
   const today = new Date().toISOString().slice(0, 10);
   return rows.map(({ st, av, col }) => {
-    const letter = st.useFirstLetter || !av ? (Array.from(st.displayName)[0] ?? "") : (av.value ?? "");
+    const letter = st.useFirstLetter || !av ? initialOf(st.displayName) : (av.value ?? "");
     const streak = streaks.find((x) => x.studentId === st.id);
     const a = acc.find((x) => x.studentId === st.id)?.accuracy;
     return {
@@ -179,17 +180,7 @@ export async function classroomOverview(db: Db, classroomId: string, days = 7): 
   let kpis: Overview["kpis"] = { accuracy: null, lessonsDone: 0, bankWords: 0, readToday: 0 };
   let hardest: Overview["hardest"] = [];
   if (ids.length) {
-    const [[acc], [done], [today], wrong] = await Promise.all([
-      db
-        .select({
-          correct: sql<number>`count(*) filter (where ${s.attempts.result} = 'correct')`,
-          total: count(),
-        })
-        .from(s.attempts)
-        .innerJoin(s.sessions, eq(s.sessions.id, s.attempts.sessionId))
-        .where(
-          and(inArray(s.sessions.studentId, ids), gte(s.attempts.occurredAt, since), eq(s.attempts.surface, "card")),
-        ),
+    const [[done], [today], wrong] = await Promise.all([
       db
         .select({ n: count() })
         .from(s.sessions)
@@ -206,8 +197,10 @@ export async function classroomOverview(db: Db, classroomId: string, days = 7): 
         .orderBy(sql`count(*) desc`)
         .limit(5),
     ]);
+    const rated = students.flatMap((x) => (x.accuracy == null ? [] : [x.accuracy]));
     kpis = {
-      accuracy: Number(acc.total) ? Number(acc.correct) / Number(acc.total) : null,
+      // The average of the students' own rates, as the table under it shows them, so the two always agree.
+      accuracy: rated.length ? rated.reduce((n, x) => n + x, 0) / rated.length : null,
       lessonsDone: Number(done.n),
       bankWords: students.reduce((n, x) => n + x.bankCount, 0),
       readToday: Number(today.n),

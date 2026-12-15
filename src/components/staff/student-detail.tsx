@@ -26,6 +26,9 @@ import { HomeworkGroups } from "./teacher-homework";
 /** Accuracy at or above this reads as on track (the same display threshold as the overview). */
 const ON_TRACK = 0.8;
 
+/** How many words to review the report shows before "show all": the rest would push everything else far down. */
+const BANK_SHOWN = 6;
+
 export function StudentDetail({
   report,
   homework,
@@ -47,6 +50,7 @@ export function StudentDetail({
   const { student, classroom } = report;
   const base = `/api/v1/classrooms/${classroom.id}/students/${student.id}`;
   const [confirm, setConfirm] = useState<string | null>(null);
+  const [allBank, setAllBank] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pin, setPin] = useState("");
@@ -281,6 +285,27 @@ export function StudentDetail({
             )}
           </section>
 
+          <ProgressCompare log={report.log} />
+
+          <section className="nb-card nb-anim-rise">
+            <h2 className="nb-h2">{t("report.days", { n: 14 })}</h2>
+            {report.days.length ? (
+              <ul className="nb-plain nb-report-days">
+                {report.days.map((d) => (
+                  <li key={d.day}>
+                    <b>{date.format(new Date(`${d.day}T12:00:00`))}</b>
+                    <span className="nb-muted nb-small">
+                      {t("report.dayLine", { reads: d.reads, pct: t.pct(d.reads ? d.correct / d.reads : 0) })}
+                      {d.byTeacher > 0 && ` · ${t("report.byTeacher", { n: d.byTeacher })}`}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="nb-muted nb-m0">{t("report.noDays", { n: 14 })}</p>
+            )}
+          </section>
+
           <section className="nb-card nb-anim-rise nb-overflow-visible">
             <h2 className="nb-h2">{t("notes.record")}</h2>
             <NotesRecord classroomId={classroom.id} studentId={student.id} />
@@ -296,8 +321,9 @@ export function StudentDetail({
             {report.bank.length ? (
               <>
                 <ul className="nb-plain nb-report-bank">
-                  {report.bank.map((w) => (
-                    <li key={w.itemId}>
+                  {report.bank.map((w, i) => (
+                    // The first words on screen, all of them in print and once asked for.
+                    <li key={w.itemId} className={!allBank && i >= BANK_SHOWN ? "nb-print-only" : undefined}>
                       <Pill segments={w.segments} script={w.script} card={w.card} palette="pink" size={24} />
                       <span className="nb-muted nb-small">
                         {t("lesson.pageTag", { page: w.bookPage })} · {t("report.missN", { n: w.missCount })}
@@ -314,6 +340,11 @@ export function StudentDetail({
                     </li>
                   ))}
                 </ul>
+                {!allBank && report.bank.length > BANK_SHOWN && (
+                  <button type="button" className="nb-btn nb-btn-quiet nb-no-print" onClick={() => setAllBank(true)}>
+                    {t("report.showAll", { n: t.num(report.bank.length) })}
+                  </button>
+                )}
                 <div className="nb-no-print">
                   {confirm === "bank" ? (
                     <div className="nb-report-confirm">
@@ -344,33 +375,12 @@ export function StudentDetail({
             )}
           </section>
 
-          <ProgressCompare log={report.log} />
-
-          <section className="nb-card nb-anim-rise">
-            <h2 className="nb-h2">{t("report.days", { n: 14 })}</h2>
-            {report.days.length ? (
-              <ul className="nb-plain nb-report-days">
-                {report.days.map((d) => (
-                  <li key={d.day}>
-                    <b>{date.format(new Date(`${d.day}T12:00:00`))}</b>
-                    <span className="nb-muted nb-small">
-                      {t("report.dayLine", { reads: d.reads, pct: t.pct(d.reads ? d.correct / d.reads : 0) })}
-                      {d.byTeacher > 0 && ` · ${t("report.byTeacher", { n: d.byTeacher })}`}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="nb-muted nb-m0">{t("report.noDays", { n: 14 })}</p>
-            )}
-          </section>
-
           {student.username && (
             <form className="nb-card nb-anim-rise nb-no-print" onSubmit={savePin} noValidate>
               <h2 className="nb-h2">{t("report.newPin")}</h2>
               <p className="nb-muted nb-small nb-m0">{t("report.pinHelp")}</p>
               <label className="nb-field">
-                <span className="nb-label">{t("teacher.pin")}</span>
+                <span className="nb-label">{t("report.pinLabel")}</span>
                 <PinInput value={pin} onChange={setPin} />
               </label>
               {pinNote && (

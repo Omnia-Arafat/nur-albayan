@@ -1,3 +1,4 @@
+import { initialOf } from "@/lib/initial";
 import "server-only";
 
 import { and, asc, eq, gte, inArray, isNotNull, sql, sum } from "drizzle-orm";
@@ -343,7 +344,7 @@ export async function progressSnapshot(db: Db, studentId: string, today = new Da
     avatar:
       avatar?.value && avatar.kind !== "asset" && !st.useFirstLetter
         ? { kind: avatar.kind, value: avatar.value }
-        : { kind: "letter", value: Array.from(st.displayName)[0] ?? "" },
+        : { kind: "letter", value: initialOf(st.displayName) },
     colorTokenKey: colour?.tokenKey ?? "color.blue",
     settings: st.settings,
     prefsAt: st.prefsChangedAt?.toISOString(),

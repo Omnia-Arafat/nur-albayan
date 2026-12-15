@@ -147,7 +147,7 @@ export function RewardHunt({ game, from }: { game: RewardGame; from: string }) {
                 card={current.card}
                 kind={current.kind}
                 palette={pal}
-                size={44}
+                size={64}
               />
             </div>
             <div className="nb-row nb-row-btns nb-center">

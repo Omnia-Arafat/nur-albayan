@@ -1,5 +1,6 @@
 "use client";
 
+import { initialOf } from "@/lib/initial";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
@@ -56,7 +57,7 @@ export function StaffShell({
           <HelpMenu />
           <span className="nb-profile nb-staff-who">
             <span className="nb-avatar nb-staff-avatar" aria-hidden="true">
-              <span className="nb-avatar-letter">{Array.from(viewer.displayName)[0]}</span>
+              <span className="nb-avatar-letter">{initialOf(viewer.displayName)}</span>
             </span>
             <span className="nb-profile-text">
               <span className="nb-profile-name">{viewer.displayName}</span>

@@ -14,6 +14,7 @@ import { DeviceSettings } from "@/components/app/device-settings";
 import { FaridaHost } from "@/components/app/farida";
 import { OfflineSupport } from "@/components/app/offline";
 import { UsageTracker } from "@/components/app/usage";
+import { FloatAway } from "@/components/app/float-away";
 import { FitText } from "@/components/book/fit-text";
 import { DEVICE_KEY } from "@/modules/progress/keys";
 import { getDb } from "@/db/client";
@@ -101,6 +102,7 @@ export default async function LocaleLayout(props: LayoutProps<"/[locale]">) {
             <OfflineSupport />
             <FaridaHost />
             <FitText />
+            <FloatAway />
             <Announcer />
             {/* The first Tab stop on every page, before the announcement band and the header. */}
             <SkipLink />

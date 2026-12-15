@@ -248,8 +248,9 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
         return (
           <section key={st.position} className="nb-cards-stage" aria-labelledby={`nb-cards-stage-${st.position}`}>
             <div className="nb-row">
+              {/* The stage's colour as a mark (its title names it): a number here would clash with the unit's own. */}
               <Ribbon colour={st.tagToken ?? "color.purple.deep"} aria-hidden="true">
-                {t.num(st.position)}
+                <Icon name="book" size={20} colours={{ fill: "color.surface", line: "color.surface" }} />
               </Ribbon>
               {/* Each unit folds away behind its heading's button, which says whether it is open. */}
               <h2 id={`nb-cards-stage-${st.position}`} className="nb-stage-title">

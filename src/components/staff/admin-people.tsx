@@ -1,5 +1,6 @@
 "use client";
 
+import { initialOf } from "@/lib/initial";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -48,7 +49,7 @@ export function AdminPeople({ data, me }: { data: Data; me: string }) {
           {data.people.map((p) => (
             <li key={p.id} className="nb-person-row">
               <span className="nb-avatar nb-staff-avatar" aria-hidden="true">
-                <span className="nb-avatar-letter">{Array.from(p.name)[0]}</span>
+                <span className="nb-avatar-letter">{initialOf(p.name)}</span>
               </span>
               <span className="nb-review-text">
                 <b>{p.name}</b>

@@ -177,7 +177,7 @@ For a new student who already reads a little: thirty cards from the whole book, 
 ### The "My students" page
 The first page of the teacher dashboard:
 - Average correct reading, lessons done, words in the mistakes banks, and who read today.
-- **Add a student:** by name, with a username and a four-digit PIN if you want them to sign in themselves.
+- **Add a student:** by name, with a username and a PIN of four to six digits if you want them to sign in themselves.
 - **Students table:** where each one has reached, their reading rate, and their waiting words. Their name opens their report, and the **"Start"** button opens a grading session with them on the page they reached.
 - **Most missed words:** to review together.
 - **Messages from the admin:** what the admin sent you.

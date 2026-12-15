@@ -104,13 +104,13 @@ export function Worksheet({ page, title, words }: { page: number; title: string;
                 {order.map((w, i) => (
                   <tr key={w.id}>
                     <td>{t.num(i + 1)}</td>
-                    <td className="nb-sheet-word">
+                    <td className={`nb-sheet-word${long(w) ? " nb-sheet-long" : ""}`}>
                       <Pill
                         segments={w.segments}
                         script={w.script}
                         card={w.card}
                         palette={palettes[i % palettes.length]}
-                        size={long(w) ? 20 : 28}
+                        size={long(w) ? 24 : 40}
                       />
                     </td>
                     <td>

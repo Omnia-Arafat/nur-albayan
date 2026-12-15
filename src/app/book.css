@@ -143,6 +143,9 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-dash{flex-direction:column;align-items:stretch}
 .nb-sidenav{position:static;flex:none;width:100%;max-height:none;flex-direction:row;overflow-x:auto;border-radius:18px;padding:8px}
 .nb-sidenav a{flex:none}
+/* A short menu (the teacher's) fits the phone in even columns, an icon over its name, so no part of it hides. */
+.nb-sidenav:not(:has(>a:nth-of-type(6))){display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);overflow:visible;gap:4px;padding:6px}
+.nb-sidenav:not(:has(>a:nth-of-type(6))) a{flex-direction:column;justify-content:center;gap:2px;min-height:56px;padding:6px 2px;font-size:12px;line-height:1.25;text-align:center}
 .nb-sidenav .group{display:none}
 .nb-hide-phone{display:none !important}
 }
@@ -155,6 +158,8 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-h3{font-weight:900;font-size:20px;line-height:1.35}
 
 .nb-runs{display:inline;white-space:nowrap}
+/* A word that must wrap (a row of forms on a narrow card) breaks into even lines, never one form left alone. */
+.nb-pill,.nb-bigcard-word{text-wrap:balance}
 .nb-dir-ltr:dir(rtl),.nb-dir-rtl:dir(ltr){display:none!important}
 textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-seg-wide{width:100%}.nb-seg-wide button{flex:1}
@@ -247,6 +252,7 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-meter-row .nb-meter{flex:1}
 @container nb (max-width: 640px){
 .nb-word-grid{--cols-now:min(var(--cols,4),2);gap:8px}
+.nb-word-grid-long{--cols-now:1}
 .nb-word-grid-tiles{--cols-now:min(var(--cols,4),4)}
 .nb-word-grid-lines{grid-template-columns:minmax(0,1fr)}
 .nb-bigcard{font-size:calc(68px * var(--nb-text-scale,1));min-height:170px}
@@ -455,6 +461,8 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-wall-honeycomb .nb-wall-cell{clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);border-radius:0;box-shadow:none;min-height:104px;padding-inline:22px;border:0;background:var(--line)}
 .nb-wall-honeycomb .nb-wall-cell::before{content:"";position:absolute;inset:3px;clip-path:inherit;background:var(--fill)}
 .nb-wall-honeycomb .nb-wall-cell>*{position:relative}
+/* A word in a cell stays on one line (shrunk to fit if need be): its letters read in order. Only a verse wraps. */
+.nb-wall-honeycomb .nb-flex:not(.nb-wall-long) .nb-pill,.nb-wall-honeycomb .nb-flex:not(.nb-wall-long) .nb-pill *{white-space:nowrap}
 .nb-wall-honeycomb .nb-wall-cell.done{background:var(--nb-color-pill-lime-line)}
 .nb-wall-honeycomb .nb-wall-cell.done::before{background:var(--nb-color-pill-lime-fill)}
 .nb-wall-honeycomb .nb-wall-mark{inset-block-start:10px;inset-inline-end:50%;transform:translateX(50%)}
@@ -677,6 +685,8 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-report-bank,.nb-report-days{display:flex;flex-direction:column;gap:8px}
 .nb-report-bank li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 10px;border-radius:16px;border:2px solid var(--nb-color-border);background:var(--nb-color-surface)}
 .nb-report-bank li .nb-btn{margin-inline-start:auto;min-height:44px}
+.nb-report-bank li.nb-print-only{display:none}
+@media print{.nb-report-bank li.nb-print-only{display:flex}}
 .nb-report-days li{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding-block:6px;border-bottom:2px dashed var(--nb-color-border)}
 .nb-report-days li:last-child{border-bottom:0}
 .nb-print-only{display:none}
@@ -1136,6 +1146,10 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 .nb-teach-canvas[data-tool="laser"]{cursor:none}
 .nb-teach-canvas[data-tool="mark"]{cursor:pointer}
 .nb-teach{position:fixed;inset-inline-end:calc(10px + max(env(safe-area-inset-left),env(safe-area-inset-right)));bottom:calc(14px + env(safe-area-inset-bottom));z-index:80;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:8px;max-height:calc(100svh - 96px);font-family:var(--nb-font-ui)}
+.nb-teach,.nb-timer,.nb-timer-open{transition:translate .2s ease,opacity .2s ease}
+:root[data-float-away] .nb-teach,:root[data-float-away] .nb-timer-open{translate:0 calc(100% + 24px);opacity:0;pointer-events:none}
+:root[data-float-away] .nb-teach:focus-within,:root[data-float-away] .nb-timer-open:focus{translate:none;opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.nb-teach,.nb-timer,.nb-timer-open{transition:none}}
 .nb-teach-toggle{flex:none;display:flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:16px;background:var(--nb-color-pill-lavender-fill);border:3px solid var(--nb-color-pill-lavender-line);box-shadow:var(--nb-shadow-soft);cursor:pointer}
 .nb-teach-bar{min-height:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;overflow:hidden;border-radius:20px;background:var(--nb-color-surface);border:3px solid var(--nb-color-pill-lavender-line);box-shadow:var(--nb-shadow-soft)}
 /* The traffic light (teaching tools): two round lamps, and the screen's glow in the lamp's colour. */
@@ -1264,7 +1278,8 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 .nb-sheet-table th{font-size:14px;background:var(--nb-color-pill-sky-fill)}
 .nb-sheet-table td:first-child{inline-size:36px;font-weight:800}
 .nb-sheet-word{text-align:center}
-.nb-sheet-word .nb-pill{max-width:100%;white-space:normal}
+.nb-sheet-word .nb-pill{max-width:100%}
+.nb-sheet-long .nb-pill,.nb-sheet-long .nb-runs{white-space:normal}
 .nb-sheet-table td:nth-child(3),.nb-sheet-table td:nth-child(4){inline-size:84px}
 .nb-sheet-table th:first-child{inline-size:36px}.nb-sheet-table th:nth-child(3),.nb-sheet-table th:nth-child(4){inline-size:84px}
 @container nb (max-width: 640px){.nb-sheet{padding:14px 10px}.nb-sheet-table th,.nb-sheet-table td{padding:4px}.nb-sheet-table th:first-child,.nb-sheet-table td:first-child{inline-size:26px}.nb-sheet-table th:nth-child(3),.nb-sheet-table th:nth-child(4),.nb-sheet-table td:nth-child(3),.nb-sheet-table td:nth-child(4){inline-size:62px}.nb-sheet-table th{font-size:12px}}
