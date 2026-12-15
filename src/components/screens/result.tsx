@@ -34,6 +34,7 @@ export function Result({
   onAgain,
   base = "/cards",
   homework = false,
+  extra,
 }: {
   lesson: Lesson;
   data: ResultData;
@@ -43,6 +44,8 @@ export function Result({
   base?: string;
   /** Ended from a homework link: it was recorded as done, and nothing links away from the page. */
   homework?: boolean;
+  /** Shown under the result (a class student's session: its saving and the teacher's note). */
+  extra?: React.ReactNode;
 }) {
   const { catalog } = useApp();
   const t = useT();
@@ -203,6 +206,7 @@ export function Result({
           </Link>
         )}
       </div>
+      {extra}
     </main>
   );
 }

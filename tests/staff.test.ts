@@ -80,6 +80,30 @@ describe("teacher grading on the server", () => {
     expect(ov.students[0].bankCount).toBe(1);
     expect(ov.hardest[0].itemId).toBe(items[0].id);
   });
+
+  it("scores a card by the kind it was dealt as on the device, and a known kind only", async () => {
+    const [item] = drillable();
+    const once = async (id: string, cardTypeKey: string) => {
+      await recordSession(db, {
+        studentId,
+        lessonId: lesson.lessonId,
+        reads: [{ itemId: item.id, result: "correct", cardTypeKey }],
+        gradedBy: "teacher",
+        graderProfileId: teacherId,
+        clientSessionId: id,
+      });
+      const [a] = await db
+        .select({ points: s.attempts.points })
+        .from(s.attempts)
+        .innerJoin(s.sessions, eq(s.sessions.id, s.attempts.sessionId))
+        .where(eq(s.sessions.clientSessionId, id));
+      return a.points;
+    };
+    const golden = await once("kind-golden", "golden");
+    const normal = await once("kind-normal", "normal");
+    expect(golden).toBeGreaterThan(normal);
+    expect(await once("kind-unknown", "not-a-kind")).toBe(await once("kind-own", item.cardType ?? "normal"));
+  });
 });
 
 describe("settings", () => {

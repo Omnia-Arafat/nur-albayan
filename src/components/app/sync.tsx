@@ -46,8 +46,24 @@ async function keptReaders(): Promise<{ studentId: string; profile: LocalProfile
   });
 }
 
-/** This reader as its account holds it: a teacher's reader by its device id, a learner's as the account's own. */
+/** Where a class student's record is read and saved, for the teacher reading with them on this device. */
+const roomUrl = (r: NonNullable<LocalProfile["room"]>) =>
+  `/api/v1/classrooms/${r.classroomId}/students/${r.studentId}/progress`;
+
+async function classSnapshot(r: NonNullable<LocalProfile["room"]>): Promise<Snapshot | null> {
+  const res = await fetch(roomUrl(r), { cache: "no-store" }).catch(() => null);
+  if (!res?.ok) return null;
+  const d = (await res.json()) as { studentId: string; profile: unknown };
+  const parsed = localProfile.safeParse(d.profile);
+  return { studentId: d.studentId, profile: parsed.success ? parsed.data : null };
+}
+
+/**
+ * This reader as its account holds it: a class student by their class, a teacher's reader by its device id, a
+ * learner's as the account's own.
+ */
 async function remoteOf(p: LocalProfile, kept: boolean): Promise<Snapshot | null> {
+  if (p.room) return classSnapshot(p.room);
   if (!kept) return snapshot();
   const all = await keptReaders();
   if (!all) return null;
@@ -56,7 +72,12 @@ async function remoteOf(p: LocalProfile, kept: boolean): Promise<Snapshot | null
 }
 
 async function upload(p: LocalProfile, kept?: boolean): Promise<string | null> {
-  const r = await fetch((kept ?? (await keepsReaders())) ? "/api/v1/me/readers" : "/api/v1/me/progress", {
+  const url = p.room
+    ? roomUrl(p.room)
+    : (kept ?? (await keepsReaders()))
+      ? "/api/v1/me/readers"
+      : "/api/v1/me/progress";
+  const r = await fetch(url, {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(p),
@@ -76,7 +97,7 @@ const markSaved = (id: string, sent: LocalProfile, studentId: string) =>
  * the profile belongs to another account.
  */
 export async function syncProfile(p: LocalProfile): Promise<boolean> {
-  const kept = await keepsReaders();
+  const kept = !p.room && (await keepsReaders());
   return syncWith(p, kept, await remoteOf(p, kept));
 }
 
@@ -119,7 +140,8 @@ async function keepAllReaders(state: DeviceState): Promise<void> {
   }
   const mine = new Set(all.map((x) => x.studentId));
   for (const p of state.profiles) {
-    if (keptThisVisit.has(p.id) || (p.link && !mine.has(p.link.studentId))) continue;
+    // A class student saves to their class (see ProgressSync), never to the teacher's account.
+    if (p.room || keptThisVisit.has(p.id) || (p.link && !mine.has(p.link.studentId))) continue;
     keptThisVisit.add(p.id);
     const held = all.find((x) => x.profile.id === p.id || x.studentId === p.link?.studentId);
     await syncWith(p, true, held ?? { studentId: null, profile: null });
@@ -157,6 +179,29 @@ export function autoLink(me: AccountLink, p: LocalProfile | null): Promise<boole
     if (!ok) autoFailed.add(id);
     return ok;
   });
+}
+
+/**
+ * Makes a class student the reader on this teacher's device: their record comes from the class (a reader already
+ * here for them is used again, and brought up to date by the sync). False when the class does not answer.
+ */
+export async function readWithStudent(room: NonNullable<LocalProfile["room"]>): Promise<boolean> {
+  const state = readDevice();
+  const here = state.profiles.find((p) => p.room?.studentId === room.studentId);
+  if (here) {
+    writeDevice({
+      ...state,
+      activeId: here.id,
+      profiles: state.profiles.map((p) => (p.id === here.id ? { ...p, room } : p)),
+    });
+    return true;
+  }
+  const remote = await classSnapshot(room);
+  if (!remote?.profile) return false;
+  const p = { ...linkedTo({ ...remote.profile, id: crypto.randomUUID() }, room.studentId), room };
+  const latest = readDevice();
+  writeDevice({ ...latest, profiles: [...latest.profiles, p], activeId: p.id });
+  return true;
 }
 
 /** A new device profile made from the account's progress, for a learner signing in on a new device. */

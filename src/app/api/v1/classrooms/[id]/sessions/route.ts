@@ -12,7 +12,16 @@ const graded = z.object({
   bookPage: z.number().int().positive(),
   clientSessionId: z.string().min(8).max(80),
   reads: z
-    .array(z.object({ itemId: z.uuid(), result: z.enum(["correct", "wrong"]) }))
+    .array(
+      z.object({
+        itemId: z.uuid(),
+        result: z.enum(["correct", "wrong"]),
+        /** The kind the card was dealt as in this session (speed, golden…), so the score matches the device's. */
+        cardTypeKey: z.string().max(40).optional(),
+        timedOut: z.boolean().optional(),
+        noPenalty: z.boolean().optional(),
+      }),
+    )
     .min(1)
     .max(400),
 });

@@ -104,6 +104,11 @@ export const localProfile = z.object({
       at: z.string(),
     })
     .optional(),
+  /**
+   * A class student a teacher reads with on their device: their record comes from the class and goes back to it
+   * (the teacher's own readers are kept in the teacher's account instead).
+   */
+  room: z.object({ classroomId: z.string(), studentId: z.string(), className: z.string() }).optional(),
 });
 export type LocalProfile = z.infer<typeof localProfile>;
 export type Mistake = z.infer<typeof mistake>;

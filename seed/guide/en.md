@@ -288,7 +288,10 @@ The **Settings** page in the teacher’s menu, which the top bar’s settings bu
 - **Teaching tools and the class timer:** the teacher’s own, following them into every class.
 
 ### Grading session
-The teacher picks the class, then the learner, then the page. The learner reads to the teacher, who presses the grading buttons on their own device, and each reading is saved in the learner’s record under the teacher’s name.
+The teacher picks the class, then the learner, then the page, and presses “Open the lesson page”. The page’s own lesson opens with the learner as the reader on the teacher’s device, with all of it: the challenge, the games, the cards, reading a word and the mistakes review. The top of the page says whom the teacher is reading with, beside “Open the class board” to show the card large in another window.
+- Everything the learner reads goes to their record in the class, graded by the teacher, and their mistakes and pages come from their own record.
+- At the end of the challenge the session is saved, and the teacher writes a note on the page.
+- The teacher can also start a session from “Start a grading session” in the learner’s report (it opens on the page they reached), or by picking the learner in “Who is reading now” on the cards page.
 
 ### A learner’s report
 - Where they have reached, their accuracy, points, streak, reading time, words read and words mastered.

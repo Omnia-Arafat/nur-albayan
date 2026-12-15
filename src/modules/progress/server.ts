@@ -9,7 +9,20 @@ import { type ScoringRules, scoringRules } from "@/modules/scoring/profile";
 
 import { dayKey } from "./local";
 
-export type GradedRead = { itemId: string; result: "correct" | "wrong"; occurredAt?: Date };
+/**
+ * One graded read. `cardTypeKey` is the kind the card was dealt as (drawn at random for each session on the device);
+ * without it the item's own kind counts.
+ */
+export type GradedRead = {
+  itemId: string;
+  result: "correct" | "wrong";
+  occurredAt?: Date;
+  cardTypeKey?: string;
+  /** A speed card read after its timer ran out. */
+  timedOut?: boolean;
+  /** Read with "no penalty", so a miss costs nothing. */
+  noPenalty?: boolean;
+};
 
 /** The default scoring profile, with its id (stored on every session so scores can be recomputed). */
 export async function defaultScoring(db: Db): Promise<{ id: string; rules: ScoringRules }> {
@@ -66,9 +79,11 @@ export async function recordSession(
     const reads = input.reads.filter((r) => byId.get(r.itemId)?.lessonId === input.lessonId);
     const scored = reads.map((r) => ({
       surface: "card" as const,
-      cardTypeKey: byId.get(r.itemId)!.cardTypeKey,
+      cardTypeKey: r.cardTypeKey && r.cardTypeKey in rules.cardTypes ? r.cardTypeKey : byId.get(r.itemId)!.cardTypeKey,
       result: r.result,
       gradedBy: input.gradedBy,
+      ...(r.timedOut ? { timedOut: true } : {}),
+      ...(r.noPenalty ? { noPenalty: true } : {}),
     }));
 
     const [session] = await tx

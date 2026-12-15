@@ -27,6 +27,7 @@ import { ariaKeys } from "@/modules/keyboard/keys";
 import { hasShapes } from "@/modules/shapes/shapes";
 
 import { useCardSession, useLessonSetting } from "./card-session";
+import { ClassBoard, ClassReadingBanner, ClassSessionEnd, useClassReader } from "./class-reading";
 import { NoteText, SectionView } from "./page-view";
 import { HomeworkAssign } from "./homework-assign";
 import { Result } from "./result";
@@ -68,6 +69,9 @@ export function CardsLesson({
   const router = useRouter();
   const dir = useDir();
   const setting = useLessonSetting();
+  // A teacher reading with a class student: the session goes to the student's record, with the teacher's note.
+  const reader = useClassReader();
+  const withStudent = homework ? null : reader;
   // A page with no words to read (an introduction) opens on the page itself.
   // A homework has no menu: the page itself is its home, with the challenge one button away.
   const home: Stage = homework ? "page" : "menu";
@@ -324,6 +328,16 @@ export function CardsLesson({
           onAgain={start}
           base="/cards"
           homework={Boolean(homework)}
+          extra={
+            withStudent && (
+              <ClassSessionEnd
+                room={withStudent.room}
+                name={withStudent.name}
+                bookPage={lesson.bookPage}
+                reads={reads}
+              />
+            )
+          }
         />
       </>
     );
@@ -337,6 +351,28 @@ export function CardsLesson({
         <h1 className="nb-sr-only" lang="ar">
           {lesson.title}
         </h1>
+      )}
+      {withStudent && (
+        <ClassBoard
+          state={
+            stage === "deck"
+              ? {
+                  student: withStudent.name,
+                  n: i + 1,
+                  total: cards.length,
+                  card: card
+                    ? {
+                        segments: card.it.segments,
+                        script: card.it.script,
+                        nur: card.it.card?.id ?? null,
+                        palette: card.palette,
+                      }
+                    : null,
+                  accuracy: null,
+                }
+              : null
+          }
+        />
       )}
       {/* The lesson bar: back to every lesson, score, learner, the page box and (in the challenge) the card box. */}
       <StageBar
@@ -443,6 +479,9 @@ export function CardsLesson({
         }
       />
 
+      {withStudent && (stage === "menu" || stage === "page") && (
+        <ClassReadingBanner room={withStudent.room} name={withStudent.name} />
+      )}
       {stage === "menu" && (
         <section className="nb-cards-menu nb-anim-rise" aria-labelledby="nb-cards-title">
           <div className="nb-cards-menu-side">

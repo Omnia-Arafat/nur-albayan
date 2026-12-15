@@ -754,15 +754,13 @@
     "teacher.needName": "اكتب اسم الطالب.",
     "teacher.pinRule": "الرقم السري ٤ إلى ٦ أرقام.",
     "grade.title": "جلسة تصحيح",
-    "grade.intro": "الطالب يقرأ وأنت تحكم. كل قراءة تُحفظ باسمك.",
+    "grade.intro": "اختر الطالب والصفحة، فتُفتح صفحة الدرس والطالب هو القارئ: التحدي والألعاب وقراءة الكلمة ومراجعة الأخطاء. ما يقرؤه يُحفظ في سجله بتصحيحك، وفي آخر التحدي تكتب ملاحظتك.",
     "grade.student": "الطالب",
     "grade.page": "الصفحة",
-    "grade.start": "ابدأ",
+    "grade.start": "افتح صفحة الدرس",
     "grade.saving": "جارٍ الحفظ…",
     "grade.saved": "حُفظت الجلسة لـ{name}.",
-    "grade.again": "جلسة أخرى",
     "grade.failed": "لم تُحفظ الجلسة. حاول مرة أخرى.",
-    "grade.pickStudent": "اختر طالبًا",
     "admin.edit": "تحرير",
     "admin.save": "حفظ",
     "admin.status": "الحالة",
@@ -2187,6 +2185,12 @@
     "studentSettings.backDone": "رجع «{setting}» إلى إعداد الفصل: {value}.",
     "studentSettings.open": "غيّر إعدادًا لـ{name}",
     "settings.forTeacher": "هذه إعدادات هذا القارئ وحده. أما إعداداتك لكل قرّائك وطلابك ففي",
-    "settings.teacherLink": "إعدادات المعلم"
+    "settings.teacherLink": "إعدادات المعلم",
+    "grade.opening": "جارٍ فتح سجل الطالب…",
+    "grade.openFailed": "تعذّر فتح سجل الطالب. تحقّق من الاتصال وحاول مرة أخرى.",
+    "report.startSession": "ابدأ جلسة تصحيح",
+    "classReading.with": "تقرأ الآن مع {name} من {class}.",
+    "classReading.saved": "ما يقرؤه يُحفظ في سجله بتصحيحك.",
+    "cards.readerOfClass": "{name} ({class})"
   }
 }

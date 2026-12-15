@@ -752,15 +752,13 @@
     "teacher.needName": "Write the student's name.",
     "teacher.pinRule": "The PIN is 4 to 6 digits.",
     "grade.title": "Grading session",
-    "grade.intro": "The student reads and you grade. Every read is saved under your name.",
+    "grade.intro": "Pick the student and the page, and the page's lesson opens with the student as the reader: the challenge, the games, reading a word and the mistakes review. What they read goes to their record, graded by you, and at the end of the challenge you write your note.",
     "grade.student": "Student",
     "grade.page": "Page",
-    "grade.start": "Start",
+    "grade.start": "Open the lesson page",
     "grade.saving": "Saving…",
     "grade.saved": "Session saved for {name}.",
-    "grade.again": "Another session",
     "grade.failed": "The session wasn't saved. Try again.",
-    "grade.pickStudent": "Choose a student",
     "admin.edit": "Edit",
     "admin.save": "Save",
     "admin.status": "Status",
@@ -2142,6 +2140,12 @@
     "studentSettings.backDone": "“{setting}” is back to the class's setting: {value}.",
     "studentSettings.open": "Change a setting for {name}",
     "settings.forTeacher": "These are this reader's own settings. Your settings for all your readers and students are in",
-    "settings.teacherLink": "the teacher's settings"
+    "settings.teacherLink": "the teacher's settings",
+    "grade.opening": "Opening the student's record…",
+    "grade.openFailed": "The student's record could not be opened. Check the connection and try again.",
+    "report.startSession": "Start a grading session",
+    "classReading.with": "You are reading with {name} of {class}.",
+    "classReading.saved": "What they read goes to their record, graded by you.",
+    "cards.readerOfClass": "{name} ({class})"
   }
 }

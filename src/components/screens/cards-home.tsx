@@ -15,6 +15,9 @@ import { pillVars } from "@/components/book/word";
 import { active } from "@/modules/progress/local";
 import { useDevice, writeDevice } from "@/modules/progress/store";
 
+import { readWithStudent } from "@/components/app/sync";
+
+import { useClassStudents } from "./class-reading";
 import { bookMap, isDone } from "./journey";
 
 // The units this browser has folded away, by stage position (a JSON list). On a first visit (nothing stored) every
@@ -58,6 +61,8 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
   const { lessons, catalog } = useApp();
   const t = useT();
   const me = active(useDevice());
+  // A teacher's class students can read here too: picking one brings their record from the class.
+  const classStudents = useClassStudents();
   const stages = bookMap(lessons);
   const withRules = new Set(rulePages);
   const started = Object.values(me?.records ?? {}).some((r) => r.completedCount > 0);
@@ -81,6 +86,23 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
   };
 
   const device = useDevice();
+  // The readers on this device (a class student with their class's name), then the teacher's class students not
+  // here yet; picking one of those brings their record from the class and makes them the reader.
+  const here = new Set(device.profiles.flatMap((p) => (p.room ? [p.room.studentId] : [])));
+  const named = (name: string, room?: { className: string }) =>
+    room ? t("cards.readerOfClass", { name, class: room.className }) : name;
+  const readers = [
+    ...device.profiles.map((p) => ({ value: p.id, label: named(p.name, p.room) })),
+    ...classStudents
+      .filter((c) => !here.has(c.studentId))
+      .map((c) => ({ value: `class:${c.classroomId}:${c.studentId}`, label: named(c.name, c) })),
+  ];
+  const pickReader = async (id: string) => {
+    const [kind, classroomId, studentId] = id.split(":");
+    if (kind !== "class") return writeDevice({ ...device, activeId: id });
+    const c = classStudents.find((x) => x.classroomId === classroomId && x.studentId === studentId);
+    if (!c || !(await readWithStudent(c))) announce(t("grade.openFailed"));
+  };
   const router = useRouter();
   // Go straight to a page by its number (typed in the book's digits or Latin ones).
   const goId = useId();
@@ -114,13 +136,8 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
         </span>
         {/* The second line: who reads now, a page to open by its number, and the units opened or folded. */}
         <div className="nb-cards-head-tools">
-          {device.profiles.length > 1 && me && (
-            <Select
-              label={t("cards.reader")}
-              value={me.id}
-              options={device.profiles.map((p) => ({ value: p.id, label: p.name }))}
-              onChange={(id) => writeDevice({ ...device, activeId: id })}
-            />
+          {readers.length > 1 && me && (
+            <Select label={t("cards.reader")} value={me.id} options={readers} onChange={(id) => void pickReader(id)} />
           )}
           <form className="nb-cards-go" onSubmit={go}>
             <label className="nb-label" htmlFor={goId}>

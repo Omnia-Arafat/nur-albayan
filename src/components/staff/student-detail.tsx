@@ -14,6 +14,8 @@ import { Pill, pillVars } from "@/components/book/word";
 import type { StudentReport } from "@/modules/classroom/report";
 import type { HomeworkRow } from "@/modules/homework/shared";
 
+import { useReadWith } from "@/components/screens/class-reading";
+
 import { NotesRecord } from "./note-box";
 import { type StudentSettingView, StudentSettings } from "./student-settings";
 import { HomeworkGroups } from "./teacher-homework";
@@ -31,7 +33,7 @@ export function StudentDetail({
   settings: StudentSettingView[];
 }) {
   const t = useT();
-  const { locale, catalog } = useApp();
+  const { locale, catalog, lessons } = useApp();
   const router = useRouter();
   const { student, classroom } = report;
   const base = `/api/v1/classrooms/${classroom.id}/students/${student.id}`;
@@ -41,6 +43,17 @@ export function StudentDetail({
   const [pin, setPin] = useState("");
   const [pinNote, setPinNote] = useState<string | null>(null);
   const [hwSaid, setHwSaid] = useState("");
+  const readWith = useReadWith();
+  const [opening, setOpening] = useState<"busy" | "failed" | null>(null);
+  // A grading session opens on the page the student reached (or the book's first page).
+  const startSession = async () => {
+    setOpening("busy");
+    const ok = await readWith(
+      { classroomId: classroom.id, studentId: student.id, className: classroom.name },
+      student.reachedPage ?? lessons[0]?.bookPage ?? 1,
+    );
+    if (!ok) setOpening("failed");
+  };
 
   const date = new Intl.DateTimeFormat(`${locale.code}-u-nu-${locale.numberingSystem}`, {
     day: "numeric",
@@ -108,17 +121,31 @@ export function StudentDetail({
               <Link href={t.href(`/teacher/students?class=${classroom.id}`)} className="nb-btn nb-btn-quiet">
                 <Icon name="back" size={20} tone="lavender" /> {t("report.back")}
               </Link>
-              <button
-                type="button"
-                className="nb-btn nb-btn-soft nb-w-auto"
-                onClick={() => {
-                  track("reportPrint");
-                  window.print();
-                }}
-              >
-                <Icon name="book" size={22} /> {t("report.print")}
-              </button>
+              <span className="nb-row nb-row-btns">
+                <button
+                  type="button"
+                  className="nb-btn nb-btn-ok nb-w-auto"
+                  disabled={opening === "busy"}
+                  onClick={() => void startSession()}
+                >
+                  <Icon name="check" size={22} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
+                  {t("report.startSession")}
+                </button>
+                <button
+                  type="button"
+                  className="nb-btn nb-btn-soft nb-w-auto"
+                  onClick={() => {
+                    track("reportPrint");
+                    window.print();
+                  }}
+                >
+                  <Icon name="book" size={22} /> {t("report.print")}
+                </button>
+              </span>
             </div>
+            <p className="nb-m0 nb-no-print" role="status">
+              {opening === "busy" ? t("grade.opening") : opening === "failed" ? t("grade.openFailed") : ""}
+            </p>
             <div className="nb-row nb-center-y nb-report-who">
               <Avatar profile={{ avatar: student.avatar, colorTokenKey: student.colorTokenKey }} />
               <div>

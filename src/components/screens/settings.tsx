@@ -141,8 +141,7 @@ export function LearnerSettings() {
         {locked.length > 0 && <p className="nb-muted nb-m0">{t("settings.someLocked")}</p>}
         {staff && (
           <p className="nb-m0">
-            {t("settings.forTeacher")}{" "}
-            <Link href={t.href("/teacher/settings")}>{t("settings.teacherLink")}</Link>
+            {t("settings.forTeacher")} <Link href={t.href("/teacher/settings")}>{t("settings.teacherLink")}</Link>
           </p>
         )}
       </section>
