@@ -36,7 +36,7 @@ There are three main ways to use the platform:
 ### Teacher and class
 - The site is made for teachers first: **whoever makes an account with an email** (a password, a sign-in link sent by email, or a Google account) has a teacher account at once. Signing in opens the **teacher dashboard**, and its button is in the top bar of every page.
 - The readers a teacher adds on their device from the profile are kept in their account with their progress, by themselves. Readers already on the device before signing in move to the account at the first sign-in, with nothing lost, and they appear on any other device the teacher signs in from.
-- The teacher dashboard lets teachers and class leaders open classes, add learners and follow their progress, run grading sessions, use teaching tools on screen, the class timer and the projector board.
+- The teacher dashboard lets teachers and class leaders open classes, add learners and follow their progress, run grading sessions, use teaching tools on screen with board mode, and the class timer.
 
 ---
 
@@ -47,7 +47,7 @@ The top bar holds:
 - **The “Student” button:** it shows the reader’s stars and opens a menu of their sections: games, my words and my badges.
 - **Teacher dashboard:** for teachers and administrators only.
 - **The “Help” button:** a menu with the user guide, reporting a problem, and switching to the other language.
-- **Settings.**
+- **Settings:** for a reader, the Settings part of “My profile”; for a teacher, the teacher’s settings.
 - **Reader badge:** the reader’s letter in their colour, with their level number; tapping it opens the profile.
 
 The site has four sections:
@@ -82,9 +82,9 @@ The reader’s words on one page in two parts, chosen at its top:
 ### 4. My badges
 The achievements page: the current level and what is left for the next, the effort log, certificates, badges, and the class leaderboard when the teacher has switched it on.
 
-The **profile** opens from the reader badge in the top bar. It is where you pick the active reader or add a new one, change the letter, colour and companion, take the placement test, use an account, save the book for offline use, and make backups.
+**“My profile”** opens from the reader badge in the top bar, with two buttons at its top: **“Reader”** and **“Settings”**. In “Reader” you pick the active reader or add a new one, change the letter, colour and companion, take the placement test, use an account, save the book for offline use, and make backups.
 
-**Settings** open from their button in the top bar or from the profile. They belong to the active reader on this device, in three parts. For a teacher signed in, the top bar’s settings button opens the teacher’s settings instead, and one reader’s settings open from “Settings” in the profile:
+**Settings** are the second part of “My profile”, also opened by their button in the top bar. They belong to the active reader on this device, in three parts. For a teacher signed in, the top bar’s settings button opens the teacher’s settings instead, and one reader’s settings open from “Settings” in the profile:
 - **Display and reading:** the day or night look, the text size, wider space between words and lines, the digits, higher contrast, colouring the syllables, a mark under colours, and less motion.
 - **Lesson and review:** the card session length (the whole page, or 10 or 20 cards, each session going on from where the last stopped; the page counts as read only once all its cards are read), the speed challenge countdown and its seconds, game breaks, how mistakes are reviewed, and hiding points and rankings for a child who finds competing hard.
 - **Sound:** the cheering sounds and their volume.
@@ -268,18 +268,21 @@ For a newcomer who can already read a little: thirty cards from across the book,
 The teacher dashboard has what a teacher needs to run classes:
 
 ### Working without classes (the default)
-Most lessons are one student per session, so classes start off. The teacher dashboard then shows **“My readers”**: the readers kept in the teacher’s account (each reader added on their device or from the Students page), each with their full report, their settings, grading sessions and the teacher’s notes on them. The teacher’s settings for all readers are theirs, and there is no leaderboard and no class code.
+Most lessons are one student per session, so classes start off. The teacher dashboard then shows **“My readers”**: the readers kept in the teacher’s account (each reader added on their device or with “Add student” in “My students”), each with their full report, their settings, grading sessions and the teacher’s notes on them. The teacher’s settings for all readers are theirs, and there is no leaderboard and no class code.
 
 On the **Settings** page the teacher turns on **“Use classes”** if they teach groups with a join code; classes then show in their pages and menu. Turning it off deletes no class and no learner, and a teacher who already had a class keeps classes on.
 
-### Classes and learners (when classes are on)
+### Classes (when classes are on)
 - **Classes:** open a class for each group; each class has a class code learners join with, and can be renamed or archived.
-- **Learners:** add a learner by name, with an optional user name and four-digit PIN so they can keep their results in an account; move a learner to another class or remove them from the class.
 
-### Class overview
+### The “My students” page
+The first page of the teacher dashboard, with everything about the learners in one place:
 - Average reading accuracy, lessons finished, words in the mistake banks, and how many read today.
-- A table of learners: where each has reached, their accuracy, their streak and their words waiting for review.
+- **Add student:** a button under the “Students” heading opens the form: the learner’s name, with an optional user name and four-digit PIN so they can keep their results in an account.
+- A table of learners: where each has reached, their accuracy, their streak and their words waiting for review. A learner’s name opens their report, and the **“Start”** button at the end of each row opens a grading session with them on the page they reached.
 - **Most missed words:** the words the class gets wrong most often, to review together.
+- **Messages:** what the admin sent the teacher, with how many are new.
+- Moving a learner to another class or removing them from the class is at the end of their report.
 - **Print the class report.**
 
 ### Teacher settings
@@ -294,7 +297,7 @@ The **Settings** page in the teacher’s menu, which the top bar’s settings bu
 The teacher picks the class, then the learner, then the page, and presses “Open the lesson page”. The page’s own lesson opens with the learner as the reader on the teacher’s device, with all of it: the challenge, the games, the cards, reading a word and the mistakes review. The top of the page says whom the teacher is reading with.
 - Everything the learner reads goes to their record in the class, graded by the teacher, and their mistakes and pages come from their own record.
 - At the end of the challenge the session is saved, and the teacher writes a note on the page.
-- The teacher can also start a session from “Start a grading session” in the learner’s report (it opens on the page they reached), or by picking the learner in “Who is reading now” on the cards page.
+- The quickest way to start a session is the “Start” button in the learner’s row in “My students”; the teacher can also start one from “Start a grading session” in the learner’s report (it opens on the page they reached), or by picking the learner in “Who is reading now” on the cards page.
 
 ### A learner’s report
 - Where they have reached, their accuracy, points, streak, reading time, words read and words mastered.

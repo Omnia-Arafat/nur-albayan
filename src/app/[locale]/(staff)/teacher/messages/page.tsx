@@ -1,12 +1,8 @@
-import { requireStaff } from "@/components/staff/access";
-import { TeacherInbox } from "@/components/staff/teacher-notices";
-import { titled } from "@/modules/i18n/title";
-import { myNotices } from "@/modules/teachers/service";
+import { redirect } from "next/navigation";
 
-export const generateMetadata = titled("notices.inbox");
-
-export default async function Page({ params }: PageProps<"/[locale]/teacher/messages">) {
-  const { locale } = await params;
-  const { db, viewer } = await requireStaff(locale, "classrooms.manage");
-  return <TeacherInbox notices={await myNotices(db, viewer.profileId, locale)} />;
+/** Old links: the students, their grading sessions and the admin's messages are now on the students page. */
+export default async function Page({ params, searchParams }: PageProps<"/[locale]/teacher/messages">) {
+  const asked = (await searchParams).class;
+  const locale = (await params).locale;
+  redirect(`/${locale}/teacher${typeof asked === "string" ? `?class=${encodeURIComponent(asked)}` : ""}`);
 }

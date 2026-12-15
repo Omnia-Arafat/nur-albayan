@@ -673,7 +673,6 @@
     "profile.letter": "Your letter",
     "profile.color": "Your colour",
     "profile.colorN": "Colour {n}",
-    "profile.settings": "Settings",
     "profile.sound": "Sounds and cheers",
     "profile.colours": "Colour the syllables as the book does",
     "profile.lessMotion": "Less motion",
@@ -1711,8 +1710,6 @@
     "settings.resetConfirm": "Return {name}’s settings to the original?",
     "settings.resetDone": "The original settings are back.",
     "settings.noProfile": "Settings belong to each reader. Choose a reader, or add a new one, on the profile page first.",
-    "profile.settingsIntro": "Look, text size and digits; the lesson and review; sound.",
-    "profile.openSettings": "Open {name}’s settings",
     "staff.settings": "Settings",
     "teacher.settingsIntro": "One screen for your settings: what you choose for all your readers, then what one class needs differently, then the teaching tools and the timer. One student's settings are in their report.",
     "teacher.classSettingsOf": "Class settings: {name}",
@@ -2155,6 +2152,15 @@
     "words.show": "Show",
     "words.practice": "To practise ({n})",
     "words.learned": "Learned ({n})",
-    "nav.words": "My words"
+    "nav.words": "My words",
+    "profile.partReader": "Reader",
+    "staff.myStudents": "My students",
+    "teacher.colSession": "Grading session",
+    "teacher.gradeWith": "Start a grading session with {name}",
+    "teacher.manageStudent": "Move or remove {name}",
+    "notices.newCount": "{n} new messages",
+    "notices.newCount.one": "One new message",
+    "notices.newCount.two": "Two new messages",
+    "teacher.gradeShort": "Start"
   }
 }

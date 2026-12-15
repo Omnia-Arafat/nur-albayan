@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 
 import { AccountCard, useMe } from "@/components/app/account";
@@ -18,7 +19,8 @@ import { updateProfile, useDevice, writeDevice } from "@/modules/progress/store"
 import { CHARACTERS, characterImage, COMPANION_SETTING } from "@/modules/characters";
 import { opening } from "@/components/app/opening";
 
-export function Profile() {
+/** The reader, their account and the book on this device: inside "My profile", under its `top`. */
+export function Profile({ top }: { top?: ReactNode } = {}) {
   const { catalog, lessons } = useApp();
   const t = useT();
   const device = useDevice();
@@ -65,8 +67,9 @@ export function Profile() {
 
   return (
     <main className="nb-page">
+      {top}
       <section className="nb-card nb-anim-rise">
-        <h1 className="nb-h1">{t("profile.who")}</h1>
+        {top ? <h2 className="nb-h2">{t("profile.who")}</h2> : <h1 className="nb-h1">{t("profile.who")}</h1>}
         <p className="nb-muted nb-m0">
           {keepsAll
             ? t("profile.keptAll")
@@ -236,17 +239,6 @@ export function Profile() {
           </section>
         )}
         <aside className="nb-col-side" aria-label={t("profile.side")}>
-          {me && (
-            <section className="nb-card nb-anim-rise" aria-labelledby="nb-profile-settings">
-              <h2 className="nb-h2" id="nb-profile-settings">
-                {t("profile.settings")}
-              </h2>
-              <p className="nb-muted nb-m0">{t("profile.settingsIntro")}</p>
-              <Link href={t.href("/settings")} className="nb-btn nb-btn-soft nb-w-auto nb-self-start">
-                <Icon name="settings" size={22} /> {t("profile.openSettings", { name: me.name })}
-              </Link>
-            </section>
-          )}
           <AccountCard />
           <SaveBook />
           {!signedIn && <DeviceBackupCard />}

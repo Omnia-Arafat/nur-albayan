@@ -1,23 +1,8 @@
-import { groupsFor, pickClass, requireStaff } from "@/components/staff/access";
-import { TeacherGrade } from "@/components/staff/teacher-grade";
-import { classroomStudents } from "@/modules/classroom/service";
-import { titled } from "@/modules/i18n/title";
+import { redirect } from "next/navigation";
 
-export const generateMetadata = titled("grade.title");
-
+/** Old links: the students, their grading sessions and the admin's messages are now on the students page. */
 export default async function Page({ params, searchParams }: PageProps<"/[locale]/teacher/grade">) {
-  const { locale } = await params;
-  const { db, viewer } = await requireStaff(locale, "students.grade");
-  const classes = await groupsFor(db, viewer, locale);
-  const { class: asked, student } = await searchParams;
-  const current = await pickClass(classes, asked);
-  const students = current ? await classroomStudents(db, current.id) : [];
-  return (
-    <TeacherGrade
-      classes={classes.map((c) => ({ id: c.id, name: c.name, students: Number(c.students), own: c.own }))}
-      current={current ? { id: current.id, name: current.name } : null}
-      asked={typeof student === "string" ? student : undefined}
-      students={students.map((s) => ({ id: s.id, name: s.name, reachedPage: s.reachedPage }))}
-    />
-  );
+  const asked = (await searchParams).class;
+  const locale = (await params).locale;
+  redirect(`/${locale}/teacher${typeof asked === "string" ? `?class=${encodeURIComponent(asked)}` : ""}`);
 }

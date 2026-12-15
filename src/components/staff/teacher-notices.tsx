@@ -103,13 +103,40 @@ export function TeacherNoticesHost() {
 }
 
 /** Every message the teacher has had, newest first, each with its button. */
-export function TeacherInbox({ notices }: { notices: TeacherNotice[] }) {
+export function TeacherInbox({ notices, embedded = false }: { notices: TeacherNotice[]; embedded?: boolean }) {
   const t = useT();
   const { locale } = useApp();
   useEffect(() => {
     for (const n of notices) if (!n.seen) void markNotice(n.id, "seen");
   }, [notices]);
   const date = new Intl.DateTimeFormat(locale.code, { dateStyle: "medium" });
+  // On the students page: a side section, newest first, with how many are new.
+  if (embedded) {
+    const fresh = notices.filter((n) => !n.seen).length;
+    return (
+      <section className="nb-card nb-stack nb-no-print" aria-labelledby="nb-inbox">
+        <h2 className="nb-h2 nb-m0" id="nb-inbox">
+          {t("notices.inbox")}
+        </h2>
+        {fresh > 0 && <p className="nb-m0">{t("notices.newCount", { n: t.num(fresh) })}</p>}
+        {notices.length ? (
+          <ul className="nb-plain nb-stack" role="list">
+            {notices.map((n) => (
+              <li key={n.id} className="nb-notice-row">
+                <p className="nb-muted nb-small nb-m0">{date.format(new Date(n.sentAt))}</p>
+                <p className="nb-notice-body nb-m0" dir="auto">
+                  {n.body}
+                </p>
+                <NoticeButton n={n} className="nb-btn nb-btn-soft nb-w-auto nb-self-start" />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="nb-muted nb-m0">{t("notices.inboxEmpty")}</p>
+        )}
+      </section>
+    );
+  }
   return (
     <div className="nb-stack-lg">
       <section className="nb-card nb-anim-rise">

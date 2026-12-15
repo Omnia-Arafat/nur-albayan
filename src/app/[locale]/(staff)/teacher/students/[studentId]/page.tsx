@@ -36,5 +36,13 @@ export default async function Page({ params, searchParams }: PageProps<"/[locale
     studentSettings(db, room!.id, studentId),
   ]);
   const homework = all.filter((h) => sameLearner(h.studentName, report.student.name));
-  return <StudentDetail report={report} homework={homework} settings={settings} ownGroup={room!.own} />;
+  return (
+    <StudentDetail
+      report={report}
+      homework={homework}
+      settings={settings}
+      ownGroup={room!.own}
+      others={classes.filter((c) => c.id !== room!.id && !c.own).map((c) => ({ id: c.id, name: c.name }))}
+    />
+  );
 }

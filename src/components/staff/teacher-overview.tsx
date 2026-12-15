@@ -2,8 +2,10 @@
 
 import { track } from "@/components/app/usage";
 import Link from "next/link";
+import { useState } from "react";
 
-import { useT } from "@/components/app/app-data";
+import { useApp, useT } from "@/components/app/app-data";
+import { useReadWith } from "@/components/screens/class-reading";
 import { Leaderboard } from "@/components/app/leaderboard";
 import { Avatar } from "@/components/app/header";
 import { Icon } from "@/components/book/icon";
@@ -12,7 +14,11 @@ import { Pill, pillVars } from "@/components/book/word";
 import type { LeaderRow } from "@/modules/classroom/leaderboard";
 import type { Overview } from "@/modules/classroom/service";
 
+import { AddStudent } from "./add-student";
 import { ClassPicker } from "./class-picker";
+import type { TeacherNotice } from "@/modules/teachers/shared";
+
+import { TeacherInbox } from "./teacher-notices";
 
 /** Students whose accuracy is at or above this read as on track (a display threshold, not scoring). */
 const ON_TRACK = 0.8;
@@ -21,16 +27,21 @@ export function TeacherOverview({
   classes,
   overview,
   leaders,
+  notices,
 }: {
   classes: { id: string; name: string; students: number; own?: boolean }[];
   overview: Overview | null;
   leaders: LeaderRow[] | null;
+  notices: TeacherNotice[];
 }) {
   const t = useT();
+  const { lessons } = useApp();
+  const readWith = useReadWith();
+  const [opening, setOpening] = useState<"busy" | "failed" | null>(null);
   if (!overview)
     return (
       <section className="nb-card">
-        <h1 className="nb-h1">{t("staff.overview")}</h1>
+        <h1 className="nb-h1">{t("staff.myStudents")}</h1>
         <p className="nb-muted nb-m0">{t("teacher.noClass")}</p>
         <Link href={t.href("/teacher/classes")} className="nb-btn nb-btn-ok nb-w-auto nb-self-start">
           <Icon name="grid-3" size={22} /> {t("classes.manage")}
@@ -40,6 +51,15 @@ export function TeacherOverview({
   const { kpis, students, hardest, classroom } = overview;
   // A teacher who works without classes sees their own readers: no class to print or to set.
   const own = classes.some((c) => c.own);
+  // A grading session opens on the page the student reached (or the book's first page), with them as the reader.
+  const grade = async (st: { id: string; reachedPage: number | null }) => {
+    setOpening("busy");
+    const ok = await readWith(
+      { classroomId: classroom.id, studentId: st.id, className: classroom.name },
+      st.reachedPage ?? lessons[0]?.bookPage ?? 1,
+    );
+    if (!ok) setOpening("failed");
+  };
   const kpi = [
     {
       icon: "check",
@@ -57,7 +77,7 @@ export function TeacherOverview({
         <section className="nb-card nb-anim-rise nb-overflow-visible">
           <div className="nb-teacher-top">
             <div>
-              <h1 className="nb-h1">{t("staff.overview")}</h1>
+              <h1 className="nb-h1">{t("staff.myStudents")}</h1>
               <p className="nb-muted nb-m0">
                 {t("teacher.lastDays", { n: t.num(overview.days) })}
                 {classroom.joinCode && <> · {t("teacher.joinCode", { code: classroom.joinCode })}</>}
@@ -90,13 +110,11 @@ export function TeacherOverview({
         <section className="nb-card nb-anim-rise">
           <div className="nb-spread">
             <h2 className="nb-h2">{t("staff.students")}</h2>
-            <Link
-              href={t.href(`/teacher/grade?class=${classroom.id}`)}
-              className="nb-btn nb-btn-soft nb-w-auto nb-no-print"
-            >
-              <Icon name="check" size={22} /> {t("teacher.startGrading")}
-            </Link>
           </div>
+          <AddStudent groupId={classroom.id} />
+          <p className="nb-m0 nb-no-print" role="status">
+            {opening === "busy" ? t("grade.opening") : opening === "failed" ? t("grade.openFailed") : ""}
+          </p>
           {students.length ? (
             <div className="nb-scroll-x">
               <table className="nb-table nb-table-wide nb-table-stack">
@@ -106,6 +124,7 @@ export function TeacherOverview({
                     <th>{t("teacher.colReached")}</th>
                     <th>{t("teacher.colAccuracy")}</th>
                     <th>{t("teacher.colBank")}</th>
+                    <th className="nb-no-print">{t("teacher.colSession")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -143,6 +162,17 @@ export function TeacherOverview({
                       <td data-label={t("teacher.colBank")}>
                         <Tag palette={st.bankCount > 8 ? "salmon" : "gray"}>{t.num(st.bankCount)}</Tag>
                       </td>
+                      <td className="nb-no-print">
+                        <button
+                          type="button"
+                          className="nb-btn nb-btn-soft nb-w-auto nb-nowrap-text"
+                          aria-label={t("teacher.gradeWith", { name: st.name })}
+                          disabled={opening === "busy"}
+                          onClick={() => void grade(st)}
+                        >
+                          <Icon name="check" size={20} /> {t("teacher.gradeShort")}
+                        </button>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -169,6 +199,7 @@ export function TeacherOverview({
             <p className="nb-muted nb-m0">{t("teacher.noHard")}</p>
           )}
         </section>
+        <TeacherInbox notices={notices} embedded />
         {leaders && <Leaderboard title={t("leaders.title")} rows={leaders} />}
         <Link
           href={`${t.href("/teacher/settings")}?class=${classroom.id}`}

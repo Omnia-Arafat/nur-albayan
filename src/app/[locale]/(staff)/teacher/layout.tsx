@@ -5,12 +5,9 @@ import { TeacherNoticesHost } from "@/components/staff/teacher-notices";
 
 const NAV: NavEntry[] = [
   { group: "staff.groupClass" },
-  { path: "/teacher", label: "staff.overview", icon: "journey" },
-  { path: "/teacher/students", label: "staff.students", icon: "profile" },
-  { path: "/teacher/grade", label: "staff.grade", icon: "check" },
+  { path: "/teacher", label: "staff.myStudents", icon: "profile" },
   { path: "/teacher/classes", label: "staff.classes", icon: "grid-3" },
   { path: "/teacher/homework", label: "staff.homework", icon: "certificate" },
-  { path: "/teacher/messages", label: "staff.messages", icon: "bulb" },
   { path: "/teacher/settings", label: "staff.settings", icon: "settings" },
 ];
 
@@ -20,7 +17,9 @@ export default async function TeacherLayout({ children, params }: LayoutProps<"/
   const on = await classesOn(db, viewer);
   const mine = on
     ? NAV
-    : NAV.flatMap((e): NavEntry[] => ("group" in e ? [{ group: "teacher.myReaders" }] : e.path === "/teacher/classes" ? [] : [e]));
+    : NAV.flatMap((e): NavEntry[] =>
+        "group" in e ? [{ group: "teacher.myReaders" }] : e.path === "/teacher/classes" ? [] : [e],
+      );
   const nav = viewer.permissions.includes("content.edit")
     ? [...mine, { group: "staff.groupPlatform" }, { path: "/admin/overview", label: "staff.admin", icon: "book" }]
     : mine;

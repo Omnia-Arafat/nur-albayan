@@ -3,8 +3,9 @@ import { TeacherOverview } from "@/components/staff/teacher-overview";
 import { classLeaderboard, leaderboardOn } from "@/modules/classroom/leaderboard";
 import { classroomOverview } from "@/modules/classroom/service";
 import { titled } from "@/modules/i18n/title";
+import { myNotices } from "@/modules/teachers/service";
 
-export const generateMetadata = titled("staff.overview");
+export const generateMetadata = titled("staff.myStudents");
 
 export default async function Page({ params, searchParams }: PageProps<"/[locale]/teacher">) {
   const { locale } = await params;
@@ -12,6 +13,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[locale
   const classes = await groupsFor(db, viewer, locale);
   const asked = (await searchParams).class;
   const current = await pickClass(classes, asked);
+  const notices = await myNotices(db, viewer.profileId, locale);
   const [overview, leaders] = current
     ? await Promise.all([
         classroomOverview(db, current.id),
@@ -24,6 +26,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[locale
       classes={classes.map((c) => ({ id: c.id, name: c.name, students: Number(c.students), own: c.own }))}
       overview={overview}
       leaders={leaders}
+      notices={notices}
     />
   );
 }

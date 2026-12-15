@@ -17,6 +17,7 @@ import type { HomeworkRow } from "@/modules/homework/shared";
 import { useReadWith } from "@/components/screens/class-reading";
 
 import { NotesRecord } from "./note-box";
+import { ManageStudent } from "./manage-student";
 import { type StudentSettingView, StudentSettings } from "./student-settings";
 import { HomeworkGroups } from "./teacher-homework";
 
@@ -28,12 +29,15 @@ export function StudentDetail({
   homework,
   settings,
   ownGroup = false,
+  others = [],
 }: {
   report: StudentReport;
   homework: HomeworkRow[];
   settings: StudentSettingView[];
   /** A reader kept in the teacher's account (the teacher works without classes). */
   ownGroup?: boolean;
+  /** The teacher's other classes, to move the student to (none for a reader kept in the account). */
+  others?: { id: string; name: string }[];
 }) {
   const t = useT();
   const { locale, catalog, lessons } = useApp();
@@ -121,7 +125,7 @@ export function StudentDetail({
         <div className="nb-col-main">
           <section className="nb-card nb-anim-rise">
             <div className="nb-spread nb-no-print">
-              <Link href={t.href(`/teacher/students?class=${classroom.id}`)} className="nb-btn nb-btn-quiet">
+              <Link href={`${t.href("/teacher")}?class=${classroom.id}`} className="nb-btn nb-btn-quiet">
                 <Icon name="back" size={20} tone="lavender" /> {t("report.back")}
               </Link>
               <span className="nb-row nb-row-btns">
@@ -400,6 +404,7 @@ export function StudentDetail({
               </button>
             </form>
           )}
+          {!ownGroup && <ManageStudent classroomId={classroom.id} student={student} others={others} />}
         </aside>
       </div>
     </div>

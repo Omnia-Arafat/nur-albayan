@@ -1,8 +1,6 @@
-import { LearnerSettings } from "@/components/screens/settings";
-import { titled } from "@/modules/i18n/title";
+import { redirect } from "next/navigation";
 
-export const generateMetadata = titled("nav.settings");
-
-export default function Page() {
-  return <LearnerSettings />;
+/** Old links: the reader's settings are now a part of "My profile". */
+export default async function Page(props: PageProps<"/[locale]/settings">) {
+  redirect(`/${(await props.params).locale}/profile?part=settings`);
 }

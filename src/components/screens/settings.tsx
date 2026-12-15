@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 
 import Link from "next/link";
@@ -46,7 +47,8 @@ export const LEARNER_SETTINGS = [
 type Option = { value: string; label: string };
 
 /** The learner's settings page: display and reading, the lesson and review, and sound, for the active reader. */
-export function LearnerSettings() {
+/** The reader's settings: inside "My profile", under its `top` (the page's title and its two parts). */
+export function LearnerSettings({ top }: { top?: ReactNode } = {}) {
   const t = useT();
   const { catalog } = useApp();
   const device = useDevice();
@@ -135,8 +137,13 @@ export function LearnerSettings() {
   const volumes = [...new Set([...VOLUMES, volume])].sort((a, b) => a - b);
   return (
     <main className="nb-page">
+      {top}
       <section className="nb-card nb-anim-rise">
-        <h1 className="nb-h1">{me ? t("settings.title", { name: me.name }) : t("nav.settings")}</h1>
+        {top ? (
+          <h2 className="nb-h2">{me ? t("settings.title", { name: me.name }) : t("nav.settings")}</h2>
+        ) : (
+          <h1 className="nb-h1">{me ? t("settings.title", { name: me.name }) : t("nav.settings")}</h1>
+        )}
         <p className="nb-muted nb-m0">{t(me ? "settings.intro" : "settings.introDevice")}</p>
         {locked.length > 0 && <p className="nb-muted nb-m0">{t("settings.someLocked")}</p>}
         {staff && (

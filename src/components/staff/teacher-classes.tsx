@@ -168,7 +168,7 @@ function ClassRow({ room }: { room: Room }) {
       ) : (
         mode === "view" && (
           <div className="nb-row nb-class-actions">
-            <Link href={t.href(`/teacher/students?class=${room.id}`)} className="nb-btn nb-btn-soft nb-w-auto">
+            <Link href={`${t.href("/teacher")}?class=${room.id}`} className="nb-btn nb-btn-soft nb-w-auto">
               <Icon name="profile" size={20} /> {t("staff.students")}
             </Link>
             <button type="button" className="nb-btn nb-btn-quiet" onClick={() => setMode("rename")}>

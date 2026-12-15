@@ -674,7 +674,6 @@
     "profile.letter": "حرفك",
     "profile.color": "لونك",
     "profile.colorN": "لون {n}",
-    "profile.settings": "الإعدادات",
     "profile.sound": "الأصوات والتشجيع",
     "profile.colours": "تلوين المقاطع كما في الكتاب",
     "profile.lessMotion": "حركة أقل",
@@ -1742,8 +1741,6 @@
     "settings.resetConfirm": "أترجع إعدادات {name} إلى الأصل؟",
     "settings.resetDone": "عادت الإعدادات الأصلية.",
     "settings.noProfile": "الإعدادات خاصة بكل قارئ. اختر قارئًا أو أضف قارئًا جديدًا من الملف الشخصي أولًا.",
-    "profile.settingsIntro": "المظهر وحجم الخط والأرقام، والدرس والمراجعة، والصوت.",
-    "profile.openSettings": "افتح إعدادات {name}",
     "staff.settings": "الإعدادات",
     "teacher.settingsIntro": "شاشة واحدة لإعداداتك: ما تختاره لكل قرّائك، ثم ما يحتاجه فصل بعينه مختلفًا، ثم أدوات الشرح والمؤقّت. وإعدادات طالب بعينه في تقريره.",
     "teacher.classSettingsOf": "إعدادات الفصل: {name}",
@@ -2200,6 +2197,16 @@
     "words.show": "اعرض",
     "words.practice": "أتدرّب عليها ({n})",
     "words.learned": "أتقنتها ({n})",
-    "nav.words": "كلماتي"
+    "nav.words": "كلماتي",
+    "profile.partReader": "القارئ",
+    "staff.myStudents": "طلابي",
+    "teacher.colSession": "جلسة تصحيح",
+    "teacher.gradeWith": "ابدأ جلسة تصحيح مع {name}",
+    "teacher.manageStudent": "نقل {name} أو إزالته",
+    "notices.newCount": "{n} رسالة جديدة",
+    "notices.newCount.one": "رسالة جديدة واحدة",
+    "notices.newCount.two": "رسالتان جديدتان",
+    "notices.newCount.few": "{n} رسائل جديدة",
+    "teacher.gradeShort": "ابدأ"
   }
 }
