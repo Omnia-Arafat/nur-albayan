@@ -153,7 +153,7 @@ export function Brand({ tag, href = "/cards", className }: { tag?: string; href?
   );
 }
 
-/** The "Help" menu: the guide, reporting a problem and the other languages (the learner's and the staff's header). */
+/** The "Help" menu: the guide, the team and review board (credits), reporting a problem and the other languages (the learner's and the staff's header). */
 export function HelpMenu() {
   const { locale, locales, catalog } = useApp();
   const t = useT();
@@ -185,6 +185,13 @@ export function HelpMenu() {
                 icon: <Icon name="question" size={22} />,
                 current: rest.startsWith("/guide"),
                 onSelect: () => router.push(t.href("/guide")),
+              },
+              {
+                key: "credits",
+                label: t("credits.title"),
+                icon: <Icon name="book" size={22} />,
+                current: rest.startsWith("/credits"),
+                onSelect: () => router.push(t.href("/credits")),
               },
               ...(canReport
                 ? [
