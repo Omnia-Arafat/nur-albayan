@@ -21,6 +21,7 @@ import { pointsFor, summarize, type ScoredAttempt } from "@/modules/scoring/engi
 import { POSITIONS, type Question, type Step, breakQuizzes, joined, shapes, stepsOf } from "@/modules/shapes/shapes";
 
 import { BREAKS, randomKind } from "./card-session";
+import { StageBar, useStageFocus } from "./stage";
 
 const STEPS = stepsOf(shapes.letters, shapes.groupSize);
 const QUIZZES = STEPS.filter((s) => s.kind === "quiz").length;
@@ -43,6 +44,7 @@ export function LetterShapes({ page }: { page: number }) {
   const [at, setAt] = useState(0);
   const step = STEPS[at];
   const head = useRef<HTMLHeadingElement>(null);
+  useStageFocus();
   const go = (n: number) => setAt(Math.min(Math.max(n, 0), STEPS.length - 1));
   const label = (s: Step) =>
     s.kind === "letter"
@@ -60,40 +62,42 @@ export function LetterShapes({ page }: { page: number }) {
   }, [at]);
 
   return (
-    <main className="nb-page nb-shapes">
-      <div className="nb-spread">
-        <Link href={t.href(`/cards/${page}`)} className="nb-btn nb-btn-quiet">
-          <Icon name="back" size={20} tone="lavender" /> {t("lesson.pageTag", { page: t.num(page) })}
-        </Link>
-        <h1 className="nb-h2 nb-m0">{t("shapes.title")}</h1>
-      </div>
+    <main className="nb-page nb-lesson nb-focus nb-cards-lesson nb-shapes">
+      {/* The lesson's stage: back to the page's menu, the steps in the bar's menu, and where the reader is. */}
+      <StageBar
+        back={{ label: t("cards.backToMenu"), href: t.href(`/cards/${page}`) }}
+        menu={
+          <Dropdown
+            label={t("shapes.jump")}
+            className="nb-cards-card-menu"
+            trigger={<b>{label(step)}</b>}
+            groups={[
+              {
+                items: STEPS.map((s, n) => ({
+                  key: String(n),
+                  label: label(s),
+                  icon: <Icon name={s.kind === "quiz" ? "flag" : "text"} size={20} />,
+                  current: n === at,
+                  onSelect: () => go(n),
+                })),
+              },
+            ]}
+          />
+        }
+        progress={{
+          value: (at + 1) / STEPS.length,
+          label: t("shapes.stepOf", { n: t.num(at + 1), total: t.num(STEPS.length) }),
+        }}
+      />
+      <h1 className="nb-sr-only">{t("shapes.title")}</h1>
       <nav className="nb-shapes-bar" aria-label={t("shapes.title")}>
-        <button type="button" className="nb-btn nb-btn-soft" disabled={at === 0} onClick={() => go(at - 1)}>
+        <button type="button" className="nb-btn nb-btn-soft nb-w-auto" disabled={at === 0} onClick={() => go(at - 1)}>
           <Icon name="back" size={20} /> {t("shapes.prev")}
         </button>
-        <Dropdown
-          label={t("shapes.jump")}
-          className="nb-shapes-jump"
-          trigger={
-            <span className="nb-shapes-jump-now">
-              <b>{label(step)}</b> <small>{t("shapes.stepOf", { n: t.num(at + 1), total: t.num(STEPS.length) })}</small>
-            </span>
-          }
-          groups={[
-            {
-              items: STEPS.map((s, n) => ({
-                key: String(n),
-                label: label(s),
-                icon: <Icon name={s.kind === "quiz" ? "flag" : "text"} size={20} />,
-                current: n === at,
-                onSelect: () => go(n),
-              })),
-            },
-          ]}
-        />
+        <span className="nb-muted">{t("shapes.stepOf", { n: t.num(at + 1), total: t.num(STEPS.length) })}</span>
         <button
           type="button"
-          className="nb-btn nb-btn-soft"
+          className="nb-btn nb-btn-soft nb-w-auto"
           disabled={at === STEPS.length - 1}
           onClick={() => go(at + 1)}
         >

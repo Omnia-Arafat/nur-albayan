@@ -23,14 +23,15 @@ import { useDevice } from "@/modules/progress/store";
  */
 
 /** The screen is its own stage: the site header and its announcement step aside for the stage bar. */
-export function useStageFocus() {
+export function useStageFocus(on = true) {
   useEffect(() => {
+    if (!on) return;
     const root = document.documentElement;
     root.dataset.focus = "stage";
     return () => {
       delete root.dataset.focus;
     };
-  }, []);
+  }, [on]);
 }
 
 /** Leaving a round half done asks first. `guard` wraps a move away; `guardLink` an anchor's click. */

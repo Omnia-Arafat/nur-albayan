@@ -25,6 +25,8 @@ import {
 } from "@/modules/progress/local";
 import { updateProfile, useDevice } from "@/modules/progress/store";
 
+import { RoundEnd, StageBar, useStageFocus } from "./stage";
+
 type Mode = "loop" | "single_pass" | "instant_repeat";
 
 /** A verse or a sentence (words with spaces, not a word cut into cells) takes a whole row of the bank's grid. */
@@ -134,13 +136,15 @@ export function Mistakes({ top }: { top?: ReactNode } = {}) {
   );
   // The review takes the focus when it starts, says each word, and hands the focus to its last button at the end.
   const run = useRef<HTMLElement>(null);
+  const done = useRef<HTMLHeadingElement>(null);
   const reviewing = queue !== null;
   const current = queue?.[0];
   const turn = current ? current.itemId + (miss ?? "") : null;
   const sayWord = useEffectEvent(() => {
     if (current) announce(spoken(current.segments));
-    else run.current?.querySelector<HTMLElement>("button")?.focus();
+    else done.current?.focus();
   });
+  useStageFocus(reviewing);
   useEffect(() => {
     if (reviewing) run.current?.focus({ preventScroll: true });
   }, [reviewing]);
@@ -158,77 +162,83 @@ export function Mistakes({ top }: { top?: ReactNode } = {}) {
     const streak = w ? (open.find((m) => m.itemId === w.itemId)?.correctStreak ?? w.correctStreak) : 0;
     const finished = total - new Set(queue.map((m) => m.itemId)).size;
     return (
-      <main className="nb-page nb-narrow">
-        <section
-          ref={run}
-          tabIndex={-1}
-          aria-label={t("mistakes.title")}
-          className="nb-card nb-cards nb-anim-rise nb-mistakes-run"
-        >
-          {/* A way out at any time, back to the bank (the words keep what this review gave them). */}
-          <div className="nb-mistakes-run-top">
-            <button type="button" className="nb-btn nb-btn-soft nb-btn-share" onClick={() => setQueue(null)}>
-              <Icon name="back" size={20} /> {t("mistakes.exit")}
-            </button>
-            {w && history.length > 0 && (
+      <main className={`nb-page nb-lesson nb-focus nb-cards-lesson${w ? " nb-cards-play" : ""}`}>
+        {/* The lesson's stage: back (out of the review, to the bank: the words keep what it gave them) and the
+            review's progress line. */}
+        <StageBar
+          back={{ label: t("mistakes.exit"), onClick: () => setQueue(null) }}
+          progress={
+            w
+              ? { value: total ? finished / total : 0, label: t("mistakes.progress", { n: finished, total }) }
+              : undefined
+          }
+        />
+        {w ? (
+          <section
+            ref={run}
+            tabIndex={-1}
+            aria-label={t("mistakes.title")}
+            className="nb-cards nb-cards-focus nb-cards-deck nb-anim-rise nb-mistakes-run"
+          >
+            <h1 className="nb-sr-only">{t("mistakes.title")}</h1>
+            {/* The lesson's card: the review's count and the word's mastery in its corners, the arrow back (which
+                takes the last judgement back) over its side. */}
+            <div className="nb-bigcard-row">
               <button
                 type="button"
-                className="nb-btn nb-btn-soft nb-btn-share"
+                className="nb-bigcard-arrow nb-bigcard-prev nb-tr-press"
+                aria-label={t("lesson.prevCard")}
+                title={t("lesson.prevCard")}
+                disabled={history.length === 0}
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={back}
               >
-                {t("lesson.prevCard")}
+                <Icon name="back" size={30} tone="lavender" />
               </button>
-            )}
-            {w && <Dots n={streak} total={need} label={t("mistakes.mastery", { n: streak, total: need })} />}
-          </div>
-          {w ? (
-            <>
-              <h1 className="nb-sr-only">{t("mistakes.title")}</h1>
-              <Meter
-                value={total ? finished / total : 0}
-                palette="mint"
-                label={t("mistakes.progress", { n: finished, total })}
-              />
-              <span className="nb-muted">{t("mistakes.progress", { n: finished, total })}</span>
               <div
                 key={w.itemId + (miss ?? "")}
-                className="nb-bigcard nb-anim-pop"
+                className="nb-bigcard nb-anim-turn"
                 style={{
                   ...pillVars("pink"),
                   fontFamily: scriptOfMistake(w) === "uthmani" ? "var(--nb-font-quran)" : undefined,
                 }}
               >
+                <span className="nb-bigcard-corner nb-bigcard-count">
+                  {t("mistakes.progress", { n: t.num(finished), total: t.num(total) })}
+                </span>
+                <span className="nb-bigcard-corner nb-bigcard-kind">
+                  <Dots n={streak} total={need} label={t("mistakes.mastery", { n: streak, total: need })} />
+                </span>
                 <BigWord segments={w.segments} card={w.card} />
               </div>
-              <p className="nb-muted nb-center">{t("lesson.readAloud")}</p>
-              <ReadGrade onGrade={grade} />
-              {won && (
-                <p className="nb-band nb-center nb-anim-pop" role="status" style={pillVars("yellow")}>
-                  <Icon name="crown" size={28} /> <b>{t("result.newBadge", { name: won })}</b>
-                </p>
-              )}
-            </>
-          ) : (
-            <>
-              <Icon name="trophy" size={72} />
-              <h1 className="nb-h1 nb-ok-title">{t("mistakes.done")}</h1>
-              <ul className="nb-mistakes-sum" role="list">
-                <li>
-                  <Dots n={need} total={need} label={t("mistakes.mastered")} />
-                  {t("mistakes.sumMastered", { n: masteredNow })}
-                </li>
-                <li>
-                  <Dots n={0} total={need} label={t("mistakes.new")} />
-                  {t("mistakes.sumLeft", { n: leftInBank })}
-                </li>
-              </ul>
-              <button type="button" className="nb-btn nb-btn-soft" onClick={() => setQueue(null)}>
-                {t("mistakes.title")}
-              </button>
-            </>
-          )}
-        </section>
+            </div>
+            <ReadGrade onGrade={grade} />
+            {won && (
+              <p className="nb-band nb-center nb-anim-pop" role="status" style={pillVars("yellow")}>
+                <Icon name="crown" size={28} /> <b>{t("result.newBadge", { name: won })}</b>
+              </p>
+            )}
+          </section>
+        ) : (
+          <>
+            <h1 className="nb-sr-only">{t("mistakes.title")}</h1>
+            <RoundEnd
+              icon="trophy"
+              tone="lime"
+              title={t("mistakes.done")}
+              headingRef={done}
+              stats={[
+                { icon: "check", tone: "lime", value: <Num n={masteredNow} />, label: t("mistakes.statOut") },
+                { icon: "box", tone: "salmon", value: <Num n={leftInBank} />, label: t("mistakes.statLeft") },
+              ]}
+              actions={
+                <button type="button" className="nb-btn nb-btn-ok nb-w-auto" onClick={() => setQueue(null)}>
+                  {t("mistakes.title")}
+                </button>
+              }
+            />
+          </>
+        )}
       </main>
     );
   }

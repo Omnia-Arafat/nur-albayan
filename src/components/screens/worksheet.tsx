@@ -2,7 +2,6 @@
 
 import { PrintButton } from "@/components/book/parts";
 import { useToolUse } from "@/components/app/usage";
-import Link from "next/link";
 import { useMemo, useState } from "react";
 
 import { useApp, useT } from "@/components/app/app-data";
@@ -13,6 +12,8 @@ import type { NurCard } from "@/modules/content/service";
 import { active } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
 import { seededShuffle } from "@/lib/random";
+
+import { StageBar, useStageFocus } from "./stage";
 
 type SheetWord = { id: string; segments: Run[]; script: "naskh" | "uthmani"; card: NurCard | null };
 type Kind = "table" | "cut";
@@ -27,6 +28,7 @@ const long = (w: SheetWord) => w.segments.map((s) => s.text).join("").length > 4
  */
 export function Worksheet({ page, title, words }: { page: number; title: string; words: SheetWord[] }) {
   useToolUse("worksheet");
+  useStageFocus();
   const t = useT();
   const { locale } = useApp();
   const me = active(useDevice());
@@ -38,11 +40,12 @@ export function Worksheet({ page, title, words }: { page: number; title: string;
   const date = new Intl.DateTimeFormat(`${locale.code}-u-nu-${locale.numberingSystem}`, { dateStyle: "long" });
 
   return (
-    <main className="nb-page nb-narrow nb-sheet-page">
+    <main className="nb-page nb-narrow nb-lesson nb-focus nb-sheet-page">
+      {/* The lesson's stage on screen only: back to the page's menu. */}
+      <div className="nb-no-print">
+        <StageBar back={{ label: t("cards.backToMenu"), href: t.href(`/cards/${page}`) }} />
+      </div>
       <div className="nb-sheet-controls nb-no-print">
-        <Link href={t.href(`/cards/${page}`)} className="nb-btn nb-btn-quiet nb-w-auto">
-          <Icon name="back" size={20} tone="lavender" /> {t("cards.pageName", { page })}
-        </Link>
         <Seg
           label={t("sheet.kind")}
           value={kind}
