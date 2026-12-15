@@ -1,13 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { useMe } from "@/components/app/account";
 import { useT } from "@/components/app/app-data";
-import { type BoardState, openBoard, useBoardSender } from "@/components/app/board";
 import { readWithStudent } from "@/components/app/sync";
-import { Icon } from "@/components/book/icon";
 import { NoteBox } from "@/components/staff/note-box";
 import { active, type CardRead, type LocalProfile } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
@@ -52,7 +50,7 @@ export function useClassReader(): { room: Room; name: string; own: boolean } | n
   return null;
 }
 
-/** Said above the lesson while a teacher reads with a class student: whose record it goes to, and the board. */
+/** Said above the lesson while a teacher reads with a student: whose record it goes to. */
 export function ClassReadingBanner({ room, name, own }: { room: Room; name: string; own: boolean }) {
   const t = useT();
   return (
@@ -61,20 +59,8 @@ export function ClassReadingBanner({ room, name, own }: { room: Room; name: stri
         <b>{own ? t("classReading.withOwn", { name }) : t("classReading.with", { name, class: room.className })}</b>{" "}
         {t("classReading.saved")}
       </p>
-      <button type="button" className="nb-btn nb-btn-quiet nb-w-auto" onClick={() => openBoard(t.href("/board"))}>
-        <Icon name="columns" size={20} tone="lavender" /> {t("board.open")}
-      </button>
     </div>
   );
-}
-
-/** Keeps an open board window showing the card being read (re-sent only when what it shows changes). */
-export function ClassBoard({ state }: { state: BoardState | null }) {
-  const key = JSON.stringify(state);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const stable = useMemo(() => state, [key]);
-  useBoardSender(stable);
-  return null;
 }
 
 /**

@@ -1051,8 +1051,6 @@
     "export.title": "تصدير المنصة",
     "export.text": "نزّل محتوى الكتاب والنصوص والألوان والنقاط والجوائز والإعدادات في ملف واحد. لا يشمل الأشخاص ولا تقدمهم.",
     "export.download": "نزّل ملف التصدير",
-    "board.open": "افتح سبورة العرض",
-    "board.toCards": "افتح البطاقات في تبويب جديد",
     "colour.paper": "ورق الصفحة",
     "colour.surface": "داخل البطاقات",
     "colour.ink": "الحبر الأساسي",
@@ -1509,7 +1507,6 @@
     "sheet.notes": "ملاحظات المعلم:",
     "sheet.parent": "توقيع ولي الأمر: ______________",
     "a11y.skip": "انتقل إلى المحتوى",
-    "board.pageTitle": "سبورة العرض",
     "sheet.pageTitle": "ورقة عمل · صفحة {page}",
     "break.versus": "{a} ضد {b}",
     "break.at": "الصف {r}، العمود {c}",
@@ -2206,11 +2203,6 @@
     "studentSettings.differsOwn": "{setting}: {value} (إعدادك لكل القرّاء: {class})",
     "studentSettings.backOwn": "ارجع إلى إعدادك لكل القرّاء",
     "studentSettings.backForOwn": "ارجع إلى إعدادك لكل القرّاء في: {setting}",
-    "studentSettings.backDoneOwn": "رجع «{setting}» إلى إعدادك لكل القرّاء: {value}.",
-    "board.step1": "شارك هذه النافذة وحدها مع الطالب في زوم.",
-    "board.step2": "افتح البطاقات أو جلسة التصحيح في نافذة ثانية لك.",
-    "board.step3": "كل كلمة تفتحها هناك تظهر هنا كبيرة.",
-    "board.waitingStatus": "السبورة تنتظر درسًا مفتوحًا في نافذة أخرى على هذا الجهاز.",
-    "board.connected": "السبورة متصلة: تعرض الآن كلمات الدرس."
+    "studentSettings.backDoneOwn": "رجع «{setting}» إلى إعدادك لكل القرّاء: {value}."
   }
 }
