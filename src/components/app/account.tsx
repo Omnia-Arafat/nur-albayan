@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { useApp, useNumbering, useT } from "@/components/app/app-data";
-import { Seg, PinInput } from "@/components/book/controls";
+import { PinInput } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
 import { tokenVar } from "@/components/book/word";
 import { active } from "@/modules/progress/local";
@@ -319,17 +319,14 @@ export function SignInForm({ methods, next, onSignedIn }: { methods: Methods; ne
           </p>
         </>
       )}
-      <Seg
-        label={t("account.way")}
-        wide
-        value={way}
-        onChange={setWay}
-        options={[
-          { value: "password", label: t("account.way.password") },
-          { value: "link", label: t("account.way.link") },
-        ]}
-      />
       {way === "password" ? <PasswordSignIn next={next} onSignedIn={onSignedIn} /> : <EmailSignIn next={next} />}
+      <button
+        type="button"
+        className="nb-btn nb-btn-quiet"
+        onClick={() => setWay(way === "password" ? "link" : "password")}
+      >
+        {t(way === "password" ? "account.way.toLink" : "account.way.toPassword")}
+      </button>
     </div>
   );
 }

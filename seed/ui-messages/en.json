@@ -890,7 +890,7 @@
     "student.locked": "Too many tries. Wait five minutes, then try again.",
     "student.link": "In a class? Sign in with the class code",
     "signIn.heading": "Sign in to your account",
-    "signIn.lead": "The account is for teachers: it opens the teacher dashboard to create classes, add students and grade them, and keeps readers and their progress on all your devices.",
+    "signIn.lead": "Accounts are for teachers. Learning needs no account.",
     "signIn.who": "Who is signing in?",
     "signIn.who.account": "Email account",
     "signIn.who.student": "Class student",
@@ -2225,6 +2225,10 @@
     "records.vsMonth": "Last 30 days against the 30 before (per session):",
     "records.sessionBefore": "The session before",
     "records.teacherNote": "Weeks and months here are days in a row ending today (the last 7 days, the last 30 days), counted from the sessions saved in the learner’s account or class.",
-    "records.lastSession": "Last session"
+    "records.lastSession": "Last session",
+    "signIn.who.toStudent": "Student in a class? Sign in with the class code",
+    "signIn.who.toAccount": "Teacher? Sign in with email",
+    "account.way.toLink": "Email me a sign-in link instead",
+    "account.way.toPassword": "Use a password instead"
   }
 }

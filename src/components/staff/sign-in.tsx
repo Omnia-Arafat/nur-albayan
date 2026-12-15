@@ -9,7 +9,6 @@ import { useState } from "react";
 
 import { type Methods, SignInForm, StudentSignIn } from "@/components/app/account";
 import { useT } from "@/components/app/app-data";
-import { Seg } from "@/components/book/controls";
 
 /** Staff sign-in. On the local database it lists the sample accounts; with Supabase it offers email (password or link) and any social providers. */
 export function SignIn({
@@ -50,19 +49,10 @@ export function SignIn({
   return (
     <main className="nb-page nb-narrow nb-sign-in">
       <Brand href="/" className="nb-self-start" />
-      <PageHead title={t("signIn.heading")} intro={t("signIn.lead")}>
-        {methods.student && (
-          <Seg
-            label={t("signIn.who")}
-            wide
-            value={who}
-            onChange={setWho}
-            options={[
-              { value: "account", label: t("signIn.who.account") },
-              { value: "student", label: t("signIn.who.student") },
-            ]}
-          />
-        )}
+      <PageHead
+        title={t("signIn.heading")}
+        intro={who === "account" && !(next && !denied) ? t("signIn.lead") : undefined}
+      >
         {next && !denied && (
           <p className="nb-band nb-m0" role="status">
             {t("signIn.needed")}
@@ -111,6 +101,15 @@ export function SignIn({
           </>
         ) : (
           who === "account" && !methods.email && <p className="nb-muted nb-m0">{t("signIn.soon")}</p>
+        )}
+        {methods.student && (
+          <button
+            type="button"
+            className="nb-btn nb-btn-quiet nb-self-start"
+            onClick={() => setWho(who === "account" ? "student" : "account")}
+          >
+            {t(who === "account" ? "signIn.who.toStudent" : "signIn.who.toAccount")}
+          </button>
         )}
         <Link href={t.href("/cards")} className="nb-btn nb-btn-quiet nb-self-start">
           {t("staff.toApp")}

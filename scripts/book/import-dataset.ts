@@ -12,6 +12,7 @@ import { cpSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } 
 import { join } from "node:path";
 
 import { stripTashkeel } from "../../src/modules/book/text";
+import { patchNurBayan } from "./nur-bayan-patch";
 
 type Colour = [number, "base" | "mark", string];
 type Card = {
@@ -36,6 +37,8 @@ const site = process.cwd();
 const out = join(site, "public", "nur-bayan");
 rmSync(out, { recursive: true, force: true });
 cpSync(pkg, out, { recursive: true });
+// The site's fixes to the drawing code (checksums.txt keeps the dataset's own, unpatched sums).
+writeFileSync(join(out, "nur-bayan.js"), patchNurBayan(readFileSync(join(out, "nur-bayan.js"), "utf8")));
 
 // ---- Content
 const ROLE: Record<string, string> = { red: "target", blue: "contrast", ink: "base" };
