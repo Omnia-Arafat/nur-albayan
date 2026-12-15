@@ -18,6 +18,7 @@ export const issueInput = z
   .object({
     kind: z.enum(ISSUE_KINDS),
     description: z.string().trim().max(2000).default(""),
+    /** Older forms asked for an email; the reporter now comes from the session, so this is no longer sent. */
     contact: z.string().trim().max(200).optional(),
     pageUrl: z.string().trim().min(1).max(500),
     context: z.record(z.string().max(60), primitive).default({}),

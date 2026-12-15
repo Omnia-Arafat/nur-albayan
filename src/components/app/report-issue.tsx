@@ -96,7 +96,6 @@ function ReportDialog({ onClose }: { onClose: () => void }) {
   const context = useContext();
   const [kind, setKind] = useState<IssueKind | null>(null);
   const [description, setDescription] = useState("");
-  const [contact, setContact] = useState("");
   const [website, setWebsite] = useState("");
   const [image, setImage] = useState<{ url: string; name: string } | null>(null);
   const [error, setError] = useState("");
@@ -144,7 +143,6 @@ function ReportDialog({ onClose }: { onClose: () => void }) {
         body: JSON.stringify({
           kind,
           description: description.trim(),
-          contact: contact.trim() || undefined,
           image: image?.url,
           website,
           ...context(),
@@ -230,17 +228,6 @@ function ReportDialog({ onClose }: { onClose: () => void }) {
             required={kind === "other"}
             aria-invalid={kind === "other" && error === t("report.err.desc") ? true : undefined}
             onChange={(e) => setDescription(e.target.value)}
-          />
-        </label>
-        <label className="nb-field">
-          <span className="nb-label">{t("report.contact")}</span>
-          <input
-            className="nb-input"
-            type="email"
-            autoComplete="email"
-            maxLength={200}
-            value={contact}
-            onChange={(e) => setContact(e.target.value)}
           />
         </label>
         {/* A field people never see: bots that fill every field give themselves away. */}

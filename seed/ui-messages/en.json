@@ -1591,7 +1591,6 @@
     "report.kind.other": "Something else",
     "report.desc": "Describe it (optional)",
     "report.desc.required": "Describe it (required)",
-    "report.contact": "Your email, if you'd like a reply (optional)",
     "report.shot": "Screenshot (optional)",
     "report.shot.alt": "The attached screenshot",
     "report.shot.added": "Picture attached: {name}",

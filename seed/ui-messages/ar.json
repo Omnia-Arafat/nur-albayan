@@ -1622,7 +1622,6 @@
     "report.kind.other": "أخرى",
     "report.desc": "صف المشكلة (اختياري)",
     "report.desc.required": "صف المشكلة (مطلوب)",
-    "report.contact": "بريدك إن أردت ردًّا (اختياري)",
     "report.shot": "صورة للشاشة (اختيارية)",
     "report.shot.alt": "صورة الشاشة المرفقة",
     "report.shot.added": "أُرفقت الصورة: {name}",
