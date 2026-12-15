@@ -249,10 +249,13 @@ export function RoundEnd({
   stats,
   children,
   actions,
+  headingRef,
 }: {
   icon: string;
   tone: string;
   title: string;
+  /** For a screen that takes the reader to its end: the title, which can then take focus. */
+  headingRef?: React.Ref<HTMLHeadingElement>;
   stats: { icon: string; tone: string; value: React.ReactNode; label: string }[];
   /** More under the figures: a best score, the words to read again. */
   children?: React.ReactNode;
@@ -261,7 +264,9 @@ export function RoundEnd({
   return (
     <section className="nb-card nb-result nb-round-end nb-anim-pop" style={pillVars(tone)}>
       <Icon name={icon} size={44} tone={tone} />
-      <h2 className="nb-h2 nb-ok-title nb-center">{title}</h2>
+      <h2 ref={headingRef} tabIndex={headingRef ? -1 : undefined} className="nb-h2 nb-ok-title nb-center">
+        {title}
+      </h2>
       {stats.length > 0 && (
         <div className="nb-summary-grid">
           {stats.map((s) => (

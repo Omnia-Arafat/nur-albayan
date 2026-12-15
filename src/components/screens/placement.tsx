@@ -9,12 +9,14 @@ import { useApp, useT } from "@/components/app/app-data";
 import { useGradeKeys, ReadGrade } from "@/components/app/keys";
 import { ensureProfile } from "@/components/app/profiles";
 import { Icon } from "@/components/book/icon";
-import { Meter, Tag } from "@/components/book/parts";
+import { Num, Tag } from "@/components/book/parts";
 import { BigWord, pillVars, spoken } from "@/components/book/word";
 import type { Word } from "@/modules/content/service";
 import { addEffort, addToAlbum } from "@/modules/progress/local";
 import { placementStart, type PlacementRead } from "@/modules/progress/placement";
 import { updateProfile, useDevice } from "@/modules/progress/store";
+
+import { LeaveDialog, RoundEnd, StageBar, useLeaveGuard, useStageFocus } from "./stage";
 
 type Stage = "intro" | "loading" | "test" | "result" | "failed";
 
@@ -85,8 +87,37 @@ export function Placement() {
     if (stage === "test") sayCard();
   }, [stage, wid]);
 
+  // Leaving with cards read asks first, as the lesson's challenge does (the test keeps nothing until its end).
+  const busy = testing && reads.length > 0;
+  const { leaving, guard, guardLink, stay, leave } = useLeaveGuard(busy);
+  useStageFocus();
+  const toIntro = () => {
+    setStage("intro");
+    setReads([]);
+    requestAnimationFrame(() => document.querySelector<HTMLElement>(".nb-placement-intro .nb-btn-ok")?.focus());
+  };
+
   return (
-    <main className="nb-page nb-narrow">
+    <main className={`nb-page nb-lesson nb-focus nb-cards-lesson${testing ? " nb-cards-play" : ""}`}>
+      {/* The lesson's bar: back (to the pages, or out of the test to its first screen) and, in the test, its
+          progress line. No page box or stars: the test is not a page and changes no score. */}
+      <StageBar
+        guardLink={guardLink}
+        back={
+          testing
+            ? { label: t("placement.exit"), onClick: () => guard(toIntro) }
+            : { label: t("placement.toPages"), href: t.href("/cards") }
+        }
+        progress={
+          testing
+            ? {
+                value: reads.length / words.length,
+                label: t("lesson.cardOf", { n: reads.length, total: words.length }),
+              }
+            : undefined
+        }
+      />
+
       {(stage === "intro" || stage === "loading" || stage === "failed") && (
         <section className="nb-card nb-anim-rise nb-placement-intro">
           <Icon name="flag" size={64} />
@@ -108,73 +139,81 @@ export function Placement() {
         </section>
       )}
 
-      {stage === "test" && w && (
+      {testing && w && (
         <section
           ref={test}
           tabIndex={-1}
-          className="nb-cards nb-cards-focus nb-placement-test nb-anim-rise"
+          className="nb-cards nb-cards-focus nb-cards-deck nb-anim-rise"
           aria-label={t("placement.title")}
         >
           <h1 className="nb-sr-only">{t("placement.title")}</h1>
-          <div className="nb-bigcard-head">
-            <span className="nb-bigcard-count">
-              {t("placement.progress", { n: t.num(reads.length + 1), total: t.num(words.length) })}
-            </span>
-            <span />
-            <span className="nb-bigcard-kind">
-              <Tag palette="lavender">{t("placement.title")}</Tag>
-            </span>
-          </div>
-          <Meter
-            value={reads.length / words.length}
-            palette="lavender"
-            label={t("lesson.cardOf", { n: reads.length, total: words.length })}
-          />
-          <div
-            key={w.id}
-            className="nb-bigcard nb-anim-turn"
-            style={{ ...pillVars("lavender"), fontFamily: w.script === "uthmani" ? "var(--nb-font-quran)" : undefined }}
-          >
-            <BigWord segments={w.segments} card={w.card} />
-          </div>
-          <p className="nb-muted nb-center">{t("lesson.readAloud")}</p>
-          <ReadGrade keys="grade" onGrade={(g) => grade(g === "correct")} />
-          <div className="nb-row nb-center nb-wrap">
-            {reads.length > 0 && (
-              <button type="button" className="nb-btn nb-btn-quiet" onClick={() => setReads(reads.slice(0, -1))}>
-                <Icon name="back" size={20} tone="lavender" /> {t("lesson.prevCard")}
-              </button>
-            )}
-            {/* A way out of the test without the browser's back button: back to its first screen. */}
+          {/* The lesson's card: where the learner is and what this is in its corners, the arrow back over its side.
+              There is no arrow forward: every card of the test is read and graded. */}
+          <div className="nb-bigcard-row">
             <button
               type="button"
-              className="nb-btn nb-btn-quiet"
-              onClick={() => {
-                setStage("intro");
-                setReads([]);
-                requestAnimationFrame(() =>
-                  document.querySelector<HTMLElement>(".nb-placement-intro .nb-btn-ok")?.focus(),
-                );
+              className="nb-bigcard-arrow nb-bigcard-prev nb-tr-press"
+              aria-label={t("lesson.prevCard")}
+              title={t("lesson.prevCard")}
+              disabled={reads.length === 0}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => setReads(reads.slice(0, -1))}
+            >
+              <Icon name="back" size={30} tone="lavender" />
+            </button>
+            <div
+              key={w.id}
+              className="nb-bigcard nb-anim-turn"
+              style={{
+                ...pillVars("lavender"),
+                fontFamily: w.script === "uthmani" ? "var(--nb-font-quran)" : undefined,
               }}
             >
-              <Icon name="stop" size={20} /> {t("placement.exit")}
-            </button>
+              <span className="nb-bigcard-corner nb-bigcard-count">
+                {t("placement.progress", { n: t.num(reads.length + 1), total: t.num(words.length) })}
+              </span>
+              <span className="nb-bigcard-corner nb-bigcard-kind">
+                <Tag palette="lavender">
+                  <Icon name="flag" size={18} tone="lavender" /> {t("placement.title")}
+                </Tag>
+              </span>
+              <BigWord segments={w.segments} card={w.card} />
+            </div>
           </div>
+          <ReadGrade keys="grade" onGrade={(g) => grade(g === "correct")} />
         </section>
       )}
 
+      {stage === "result" && start !== null && <h1 className="nb-sr-only">{t("placement.title")}</h1>}
       {stage === "result" && start !== null && (
-        <section className="nb-card nb-anim-rise nb-placement-result" style={pillVars("lime")}>
-          <Icon name="trophy" size={64} />
-          <h1 ref={done} tabIndex={-1} className="nb-h1">
-            {t("placement.suggest", { page: start })}
-          </h1>
+        <RoundEnd
+          icon="trophy"
+          tone="lime"
+          title={t("placement.suggest", { page: start })}
+          headingRef={done}
+          stats={[
+            { icon: "check", tone: "lime", value: <Num n={right} />, label: t("result.correct") },
+            { icon: "review", tone: "salmon", value: <Num n={reads.length - right} />, label: t("result.review") },
+          ]}
+          actions={
+            <>
+              <Link href={t.href(`/cards/${start}`)} className="nb-btn nb-btn-ok nb-w-auto">
+                {t("placement.open", { page: start })} <Icon name="forward" size={22} />
+              </Link>
+              <button type="button" className="nb-btn nb-btn-soft nb-w-auto" onClick={begin}>
+                {t("placement.retake")}
+              </button>
+              <Link href={t.href("/cards")} className="nb-btn nb-btn-quiet nb-w-auto">
+                {t("placement.toPages")}
+              </Link>
+            </>
+          }
+        >
           {startLesson && (
-            <p className="nb-sub nb-book-text" lang="ar">
+            <p className="nb-sub nb-book-text nb-center" lang="ar">
               {startLesson.stageTitle} · {startLesson.title}
             </p>
           )}
-          <p className="nb-m0">{t("placement.score", { n: t.num(right), total: t.num(reads.length) })}</p>
           <ol className="nb-placement-dots nb-plain" aria-label={t("placement.cards")}>
             {reads.map((r, i) => (
               <li
@@ -186,19 +225,19 @@ export function Placement() {
               />
             ))}
           </ol>
-          <p className="nb-muted nb-m0">{t("placement.only")}</p>
-          <div className="nb-row nb-row-btns nb-center">
-            <Link href={t.href(`/cards/${start}`)} className="nb-btn nb-btn-ok nb-w-auto">
-              {t("placement.open", { page: start })} <Icon name="forward" size={22} />
-            </Link>
-            <button type="button" className="nb-btn nb-btn-soft nb-w-auto" onClick={begin}>
-              {t("placement.retake")}
-            </button>
-            <Link href={t.href("/cards")} className="nb-btn nb-btn-quiet nb-w-auto">
-              {t("placement.toPages")}
-            </Link>
-          </div>
-        </section>
+          <p className="nb-muted nb-m0 nb-center">{t("placement.only")}</p>
+        </RoundEnd>
+      )}
+
+      {leaving && (
+        <LeaveDialog
+          title={t("placement.leave.title")}
+          text={t("placement.leave.text", { n: reads.length, total: words.length })}
+          leaveLabel={t("placement.leave.go")}
+          stayLabel={t("placement.leave.stay")}
+          onLeave={leave}
+          onStay={stay}
+        />
       )}
     </main>
   );

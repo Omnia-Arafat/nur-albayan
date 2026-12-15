@@ -1237,13 +1237,10 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 /* Guided spelling: the syllables light one by one, then the whole word. */
 /* Placement test: the invitation on the pages list, the steps, and the result with a dot per card. */
 /* The test's card leaves room for its two buttons on a laptop screen; a long verse shrinks to fit it. */
-.nb-placement-test .nb-bigcard{min-height:0;height:clamp(200px,calc(100svh - 470px),580px);margin-block:0}
-.nb-placement-test{min-height:0}
 .nb-placement-band{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;border-radius:20px;background:var(--fill);border:2px solid var(--line);font-weight:700}
 .nb-placement-band>p{flex:1;min-width:200px}
-.nb-placement-intro,.nb-placement-result{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.nb-placement-intro{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .nb-placement-steps{margin:0;padding-inline-start:20px;text-align:start;display:grid;gap:6px;font-weight:600}
-.nb-placement-result{background:var(--fill);border:2px solid var(--line)}
 .nb-placement-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0;padding:0;max-width:420px}
 .nb-placement-dots li{inline-size:18px;block-size:18px;border-radius:50%;background:var(--nb-color-pill-salmon-fill);border:2px solid var(--nb-color-pill-salmon-line)}
 .nb-placement-dots li[data-right]{background:var(--nb-color-pill-lime-fill);border-color:var(--nb-color-pill-lime-line)}
