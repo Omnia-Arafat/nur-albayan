@@ -25,6 +25,15 @@
             { "kind": "email", "label": "kamalyaser31@gmail.com", "href": "mailto:kamalyaser31@gmail.com" },
             { "kind": "telegram", "label": "@kamalyaser31", "href": "https://t.me/kamalyaser31" }
           ]
+        },
+        {
+          "role": "تطوير المنصة الجديدة وبرمجتها",
+          "name": "أمنية عرفات",
+          "about": "قامت بتحويل الموقع من نسخته القديمة إلى هذه المنصة الجديدة، وبذلت جهدًا كبيرًا في برمجتها وبناء أجزائها.",
+          "contacts": [
+            { "kind": "github", "label": "Omnia-Arafat", "href": "https://github.com/Omnia-Arafat" },
+            { "kind": "linkedin", "label": "omnia-arafat", "href": "https://www.linkedin.com/in/omnia-arafat-24029b217/" }
+          ]
         }
       ]
     },

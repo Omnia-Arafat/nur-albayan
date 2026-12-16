@@ -1229,6 +1229,8 @@
     "credits.contact.phone": "Phone / WhatsApp:",
     "credits.contact.whatsapp": "WhatsApp:",
     "credits.contact.email": "Email:",
+    "credits.contact.github": "GitHub:",
+    "credits.contact.linkedin": "LinkedIn:",
     "credits.contact.telegram": "Telegram:",
     "games.hiddenByTeacher": "Your teacher has hidden this game for your class. Pick another one from the games page.",
     "setting.games.hidden": "Class games",
