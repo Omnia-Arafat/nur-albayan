@@ -1497,6 +1497,11 @@ ol.nb-ladder{list-style:none;margin-block:0}
 /* Stickers (the Reward menu): stuck on the page where the teacher pressed, tilted a little, like a class board. */
 .nb-sticker-layer{position:absolute;top:0;left:0;width:0;height:0;z-index:55;pointer-events:none}
 .nb-sticker{position:absolute;display:flex;align-items:center;justify-content:center;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:var(--fill);border:5px solid var(--nb-color-surface);outline:3px solid var(--line);box-shadow:var(--nb-shadow-soft);rotate:var(--turn,0deg)}
+.nb-sticker-wrap{position:absolute;width:0;height:0;pointer-events:auto}
+.nb-sticker-wrap>.nb-sticker{font:inherit;color:inherit;padding:0;cursor:grab;touch-action:none;user-select:none}
+.nb-sticker-wrap>.nb-sticker:active{cursor:grabbing}
+.nb-sticker-wrap.on>.nb-sticker{box-shadow:0 0 0 10px color-mix(in srgb,var(--line) 45%,transparent),var(--nb-shadow-soft)}
+.nb-sticker-x{position:absolute;left:22px;top:-66px;display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border-radius:50%;background:var(--nb-color-surface);border:3px solid var(--nb-color-danger);color:var(--nb-color-danger);box-shadow:var(--nb-shadow-soft);cursor:pointer;z-index:1}
 .nb-sticker-place{position:fixed;inset:0;z-index:140;cursor:crosshair;outline:none;touch-action:none;background:color-mix(in srgb,var(--nb-color-ink) 6%,transparent)}
 .nb-sticker-ghost{position:fixed;opacity:.85;pointer-events:none}
 .nb-sticker-hint{position:fixed;top:12px;left:50%;translate:-50% 0;padding:8px 16px;border-radius:999px;background:var(--nb-color-surface);border:2px solid var(--nb-color-border);font-weight:800;box-shadow:var(--nb-shadow-card);pointer-events:none}

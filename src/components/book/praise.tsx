@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { announce } from "@/components/app/announce";
@@ -35,6 +35,8 @@ type Sticker = { id: number; i: number; x: number; y: number; turn: number };
  * classroom board. The teacher picks one, then presses where it goes: it sticks there, on the page, until they
  * leave the page (or clear them from the same menu). Placing it plays the fanfare with a little confetti. The
  * keyboard places it too: the arrow keys move it, Enter sticks it, Escape puts it back. It gives no points.
+ * A stuck sticker can be dragged to a new place, and a press on it shows a small button that removes it
+ * (with the keyboard: arrows move it, Delete removes it).
  */
 export function PraiseBar() {
   const t = useT();
@@ -44,6 +46,10 @@ export function PraiseBar() {
   const [ghost, setGhost] = useState<{ x: number; y: number } | null>(null);
   const [stickers, setStickers] = useState<Sticker[]>([]);
   const [burst, setBurst] = useState(0);
+  const [chosen, setChosen] = useState<number | null>(null);
+  const dragging = useRef<{ id: number; pointer: number; sx: number; sy: number; ox: number; oy: number; moved: boolean } | null>(
+    null,
+  );
   const dir = useDir();
   const box = useRef<HTMLSpanElement>(null);
   const layer = useRef<HTMLDivElement>(null);
@@ -98,6 +104,63 @@ export function PraiseBar() {
       drop();
     }
   };
+  // A press anywhere but on the chosen sticker hides its remove button.
+  useEffect(() => {
+    if (chosen === null) return;
+    const away = (e: PointerEvent) => {
+      if (!(e.target as HTMLElement | null)?.closest(".nb-sticker-wrap.on")) setChosen(null);
+    };
+    document.addEventListener("pointerdown", away);
+    return () => document.removeEventListener("pointerdown", away);
+  }, [chosen]);
+  const moveTo = (id: number, x: number, y: number) =>
+    setStickers((all) => all.map((s) => (s.id === id ? { ...s, x: Math.max(24, x), y: Math.max(24, y) } : s)));
+  const remove = (s: Sticker) => {
+    setStickers((all) => all.filter((o) => o.id !== s.id));
+    setChosen(null);
+    announce(t("sticker.removed", { name: t(PRAISE[s.i].key) }));
+    box.current?.querySelector<HTMLButtonElement>(".nb-dropdown-btn")?.focus();
+  };
+  // Dragged by a mouse, a pen or a finger; a press that does not move it shows its remove button.
+  const onStickerDown = (e: React.PointerEvent<HTMLButtonElement>, s: Sticker) => {
+    e.preventDefault();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    dragging.current = { id: s.id, pointer: e.pointerId, sx: e.clientX, sy: e.clientY, ox: s.x, oy: s.y, moved: false };
+  };
+  const onStickerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+    const d = dragging.current;
+    if (!d || d.pointer !== e.pointerId) return;
+    const dx = e.clientX - d.sx;
+    const dy = e.clientY - d.sy;
+    if (!d.moved && Math.hypot(dx, dy) < 6) return;
+    d.moved = true;
+    moveTo(d.id, d.ox + dx, d.oy + dy);
+  };
+  const onStickerUp = (e: React.PointerEvent<HTMLButtonElement>) => {
+    const d = dragging.current;
+    if (!d || d.pointer !== e.pointerId) return;
+    dragging.current = null;
+    if (!d.moved) setChosen((c) => (c === d.id ? null : d.id));
+    else setChosen(null);
+  };
+  const onStickerKey = (e: React.KeyboardEvent<HTMLButtonElement>, s: Sticker) => {
+    const step = e.shiftKey ? 120 : 40;
+    const at = {
+      ArrowLeft: { x: s.x - step, y: s.y },
+      ArrowRight: { x: s.x + step, y: s.y },
+      ArrowUp: { x: s.x, y: s.y - step },
+      ArrowDown: { x: s.x, y: s.y + step },
+    }[e.key];
+    if (at) {
+      e.preventDefault();
+      moveTo(s.id, at.x, at.y);
+    } else if (e.key === "Delete" || e.key === "Backspace") {
+      e.preventDefault();
+      remove(s);
+    } else if (e.key === "Escape") {
+      setChosen(null);
+    }
+  };
   const held = holding === null ? null : PRAISE[holding];
   return (
     <span ref={box} className="nb-contents">
@@ -144,21 +207,38 @@ export function PraiseBar() {
         createPortal(
           <>
             {stickers.length > 0 && (
-              <div className="nb-sticker-layer" aria-hidden="true">
+              <div className="nb-sticker-layer">
                 {stickers.map((s) => (
                   <span
                     key={s.id}
-                    className="nb-sticker nb-anim-pop"
-                    style={
-                      {
-                        ...pillVars(PRAISE[s.i].palette),
-                        left: s.x,
-                        top: s.y,
-                        "--turn": `${s.turn}deg`,
-                      } as React.CSSProperties
-                    }
+                    className={chosen === s.id ? "nb-sticker-wrap on" : "nb-sticker-wrap"}
+                    style={{ left: s.x, top: s.y }}
                   >
-                    <Icon name={PRAISE[s.i].icon} size={64} />
+                    <button
+                      type="button"
+                      className="nb-sticker nb-anim-pop"
+                      title={t("sticker.title")}
+                      aria-label={t("sticker.item", { name: t(PRAISE[s.i].key) })}
+                      style={{ ...pillVars(PRAISE[s.i].palette), "--turn": `${s.turn}deg` } as React.CSSProperties}
+                      onPointerDown={(e) => onStickerDown(e, s)}
+                      onPointerMove={onStickerMove}
+                      onPointerUp={onStickerUp}
+                      onPointerCancel={onStickerUp}
+                      onKeyDown={(e) => onStickerKey(e, s)}
+                    >
+                      <Icon name={PRAISE[s.i].icon} size={64} />
+                    </button>
+                    {chosen === s.id && (
+                      <button
+                        type="button"
+                        className="nb-sticker-x"
+                        title={t("sticker.remove", { name: t(PRAISE[s.i].key) })}
+                        aria-label={t("sticker.remove", { name: t(PRAISE[s.i].key) })}
+                        onClick={() => remove(s)}
+                      >
+                        <Icon name="cross" size={22} />
+                      </button>
+                    )}
                   </span>
                 ))}
               </div>
