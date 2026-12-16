@@ -87,9 +87,12 @@ export function Word({
   card,
   kind = "word_rows",
   script,
+  readable,
 }: {
   segments: Run[];
   colours?: boolean;
+  /** Small words in a list: light book colours are darkened until they read on a pale pill. */
+  readable?: boolean;
   marks?: string;
   tint?: string;
   /** The dataset's card, or its id: drawn exactly as the dataset viewer draws it, the segments showing until then. */
@@ -104,6 +107,7 @@ export function Word({
       <NurText
         card={card ?? runsCard(segments, { marks, tint, script: script === "uthmani" ? "uthmani" : "imlaei" })}
         kind={kind}
+        readable={readable}
       >
         <WordRuns segments={segments} marks={marks} tint={tint} />
       </NurText>
@@ -171,6 +175,9 @@ export const pillVars = (palette: string) =>
 export const tokenVar = (key: string) => `var(${cssVar(key)})`;
 
 /** The book's word pill. */
+/** A pill this size or smaller is a word in a list, read at body-text size. */
+const SMALL_PILL = 28;
+
 export function Pill({
   segments,
   palette,
@@ -226,7 +233,15 @@ export function Pill({
             ))}
           </span>
         ) : null}
-        <Word segments={segments} marks={marks} tint={tint} card={card} kind={kind} />
+        {/* At list sizes the lightest book colours (cyan, orange, green...) are too pale to read, so they darken. */}
+        <Word
+          segments={segments}
+          marks={marks}
+          tint={tint}
+          card={card}
+          kind={kind}
+          readable={size !== undefined && size <= SMALL_PILL}
+        />
       </span>
     </Tag>
   );

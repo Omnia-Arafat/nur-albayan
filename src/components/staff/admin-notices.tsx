@@ -160,6 +160,12 @@ export function AdminNotices({ teachers, notices }: { teachers: TeacherFacts[]; 
           />
         </label>
         <p className="nb-muted nb-m0">{t("notices.bodyHint")}</p>
+        {/* One language left empty: the teachers of the other language read this one instead, so say so. */}
+        {Boolean(draft.bodyAr.trim()) !== Boolean(draft.bodyEn.trim()) && (
+          <p className="nb-error nb-m0" role="status">
+            {t(draft.bodyAr.trim() ? "notices.onlyAr" : "notices.onlyEn")}
+          </p>
+        )}
 
         <h2 className="nb-h2">{t("notices.button")}</h2>
         <div className="nb-notice-button">

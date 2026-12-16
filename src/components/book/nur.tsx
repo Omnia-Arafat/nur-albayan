@@ -142,11 +142,14 @@ function sayCues(into: Element, text: string) {
 export function NurText({
   card,
   kind,
+  readable = false,
   children,
 }: {
   /** The card itself, or its id (p043-r01-i1) to look up in the package's pages, as the mistake bank keeps it. */
   card: NurCard | string;
   kind?: string;
+  /** Darken colours too light to read at a small size (see readableColours). */
+  readable?: boolean;
   children?: React.ReactNode;
 }) {
   const host = useRef<HTMLSpanElement>(null);
@@ -173,7 +176,7 @@ export function NurText({
       box.className = "nb-viewer";
       box.append(
         nur.api.spokenText(found.card),
-        nur.api.cardText(found.card, withSiteColours(nur, found.card, el), found.kind),
+        nur.api.cardText(found.card, withSiteColours(nur, found.card, el, readable), found.kind),
       );
       root.replaceChildren(sheet, box);
       settle(el, "drawn");
@@ -186,7 +189,7 @@ export function NurText({
       live = false;
       clearTimeout(slow);
     };
-  }, [key, kind, cuesOn]);
+  }, [key, kind, cuesOn, readable]);
   return (
     // While data-nur="wait" the site's drawing is hidden (its space kept) under a shimmering skeleton, so a word is
     // not first shown in the browser's font and then redrawn; settle() ends it. The classes are then changed here,
@@ -201,7 +204,7 @@ export function NurText({
  * A card built by the site names its colours by the theme's variables (--nb-role-target...). The package paints
  * an SVG fill, which cannot read a CSS variable, so each one is resolved here to the colour it holds now.
  */
-function withSiteColours(nur: Nur, card: NurCard, el: Element) {
+function withSiteColours(nur: Nur, card: NurCard, el: Element, readable = false) {
   const names = ((card.colours as [number, string, string][] | undefined) ?? [])
     .map((c) => c[2])
     .filter((c) => c.startsWith("--"));
@@ -213,7 +216,42 @@ function withSiteColours(nur: Nur, card: NurCard, el: Element) {
   const ink = css.getPropertyValue("--nb-color-ink").trim();
   if (ink) colours.ink = ink;
   for (const name of names) colours[name] = css.getPropertyValue(name).trim() || "currentColor";
+  if (readable)
+    for (const [name, value] of Object.entries(colours))
+      if (name !== "ink") colours[name] = readableColour(value, colours.ink ?? "");
   return { ...base, colours };
+}
+
+/** The contrast with white below which a book colour is too pale for a small word (red and magenta stay as they are). */
+const PALE = 3.5;
+/** The contrast a pale colour is darkened to. */
+const READABLE = 4.5;
+
+const rgbOf = (hex: string) => {
+  const m = /^#([0-9a-f]{6})$/i.exec(hex.trim());
+  if (!m) return null;
+  const n = parseInt(m[1], 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+};
+const luminance = ([r, g, b]: number[]) => {
+  const f = (c: number) => ((c /= 255) <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+};
+const onWhite = (rgb: number[]) => 1.05 / (luminance(rgb) + 0.05);
+
+/**
+ * A book colour as a small word in a list shows it: the pale ones (cyan, orange, green, teal, olive) are mixed
+ * with the ink, step by step, until they read on white at 4.5:1. The hue stays, so the teaching colour is still
+ * recognisable. Colours that are not plain hex values are left as they are.
+ */
+function readableColour(value: string, ink: string) {
+  const rgb = rgbOf(value);
+  const dark = rgbOf(ink) ?? [0, 0, 0];
+  if (!rgb || onWhite(rgb) >= PALE) return value;
+  let mixed = rgb;
+  for (let k = 0.1; k <= 1 && onWhite(mixed) < READABLE; k += 0.05)
+    mixed = rgb.map((c, i) => Math.round(c * (1 - k) + dark[i] * k));
+  return `#${mixed.map((c) => c.toString(16).padStart(2, "0")).join("")}`;
 }
 
 async function cardOf(nur: Nur, card: NurCard | string, kind = "word_rows") {

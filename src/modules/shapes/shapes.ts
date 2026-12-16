@@ -63,7 +63,8 @@ export function stepsOf(letters: ShapeLetter[], groupSize: number): Step[] {
           word: l[p].word,
           blank: l[p].blank,
           options: l[p].options,
-          answer: l[p].word[1],
+          // The example word carries its vowel marks; the choices are bare shapes, so the answer is the bare shape.
+          answer: bareShape(l[p].word[1]),
         })),
       ),
     });
@@ -77,6 +78,8 @@ export function breakQuizzes(quizzes: number, positions: number[]) {
 }
 
 const TATWEEL = "\u0640";
+/** A shape without its vowel marks (fathatan to sukun). */
+export const bareShape = (shape: string) => shape.replace(/[\u064B-\u0652]/g, "");
 /** The example word's three parts as drawn together: one joining stroke where both sides bring one. */
 export function joined([before, shape, after]: [string, string, string]): [string, string, string] {
   const b = before.endsWith(TATWEEL) && shape.startsWith(TATWEEL) ? before.slice(0, -1) : before;

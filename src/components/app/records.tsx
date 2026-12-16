@@ -214,9 +214,9 @@ export function PersonalRecords({ log, hideScores }: { log: LogEntry[]; hideScor
   );
 }
 
-/** The signed change, as a teacher reads it: +12, −3, or = . */
+/** The signed change, as a teacher reads it: +12, −3, or "unchanged". */
 const delta = (t: T, n: number, pct = false) =>
-  n === 0 ? "=" : `${n > 0 ? "+" : "−"}${pct ? t.pct(Math.abs(n)) : t.num(Math.abs(n))}`;
+  n === 0 ? t("records.same") : `${n > 0 ? "+" : "−"}${pct ? t.pct(Math.abs(n)) : t.num(Math.abs(n))}`;
 
 /** For the teacher: the last session, week and month beside the ones before them, with the change in words. */
 export function ProgressCompare({ log }: { log: LogEntry[] }) {

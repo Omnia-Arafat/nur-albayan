@@ -170,7 +170,7 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
             <b className="nb-wall-no">{t.num(k + 1)}</b>
             {(game === "boxes" || game === "curtain") && (
               <span className="nb-wall-open" aria-hidden="true">
-                {t("games.openBox")}
+                {t(game === "curtain" ? "games.liftCurtain" : "games.openBox")}
               </span>
             )}
           </>
