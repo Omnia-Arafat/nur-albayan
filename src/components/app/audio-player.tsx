@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 
 import { useT } from "@/components/app/app-data";
 import { Icon } from "@/components/book/icon";
+import { clock } from "@/modules/teach/timer";
 
-import { clockOf } from "./recorder";
 
 const SPEEDS = [1, 1.5, 2] as const;
 const STEP_S = 10;
@@ -118,8 +118,8 @@ export function AudioPlayer({
         </button>
       )}
       <span className="nb-player-time" dir="ltr">
-        {clockOf(at * 1000)}
-        {length ? ` / ${clockOf(length * 1000)}` : ""}
+        {clock(at, t.num)}
+        {length ? ` / ${clock(length, t.num)}` : ""}
       </span>
       {!compact && (
         <button

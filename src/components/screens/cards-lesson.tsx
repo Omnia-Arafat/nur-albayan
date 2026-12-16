@@ -31,6 +31,7 @@ import { ClassReadingBanner, ClassSessionEnd, useClassReader } from "./class-rea
 import { NoteText, SectionView } from "./page-view";
 import { HomeworkAssign } from "./homework-assign";
 import { Result } from "./result";
+import { KindTag } from "./card-kind";
 import { useStepHistory, StageBar, useStageFocus } from "./stage";
 
 type Stage = "menu" | "page" | "rules" | "deck";
@@ -899,24 +900,7 @@ export function CardsLesson({
                 {t("cards.progress", { n: i + 1, total: cards.length })}
               </span>
               <span className="nb-bigcard-corner nb-bigcard-kind">
-                {kind === "speed" && (
-                  <Tag palette="sky">
-                    <Icon name="timer" size={18} tone="sky" /> {t("cards.kind.speed")}
-                  </Tag>
-                )}
-                {kind === "golden" && (
-                  <Tag palette="yellow">
-                    <Icon name="star" size={18} /> {t("cards.kind.golden", { n: worth?.correct ?? 0 })}
-                  </Tag>
-                )}
-                {kind === "danger" && (
-                  <Tag palette="salmon">
-                    <Icon name="warning" size={18} tone="salmon" />{" "}
-                    {noPenalty
-                      ? t("cards.kind.dangerSoft")
-                      : t("cards.kind.danger", { n: Math.abs(worth?.wrong ?? 0) })}
-                  </Tag>
-                )}
+                <KindTag kind={kind} worth={worth} noPenalty={noPenalty} />
                 {session.timed && (
                   <span
                     className="nb-cards-timer"

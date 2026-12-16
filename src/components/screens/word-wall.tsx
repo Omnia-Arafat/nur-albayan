@@ -55,7 +55,6 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
     streak: 0,
   });
   const [run, setRun] = useState(fresh);
-  const [report, setReport] = useState(false);
   // A new board starts a new round (state reset during render, not in an effect).
   if (run.key !== key) setRun(fresh());
   const r = run.key === key ? run : fresh();
@@ -194,10 +193,7 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
       from={from}
       score={r.points}
       progress={{ done: read, total: board.length }}
-      onNewRound={() => {
-        setReport(false);
-        setRound(round + 1);
-      }}
+      onNewRound={() => setRound(round + 1)}
     >
       <section className="nb-card nb-anim-rise nb-game-board nb-wall-room">
         <p className="nb-muted nb-center nb-m0">{t(`games.howTo.${game}`)}</p>
@@ -301,74 +297,7 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
             </RoundEnd>
           </>
         )}
-        <div className="nb-wall-foot">
-          <button type="button" className="nb-btn nb-btn-soft" onClick={() => setReport(true)}>
-            <Icon name="trophy" size={22} /> {t("games.report")}
-          </button>
-        </div>
       </section>
-      {report && (
-        <Dialog
-          title={t("games.report")}
-          icon="trophy"
-          onClose={() => setReport(false)}
-          actions={
-            <>
-              <button
-                type="button"
-                className="nb-btn nb-btn-ok"
-                onClick={() => {
-                  setReport(false);
-                  setRound(round + 1);
-                }}
-              >
-                <Icon name="review" size={22} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
-                {t("ladder.again")}
-              </button>
-              <button type="button" className="nb-btn nb-btn-quiet" onClick={() => setReport(false)}>
-                {t("games.reportClose")}
-              </button>
-            </>
-          }
-        >
-          <div className="nb-report-stats">
-            <div className="nb-stat-box" style={pillVars("lime")}>
-              <Icon name="check" size={28} tone="lime" />
-              <b>{t("ladder.of", { n: done, total: board.length })}</b>
-              <span>{t("games.reportRight")}</span>
-            </div>
-            <div className="nb-stat-box" style={pillVars("peach")}>
-              <Icon name="review" size={28} tone="peach" />
-              <b>{t.num(review)}</b>
-              <span>{t("games.toReview")}</span>
-            </div>
-            <div className="nb-stat-box" style={pillVars("yellow")}>
-              <Icon name="star" size={28} />
-              <b>{t.num(r.points)}</b>
-              <span>{t("ladder.points")}</span>
-            </div>
-          </div>
-          {review > 0 ? (
-            <div className="nb-report-words">
-              {board
-                .filter((w) => r.marks[w.id] === "review")
-                .map((w) => (
-                  <Pill
-                    key={w.id}
-                    segments={w.segments}
-                    script={w.script}
-                    card={w.card}
-                    kind={w.kind}
-                    palette="pink"
-                    size={22}
-                  />
-                ))}
-            </div>
-          ) : (
-            <p className="nb-muted nb-m0">{t(r.tries ? "games.reportClean" : "games.reportEmpty")}</p>
-          )}
-        </Dialog>
-      )}
     </GameShell>
   );
 }

@@ -5,7 +5,7 @@ import { useCallback, useMemo } from "react";
 import { useApp } from "@/components/app/app-data";
 import { active } from "@/modules/progress/local";
 import { useClassSettings } from "@/modules/settings/class-store";
-import { LOCKED_KEY } from "@/modules/settings/shared";
+import { LOCKED_KEY, stringList } from "@/modules/settings/shared";
 import { useDevice } from "@/modules/progress/store";
 import { withMastery } from "@/modules/scoring/engine";
 import { type CueKey, playCue, sounds } from "@/modules/sound/cues";
@@ -24,10 +24,7 @@ export function useSettings() {
 }
 
 /** The settings the learner's teacher locked for their class (see LOCKABLE). */
-export const lockedOf = (cls: Record<string, unknown>) =>
-  Array.isArray(cls[LOCKED_KEY])
-    ? (cls[LOCKED_KEY] as unknown[]).filter((k): k is string => typeof k === "string")
-    : [];
+export const lockedOf = (cls: Record<string, unknown>) => stringList(cls[LOCKED_KEY]);
 
 /** The locked settings, for the settings page to show them as set by the teacher. */
 export const useLockedSettings = () => lockedOf(useClassSettings());

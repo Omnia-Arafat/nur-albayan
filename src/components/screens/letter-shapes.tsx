@@ -20,6 +20,7 @@ import { updateProfile, useDevice } from "@/modules/progress/store";
 import { pointsFor, summarize, type ScoredAttempt } from "@/modules/scoring/engine";
 import { POSITIONS, type Question, type Step, breakQuizzes, joined, shapes, stepsOf } from "@/modules/shapes/shapes";
 
+import { KindTag } from "./card-kind";
 import { BREAKS, randomKind } from "./card-session";
 import { StageBar, useStageFocus } from "./stage";
 
@@ -332,23 +333,10 @@ function Quiz({
           <Icon name="star" size={18} /> <Num n={score} />
         </Tag>
         <span className="nb-bigcard-kind">
-          {kind === "speed" && (
-            <Tag palette="sky">
-              <Icon name="timer" size={18} tone="sky" /> {t("cards.kind.speed")}{" "}
-              {!answer && <b aria-hidden="true">{t.num(Math.max(0, left))}</b>}
-            </Tag>
-          )}
-          {kind === "golden" && (
-            <Tag palette="yellow">
-              <Icon name="star" size={18} /> {t("cards.kind.golden", { n: worth?.correct ?? 0 })}
-            </Tag>
-          )}
-          {kind === "danger" && (
-            <Tag palette="salmon">
-              <Icon name="warning" size={18} tone="salmon" />{" "}
-              {noPenalty ? t("cards.kind.dangerSoft") : t("cards.kind.danger", { n: Math.abs(worth?.wrong ?? 0) })}
-            </Tag>
-          )}
+          <KindTag kind={kind} worth={worth} noPenalty={noPenalty}>
+            {" "}
+            {!answer && <b aria-hidden="true">{t.num(Math.max(0, left))}</b>}
+          </KindTag>
         </span>
       </div>
       <h2 id="nb-shapes-head" ref={headRef} tabIndex={-1} className="nb-h2 nb-shapes-ask">

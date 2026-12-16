@@ -27,7 +27,3 @@ export function useLessonLoad(page: number | null, locale: string) {
   const mine = got?.key === key ? got : null;
   return { lesson: mine?.lesson ?? null, failed: page !== null && mine !== null && mine.lesson === null };
 }
-
-export function useLesson(page: number | null, locale: string) {
-  return useLessonLoad(page, locale).lesson;
-}

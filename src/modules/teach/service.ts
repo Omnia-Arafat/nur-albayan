@@ -3,6 +3,7 @@ import "server-only";
 import type { Db } from "@/db/client";
 import type { Viewer } from "@/modules/auth/viewer";
 import { settingsAt } from "@/modules/settings/service";
+import { numberList, stringList } from "@/modules/settings/shared";
 
 /** The platform's settings rows, as settingsAt gives them; a caller may pass ones it already holds (kept). */
 type SiteRows = Awaited<ReturnType<typeof settingsAt>>;
@@ -18,7 +19,6 @@ import {
   type TeachToolsView,
 } from "./tools";
 
-const list = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);
 
 /** Staff are teachers and admins: they keep their own choices for the teaching tools and the timer. */
 export const isStaff = (viewer: Viewer) => viewer.permissions.includes("reports.view");
@@ -36,11 +36,11 @@ export async function teachToolsFor(db: Db, viewer: Viewer | null, siteRows?: Si
   const [site, own] = await Promise.all([siteRows ?? settingsAt(db, "platform", null), ownRows(db, viewer)]);
   const at = (rows: typeof site, key: string) => rows.find((r) => r.key === key)?.value;
   const siteEnabled = at(site, TEACH_ENABLED) !== false;
-  const siteHidden = list(at(site, TEACH_HIDDEN));
+  const siteHidden = stringList(at(site, TEACH_HIDDEN));
   const mineOn = at(own, TEACH_ENABLED) !== false;
   return {
     enabled: siteEnabled && mineOn,
-    hidden: [...new Set([...siteHidden, ...list(at(own, TEACH_HIDDEN))])],
+    hidden: [...new Set([...siteHidden, ...stringList(at(own, TEACH_HIDDEN))])],
     board: at(site, TEACH_BOARD) !== false && at(own, TEACH_BOARD) !== false,
     siteHidden,
     siteEnabled,
@@ -61,9 +61,8 @@ export async function timerFor(db: Db, viewer: Viewer | null, siteRows?: SiteRow
   const [site, own] = await Promise.all([siteRows ?? settingsAt(db, "platform", null), ownRows(db, viewer)]);
   const row = (rows: typeof site, key: string) => rows.find((r) => r.key === key);
   const siteEnabled = row(site, TIMER_ENABLED)?.value !== false;
-  const times = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is number => Number.isInteger(x)) : []);
   const mineTimes = row(own, TIMER_PRESETS);
-  const presets = mineTimes?.isSet ? times(mineTimes.value) : times(row(site, TIMER_PRESETS)?.value);
+  const presets = mineTimes?.isSet ? numberList(mineTimes.value) : numberList(row(site, TIMER_PRESETS)?.value);
   return {
     enabled: siteEnabled && row(own, TIMER_ENABLED)?.value !== false,
     presets: presets.length ? presets : [60, 180, 300],

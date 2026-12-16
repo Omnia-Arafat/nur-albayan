@@ -39,3 +39,11 @@ export const LOCKABLE = [
 
 /** The longest text setting (the site's announcement). */
 export const TEXT_MAX = 280;
+
+/** A setting's value as a list of keys (anything else in it is left out). */
+export const stringList = (v: unknown): string[] =>
+  Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
+
+/** A setting's value as a list of whole numbers (anything else in it is left out). */
+export const numberList = (v: unknown): number[] =>
+  Array.isArray(v) ? v.filter((x): x is number => Number.isInteger(x)) : [];

@@ -188,7 +188,6 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-avatar-letter{font-family:var(--nb-font-naskh);font-weight:700;line-height:1;padding-bottom:4px}
 
 .nb-stage-title{margin:0;font-weight:900;font-size:24px;line-height:1.3}
-.nb-path{list-style:none;margin:0;padding:12px 0 0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 
 /* ---------- lesson: the printed page and card by card ---------- */
 .nb-center{justify-content:center;text-align:center}
@@ -741,10 +740,7 @@ html[data-offline] .nb-app{padding-bottom:110px}
 .nb-strip{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-behavior:smooth;scroll-snap-type:x proximity;scrollbar-width:none;padding:4px 2px 8px;-webkit-mask-image:linear-gradient(to left,transparent 0,black 14px,black calc(100% - 14px),transparent 100%);mask-image:linear-gradient(to left,transparent 0,black 14px,black calc(100% - 14px),transparent 100%)}
 .nb-strip::-webkit-scrollbar{display:none}
 
-.nb-turn{font:inherit;width:56px;height:56px;box-sizing:border-box;padding:0;border-radius:50%;border:2px solid var(--nb-color-pill-lavender-line);background:var(--nb-color-surface);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 5px 0 var(--nb-color-pill-lavender-fill)}
 
-.nb-turn:active{transform:scale(.94)}
-.nb-turn:disabled{opacity:.35;cursor:default;box-shadow:none}
 .nb-sheet{position:relative;min-width:0;min-height:340px;box-sizing:border-box;background:var(--nb-color-surface);border:2px solid var(--nb-color-border);border-radius:22px;box-shadow:inset 0 0 0 8px var(--nb-color-paper),0 6px 0 var(--nb-color-border);padding:26px 26px 60px;display:flex;flex-direction:column;gap:14px;touch-action:pan-y}
 .nb-sheet .nb-h1{font-size:32px}
 
@@ -1052,9 +1048,6 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 /* The honeycomb: four to a row (three rows of four); two on a phone, where a verse needs the width. */
 .nb-wall-honeycomb{grid-template-columns:repeat(4,minmax(0,1fr))}
 .nb-wall-honeycomb .nb-wall-cell{min-height:150px;padding-block:16px}
-.nb-wall-foot{display:flex;justify-content:center;padding-block-start:12px;border-block-start:2px dashed var(--nb-color-divider)}
-.nb-report-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
-.nb-report-words{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 @container nb (max-width: 640px){
 .nb-wall-boxes,.nb-wall-curtain{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .nb-wall-boxes .nb-wall-cell:not(.open):not(.done),.nb-wall-curtain .nb-wall-cell:not(.open):not(.done){min-height:96px}

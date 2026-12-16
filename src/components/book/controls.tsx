@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 /** Segmented pill: one choice of a few, the book's pill with grey dividers. */
@@ -96,42 +96,12 @@ export function Select<T extends string>({
   const current = options.find((o) => o.value === value) ?? options[0];
 
   const button = useRef<HTMLButtonElement>(null);
-  const [place, setPlace] = useState<React.CSSProperties>({});
 
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: MouseEvent) => {
-      const at = e.target as Node;
-      if (!box.current?.contains(at) && !list.current?.contains(at)) setOpen(false);
-    };
-    document.addEventListener("mousedown", close);
-    return () => document.removeEventListener("mousedown", close);
-  }, [open]);
   // The list lives on the page's top layer (a portal), so no card or scroll box below can cover or clip it.
-  // It follows the button while the page scrolls and opens upwards when there is no room below.
-  useLayoutEffect(() => {
-    if (!open) return;
-    const follow = () => {
-      const r = button.current?.getBoundingClientRect();
-      if (!r) return;
-      const gap = 6;
-      const below = window.innerHeight - r.bottom - gap;
-      const up = below < 160 && r.top > below;
-      setPlace({
-        left: r.left,
-        width: r.width,
-        maxHeight: Math.min(220, (up ? r.top : below) - gap * 2),
-        ...(up ? { bottom: window.innerHeight - r.top + gap } : { top: r.bottom + gap }),
-      });
-    };
-    follow();
-    window.addEventListener("scroll", follow, true);
-    window.addEventListener("resize", follow);
-    return () => {
-      window.removeEventListener("scroll", follow, true);
-      window.removeEventListener("resize", follow);
-    };
-  }, [open]);
+  const place = useFloating(open, () => setOpen(false), box, button, list, (r) => ({ left: r.left, width: r.width }), {
+    room: 160,
+    tallest: 220,
+  });
   useEffect(() => {
     if (open) (list.current?.children[focus] as HTMLElement | undefined)?.focus();
   }, [open, focus]);
@@ -245,43 +215,21 @@ export function Dropdown({
   const box = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
-  const [place, setPlace] = useState<React.CSSProperties>({});
   const items = groups.flatMap((g) => g.items);
 
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: MouseEvent) => {
-      const at = e.target as Node;
-      if (!box.current?.contains(at) && !panel.current?.contains(at)) setOpen(false);
-    };
-    document.addEventListener("mousedown", close);
-    return () => document.removeEventListener("mousedown", close);
-  }, [open]);
-  useLayoutEffect(() => {
-    if (!open) return;
-    const follow = () => {
-      const r = button.current?.getBoundingClientRect();
-      if (!r) return;
-      const gap = 6;
+  const place = useFloating(
+    open,
+    () => setOpen(false),
+    box,
+    button,
+    panel,
+    (r) => {
+      // At least as wide as a menu needs, centred on its button, inside the screen.
       const width = Math.min(Math.max(r.width, 280), window.innerWidth - 16);
-      const left = Math.min(Math.max(8, r.left + r.width / 2 - width / 2), window.innerWidth - width - 8);
-      const below = window.innerHeight - r.bottom - gap;
-      const up = below < 200 && r.top > below;
-      setPlace({
-        left,
-        width,
-        maxHeight: Math.min(420, (up ? r.top : below) - gap * 2),
-        ...(up ? { bottom: window.innerHeight - r.top + gap } : { top: r.bottom + gap }),
-      });
-    };
-    follow();
-    window.addEventListener("scroll", follow, true);
-    window.addEventListener("resize", follow);
-    return () => {
-      window.removeEventListener("scroll", follow, true);
-      window.removeEventListener("resize", follow);
-    };
-  }, [open]);
+      return { width, left: Math.min(Math.max(8, r.left + r.width / 2 - width / 2), window.innerWidth - width - 8) };
+    },
+    { room: 200, tallest: 420 },
+  );
   // Once the menu has its place (and so its height), focus the current item and scroll it into the middle.
   const placed = place.top !== undefined || place.bottom !== undefined;
   useEffect(() => {
@@ -518,4 +466,55 @@ export function PinInput({
       onChange={(e) => onChange(e.target.value.replace(/\D/g, ""))}
     />
   );
+}
+
+/**
+ * Where a list opened from a button sits on the page's top layer: under the button, or over it when there is less
+ * than `room` below and more above; never taller than `tallest` or the space it has. It follows the button while the
+ * page scrolls, and a press outside the button's box and the list closes it. `fit` gives its left edge and width.
+ */
+function useFloating(
+  open: boolean,
+  close: () => void,
+  box: React.RefObject<HTMLElement | null>,
+  button: React.RefObject<HTMLElement | null>,
+  list: React.RefObject<HTMLElement | null>,
+  fit: (r: DOMRect) => { left: number; width: number },
+  { room, tallest }: { room: number; tallest: number },
+) {
+  const [place, setPlace] = useState<React.CSSProperties>({});
+  const shut = useEffectEvent(close);
+  const fitTo = useEffectEvent(fit);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: MouseEvent) => {
+      const at = e.target as Node;
+      if (!box.current?.contains(at) && !list.current?.contains(at)) shut();
+    };
+    document.addEventListener("mousedown", away);
+    return () => document.removeEventListener("mousedown", away);
+  }, [open, box, list]);
+  useLayoutEffect(() => {
+    if (!open) return;
+    const follow = () => {
+      const r = button.current?.getBoundingClientRect();
+      if (!r) return;
+      const gap = 6;
+      const below = window.innerHeight - r.bottom - gap;
+      const up = below < room && r.top > below;
+      setPlace({
+        ...fitTo(r),
+        maxHeight: Math.min(tallest, (up ? r.top : below) - gap * 2),
+        ...(up ? { bottom: window.innerHeight - r.top + gap } : { top: r.bottom + gap }),
+      });
+    };
+    follow();
+    window.addEventListener("scroll", follow, true);
+    window.addEventListener("resize", follow);
+    return () => {
+      window.removeEventListener("scroll", follow, true);
+      window.removeEventListener("resize", follow);
+    };
+  }, [open, button, room, tallest]);
+  return place;
 }

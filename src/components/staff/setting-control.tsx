@@ -3,11 +3,12 @@
 import { useId, useRef, useState } from "react";
 
 import { useApp, useT } from "@/components/app/app-data";
+import { TimeSteppers } from "@/components/app/class-timer";
 import { Select, Stepper, Switch } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
 import { PLAYABLE } from "@/modules/games/screens";
 import { clock, TIMER_MAX, TIMER_PRESETS } from "@/modules/teach/timer";
-import { LOCKABLE, LOCKED_KEY, TEXT_MAX } from "@/modules/settings/shared";
+import { LOCKABLE, LOCKED_KEY, numberList, stringList, TEXT_MAX } from "@/modules/settings/shared";
 import { TEACH_HIDDEN, TEACH_TOOLS } from "@/modules/teach/tools";
 
 export type SettingView = {
@@ -134,32 +135,42 @@ function TextSetting({ setting, endpoint }: { setting: SettingView; endpoint: st
 }
 
 /**
- * The settings a teacher fixes for a class, one switch each (on = locked): a learner in the class then sees it
- * set by their teacher and cannot change it for themselves.
+ * A setting that is a list of keys, each put in or taken out by its own switch. The whole list is saved after each
+ * switch, as last sent, so a second switch flipped before the first save returns keeps both changes; a save that
+ * fails takes its switch back. `onSaved` runs after each save that went through.
  */
-function LockedSettings({ setting, endpoint }: { setting: SettingView; endpoint: string }) {
-  const t = useT();
-  const [locked, setLocked] = useState<string[]>(
-    Array.isArray(setting.value) ? setting.value.filter((x): x is string => typeof x === "string") : [],
-  );
-  const sent = useRef(locked);
-  const [error, setError] = useState<string | null>(null);
-  const flip = async (key: string, on: boolean) => {
-    const apply = (list: string[], lock: boolean) =>
-      lock ? [...new Set([...list, key])] : list.filter((k) => k !== key);
-    sent.current = apply(sent.current, on);
-    setLocked(sent.current);
-    setError(null);
+function useKeyList(setting: SettingView, endpoint: string, onSaved?: () => void) {
+  const [list, setList] = useState(() => stringList(setting.value));
+  const sent = useRef(list);
+  const put = async (key: string, inList: boolean) => {
+    const apply = (from: string[], add: boolean) => (add ? [...new Set([...from, key])] : from.filter((k) => k !== key));
+    sent.current = apply(sent.current, inList);
+    setList(sent.current);
     const r = await fetch(endpoint, {
       method: "PUT",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ key: setting.key, value: sent.current }),
     }).catch(() => null);
     if (!r?.ok) {
-      sent.current = apply(sent.current, !on);
-      setLocked(sent.current);
-      setError(t("admin.saveFailed", { error: key }));
-    }
+      sent.current = apply(sent.current, !inList);
+      setList(sent.current);
+    } else onSaved?.();
+    return Boolean(r?.ok);
+  };
+  return { list, put };
+}
+
+/**
+ * The settings a teacher fixes for a class, one switch each (on = locked): a learner in the class then sees it
+ * set by their teacher and cannot change it for themselves.
+ */
+function LockedSettings({ setting, endpoint }: { setting: SettingView; endpoint: string }) {
+  const t = useT();
+  const { list: locked, put } = useKeyList(setting, endpoint);
+  const [error, setError] = useState<string | null>(null);
+  const flip = async (key: string, on: boolean) => {
+    setError(null);
+    if (!(await put(key, on))) setError(t("admin.saveFailed", { error: key }));
   };
   return (
     <div className="nb-setting nb-stack">
@@ -318,25 +329,9 @@ export function GameSwitches({
 function HiddenGames({ setting, endpoint, nested }: { setting: SettingView; endpoint: string; nested?: boolean }) {
   const t = useT();
   const { catalog } = useApp();
-  const [hidden, setHidden] = useState<string[]>(
-    Array.isArray(setting.value) ? setting.value.filter((x): x is string => typeof x === "string") : [],
-  );
-  // The list as last sent, so a second switch flipped before the first save returns keeps both changes.
-  const sent = useRef(hidden);
-  const save = async (key: string, on: boolean) => {
-    const apply = (list: string[], show: boolean) =>
-      show ? list.filter((k) => k !== key) : [...new Set([...list, key])];
-    const next = apply(sent.current, on);
-    sent.current = next;
-    const r = await fetch(endpoint, {
-      method: "PUT",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ key: setting.key, value: next }),
-    }).catch(() => null);
-    if (!r?.ok) sent.current = apply(sent.current, !on);
-    setHidden(sent.current);
-    return Boolean(r?.ok);
-  };
+  const { list: hidden, put } = useKeyList(setting, endpoint);
+  // On = shown, so out of the hidden list.
+  const save = (key: string, on: boolean) => put(key, !on);
   return (
     <GameSwitches
       nested={nested}
@@ -352,25 +347,9 @@ function HiddenGames({ setting, endpoint, nested }: { setting: SettingView; endp
 /** The teaching tools shown in the side bar (on = shown); tools the site leaves out are not listed. */
 function HiddenTools({ setting, endpoint, locked }: { setting: SettingView; endpoint: string; locked: string[] }) {
   const t = useT();
-  const [hidden, setHidden] = useState<string[]>(
-    Array.isArray(setting.value) ? setting.value.filter((x): x is string => typeof x === "string") : [],
-  );
-  // The list as last sent, so a second switch flipped before the first save returns keeps both changes.
-  const sent = useRef(hidden);
-  const save = async (key: string, on: boolean) => {
-    const apply = (list: string[], show: boolean) =>
-      show ? list.filter((k) => k !== key) : [...new Set([...list, key])];
-    sent.current = apply(sent.current, on);
-    const r = await fetch(endpoint, {
-      method: "PUT",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ key: setting.key, value: sent.current }),
-    }).catch(() => null);
-    if (!r?.ok) sent.current = apply(sent.current, !on);
-    else window.dispatchEvent(new Event("nb-teach-tools"));
-    setHidden(sent.current);
-    return Boolean(r?.ok);
-  };
+  const { list: hidden, put } = useKeyList(setting, endpoint, () => window.dispatchEvent(new Event("nb-teach-tools")));
+  // On = shown, so out of the hidden list.
+  const save = (key: string, on: boolean) => put(key, !on);
   return (
     <GameSwitches
       title={t("teach.toolsShown")}
@@ -385,9 +364,7 @@ function HiddenTools({ setting, endpoint, locked }: { setting: SettingView; endp
 /** The timer's ready-made times: each can be taken out, and a new one added from minutes and seconds. */
 function TimerPresets({ setting, endpoint }: { setting: SettingView; endpoint: string }) {
   const t = useT();
-  const [times, setTimes] = useState<number[]>(
-    Array.isArray(setting.value) ? setting.value.filter((x): x is number => Number.isInteger(x)) : [],
-  );
+  const [times, setTimes] = useState(() => numberList(setting.value));
   const [mins, setMins] = useState(2);
   const [secs, setSecs] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -428,27 +405,7 @@ function TimerPresets({ setting, endpoint }: { setting: SettingView; endpoint: s
           </li>
         ))}
       </ul>
-      <Stepper
-        label={t("timer.minutes")}
-        value={mins}
-        min={0}
-        max={99}
-        format={t.num}
-        lessLabel={t("stepper.less")}
-        moreLabel={t("stepper.more")}
-        onChange={setMins}
-      />
-      <Stepper
-        label={t("timer.seconds")}
-        value={secs}
-        min={0}
-        max={55}
-        step={5}
-        format={t.num}
-        lessLabel={t("stepper.less")}
-        moreLabel={t("stepper.more")}
-        onChange={setSecs}
-      />
+      <TimeSteppers mins={mins} secs={secs} onMins={setMins} onSecs={setSecs} />
       <button
         type="button"
         className="nb-btn nb-btn-soft nb-w-auto nb-self-start"

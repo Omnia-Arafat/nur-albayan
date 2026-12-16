@@ -63,6 +63,46 @@ const leftOf = (r: Run, now: number) => (r.endAt === null ? r.left : Math.max(0,
  * offered again. The admin can switch it off or set its ready-made times for the site; each teacher can do
  * the same for themself (teacher home, "Class timer").
  */
+/** A time to set, in minutes and seconds (five at a time): the timer's own and its ready-made times'. */
+export function TimeSteppers({
+  mins,
+  secs,
+  onMins,
+  onSecs,
+}: {
+  mins: number;
+  secs: number;
+  onMins: (n: number) => void;
+  onSecs: (n: number) => void;
+}) {
+  const t = useT();
+  return (
+    <>
+      <Stepper
+        label={t("timer.minutes")}
+        value={mins}
+        min={0}
+        max={99}
+        format={t.num}
+        lessLabel={t("stepper.less")}
+        moreLabel={t("stepper.more")}
+        onChange={onMins}
+      />
+      <Stepper
+        label={t("timer.seconds")}
+        value={secs}
+        min={0}
+        max={55}
+        step={5}
+        format={t.num}
+        lessLabel={t("stepper.less")}
+        moreLabel={t("stepper.more")}
+        onChange={onSecs}
+      />
+    </>
+  );
+}
+
 export function ClassTimer() {
   const t = useT();
   const { locale } = useApp();
@@ -392,27 +432,7 @@ export function ClassTimer() {
                 </button>
               ))}
             </div>
-            <Stepper
-              label={t("timer.minutes")}
-              value={mins}
-              min={0}
-              max={99}
-              format={t.num}
-              lessLabel={t("stepper.less")}
-              moreLabel={t("stepper.more")}
-              onChange={setMins}
-            />
-            <Stepper
-              label={t("timer.seconds")}
-              value={secs}
-              min={0}
-              max={55}
-              step={5}
-              format={t.num}
-              lessLabel={t("stepper.less")}
-              moreLabel={t("stepper.more")}
-              onChange={setSecs}
-            />
+            <TimeSteppers mins={mins} secs={secs} onMins={setMins} onSecs={setSecs} />
             <div className="nb-stack-sm">
               <span className="nb-label">{t("timer.atEnd")}</span>
               <Seg

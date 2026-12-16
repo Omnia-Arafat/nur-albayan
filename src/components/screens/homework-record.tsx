@@ -7,7 +7,7 @@ import { enqueue, flush, onQueue, pendingOf, queueBusy, queueError, type Pending
 import { copyText } from "@/components/app/clipboard";
 import { useApp, useNumbering, useT } from "@/components/app/app-data";
 import { GradeTag, ReadGrade } from "@/components/app/keys";
-import { clockOf, useRecorder, type RecorderError, type Take } from "@/components/app/recorder";
+import { useRecorder, type RecorderError, type Take } from "@/components/app/recorder";
 import { Icon } from "@/components/book/icon";
 import { NurPageView } from "@/components/book/nur";
 import { PageNumber } from "@/components/book/page-number";
@@ -16,6 +16,7 @@ import { BigWord, pillVars, wordName } from "@/components/book/word";
 import type { Lesson } from "@/modules/content/service";
 import type { AudioState, RecordingView } from "@/modules/homework/audio";
 import { CARD_MAX_MS, HOMEWORK_AUDIO_DAYS, PAGE_MAX_MS } from "@/modules/homework/shared";
+import { clock } from "@/modules/teach/timer";
 
 import { paletteOf, SectionView } from "./page-view";
 
@@ -312,7 +313,7 @@ function RecorderBar({
         {(recording || rec.state === "asking") && (
           <span className="nb-rec-clock" role="timer" dir="ltr" aria-label={t("record.recording")}>
             <span className="nb-rec-dot" aria-hidden="true" />
-            {clockOf(rec.elapsed)} / {clockOf(maxMs)}
+            {clock(rec.elapsed / 1000, t.num)} / {clock(maxMs / 1000, t.num)}
           </span>
         )}
         {!recording && take && <AudioPlayer src={take.url} durationMs={take.durationMs} label={t("record.yours")} compact />}
@@ -327,7 +328,7 @@ function RecorderBar({
         {!recording && children}
       </div>
       {!recording && !take && !saved && !rec.error && (
-        <p className="nb-muted nb-m0">{t("record.limit", { time: clockOf(maxMs) })}</p>
+        <p className="nb-muted nb-m0">{t("record.limit", { time: clock(maxMs / 1000, t.num) })}</p>
       )}
     </div>
   );

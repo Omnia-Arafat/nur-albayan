@@ -16,7 +16,6 @@ const part = z.union([
 const slide = z.object({ title: z.string().optional(), text: z.string(), lines: z.array(z.array(part)) });
 const ruleSet = z.record(z.string(), z.array(slide));
 
-export type RulePart = z.infer<typeof part>;
 export type RuleSlide = z.infer<typeof slide>;
 
 const SETS: Record<string, Record<string, RuleSlide[]>> = {
