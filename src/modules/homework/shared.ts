@@ -11,13 +11,39 @@ const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 export const HOMEWORK_GAMES = ["challenge", "ladder", ...WALL_GAMES, ...REWARD_GAMES] as const;
 export type HomeworkGame = (typeof HOMEWORK_GAMES)[number];
 
+/**
+ * How a homework is read aloud: not recorded ("none"), the whole page in one recording ("page"), or one recording
+ * per card, each marked Right or Try again by the parent ("cards"). Recording goes with the challenge only.
+ */
+export const AUDIO_MODES = ["none", "page", "cards"] as const;
+export type AudioMode = (typeof AUDIO_MODES)[number];
+
+/** A recorded homework's link and recordings last this many days from its making. */
+export const HOMEWORK_AUDIO_DAYS = 15;
+/** The longest recording of a whole page, and of one card. */
+export const PAGE_MAX_MS = 5 * 60_000;
+export const CARD_MAX_MS = 30_000;
+/** The largest file kept for a whole page, and for one card (a little above what the longest one needs). */
+export const PAGE_MAX_BYTES = 3 * 1024 * 1024;
+export const CARD_MAX_BYTES = 500 * 1024;
+/** The recording formats kept: Chrome and Android record WebM, Safari and the iPhone MP4. */
+export const AUDIO_TYPES = ["audio/webm", "audio/mp4", "audio/ogg"] as const;
+/** The bit rate asked of the browser's recorder: speech stays clear and a page stays small. */
+export const AUDIO_BITS = 32_000;
+
 /** What the teacher types to set one page as homework for one learner. */
-export const homeworkInput = z.object({
-  studentName: z.string().trim().min(1).max(80),
-  bookPage: z.number().int().positive().max(999),
-  dueOn: day,
-  game: z.enum(HOMEWORK_GAMES).default("challenge"),
-});
+export const homeworkInput = z
+  .object({
+    studentName: z.string().trim().min(1).max(80),
+    bookPage: z.number().int().positive().max(999),
+    dueOn: day,
+    game: z.enum(HOMEWORK_GAMES).default("challenge"),
+    audioMode: z.enum(AUDIO_MODES).default("none"),
+  })
+  .refine((h) => h.audioMode === "none" || h.game === "challenge", {
+    message: "recording goes with the challenge",
+    path: ["audioMode"],
+  });
 export type HomeworkInput = z.infer<typeof homeworkInput>;
 
 /** One homework as its teacher sees it. */
@@ -29,13 +55,33 @@ export type HomeworkRow = {
   dueOn: string;
   doneAt: string | null;
   createdAt: string;
+  audioMode: AudioMode;
+  submittedAt: string | null;
+  review: "accepted" | "redo" | null;
 };
 
-export type HomeworkStatus = "done" | "waiting" | "late";
+/** "review": recordings sent and waiting for the teacher to listen. */
+export type HomeworkStatus = "done" | "review" | "waiting" | "late";
 
-/** Done once the challenge was finished; late when the due day has passed (by `today`, the viewer's day) undone. */
-export const statusOf = (h: Pick<HomeworkRow, "doneAt" | "dueOn">, today: string): HomeworkStatus =>
-  h.doneAt ? "done" : today > h.dueOn ? "late" : "waiting";
+/**
+ * Done once the challenge was finished (a recorded homework: once the teacher accepted it); waiting for the teacher
+ * once recordings were sent; late when the due day has passed (by `today`, the viewer's day) undone.
+ */
+export const statusOf = (
+  h: Pick<HomeworkRow, "doneAt" | "dueOn"> & Partial<Pick<HomeworkRow, "audioMode" | "submittedAt" | "review">>,
+  today: string,
+): HomeworkStatus => {
+  if (h.audioMode && h.audioMode !== "none") {
+    if (h.review === "accepted") return "done";
+    if (h.submittedAt) return "review";
+    return today > h.dueOn ? "late" : "waiting";
+  }
+  return h.doneAt ? "done" : today > h.dueOn ? "late" : "waiting";
+};
+
+/** When a recorded homework's link and recordings end. */
+export const audioEndsAt = (createdAt: Date | string) =>
+  new Date(new Date(createdAt).getTime() + HOMEWORK_AUDIO_DAYS * 86_400_000);
 
 /** The viewer's own calendar day, YYYY-MM-DD. */
 export const localDay = (d = new Date()) => dayKey(d);

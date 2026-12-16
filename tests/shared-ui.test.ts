@@ -28,6 +28,7 @@ const rules: { what: string; marker: string; owners: string[]; use: string }[] =
       "components/screens/letter-shapes.tsx",
       // The book page's own title, printed in the page.
       "components/screens/cards-lesson.tsx",
+      "components/screens/homework-record.tsx",
     ],
     use: "PageHead from components/book/parts",
   },

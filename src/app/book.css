@@ -1666,6 +1666,36 @@ ol.nb-ladder{list-style:none;margin-block:0}
 .nb-homework-assign{display:flex;flex-direction:column;gap:10px;margin-block-start:12px}
 .nb-homework-made:not(:empty){display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:var(--nb-color-pill-sky-fill)}
 .nb-homework-done{text-align:center;font-weight:800;padding:12px 16px;border-radius:16px;background:var(--nb-color-pill-lime-fill);border:2px solid var(--nb-color-pill-lime-line)}
+/* Recorded homework: the recorder (record or stop, the clock, the take to hear) and the player. On the page mode
+   the recorder stays in reach at the foot of the screen while the page scrolls above it. */
+.nb-hw-audio{display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.nb-hw-privacy{display:flex;align-items:center;gap:6px;font-size:14px}
+.nb-hw-redo{display:flex;flex-direction:column;gap:6px}
+.nb-recbar{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:18px;background:var(--nb-color-surface);border:2px solid var(--nb-color-border)}
+.nb-recbar[data-recording]{border-color:var(--nb-color-danger)}
+.nb-recbar-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.nb-recbar-dock{position:sticky;bottom:0;z-index:5;padding-block:8px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--nb-color-paper) 30%)}
+.nb-rec-btn{font-weight:900}
+.nb-rec-clock{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-variant-numeric:tabular-nums}
+.nb-rec-dot{width:12px;height:12px;border-radius:50%;background:var(--nb-color-danger);animation:nb-timer-pulse 1s infinite}
+.nb-rec-trouble{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.nb-player{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px}
+.nb-player-time{font-variant-numeric:tabular-nums;font-weight:700;min-width:5.5em}
+.nb-player-speed{min-width:3.5em;font-weight:900}
+.nb-hw-cards{display:flex;flex-direction:column;align-items:center;gap:14px}
+.nb-hw-cards .nb-bigcard{position:relative;padding-top:44px}
+.nb-hw-cards .nb-recbar{width:min(100%,640px);box-sizing:border-box}
+.nb-hw-ready{display:flex;flex-direction:column;align-items:center;gap:12px}
+.nb-hw-ready-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.nb-hw-sent{display:flex;flex-direction:column;align-items:center;gap:6px}
+.nb-hw-note{white-space:pre-wrap}
+.nb-hw-list{display:flex;flex-direction:column;gap:12px}
+.nb-hw-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.nb-hw-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 10px;border-radius:14px;border:2px solid var(--nb-color-border)}
+.nb-hw-row[data-redo]{border-color:var(--nb-color-pill-salmon-line);background:var(--nb-color-pill-salmon-fill)}
+.nb-hw-word{font-family:var(--nb-font-naskh);font-weight:700;font-size:26px;line-height:1.6;min-width:4em}
+.nb-hw-review textarea{resize:vertical}
+@media (prefers-reduced-motion: reduce){.nb-rec-dot{animation:none}}
 .nb-table tbody th{text-align:start;font-weight:900}
 .nb-teach-canvas[data-tool="select"]{cursor:move}
 /* The page runs under the notch on a turned iPhone (viewport-fit=cover): keep the sides clear. */

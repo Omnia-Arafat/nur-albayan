@@ -7,7 +7,14 @@ import { and, desc, eq, isNull } from "drizzle-orm";
 import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
 
-import { HOMEWORK_GAMES, type HomeworkGame, type HomeworkInput, type HomeworkRow } from "./shared";
+import {
+  AUDIO_MODES,
+  HOMEWORK_GAMES,
+  type AudioMode,
+  type HomeworkGame,
+  type HomeworkInput,
+  type HomeworkRow,
+} from "./shared";
 
 /** A link secret no one can guess: 16 random bytes in URL-safe base64 (22 characters). */
 const newToken = () => randomBytes(16).toString("base64url");
@@ -20,8 +27,12 @@ const row = (h: typeof s.homework.$inferSelect): HomeworkRow => ({
   dueOn: h.dueOn,
   doneAt: h.doneAt?.toISOString() ?? null,
   createdAt: h.createdAt.toISOString(),
+  audioMode: (AUDIO_MODES as readonly string[]).includes(h.audioMode) ? (h.audioMode as AudioMode) : "none",
+  submittedAt: h.submittedAt?.toISOString() ?? null,
+  review: h.review === "accepted" || h.review === "redo" ? h.review : null,
 });
 
+/** Sets a page as homework. A recorded one needs somewhere to keep the recordings (see audio-store). */
 export async function createHomework(db: Db, teacherProfileId: string, input: HomeworkInput) {
   const [h] = await db
     .insert(s.homework)

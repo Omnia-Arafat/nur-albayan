@@ -9,8 +9,9 @@ const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  // Nothing here uses the camera, microphone or location; fullscreen (the teaching tools) is left alone.
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+  // Nothing here uses the camera or location; the microphone only on the site itself (recorded homework).
+  // Fullscreen (the teaching tools) is left alone.
+  { key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=(), payment=(), usb=()" },
 ];
 
 const nextConfig: NextConfig = {

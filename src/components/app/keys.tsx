@@ -4,6 +4,7 @@ import { useEffect, useEffectEvent, useState } from "react";
 
 import { Dialog } from "@/components/book/dialog";
 import { Icon } from "@/components/book/icon";
+import { Tag } from "@/components/book/parts";
 import { type Action, actionOf, ariaKeys, capsFor, type Dir, ownsKey, SHORTCUT_GROUPS } from "@/modules/keyboard/keys";
 
 import { announce } from "./announce";
@@ -122,6 +123,12 @@ export function ReadGrade(props: React.ComponentProps<typeof GradeButtons>) {
       <GradeButtons {...props} />
     </div>
   );
+}
+
+/** A read already marked, said with the pair's own words: on a recorded homework's card, for the parent and teacher. */
+export function GradeTag({ mark }: { mark: "correct" | "wrong" }) {
+  const t = useT();
+  return <Tag palette={mark === "correct" ? "lime" : "salmon"}>{mark === "correct" ? t("lesson.right") : t("lesson.again")}</Tag>;
 }
 
 /** A key cap, as printed in the shortcut sheet and hints. */

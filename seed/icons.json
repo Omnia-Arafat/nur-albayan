@@ -1428,6 +1428,30 @@
       ]
     },
     {
+      "key": "mic",
+      "label": {
+        "ar": "تسجيل",
+        "en": "Record"
+      },
+      "defaults": {
+        "fill": "color.pill.salmon.fill",
+        "line": "color.pill.salmon.line",
+        "accent": "color.red"
+      },
+      "parts": [
+        {
+          "d": "M9 6.5a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0z",
+          "paint": "fill",
+          "stroke": "line"
+        },
+        {
+          "d": "M6 11a6 6 0 0 0 12 0M12 17v3.5M9 20.5h6",
+          "paint": "none",
+          "stroke": "line"
+        }
+      ]
+    },
+    {
       "key": "spotlight",
       "label": {
         "ar": "بقعة ضوء",

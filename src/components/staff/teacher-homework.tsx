@@ -9,12 +9,16 @@ import { useApp, useNumbering, useT } from "@/components/app/app-data";
 import { copyText } from "@/components/app/clipboard";
 import { Icon } from "@/components/book/icon";
 import { HomeworkAssign } from "@/components/screens/homework-assign";
+import { HomeworkReview } from "@/components/staff/homework-review";
 import { homeworkPath, localDay, statusOf, type HomeworkRow, type HomeworkStatus } from "@/modules/homework/shared";
 
-/** Late first, for they need the teacher most; then the ones still waiting; then the done ones. */
-const ORDER: HomeworkStatus[] = ["late", "waiting", "done"];
+/**
+ * Recordings waiting to be heard first, for they wait on the teacher; then late, then still waiting, then done.
+ */
+const ORDER: HomeworkStatus[] = ["review", "late", "waiting", "done"];
 /** Each state's mark beside its heading: a warning for late, a clock for waiting, a tick for done. */
 const MARK: Record<HomeworkStatus, { icon: string; tone: string }> = {
+  review: { icon: "mic", tone: "salmon" },
   late: { icon: "warning", tone: "salmon" },
   waiting: { icon: "timer", tone: "yellow" },
   done: { icon: "check", tone: "lime" },
@@ -40,8 +44,14 @@ export function HomeworkGroups({
 }) {
   const t = useT();
   const { locale, catalog } = useApp();
-  const gameName = (g: HomeworkRow["game"]) =>
-    g === "challenge" ? t("homework.gameChallenge") : (catalog.games.find((x) => x.key === g)?.name ?? g);
+  const router = useRouter();
+  const [hearing, setHearing] = useState<HomeworkRow | null>(null);
+  const kindName = (h: HomeworkRow) =>
+    h.audioMode !== "none"
+      ? t(`homework.kind.${h.audioMode}`) + (h.review === "redo" && !h.submittedAt ? ` · ${t("homework.redoAsked")}` : "")
+      : h.game === "challenge"
+        ? t("homework.gameChallenge")
+        : (catalog.games.find((x) => x.key === h.game)?.name ?? h.game);
   const nu = useNumbering();
   // "Late" depends on the teacher's own day, known only in the browser (the server may be in another time zone).
   const today = useSyncExternalStore(noop, localDay, () => null);
@@ -52,7 +62,9 @@ export function HomeworkGroups({
     const ok = await copyText(window.location.origin + homeworkPath(locale.code, h.token));
     onSaid(t(ok ? "homework.copiedFor" : "homework.copyFailed", { name: h.studentName, page: t.num(h.bookPage) }));
   };
-  const state = (h: HomeworkRow): HomeworkStatus => (today ? statusOf(h, today) : h.doneAt ? "done" : "waiting");
+  const state = (h: HomeworkRow): HomeworkStatus =>
+    // Before the teacher's day is known nothing is late yet.
+    statusOf(h, today ?? "");
   const H = level === 2 ? "h2" : "h3";
   const id = useId();
 
@@ -106,10 +118,36 @@ export function HomeworkGroups({
                             <td data-label={t("homework.colPage")}>{page}</td>
                           </>
                         )}
-                        <td data-label={t("homework.colGame")}>{gameName(h.game)}</td>
+                        <td data-label={t("homework.colGame")}>{kindName(h)}</td>
                         <td data-label={t("homework.colDue")}>{dayName(h.dueOn)}</td>
-                        {status === "done" ? (
-                          <td data-label={t("homework.colDone")}>{h.doneAt && time.format(new Date(h.doneAt))}</td>
+                        {status === "review" ? (
+                          <td data-label={t("homework.colLink")}>
+                            <button
+                              type="button"
+                              className="nb-btn nb-btn-ok nb-w-auto"
+                              aria-label={t("homework.hearFor", { name: h.studentName, page: t.num(h.bookPage) })}
+                              onClick={() => setHearing(h)}
+                            >
+                              {t("homework.hear")}
+                            </button>
+                          </td>
+                        ) : status === "done" ? (
+                          <td data-label={t("homework.colDone")}>
+                            {h.doneAt && time.format(new Date(h.doneAt))}
+                            {h.audioMode !== "none" && (
+                              <>
+                                {" "}
+                                <button
+                                  type="button"
+                                  className="nb-btn nb-btn-quiet nb-w-auto"
+                                  aria-label={t("homework.hearFor", { name: h.studentName, page: t.num(h.bookPage) })}
+                                  onClick={() => setHearing(h)}
+                                >
+                                  {t("homework.result")}
+                                </button>
+                              </>
+                            )}
+                          </td>
                         ) : (
                           <td data-label={t("homework.colLink")}>
                             <button
@@ -131,6 +169,9 @@ export function HomeworkGroups({
           </div>
         );
       })}
+      {hearing && (
+        <HomeworkReview row={hearing} onClose={() => setHearing(null)} onSaved={() => router.refresh()} />
+      )}
     </>
   );
 }

@@ -7,7 +7,15 @@ import { useApp, useT } from "@/components/app/app-data";
 import { opening } from "@/components/app/opening";
 import { Icon } from "@/components/book/icon";
 import { Select } from "@/components/book/controls";
-import { HOMEWORK_GAMES, homeworkPath, localDay, type HomeworkGame, type HomeworkRow } from "@/modules/homework/shared";
+import {
+  AUDIO_MODES,
+  HOMEWORK_GAMES,
+  homeworkPath,
+  localDay,
+  type AudioMode,
+  type HomeworkGame,
+  type HomeworkRow,
+} from "@/modules/homework/shared";
 
 /** A week from today, the due day a teacher most often picks. */
 const inAWeek = () => localDay(new Date(Date.now() + 7 * 86_400_000));
@@ -34,6 +42,9 @@ export function HomeworkAssign({
   const [name, setName] = useState("");
   const [due, setDue] = useState(inAWeek);
   const [game, setGame] = useState<HomeworkGame>("challenge");
+  const [audioMode, setAudioMode] = useState<AudioMode>("none");
+  // Recording is offered only where the site can keep the recordings.
+  const [canRecord, setCanRecord] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [pageText, setPageText] = useState("");
@@ -42,9 +53,14 @@ export function HomeworkAssign({
 
   useEffect(() => {
     let live = true;
-    void opening<{ viewer?: { staff?: boolean } | null }>("me", "/api/v1/me").then(
-      (m) => live && setStaff(Boolean(m?.viewer?.staff)),
-    );
+    void opening<{ viewer?: { staff?: boolean } | null }>("me", "/api/v1/me").then((m) => {
+      if (!live || !m?.viewer?.staff) return;
+      setStaff(true);
+      void fetch("/api/v1/homework")
+        .then((r) => (r.ok ? (r.json() as Promise<{ audio?: boolean }>) : null))
+        .then((x) => live && setCanRecord(Boolean(x?.audio)))
+        .catch(() => null);
+    });
     return () => {
       live = false;
     };
@@ -64,7 +80,14 @@ export function HomeworkAssign({
     const res = await fetch("/api/v1/homework", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ studentName: name.trim(), bookPage: page, dueOn: due, game }),
+      body: JSON.stringify({
+        studentName: name.trim(),
+        bookPage: page,
+        dueOn: due,
+        // A recorded homework reads the page or its cards aloud; a word game waits for a later version.
+        game: audioMode === "none" ? game : "challenge",
+        audioMode,
+      }),
     }).catch(() => null);
     setBusy(false);
     if (!res?.ok) return setError(t("homework.failed"));
@@ -126,12 +149,24 @@ export function HomeworkAssign({
               onChange={(e) => setDue(e.target.value)}
             />
           </label>
-          <Select
-            label={t("homework.game")}
-            value={game}
-            onChange={(v) => setGame(v as HomeworkGame)}
-            options={HOMEWORK_GAMES.map((g) => ({ value: g, label: gameName(g) }))}
-          />
+          {canRecord && (
+            <Select
+              label={t("homework.kind")}
+              value={audioMode}
+              onChange={(v) => setAudioMode(v as AudioMode)}
+              options={AUDIO_MODES.map((m) => ({ value: m, label: t(`homework.kind.${m}`) }))}
+            />
+          )}
+          {audioMode === "none" ? (
+            <Select
+              label={t("homework.game")}
+              value={game}
+              onChange={(v) => setGame(v as HomeworkGame)}
+              options={HOMEWORK_GAMES.map((g) => ({ value: g, label: gameName(g) }))}
+            />
+          ) : (
+            <p className="nb-muted nb-m0">{t(`homework.kindHint.${audioMode}`)}</p>
+          )}
           {error && (
             <p className="nb-error nb-m0" role="alert">
               {error}
