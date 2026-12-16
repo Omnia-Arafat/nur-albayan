@@ -8,8 +8,9 @@ import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
 import { Companion } from "@/components/app/farida";
 import { useShortcuts, ReadGrade } from "@/components/app/keys";
+import { useTeachView } from "@/components/app/teach-view";
 import { Celebrate } from "@/components/book/celebrate";
-import { Dropdown, Seg, Switch } from "@/components/book/controls";
+import { Dropdown, Seg } from "@/components/book/controls";
 import { Dua } from "@/components/book/dua";
 import { Icon } from "@/components/book/icon";
 import { Ribbon, Tag } from "@/components/book/parts";
@@ -67,6 +68,7 @@ export function CardsLesson({
   const t = useT();
   const router = useRouter();
   const setting = useLessonSetting();
+  const teachView = useTeachView();
   // A teacher reading with a class student: the session goes to the student's record, with the teacher's note.
   const reader = useClassReader();
   const withStudent = homework ? null : reader;
@@ -80,13 +82,9 @@ export function CardsLesson({
       ? "menu"
       : "page",
   );
-  // Breaks follow the settings (the reader's own, else the class's or its teacher's, which may arrive after the page
-  // opens) until the switch on this page is turned.
-  const [breaksChoice, setBreaksOn] = useState<boolean | null>(null);
-  const breaksOn = breaksChoice ?? setting<boolean>("games.breaksEnabled", true) !== false;
+  // Breaks follow the settings (the reader's own, else the class's or its teacher's); they are set there, not here.
   const session = useCardSession(lesson, {
     running: stage === "deck",
-    breaksOn,
     keep: true,
   });
   const { cards, card, i, toCard, reads, result, grade, timed, left, cheer, burst, celebrate } = session;
@@ -274,16 +272,25 @@ export function CardsLesson({
     </>
   );
   // The guidance printed at the foot of the book page, for the teacher and the parents.
+  // Folded until opened when the teacher chose so (teacher settings); open for everyone else. Drawn again once that
+  // choice is known, so it takes effect as the page opens.
+  const guidanceOpen = teachView?.guidanceOpen !== false;
   const guidance = lesson.teacherNote ? (
-    <section className="nb-card nb-cards-guidance" style={pillVars("yellow")} aria-label={t("cards.guidance")}>
-      <h2 className="nb-h3 nb-m0">
+    <details
+      key={String(guidanceOpen)}
+      open={guidanceOpen}
+      className="nb-card nb-cards-guidance"
+      style={pillVars("yellow")}
+      aria-label={t("cards.guidance")}
+    >
+      <summary className="nb-h3 nb-m0">
         <Icon name="bulb" size={22} /> {t("cards.guidance")}
-      </h2>
+      </summary>
       {locale.code !== "ar" && <p className="nb-muted nb-m0">{t("cards.guidanceArabic")}</p>}
       <div className="nb-note" dir="rtl" lang="ar">
         <NoteText text={lesson.teacherNote} />
       </div>
-    </section>
+    </details>
   ) : null;
 
   useShortcuts(
@@ -528,14 +535,13 @@ export function CardsLesson({
                     </small>
                   </span>
                 </button>
-                <div className="nb-cards-start-opt">
-                  {half && (
+                {half && (
+                  <div className="nb-cards-start-opt">
                     <button type="button" className="nb-btn nb-btn-quiet nb-w-auto" onClick={startOver}>
                       <Icon name="undo" size={20} /> {t("cards.startOver")}
                     </button>
-                  )}
-                  <Switch label={t("cards.breaks")} checked={breaksOn} onChange={setBreaksOn} />
-                </div>
+                  </div>
+                )}
               </div>
             )}
             <button

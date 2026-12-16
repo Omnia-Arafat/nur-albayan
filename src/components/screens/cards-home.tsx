@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useState, useSyncExternalStore } from "react";
 
+import { useMe } from "@/components/app/account";
 import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
 import { Select } from "@/components/book/controls";
@@ -66,6 +67,8 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
   const stages = bookMap(lessons);
   const withRules = new Set(rulePages);
   const started = Object.values(me?.records ?? {}).some((r) => r.completedCount > 0);
+  // A teacher is not offered the placement test: it is the learner's (they can still open it from its page).
+  const staff = useMe().me?.viewer?.staff === true;
   // Where to go on: the first page not done after the last one done (else the first page not done at all).
   const all = stages.flatMap((st) => st.units.flatMap((u) => u.pages));
   const lastDone = all.findLastIndex((p) => isDone(me, p.bookPage));
@@ -193,7 +196,7 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
       </div>
 
       {/* A learner who has not read yet is offered the placement test first, above the units, then its suggested start page. */}
-      {!started && (
+      {!started && !staff && (
         <section className="nb-placement-band nb-anim-rise" style={pillVars("lavender")}>
           <Icon name="flag" size={36} />
           <p className="nb-m0">

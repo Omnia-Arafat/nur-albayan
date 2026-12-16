@@ -78,13 +78,12 @@ export const useLessonSetting = useSettings;
  * finished session folded into the learner's profile on this device.
  *
  * `running` is true while the deck is on screen (the speed timer only counts then).
- * `breaksOn` lets a screen switch the in-deck breaks off for this session.
  * `keep` saves the challenge as it goes, so leaving never asks: by setting lesson.leaveMode, after every card
  * (the learner comes back to it), or by finishing with the cards read when the screen is left.
  */
 export function useCardSession(
   lesson: Lesson,
-  { running, breaksOn = true, keep = false }: { running: boolean; breaksOn?: boolean; keep?: boolean },
+  { running, keep = false }: { running: boolean; keep?: boolean },
 ) {
   const { catalog, feedback, lessons } = useApp();
   const t = useT();
@@ -164,7 +163,7 @@ export function useCardSession(
   // Breaks fall inside the deck (the one at the end is offered on the result screen).
   const breakGames = games.filter((g) => g.kind === "break" && PLAYABLE.has(g.key) && BREAKS[g.key]);
   const breakAt =
-    breaksOn && setting("games.breaksEnabled", true)
+    setting<boolean>("games.breaksEnabled", true) !== false
       ? [
           ...new Set(
             setting<number[]>("games.breakPositions", [])

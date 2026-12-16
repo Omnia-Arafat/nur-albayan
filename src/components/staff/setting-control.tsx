@@ -260,10 +260,13 @@ export function GameSwitches({
   isOn,
   save,
   nested,
+  folded,
 }: {
   title: string;
   /** Inside a group that has its own h3: the title is an h4. */
   nested?: boolean;
+  /** Folded under its title (and how many are on) until opened, for a long list. */
+  folded?: boolean;
   intro?: string;
   games: { key: string; name: string }[];
   isOn: (key: string) => boolean;
@@ -279,9 +282,8 @@ export function GameSwitches({
     setPending(({ [key]: _done, ...rest }) => rest);
     if (!ok) setError(t("admin.saveFailed", { error: key }));
   };
-  return (
-    <div className="nb-setting nb-game-switches">
-      {nested ? <h4 className="nb-h3 nb-m0">{title}</h4> : <h3 className="nb-h3 nb-m0">{title}</h3>}
+  const list = (
+    <>
       {intro && <p className="nb-muted nb-small nb-m0">{intro}</p>}
       {games.map((g) => (
         <Switch key={g.key} label={g.name} checked={pending[g.key] ?? isOn(g.key)} onChange={(v) => flip(g.key, v)} />
@@ -291,6 +293,23 @@ export function GameSwitches({
           {error}
         </p>
       )}
+    </>
+  );
+  if (folded) {
+    const on = games.filter((g) => pending[g.key] ?? isOn(g.key)).length;
+    return (
+      <details className="nb-setting nb-game-switches nb-details">
+        <summary>
+          {title} <span className="nb-muted">({t("teach.toolsCount", { n: t.num(on), total: t.num(games.length) })})</span>
+        </summary>
+        {list}
+      </details>
+    );
+  }
+  return (
+    <div className="nb-setting nb-game-switches">
+      {nested ? <h4 className="nb-h3 nb-m0">{title}</h4> : <h3 className="nb-h3 nb-m0">{title}</h3>}
+      {list}
     </div>
   );
 }
@@ -358,6 +377,7 @@ function HiddenTools({ setting, endpoint, locked }: { setting: SettingView; endp
       games={TEACH_TOOLS.filter((k) => !locked.includes(k)).map((k) => ({ key: k, name: t(`teach.tool.${k}`) }))}
       isOn={(k) => !hidden.includes(k)}
       save={save}
+      folded
     />
   );
 }

@@ -15,7 +15,7 @@ import type { TeachToolsView } from "@/modules/teach/tools";
 
 import { ClassPicker } from "./class-picker";
 import { byGroup, SettingControl, type SettingView } from "./setting-control";
-import { TeachToolsSettings } from "./teach-tools-settings";
+import { LessonScreenSettings, TeachToolsSettings } from "./teach-tools-settings";
 import { TimerSettings } from "./timer-settings";
 
 /**
@@ -129,6 +129,7 @@ export function TeacherSettings({
       )}
       <div className="nb-settings-grid">
         <TeachToolsSettings view={tools} />
+        <LessonScreenSettings view={tools} />
         <TimerSettings view={timer} />
       </div>
       <TeacherCardForm card={card} />

@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { useT } from "@/components/app/app-data";
 import { Avatar } from "@/components/app/header";
 import { ReportIssue } from "@/components/app/report-issue";
+import { useTeachView } from "@/components/app/teach-view";
 import { Dialog } from "@/components/book/dialog";
 import { Icon } from "@/components/book/icon";
 import { NumberNav } from "@/components/book/number-nav";
@@ -141,6 +142,8 @@ export function StageBar({
   guardLink?: (href: string) => (e: React.MouseEvent) => void;
 }) {
   const t = useT();
+  // A teacher can leave the reward stickers and the report button out of their own bar (teacher settings).
+  const teach = useTeachView();
   const me = active(useDevice());
   const backFace = (
     <>
@@ -198,9 +201,9 @@ export function StageBar({
               </b>
             </span>
           )}
-          {!homework && <PraiseBar />}
+          {!homework && teach?.praise !== false && <PraiseBar />}
         </div>
-        {!homework && <ReportIssue className="nb-cards-icon-btn nb-cards-report" />}
+        {!homework && teach?.report !== false && <ReportIssue className="nb-cards-icon-btn nb-cards-report" />}
         {!homework && (
           <Link
             href={t.href("/profile")}

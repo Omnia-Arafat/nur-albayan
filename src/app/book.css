@@ -894,7 +894,11 @@ html[data-offline] .nb-app{padding-bottom:110px}
 .nb-cards-menu-side{display:flex;flex-direction:column;gap:16px;min-width:0}
 .nb-cards-menu-side>.nb-cards-intro{flex:1}
 .nb-cards-guidance{display:flex;flex-direction:column;gap:8px;padding:16px 20px;background:var(--fill);border-color:var(--line)}
-.nb-cards-guidance h2{display:flex;align-items:center;gap:8px}
+.nb-cards-guidance>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}
+.nb-cards-guidance>summary::-webkit-details-marker{display:none}
+.nb-cards-guidance>summary::after{content:"";margin-inline-start:auto;width:10px;height:10px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .2s}
+.nb-cards-guidance[open]>summary::after{transform:rotate(-135deg)}
+.nb-cards-guidance>summary:focus-visible{outline:3px solid var(--nb-color-purple-deep);outline-offset:4px;border-radius:8px}
 .nb-cards-guidance .nb-note{margin:0}
 .nb-cards-page{display:flex;flex-direction:column;gap:16px;width:min(100%,980px);margin-inline:auto}
 

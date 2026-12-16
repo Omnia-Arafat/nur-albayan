@@ -578,5 +578,35 @@
       "teacher"
     ],
     "position": 0
+  },
+  {
+    "key": "teach.praiseButton",
+    "type": "boolean",
+    "defaultValue": true,
+    "group": "teach",
+    "allowedScopes": [
+      "teacher"
+    ],
+    "position": 3
+  },
+  {
+    "key": "teach.reportButton",
+    "type": "boolean",
+    "defaultValue": true,
+    "group": "teach",
+    "allowedScopes": [
+      "teacher"
+    ],
+    "position": 4
+  },
+  {
+    "key": "teach.guidanceOpen",
+    "type": "boolean",
+    "defaultValue": true,
+    "group": "teach",
+    "allowedScopes": [
+      "teacher"
+    ],
+    "position": 5
   }
 ]

@@ -8,7 +8,15 @@ import { settingsAt } from "@/modules/settings/service";
 type SiteRows = Awaited<ReturnType<typeof settingsAt>>;
 
 import { TIMER_ENABLED, TIMER_PRESETS, type TimerView } from "./timer";
-import { TEACH_BOARD, TEACH_ENABLED, TEACH_HIDDEN, type TeachToolsView } from "./tools";
+import {
+  TEACH_BOARD,
+  TEACH_ENABLED,
+  TEACH_GUIDANCE,
+  TEACH_HIDDEN,
+  TEACH_PRAISE,
+  TEACH_REPORT,
+  type TeachToolsView,
+} from "./tools";
 
 const list = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);
 
@@ -36,6 +44,9 @@ export async function teachToolsFor(db: Db, viewer: Viewer | null, siteRows?: Si
     board: at(site, TEACH_BOARD) !== false && at(own, TEACH_BOARD) !== false,
     siteHidden,
     siteEnabled,
+    praise: at(own, TEACH_PRAISE) !== false,
+    report: at(own, TEACH_REPORT) !== false,
+    guidanceOpen: at(own, TEACH_GUIDANCE) !== false,
     mine: own
       .filter((r) => r.group === "teach")
       .map((r) => ({ key: r.key, type: r.type, group: r.group, value: r.value })),
