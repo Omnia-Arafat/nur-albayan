@@ -31,7 +31,7 @@ import { ClassReadingBanner, ClassSessionEnd, useClassReader } from "./class-rea
 import { NoteText, SectionView } from "./page-view";
 import { HomeworkAssign } from "./homework-assign";
 import { Result } from "./result";
-import { StageBar, useStageFocus } from "./stage";
+import { useStepHistory, StageBar, useStageFocus } from "./stage";
 
 type Stage = "menu" | "page" | "rules" | "deck";
 
@@ -93,6 +93,19 @@ export function CardsLesson({
   // A short review of the cards read wrong so far in this challenge; it does not change the challenge's grades.
   const [drill, setDrill] = useState<{ queue: string[]; right: number } | null>(null);
   const missedNow = reads.filter((r) => r.result !== "correct").map((r) => r.itemId);
+  // Every step back (the bar's button, the keyboard's, the browser's) is this one: out of the review, out of the
+  // challenge (by its leave rule), or from a section to the menu. Each section is a step in the browser's history.
+  const onBrowserBack = useRef<() => void>(() => {});
+  const steps = useStepHistory(onBrowserBack);
+  const show = (next: Stage) => {
+    steps.go(next === home ? 0 : 1, next);
+    setDrill(null);
+    setStage(next);
+  };
+  const toMenu = () => {
+    session.restart();
+    show(home);
+  };
   const drillCard = drill?.queue.length ? cards.find((c) => c.it.id === drill.queue[0]) : undefined;
   const drillGrade = (res: "correct" | "wrong") => {
     if (!drill || !drillCard) return;
@@ -137,6 +150,22 @@ export function CardsLesson({
     go();
   };
   const back = () => (halfRead && session.leaveMode === "finish" ? session.finishEarly() : toMenu());
+  const openDrill = (queue: string[]) => {
+    steps.go(2, "review");
+    setDrill({ queue, right: 0 });
+  };
+  const closeDrill = () => {
+    steps.go(1, "deck");
+    setDrill(null);
+  };
+  const stepBack = () => {
+    if (stage === "deck" && drill) closeDrill();
+    else if (stage === "deck") back();
+    else if (stage !== home) show(home);
+  };
+  useEffect(() => {
+    onBrowserBack.current = stepBack;
+  });
 
   // A homework is done the first time its challenge ends with a result; the teacher sees when.
   const doneSent = useRef(false);
@@ -154,10 +183,7 @@ export function CardsLesson({
     timeUp.current = () => {
       if (stage !== "deck" || result) return;
       if (reads.length) session.finishEarly();
-      else {
-        session.restart();
-        setStage(home);
-      }
+      else toMenu();
     };
   });
   useEffect(() => {
@@ -204,21 +230,17 @@ export function CardsLesson({
   };
   const start = () => {
     session.restart();
-    setStage("deck");
+    show("deck");
   };
   // A challenge left half read on this page: go on from its card, or deal a new one.
   const half = session.draft;
   const goOn = () => {
     session.takeUp();
-    setStage("deck");
+    show("deck");
   };
   const startOver = () => {
     session.startOver();
-    setStage("deck");
-  };
-  const toMenu = () => {
-    session.restart();
-    setStage(home);
+    show("deck");
   };
 
   type Section = "menu" | "page" | "rules" | "deck" | "games";
@@ -255,10 +277,10 @@ export function CardsLesson({
     else if (v === "menu") toMenu();
     else if (v === "page") {
       session.restart();
-      setStage("page");
+      show("page");
     } else if (v === "rules") {
       setRule(0);
-      setStage("rules");
+      show("rules");
     } else if (stage !== "deck") start();
   };
 
@@ -300,13 +322,13 @@ export function CardsLesson({
         ? {
             "cards.right": () => drillGrade("correct"),
             "cards.again": () => drillGrade("wrong"),
-            "cards.back": () => setDrill(null),
+            "cards.back": stepBack,
           }
         : stage === "deck"
           ? {
               "cards.right": () => grade("correct"),
               "cards.again": () => grade("wrong"),
-              "cards.back": back,
+              "cards.back": stepBack,
               "book.next": () => toCard(i + 1),
               "book.prev": () => toCard(i - 1),
               "book.first": () => toCard(0),
@@ -314,7 +336,7 @@ export function CardsLesson({
             }
           : stage === "page"
             ? {
-                "cards.back": () => setStage(home),
+                "cards.back": stepBack,
                 "book.next": () => next !== null && router.push(t.href(`/cards/${next}`)),
                 "book.prev": () => prev !== null && router.push(t.href(`/cards/${prev}`)),
               }
@@ -322,7 +344,7 @@ export function CardsLesson({
               ? {
                   "book.next": () => (rule + 1 < rules.length ? setRule(rule + 1) : start()),
                   "book.prev": () => setRule(Math.max(0, rule - 1)),
-                  "cards.back": () => setStage(home),
+                  "cards.back": stepBack,
                 }
               : {
                   "book.next": () => next !== null && router.push(t.href(`/cards/${next}`)),
@@ -391,8 +413,10 @@ export function CardsLesson({
             : stage === "menu"
               ? { label: t("cards.backToAll"), href: t.href("/cards") }
               : {
-                  label: t(homework ? "homework.backToPage" : "cards.backToMenu"),
-                  onClick: () => (stage === "deck" ? back() : setStage(home)),
+                  label: drill
+                    ? t("cards.drill.back", { n: t.num(i + 1) })
+                    : t(homework ? "homework.backToPage" : "cards.backToMenu"),
+                  onClick: stepBack,
                 }
         }
         page={{
@@ -435,7 +459,7 @@ export function CardsLesson({
                             label: t("cards.drill.menu", { n: t.num(missedNow.length) }),
                             icon: <Icon name="review" size={22} tone="peach" />,
                             current: drill !== null,
-                            onSelect: () => setDrill({ queue: missedNow, right: 0 }),
+                            onSelect: () => openDrill(missedNow),
                           },
                         ],
                       },
@@ -448,7 +472,7 @@ export function CardsLesson({
                     hint: t("cards.cardOnly", { n: t.num(k + 1) }),
                     current: !drill && k === i,
                     onSelect: () => {
-                      setDrill(null);
+                      if (drill) closeDrill();
                       toCard(k);
                     },
                   })),
@@ -548,7 +572,7 @@ export function CardsLesson({
               type="button"
               className="nb-cards-tile nb-cards-tile-page nb-tr-press"
               style={pillVars("sky")}
-              onClick={() => setStage("page")}
+              onClick={() => show("page")}
             >
               <span className="nb-cards-tile-icon">
                 <Icon name="book" size={32} />
@@ -568,7 +592,7 @@ export function CardsLesson({
                 style={pillVars("peach")}
                 onClick={() => {
                   setRule(0);
-                  setStage("rules");
+                  show("rules");
                 }}
               >
                 <span className="nb-cards-tile-icon">
@@ -830,9 +854,12 @@ export function CardsLesson({
               <b>{t("cards.drill.done", { n: t.num(drill.right) })}</b>
             </div>
           )}
-          <button type="button" className="nb-btn nb-btn-soft nb-drill-back" onClick={() => setDrill(null)}>
-            {t("cards.drill.back", { n: t.num(i + 1) })} <Icon name="forward" size={24} tone="lavender" />
-          </button>
+          {/* While reviewing, the way back is the bar's; once the review is done, this goes on with the challenge. */}
+          {!drillCard && (
+            <button type="button" className="nb-btn nb-btn-soft nb-drill-back" onClick={closeDrill}>
+              {t("cards.drill.back", { n: t.num(i + 1) })} <Icon name="forward" size={24} tone="lavender" />
+            </button>
+          )}
         </section>
       )}
 

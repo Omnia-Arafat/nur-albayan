@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { useT } from "@/components/app/app-data";
 import { Avatar } from "@/components/app/header";
@@ -33,6 +33,81 @@ export function useStageFocus(on = true) {
       delete root.dataset.focus;
     };
   }, [on]);
+}
+
+/** The address parameter that names a screen's step (a section of the lesson, its review), so the address says it. */
+const STEP = "s";
+
+/** How deep the history entry the browser is on lies in the screen's steps (0: the screen's home). */
+const depthHere = (): number => {
+  const d = (window.history.state as { nbDepth?: unknown } | null)?.nbDepth;
+  return typeof d === "number" ? d : 0;
+};
+
+/**
+ * A screen's steps as the browser's history: each step deeper (a section opened from the lesson's menu, a review
+ * inside the challenge) is one entry, so the phone's or browser's back button does what the bar's back button does.
+ * `go(depth, step)` tells it where the screen now is (0 is the screen's home); `onBack` holds the bar's back
+ * action (kept current by the screen), run once for each step the reader goes back with the browser. A step the screen takes back by itself goes back in
+ * the history too, so the two never part. Opening the screen again (a reload) starts at its home.
+ */
+export function useStepHistory(onBack: React.RefObject<() => void>) {
+  const depth = useRef(0);
+  /** A move through the history this hook made itself (not the reader's), and the step to name once there. */
+  const own = useRef<{ busy: boolean; step: string | null }>({ busy: false, step: null });
+  /** True while the reader's back runs `onBack`: its own `go` then only records where it lands. */
+  const fromBrowser = useRef(false);
+  const href = (step: string | null) => {
+    const q = new URLSearchParams(window.location.search);
+    if (step) q.set(STEP, step);
+    else q.delete(STEP);
+    const qs = q.toString();
+    return `${window.location.pathname}${qs ? `?${qs}` : ""}`;
+  };
+  useEffect(() => {
+    // A reload starts at home: a step named in the address is dropped.
+    if (new URLSearchParams(window.location.search).has(STEP) || depthHere())
+      window.history.replaceState({ nbDepth: 0 }, "", href(null));
+    const onPop = () => {
+      const there = depthHere();
+      if (own.current.busy) {
+        own.current.busy = false;
+        if (own.current.step) window.history.replaceState({ nbDepth: there }, "", href(own.current.step));
+        return;
+      }
+      if (there > depth.current) {
+        // Forward again, to a step already left: back to where the screen is.
+        own.current = { busy: true, step: null };
+        window.history.go(depth.current - there);
+        return;
+      }
+      fromBrowser.current = true;
+      try {
+        while (depth.current > there) {
+          const was = depth.current;
+          onBack.current();
+          // The screen did not step back (it showed the challenge's result first): it is one step up all the same.
+          if (depth.current === was) depth.current -= 1;
+        }
+      } finally {
+        fromBrowser.current = false;
+      }
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [onBack]);
+  return {
+    go: (next: number, step: string | null) => {
+      const now = depth.current;
+      depth.current = next;
+      if (fromBrowser.current) return;
+      if (next > now) for (let k = now + 1; k <= next; k++) window.history.pushState({ nbDepth: k }, "", href(step));
+      else if (next < now) {
+        own.current = { busy: true, step: next ? step : null };
+        window.history.go(next - now);
+      } else if (next) window.history.replaceState({ nbDepth: next }, "", href(step));
+    },
+  };
 }
 
 /** Leaving a round half done asks first. `guard` wraps a move away; `guardLink` an anchor's click. */

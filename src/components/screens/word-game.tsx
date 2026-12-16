@@ -299,14 +299,17 @@ export function GameShell({
       ]}
     />
   );
-  const backHref = t.href(`/games${/^\d+$/.test(from) ? `?page=${from}` : ""}`);
+  // Back goes where every section of the lesson goes back to: the page's menu (a game from the mistake bank, to the
+  // games).
+  const fromPage = /^\d+$/.test(from);
+  const backHref = t.href(fromPage ? `/cards/${from}` : "/games");
   return (
     <main className="nb-page nb-focus nb-cards-lesson nb-game-stage">
       {/* The game's name is the page's heading (shown on the menu's button). */}
       {game && <h1 className="nb-sr-only">{game.name}</h1>}
       <StageBar
         homework={homework}
-        back={homework ? undefined : { label: t("nav.games"), href: backHref }}
+        back={homework ? undefined : { label: t(fromPage ? "cards.backToMenu" : "nav.games"), href: backHref }}
         page={page}
         menu={homework ? undefined : menu}
         score={score}

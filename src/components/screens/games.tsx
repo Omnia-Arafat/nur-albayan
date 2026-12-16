@@ -16,6 +16,7 @@ import { active, openMistakes } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
 
 import { currentPage } from "./journey";
+import { StageBar, useStageFocus } from "./stage";
 
 export function Games({ page }: { page: number | null }) {
   const { lessons } = useApp();
@@ -37,6 +38,10 @@ export function Games({ page }: { page: number | null }) {
   const bank = me ? openMistakes(me).length : 0;
   const [source, setSource] = useState(start !== undefined ? String(start) : bank ? "bank" : "");
   const [grader, setGrader] = useState<"teacher" | "self">("teacher");
+  // Opened from a lesson (its menu's games): the lesson's bar, whose back goes to the chosen page's menu.
+  const fromLesson = page !== null;
+  useStageFocus(fromLesson);
+  const lessonPage = /^\d+$/.test(source) ? source : String(page ?? "");
   const options = [
     ...playable.map((l) => ({
       value: String(l.bookPage),
@@ -72,7 +77,10 @@ export function Games({ page }: { page: number | null }) {
     );
   };
   return (
-    <main className="nb-page">
+    <main className={fromLesson ? "nb-page nb-focus nb-games-stage" : "nb-page"}>
+      {fromLesson && lessonPage && (
+        <StageBar back={{ label: t("cards.backToMenu"), href: t.href(`/cards/${lessonPage}`) }} />
+      )}
       <PageHead title={t("games.title")} intro={t("games.intro")} icon={{ name: "cards", tone: "lavender" }}>
         <div className="nb-games-tools">
           <Select
