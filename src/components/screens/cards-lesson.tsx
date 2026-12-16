@@ -655,7 +655,7 @@ export function CardsLesson({
                 )}
               </div>
             )}
-            {!homework && <Dua />}
+            {/* The dedication stays on the page's menu above; here the page itself comes first. */}
             <div className="nb-spread">
               <PageNumber page={lesson.bookPage} />
               {!homework && <ShareButton page={lesson.bookPage} />}

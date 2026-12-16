@@ -19,6 +19,7 @@ import { ClassPicker } from "./class-picker";
 import type { TeacherNotice } from "@/modules/teachers/shared";
 
 import { TeacherInbox } from "./teacher-notices";
+import { PresentButton } from "@/components/app/present-button";
 
 /** Students whose accuracy is at or above this read as on track (a display threshold, not scoring). */
 const ON_TRACK = 0.8;
@@ -79,11 +80,21 @@ export function TeacherOverview({
           intro={
             <>
               {t("teacher.lastDays", { n: t.num(overview.days) })}
-              {classroom.joinCode && <> · {t("teacher.joinCode", { code: classroom.joinCode })}</>}
+              {classroom.joinCode && (
+                <span className="nb-adult"> · {t("teacher.joinCode", { code: classroom.joinCode })}</span>
+              )}
             </>
           }
           side={
             <span className="nb-row nb-center-y nb-no-print">
+              {/* The lesson starts here: the book opens, and a student is picked from the table or the page. */}
+              <span className="nb-row nb-center-y">
+                <Link href={t.href("/cards")} className="nb-btn nb-btn-ok nb-w-auto">
+                  <Icon name="book" size={22} colours={{ fill: "color.surface", line: "color.surface" }} />{" "}
+                  {t("teacher.openBook")}
+                </Link>
+                <PresentButton />
+              </span>
               <ClassPicker classes={classes} current={classroom.id} />
               <PrintButton
                 icon="book"
@@ -95,7 +106,8 @@ export function TeacherOverview({
         >
           <Kpis layout="four" items={kpi.map((k) => ({ ...k, label: t(k.label) }))} />
         </PageHead>
-        <section className="nb-card nb-anim-rise">
+        {/* Every student's marks: not for a child or parent watching a shared screen. */}
+        <section className="nb-card nb-anim-rise nb-adult">
           <div className="nb-spread">
             <h2 className="nb-h2">{t("staff.students")}</h2>
           </div>
@@ -187,7 +199,9 @@ export function TeacherOverview({
             <p className="nb-muted nb-m0">{t("teacher.noHard")}</p>
           )}
         </section>
-        <TeacherInbox notices={notices} embedded />
+        <div className="nb-adult">
+          <TeacherInbox notices={notices} embedded />
+        </div>
         {leaders && <Leaderboard title={t("leaders.title")} rows={leaders} />}
         <Link
           href={`${t.href("/teacher/settings")}?class=${classroom.id}`}

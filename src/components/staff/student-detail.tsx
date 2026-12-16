@@ -17,6 +17,7 @@ import { ProgressCompare } from "@/components/app/records";
 import type { HomeworkRow } from "@/modules/homework/shared";
 
 import { useReadWith } from "@/components/screens/class-reading";
+import { PresentButton } from "@/components/app/present-button";
 
 import { NotesRecord } from "./note-box";
 import { ManageStudent } from "./manage-student";
@@ -145,6 +146,7 @@ export function StudentDetail({
                   {t("report.startSession")}
                 </button>
                 <PrintButton icon="book" label={t("report.print")} onPrint={() => track("reportPrint")} />
+                <PresentButton />
               </span>
             </div>
             <p className="nb-m0 nb-no-print" role="status">
@@ -158,8 +160,10 @@ export function StudentDetail({
                   <bdi>{classroom.name}</bdi>
                   {student.username && (
                     <>
-                      {" · "}
-                      <span dir="ltr">{student.username}</span>
+                      <span className="nb-adult">
+                        {" · "}
+                        <span dir="ltr">{student.username}</span>
+                      </span>
                     </>
                   )}
                 </p>
@@ -185,7 +189,7 @@ export function StudentDetail({
             )}
           </section>
 
-          <div className="nb-no-print">
+          <div className="nb-no-print nb-adult">
             <StudentSettings
               classroomId={classroom.id}
               studentId={student.id}
@@ -310,7 +314,7 @@ export function StudentDetail({
             )}
           </section>
 
-          <section className="nb-card nb-anim-rise nb-overflow-visible">
+          <section className="nb-card nb-anim-rise nb-overflow-visible nb-adult">
             <h2 className="nb-h2">{t("notes.record")}</h2>
             <NotesRecord classroomId={classroom.id} studentId={student.id} />
           </section>
@@ -380,7 +384,7 @@ export function StudentDetail({
           </section>
 
           {student.username && (
-            <form className="nb-card nb-anim-rise nb-no-print" onSubmit={savePin} noValidate>
+            <form className="nb-card nb-anim-rise nb-no-print nb-adult" onSubmit={savePin} noValidate>
               <h2 className="nb-h2">{t("report.newPin")}</h2>
               <p className="nb-muted nb-small nb-m0">{t("report.pinHelp")}</p>
               <label className="nb-field">
@@ -397,7 +401,11 @@ export function StudentDetail({
               </button>
             </form>
           )}
-          {!ownGroup && <ManageStudent classroomId={classroom.id} student={student} others={others} />}
+          {!ownGroup && (
+            <div className="nb-adult">
+              <ManageStudent classroomId={classroom.id} student={student} others={others} />
+            </div>
+          )}
         </aside>
       </div>
     </div>

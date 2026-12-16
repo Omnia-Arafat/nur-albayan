@@ -1261,6 +1261,10 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 .nb-placement-dots li[data-right]{background:var(--nb-color-pill-lime-fill);border-color:var(--nb-color-pill-lime-line)}
 /* Board mode (a teacher's projector): the site's bars step aside, the page or the card fills the screen. */
 :root[data-board] .nb-header,:root[data-board] .nb-cards-tools,:root[data-board] .nb-cards-me,:root[data-board] .nb-cards-page .nb-dua,:root[data-board] .nb-cards-page .nb-spread,:root[data-board] .nb-pen-bar,:root[data-board] .nb-cards-page>.nb-card>.nb-row-btns,:root[data-board] .nb-page-note,:root[data-board] .nb-farida,:root[data-board] .nb-cards-guidance,:root[data-board] .nb-late-note{display:none !important}
+:root[data-present] .nb-teach-toggle{position:relative}
+:root[data-present] .nb-teach-toggle::after{content:"";position:absolute;inset-block-start:-4px;inset-inline-end:-4px;width:14px;height:14px;border-radius:50%;background:var(--nb-color-success);border:2px solid var(--nb-color-surface)}
+.nb-present-btn[aria-pressed="true"]{background:var(--nb-color-pill-lime-fill);border-color:var(--nb-color-pill-lime-line)}
+:root[data-present] .nb-adult,:root[data-present] .nb-cards-guidance,:root[data-present] .nb-homework-assign,:root[data-present] .nb-page-note{display:none !important}
 :root[data-board] .nb-page{max-width:none;padding:8px 12px 24px;gap:10px}
 :root[data-board] .nb-cards-bar{position:static}
 :root[data-board] .nb-cards-page{width:100%}

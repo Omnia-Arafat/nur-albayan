@@ -9,6 +9,7 @@ import { freehand, freshCanvas } from "@/components/book/freehand";
 import { Icon } from "@/components/book/icon";
 import { tokenVar } from "@/components/book/word";
 import { TrafficLight } from "./traffic-light";
+import { usePresent } from "./present";
 import { TEACH_TOOLS, type TeachTool, type TeachToolsView } from "@/modules/teach/tools";
 import { cssVar } from "@/modules/theme/css";
 import { opening } from "@/components/app/opening";
@@ -582,6 +583,7 @@ export function TeachTools() {
   /** An eraser sweep under way: the drawings before it, so the whole sweep is one undo step. */
   const sweep = useRef<Shape[] | null>(null);
   const [board, setBoard] = useState(false);
+  const [present, setPresent] = usePresent();
   const canvas = useRef<HTMLCanvasElement>(null);
   const live = useRef<Shape | null>(null);
   /** The laser's trail, in the main content's units. */
@@ -1326,6 +1328,17 @@ export function TeachTools() {
                   <Icon name="board" size={24} />
                 </button>
               )}
+              {/* The screen-sharing view: what is meant for adults steps aside while the child watches. */}
+              <button
+                type="button"
+                className="nb-teach-btn"
+                aria-pressed={present}
+                title={present ? t("present.off") : t("present.on")}
+                aria-label={present ? t("present.off") : t("present.on")}
+                onClick={() => setPresent(!present)}
+              >
+                <Icon name="share" size={24} />
+              </button>
               <span className="nb-teach-sep" aria-hidden="true" />
               <TrafficLight />
               {chosen !== null && (
