@@ -94,15 +94,8 @@ export function LetterShapes({ page }: { page: number }) {
         <button type="button" className="nb-btn nb-btn-soft nb-w-auto" disabled={at === 0} onClick={() => go(at - 1)}>
           <Icon name="back" size={20} /> {t("shapes.prev")}
         </button>
+        {/* Forward is the step's own big button, under what is read (or after the quiz); the menu jumps anywhere. */}
         <span className="nb-muted">{t("shapes.stepOf", { n: t.num(at + 1), total: t.num(STEPS.length) })}</span>
-        <button
-          type="button"
-          className="nb-btn nb-btn-soft nb-w-auto"
-          disabled={at === STEPS.length - 1}
-          onClick={() => go(at + 1)}
-        >
-          {t("shapes.next")} <Icon name="forward" size={20} />
-        </button>
       </nav>
 
       {step.kind === "letter" ? (

@@ -505,6 +505,8 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-hunt-slot.got{opacity:1}
 .nb-hunt-slot.missed{opacity:.45;border-style:dashed}
 .nb-hunt-points{position:absolute;inset-block-start:-9px;inset-inline-end:-6px;padding:0 5px;border-radius:999px;font-size:12px;font-weight:700;background:var(--nb-color-surface);border:1.5px solid var(--line);color:var(--nb-color-ink)}
+.nb-hunt-fishing .nb-hunt-slot{width:58px;height:58px}
+.nb-hunt-batch{font-weight:800;color:var(--nb-color-ink-muted)}
 .nb-hunt-said{min-height:1.6em;font-weight:700}
 .nb-hunt-word{display:flex;justify-content:center;padding:8px 0}
 /* Question mode: a word to read before the child moves; the board waits under it. */
@@ -1118,6 +1120,8 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 .nb-friend{font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:18px;border:2px solid var(--nb-color-border);background:var(--nb-color-surface);color:var(--nb-color-ink);font-weight:800;font-size:15px;cursor:pointer}
 .nb-friend img{width:64px;height:64px;border-radius:50%;background:var(--fill);border:2px solid var(--line)}
 .nb-friend[aria-checked="true"]{background:var(--fill);border-color:var(--line);box-shadow:0 4px 0 var(--line)}
+.nb-reader-card{display:flex;flex-direction:column;gap:14px}
+.nb-reader-head{display:flex;align-items:center;gap:14px}
 .nb-friend-note{display:flex;align-items:center;gap:12px}
 /* Teacher's notes: five stars, the text and a save button; a record lists them page by page. */
 .nb-note-box{display:flex;flex-direction:column;gap:10px}

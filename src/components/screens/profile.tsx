@@ -1,19 +1,19 @@
 "use client";
 
-import { PageHead } from "@/components/book/parts";
+import { Kpis, PageHead } from "@/components/book/parts";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 
 import { AccountCard, useMe } from "@/components/app/account";
 import { SaveBook } from "@/components/app/offline";
-import { useApp, useT } from "@/components/app/app-data";
+import { studentPoints, useApp, useT } from "@/components/app/app-data";
 import { useCompanion } from "@/components/app/farida";
 import { Avatar } from "@/components/app/header";
 import { addProfile } from "@/components/app/profiles";
 import { Icon } from "@/components/book/icon";
 import { pillVars, tokenVar } from "@/components/book/word";
-import type { LocalProfile } from "@/modules/progress/local";
+import { streakOf, type LocalProfile } from "@/modules/progress/local";
 import { skillLevelOf, unitsOf } from "@/modules/progress/skill";
 import { updateProfile, useDevice, writeDevice } from "@/modules/progress/store";
 import { CHARACTERS, characterImage, COMPANION_SETTING } from "@/modules/characters";
@@ -66,6 +66,7 @@ export function Profile({ top }: { top?: ReactNode } = {}) {
   return (
     <main className="nb-page">
       {top}
+      {me && <ReaderCard me={me} level={levelNo(me)} />}
       <PageHead
         level={top ? 2 : 1}
         title={t("profile.who")}
@@ -244,5 +245,43 @@ export function Profile({ top }: { top?: ReactNode } = {}) {
         </aside>
       </div>
     </main>
+  );
+}
+
+/** Who is reading now, at the top of the profile: their avatar, name and level, and what they have done so far. */
+function ReaderCard({ me, level }: { me: LocalProfile; level: number }) {
+  const t = useT();
+  const { catalog } = useApp();
+  const records = Object.values(me.records);
+  const pages = records.filter((r) => r.completedCount > 0).length;
+  const stars = records.reduce((n, r) => n + r.stars, 0);
+  const words = Object.keys(me.album).length;
+  const points = studentPoints(catalog, records, me.gamePoints);
+  const streak = streakOf(me);
+  return (
+    <section className="nb-card nb-reader-card nb-anim-rise" aria-labelledby="nb-reader-now">
+      <div className="nb-reader-head">
+        <Avatar profile={me} level={level} big />
+        <div>
+          <span className="nb-muted nb-small">{t("profile.readingNow")}</span>
+          <h2 id="nb-reader-now" className="nb-h2 nb-m0">
+            {me.name}
+          </h2>
+          <span className="nb-muted">
+            {t("profile.levelN", { n: t.num(level) })}
+            {streak > 0 && ` · ${t("profile.streak", { n: t.num(streak) })}`}
+          </span>
+        </div>
+      </div>
+      <Kpis
+        layout="four"
+        items={[
+          { icon: "book", pal: "lavender", value: t.num(pages), label: t("profile.statPages") },
+          { icon: "star", pal: "yellow", value: t.num(stars), label: t("profile.statStars") },
+          { icon: "album", pal: "sky", value: t.num(words), label: t("profile.statWords") },
+          { icon: "trophy", pal: "lime", value: t.num(points), label: t("profile.statPoints") },
+        ]}
+      />
+    </section>
   );
 }

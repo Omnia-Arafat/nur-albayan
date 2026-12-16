@@ -26,6 +26,7 @@ import {
 import { updateProfile, useDevice } from "@/modules/progress/store";
 
 import { RoundEnd, StageBar, useStageFocus } from "./stage";
+import { StartReading } from "./start-reading";
 
 type Mode = "loop" | "single_pass" | "instant_repeat";
 
@@ -318,7 +319,10 @@ export function Mistakes({ top }: { top?: ReactNode } = {}) {
           {open.length === 0 && (
             <section className="nb-card nb-friend-note">
               <Companion size={56} />
-              <p className="nb-muted nb-m0">{t("mistakes.empty")}</p>
+              <div className="nb-stack-sm">
+                <p className="nb-muted nb-m0">{t("mistakes.empty")}</p>
+                <StartReading />
+              </div>
             </section>
           )}
           {byPage.map((page) => {

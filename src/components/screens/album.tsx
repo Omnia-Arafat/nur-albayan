@@ -14,6 +14,7 @@ import { WORDS_PER_ASK } from "@/lib/rate-limit";
 import type { Word } from "@/modules/content/service";
 import { active, dayKey } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
+import { StartReading } from "./start-reading";
 
 /** Pages shown at first, then more on request (a full album holds the whole book). */
 const PAGES_AT_ONCE = 8;
@@ -110,7 +111,10 @@ export function Album({ top }: { top?: ReactNode } = {}) {
       {list.length === 0 && (
         <section className="nb-card nb-friend-note">
           <Companion size={56} />
-          <p className="nb-muted nb-m0">{t(ids.length ? "album.noneRecent" : "album.empty")}</p>
+          <div className="nb-stack-sm">
+            <p className="nb-muted nb-m0">{t(ids.length ? "album.noneRecent" : "album.empty")}</p>
+            <StartReading />
+          </div>
         </section>
       )}
       {pages.slice(0, shown).map((page, i) => {

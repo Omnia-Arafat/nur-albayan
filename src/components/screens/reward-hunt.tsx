@@ -18,6 +18,14 @@ import { HomeworkDoneNote, useHomework, useHomeworkDone } from "./homework-conte
 import { GameShell, NoWords, paletteOf, shuffled, useGameWords, useGradeWord } from "./word-game";
 import { RoundEnd } from "./stage";
 
+/**
+ * The row shows one batch of chests or fish at a time, not the whole page (up to thirty at once): batches as even
+ * as they can be, none larger than this.
+ */
+const BATCH_MAX = 10;
+/** How many in each batch for a round of `n` words: 29 words make three batches of ten (the last one nine). */
+export const batchSize = (n: number) => (n <= BATCH_MAX ? Math.max(n, 1) : Math.ceil(n / Math.ceil(n / BATCH_MAX)));
+
 /** One word's outcome: what its chest or fish held, or that it stayed shut (got away). */
 type Haul = { id: string; reward: Reward | null };
 
@@ -94,7 +102,13 @@ export function RewardHunt({ game, from }: { game: RewardGame; from: string }) {
 
   const closedIcon = game === "treasure" ? "chest" : "fish";
   const openIcon = game === "treasure" ? "chest-open" : "fish";
-  const fishSize = (rw: Reward) => (rw.kind === "big" ? 34 : rw.kind === "medium" ? 28 : 22);
+  // A bigger fish is drawn bigger, so the catch can be read at a glance.
+  const fishSize = (rw: Reward) => (rw.kind === "big" ? 46 : rw.kind === "medium" ? 34 : 22);
+  // The batch the current word is in (the last batch once the round ends).
+  const size = batchSize(deck.length);
+  const batches = Math.ceil(deck.length / size);
+  const batch = Math.min(Math.floor(r.hauls.length / size), batches - 1);
+  const first = batch * size;
 
   return (
     <GameShell
@@ -106,9 +120,17 @@ export function RewardHunt({ game, from }: { game: RewardGame; from: string }) {
     >
       <section className="nb-card nb-anim-rise nb-game-board nb-hunt-room" style={pillVars(pal)}>
         <p className="nb-muted nb-center nb-m0">{t(`games.howTo.${game}`)}</p>
-        {/* The row of chests (or the catch): one per word, said as a list of what each held. */}
-        <ol className={`nb-hunt-row nb-hunt-${game}`} aria-label={t(`hunt.${game}.row`)}>
-          {deck.map((w, k) => {
+        {batches > 1 && (
+          <p className="nb-hunt-batch nb-center nb-m0">
+            {t("hunt.batch", { n: t.num(batch + 1), total: t.num(batches) })}
+            {" · "}
+            {t("games.progress", { n: t.num(r.hauls.length), total: t.num(deck.length) })}
+          </p>
+        )}
+        {/* This batch's chests (or catch): one per word, said as a list of what each held. */}
+        <ol className={`nb-hunt-row nb-hunt-${game}`} aria-label={t(`hunt.${game}.row`)} start={first + 1}>
+          {deck.slice(first, first + size).map((w, j) => {
+            const k = first + j;
             const h = r.hauls[k];
             const label = !h
               ? t(k === r.hauls.length ? `hunt.${game}.here` : `hunt.${game}.waiting`, { n: t.num(k + 1) })

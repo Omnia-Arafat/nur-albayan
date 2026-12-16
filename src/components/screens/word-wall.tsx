@@ -487,7 +487,9 @@ function Wheel({
   const pointer = useRef<HTMLSpanElement>(null);
   const n = board.length;
   const slice = 360 / n;
-  const angle = spin?.angle ?? turn;
+  // Before the first spin the wheel rests with slice one's middle under the pointer, not the line between two slices.
+  const rest = turn === 0 ? 360 - slice / 2 : turn;
+  const angle = spin?.angle ?? rest;
   const left = board.map((w, i) => ({ w, i })).filter(({ w }) => marks[w.id] !== "done");
   const go = () => {
     if (spin || busy || !left.length) return;
@@ -495,7 +497,7 @@ function Wheel({
     const pick = left[Math.floor(Math.abs(Math.sin(turn * 12.9898 + left.length * 78.233)) * 1e4) % left.length];
     // Clockwise turns, then stop with the chosen slice's middle under the pointer at the top.
     const stop = 360 - (pick.i + 0.5) * slice;
-    const next = turn - (turn % 360) + 360 * 5 + stop;
+    const next = rest - (rest % 360) + 360 * 5 + stop;
     // With less motion the turn is instant and no transitionend comes, so land straight away.
     const still = wheel.current && parseFloat(getComputedStyle(wheel.current).transitionDuration) === 0;
     if (still) onLand(pick.w.id, next);
