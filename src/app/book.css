@@ -1722,16 +1722,36 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 .nb-hd-menu.on .nb-dropdown-btn{background:var(--nb-color-pill-lavender-fill);border-color:var(--nb-color-pill-lavender-line);color:var(--nb-color-purple-deep);font-weight:900}
 .nb-hd-stars{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;background:var(--nb-color-pill-yellow-fill);border:2px solid var(--nb-color-pill-yellow-line);color:var(--nb-color-ink);font-size:14px}
 .nb-hd-menu-help .nb-dropdown-btn{height:40px;min-height:40px;border-color:var(--nb-color-pill-lavender-line);background:var(--nb-color-surface);color:var(--nb-color-purple-deep);font-weight:900;font-size:14px}
-/* A teacher's reader chip: the student they read with (or a call to pick one), in the header and the lesson bar. */
-.nb-reader-chip .nb-dropdown-btn{display:inline-flex;align-items:center;gap:8px;height:42px;min-height:42px;box-sizing:border-box;padding-inline:4px 12px;border-radius:999px;border:2px solid var(--nb-color-pill-lavender-line);background:var(--nb-color-surface);font:inherit;font-weight:900;font-size:14px;white-space:nowrap;color:var(--nb-color-purple-deep);cursor:pointer}
-.nb-reader-chip .nb-dropdown-face{display:inline-flex;flex-direction:row;align-items:center;gap:8px}
+/* A combobox (controls.tsx): a pill field (an avatar, the text, a chevron) and a floating list of grouped options. */
+.nb-combo{position:relative;min-width:0}
+.nb-combo-field{display:flex;align-items:center;gap:6px;height:42px;box-sizing:border-box;padding-inline:4px 6px;border-radius:999px;border:2px solid var(--nb-color-pill-lavender-line);background:var(--nb-color-surface)}
+.nb-combo-field:focus-within{outline:3px solid var(--nb-color-pill-lavender-line);outline-offset:2px}
+.nb-combo-field input{flex:1;min-width:0;width:100%;height:100%;border:0;background:transparent;font:inherit;font-weight:900;font-size:14px;color:var(--nb-color-purple-deep);padding:0 4px;outline:none}
+.nb-combo-field input::placeholder{color:var(--nb-color-purple-deep);opacity:1}
+.nb-combo-chev{flex:none;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border:0;border-radius:50%;background:none;cursor:pointer}
+.nb-combo-chev .chev{width:8px;height:8px;border-left:3px solid var(--nb-color-pill-lavender-line);border-bottom:3px solid var(--nb-color-pill-lavender-line);transform:translateY(-2px) rotate(-45deg)}
+.nb-combo-list .nb-combo-option{display:flex;align-items:center;gap:10px;min-height:44px;padding-inline:12px;border-radius:10px;font-weight:800;font-size:15px;color:var(--nb-color-ink);cursor:pointer}
+.nb-combo-list .nb-combo-option[data-active],.nb-combo-list .nb-combo-option:hover{background:var(--nb-color-paper)}
+.nb-combo-list .nb-combo-option[aria-selected="true"]{background:var(--nb-color-pill-lavender-fill);color:var(--nb-color-purple-deep)}
+.nb-combo-list .nb-combo-option[aria-selected="true"][data-active]{outline:2px solid var(--nb-color-pill-lavender-line);outline-offset:-2px}
+.nb-combo-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.nb-combo-hint{font-size:12px;font-weight:700;color:var(--nb-color-ink-muted)}
+.nb-combo-empty{margin:0;padding:10px 12px}
+/* A teacher's student picker, in the header and the lesson bar; yellow while no student is picked. */
+.nb-reader-chip{width:220px}
 .nb-reader-chip .nb-avatar,.nb-hd-account .nb-avatar{width:32px;height:32px}
 .nb-hd-account .nb-dropdown-btn{padding-inline:4px 12px}
-.nb-reader-chip-none .nb-dropdown-btn{background:var(--nb-color-pill-yellow-fill);border-color:var(--nb-color-pill-yellow-line)}
-.nb-reader-chip-bar{grid-area:me;align-self:center}
-.nb-reader-chip-bar .nb-dropdown-btn{height:40px;min-height:40px}
-.nb-reader-name{max-width:14ch;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:720px){.nb-reader-chip-bar .nb-reader-name{display:none}.nb-reader-chip-bar .nb-dropdown-btn{padding-inline:4px}}
+.nb-reader-chip-none .nb-combo-field{background:var(--nb-color-pill-yellow-fill);border-color:var(--nb-color-pill-yellow-line)}
+.nb-reader-chip-bar{grid-area:me;align-self:center;width:190px}
+.nb-reader-chip-bar .nb-combo-field{height:40px}
+@container nb (max-width: 640px){
+.nb-reader-chip{width:170px}
+/* In a phone's lesson bar the picker is its avatar and chevron, and opens wide over the bar while it is used. */
+.nb-reader-chip-bar{width:76px}
+.nb-reader-chip-bar .nb-combo-field input{width:0;flex:0 0 0;padding:0;opacity:0}
+.nb-reader-chip-bar:focus-within .nb-combo-field{position:absolute;inset-block-start:0;inset-inline-end:0;width:min(240px,80vw);z-index:5}
+.nb-reader-chip-bar:focus-within .nb-combo-field input{flex:1 1 auto;width:100%;padding:0 4px;opacity:1}
+}
 @container nb (max-width: 640px){
 .nb-hd-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
 .nb-hd-menu .nb-dropdown-btn{width:100%;justify-content:center;height:auto;min-height:44px}

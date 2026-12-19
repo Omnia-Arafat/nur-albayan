@@ -1684,7 +1684,6 @@
     "account.way.toLink": "Email me a sign-in link instead",
     "account.way.toPassword": "Use a password instead",
     "reader.menu": "The student you read with",
-    "reader.with": "With {name}",
     "reader.pick": "Pick a student",
     "reader.end": "End the reading",
     "reader.endHint": "What is read next counts for no student",
@@ -1696,6 +1695,7 @@
     "nav.studentOf": "{name}'s sections",
     "setting.teach.reportButton": "The “Report a problem” button in the lesson bar",
     "nav.profileOf": "{name}'s profile",
-    "staff.account": "Account"
+    "staff.account": "Account",
+    "reader.noMatch": "No student by that name"
   }
 }

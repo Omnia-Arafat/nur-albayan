@@ -98,10 +98,18 @@ export function Select<T extends string>({
   const button = useRef<HTMLButtonElement>(null);
 
   // The list lives on the page's top layer (a portal), so no card or scroll box below can cover or clip it.
-  const place = useFloating(open, () => setOpen(false), box, button, list, (r) => ({ left: r.left, width: r.width }), {
-    room: 160,
-    tallest: 220,
-  });
+  const place = useFloating(
+    open,
+    () => setOpen(false),
+    box,
+    button,
+    list,
+    (r) => ({ left: r.left, width: r.width }),
+    {
+      room: 160,
+      tallest: 220,
+    },
+  );
   useEffect(() => {
     if (open) (list.current?.children[focus] as HTMLElement | undefined)?.focus();
   }, [open, focus]);
@@ -436,6 +444,234 @@ export function SearchField({
         )}
       </span>
     </label>
+  );
+}
+
+export type ComboOption = { value: string; label: string; hint?: string; icon?: React.ReactNode };
+
+/** Letters as typed and as written match: no vowel marks, one form of alif, ya and ta marbuta, any case. */
+const plain = (text: string) =>
+  text
+    .normalize("NFKD")
+    .replace(/[\u064B-\u065F\u0670\u0640\u0300-\u036F]/g, "")
+    .replace(/[\u0622\u0623\u0625\u0671]/g, "\u0627")
+    .replace(/\u0649/g, "\u064A")
+    .replace(/\u0629/g, "\u0647")
+    .toLowerCase()
+    .trim();
+
+/**
+ * A combobox in the book's look: a field that shows the chosen option and filters the list as one types (by any
+ * part of a name, vowel marks and letter forms aside). The list is grouped (each group may have a title) and may end
+ * with `actions`, shown when nothing is typed. Arrows move through the list, Enter picks, Escape closes and puts the
+ * chosen option back; the chevron opens the whole list. Like Select, the list sits on the page's top layer.
+ */
+export function Combobox({
+  label,
+  placeholder,
+  value,
+  groups,
+  actions = [],
+  emptyText,
+  leading,
+  className,
+  onChange,
+}: {
+  /** The field's spoken name (shown only to screen readers: the placeholder or the value says it on screen). */
+  label: string;
+  placeholder: string;
+  value: string | null;
+  groups: { title?: string; options: ComboOption[] }[];
+  actions?: ComboOption[];
+  /** Said in the list when nothing matches what is typed. */
+  emptyText: string;
+  /** Drawn at the field's start (an avatar). */
+  leading?: React.ReactNode;
+  className?: string;
+  onChange: (value: string) => void;
+}) {
+  const id = useId();
+  const box = useRef<HTMLDivElement>(null);
+  const field = useRef<HTMLDivElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  // What is typed; null while nothing is, when the field shows the chosen option.
+  const [typed, setTyped] = useState<string | null>(null);
+  const [at, setAt] = useState(0);
+  const all = groups.flatMap((g) => g.options);
+  const chosen = all.find((o) => o.value === value) ?? null;
+  const q = plain(typed ?? "");
+  const shown = groups
+    .map((g) => ({ ...g, options: q ? g.options.filter((o) => plain(o.label).includes(q)) : g.options }))
+    .filter((g) => g.options.length);
+  const tail = q ? [] : actions;
+  const flat = [...shown.flatMap((g) => g.options), ...tail];
+  const active = flat[Math.min(at, flat.length - 1)];
+  const optionId = (o: ComboOption) => `${id}-o-${flat.indexOf(o)}`;
+
+  const close = () => {
+    setOpen(false);
+    setTyped(null);
+  };
+  const place = useFloating(
+    open,
+    close,
+    box,
+    field,
+    list,
+    (r) => ({
+      left: Math.max(8, Math.min(r.left, window.innerWidth - Math.max(r.width, 260) - 8)),
+      width: Math.max(r.width, 260),
+    }),
+    { room: 200, tallest: 360 },
+  );
+  // The active option stays in view as the arrows move.
+  useEffect(() => {
+    if (open && active) document.getElementById(optionId(active))?.scrollIntoView({ block: "nearest" });
+  });
+
+  const openAt = (start: number) => {
+    setAt(start);
+    setOpen(true);
+  };
+  const pick = (o: ComboOption) => {
+    onChange(o.value);
+    close();
+    input.current?.blur();
+  };
+  const keys = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!open) return openAt(Math.max(0, chosen ? flat.indexOf(chosen) : 0));
+      if (flat.length)
+        setAt((n) => (Math.min(n, flat.length - 1) + (e.key === "ArrowDown" ? 1 : -1) + flat.length) % flat.length);
+    } else if (e.key === "Home" && open) {
+      e.preventDefault();
+      setAt(0);
+    } else if (e.key === "End" && open) {
+      e.preventDefault();
+      setAt(flat.length - 1);
+    } else if (e.key === "Enter" && open && active) {
+      e.preventDefault();
+      pick(active);
+    } else if (e.key === "Escape" && (open || typed !== null)) {
+      // Only the list closes, not a window it sits in.
+      e.stopPropagation();
+      close();
+    }
+  };
+  const row = (o: ComboOption) => (
+    <div
+      key={o.value}
+      id={optionId(o)}
+      role="option"
+      aria-selected={o.value === value}
+      data-active={o === active ? "" : undefined}
+      className="nb-combo-option"
+      // The field keeps the focus: a press on an option picks it without blurring the field first.
+      onMouseDown={(e) => e.preventDefault()}
+      onClick={() => pick(o)}
+    >
+      {o.icon}
+      <span className="nb-combo-text">
+        <span>{o.label}</span>
+        {o.hint && <span className="nb-combo-hint">{o.hint}</span>}
+      </span>
+    </div>
+  );
+
+  return (
+    <div className={`nb-combo${className ? ` ${className}` : ""}`} ref={box}>
+      {/* A press anywhere on the field (its avatar too) opens the list, as on the text itself. */}
+      <div
+        className="nb-combo-field"
+        ref={field}
+        data-empty={chosen ? undefined : ""}
+        onMouseDown={(e) => {
+          if (e.target === input.current || (e.target as HTMLElement).closest(".nb-combo-chev")) return;
+          e.preventDefault();
+          input.current?.focus();
+          if (!open) openAt(Math.max(0, chosen ? flat.indexOf(chosen) : 0));
+        }}
+      >
+        {leading}
+        <input
+          ref={input}
+          id={`${id}-input`}
+          role="combobox"
+          aria-label={label}
+          aria-expanded={open}
+          aria-controls={`${id}-list`}
+          aria-autocomplete="list"
+          aria-activedescendant={open && active ? optionId(active) : undefined}
+          autoComplete="off"
+          spellCheck={false}
+          placeholder={placeholder}
+          value={typed ?? chosen?.label ?? ""}
+          onFocus={(e) => e.target.select()}
+          onClick={() => !open && openAt(Math.max(0, chosen ? flat.indexOf(chosen) : 0))}
+          onChange={(e) => {
+            setTyped(e.target.value);
+            setAt(0);
+            setOpen(true);
+          }}
+          onKeyDown={keys}
+        />
+        <button
+          type="button"
+          tabIndex={-1}
+          className="nb-combo-chev"
+          aria-label={label}
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={() => {
+            if (open) return close();
+            input.current?.focus();
+            openAt(Math.max(0, chosen ? flat.indexOf(chosen) : 0));
+          }}
+        >
+          <span className="chev" aria-hidden="true" />
+        </button>
+      </div>
+      {open &&
+        createPortal(
+          <div
+            className="nb-menu nb-menu-float nb-scroll nb-anim-pop nb-combo-list"
+            id={`${id}-list`}
+            role="listbox"
+            aria-label={label}
+            ref={list}
+            style={place}
+          >
+            {shown.map((g, gi) => (
+              <div
+                key={gi}
+                role="group"
+                aria-labelledby={g.title ? `${id}-g-${gi}` : undefined}
+                className="nb-dropdown-group"
+              >
+                {g.title && (
+                  <span className="nb-dropdown-title" id={`${id}-g-${gi}`} role="presentation">
+                    {g.title}
+                  </span>
+                )}
+                {g.options.map(row)}
+              </div>
+            ))}
+            {tail.length > 0 && (
+              <div role="group" className="nb-dropdown-group">
+                {tail.map(row)}
+              </div>
+            )}
+            {flat.length === 0 && (
+              <p className="nb-muted nb-combo-empty" role="status">
+                {emptyText}
+              </p>
+            )}
+          </div>,
+          document.body,
+        )}
+    </div>
   );
 }
 

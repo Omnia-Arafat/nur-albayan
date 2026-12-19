@@ -9,7 +9,7 @@ import { announce } from "@/components/app/announce";
 import { useT } from "@/components/app/app-data";
 import { Avatar } from "@/components/app/header";
 import { readWithStudent } from "@/components/app/sync";
-import { Dropdown, type DropdownItem } from "@/components/book/controls";
+import { Combobox, type ComboOption } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
 import { PageHead } from "@/components/book/parts";
 import { useClassStudents } from "@/components/screens/class-reading";
@@ -37,85 +37,62 @@ export function ReaderChip({ inBar = false, onPicked }: { inBar?: boolean; onPic
   const classStudents = useClassStudents();
   const router = useRouter();
 
-  const groups = new Map<string, { title: string; items: DropdownItem[] }>();
-  const add = (key: string, title: string, item: DropdownItem) => {
-    const g = groups.get(key) ?? { title, items: [] };
-    g.items.push(item);
+  const groups = new Map<string, { title: string; options: ComboOption[] }>();
+  const add = (key: string, title: string, option: ComboOption) => {
+    const g = groups.get(key) ?? { title, options: [] };
+    g.options.push(option);
     groups.set(key, g);
-  };
-  const choose = (id: string) => {
-    writeDevice({ ...readDevice(), activeId: id });
-    onPicked?.();
   };
   const here = new Set<string>();
   for (const p of device.profiles) {
-    if (p.room) here.add(p.room.studentId);
-    const item = {
-      key: p.id,
-      label: p.name,
-      current: p.id === me?.id,
-      onSelect: () => choose(p.id),
-    };
-    if (p.room) add(p.room.classroomId, p.room.className, item);
-    else add("own", t(viewer?.ownGroup ? "reader.mine" : "reader.others"), item);
+    if (p.room) {
+      here.add(p.room.studentId);
+      add(p.room.classroomId, p.room.className, { value: p.id, label: p.name });
+    } else add("own", t(viewer?.ownGroup ? "reader.mine" : "reader.others"), { value: p.id, label: p.name });
   }
-  for (const c of classStudents) {
-    if (here.has(c.studentId)) continue;
-    add(c.classroomId, c.className, {
-      key: `class:${c.studentId}`,
-      label: c.name,
-      onSelect: () =>
-        void readWithStudent(c).then((ok) => {
-          if (!ok) announce(t("grade.openFailed"));
-          else onPicked?.();
-        }),
-    });
-  }
+  for (const c of classStudents)
+    if (!here.has(c.studentId))
+      add(c.classroomId, c.className, { value: `class:${c.classroomId}:${c.studentId}`, label: c.name });
   const lists = [...groups.values()].map((g) => ({
     ...g,
-    items: g.items.sort((a, b) => a.label.localeCompare(b.label, "ar")),
+    options: g.options.sort((a, b) => a.label.localeCompare(b.label, "ar")),
   }));
-  const end: DropdownItem[] = me
-    ? [
-        {
-          key: "end",
-          label: t("reader.end"),
-          hint: t("reader.endHint"),
-          icon: <Icon name="stop" size={22} />,
-          onSelect: () => writeDevice({ ...readDevice(), activeId: NO_READER }),
-        },
-      ]
-    : [];
+  const actions: ComboOption[] = [
+    ...(me
+      ? [{ value: "end", label: t("reader.end"), hint: t("reader.endHint"), icon: <Icon name="stop" size={22} /> }]
+      : []),
+    ...(lists.length
+      ? []
+      : [{ value: "classes", label: t("reader.noStudents"), icon: <Icon name="grid-3" size={22} /> }]),
+  ];
+
+  const pick = (value: string) => {
+    if (value === "end") return writeDevice({ ...readDevice(), activeId: NO_READER });
+    if (value === "classes") return router.push(t.href("/teacher/classes"));
+    const [kind, classroomId, studentId] = value.split(":");
+    if (kind !== "class") {
+      writeDevice({ ...readDevice(), activeId: value });
+      return onPicked?.();
+    }
+    const c = classStudents.find((x) => x.classroomId === classroomId && x.studentId === studentId);
+    if (!c) return;
+    void readWithStudent(c).then((ok) => {
+      if (!ok) announce(t("grade.openFailed"));
+      else onPicked?.();
+    });
+  };
 
   return (
-    <Dropdown
+    <Combobox
       label={t("reader.menu")}
-      className={`nb-reader-chip${inBar ? " nb-reader-chip-bar" : " nb-hd-menu"}${me ? "" : " nb-reader-chip-none"}`}
-      title={me ? t("reader.with", { name: me.name }) : t("reader.pick")}
-      trigger={
-        <>
-          <Avatar profile={me} />
-          <span className="nb-reader-name">{me ? t("reader.with", { name: me.name }) : t("reader.pick")}</span>
-        </>
-      }
-      groups={[
-        ...lists,
-        ...(lists.length
-          ? []
-          : [
-              {
-                items: [
-                  {
-                    key: "none",
-                    label: t("reader.noStudents"),
-                    icon: <Icon name="grid-3" size={22} />,
-                    onSelect: () => router.push(t.href("/teacher/classes")),
-                  },
-                ],
-              },
-            ]),
-        ...(end.length ? [{ items: end }] : []),
-      ]}
+      placeholder={t("reader.pick")}
+      value={me?.id ?? null}
+      groups={lists}
+      actions={actions}
+      emptyText={t("reader.noMatch")}
+      leading={<Avatar profile={me} />}
+      className={`nb-reader-chip${inBar ? " nb-reader-chip-bar" : ""}${me ? "" : " nb-reader-chip-none"}`}
+      onChange={pick}
     />
   );
 }

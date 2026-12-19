@@ -1732,7 +1732,6 @@
     "account.way.toLink": "أرسل لى رابط دخول بالبريد بدلًا من ذلك",
     "account.way.toPassword": "استخدم كلمة المرور بدلًا من ذلك",
     "reader.menu": "الطالب الذي تقرأ معه",
-    "reader.with": "مع {name}",
     "reader.pick": "اختر طالبًا",
     "reader.end": "إنهاء القراءة",
     "reader.endHint": "لن يُحسب ما يُقرأ بعدها لأي طالب",
@@ -1744,6 +1743,7 @@
     "nav.studentOf": "أقسام {name}",
     "setting.teach.reportButton": "زر «أبلغ عن مشكلة» في شريط الدرس",
     "nav.profileOf": "ملف {name}",
-    "staff.account": "الحساب"
+    "staff.account": "الحساب",
+    "reader.noMatch": "لا طالب بهذا الاسم"
   }
 }
