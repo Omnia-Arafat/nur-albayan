@@ -251,7 +251,6 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-bigcard{font-size:calc(68px * var(--nb-text-scale,1));min-height:170px}
 .nb-bigcard-arrow{width:44px;height:44px}.nb-bigcard-row{gap:6px}
 .nb-cards-focus .nb-bigcard{font-size:calc(100px * var(--nb-text-scale,1));min-height:clamp(200px,44svh,460px)}
-.nb-cards-focus .nb-dua{font-size:13px;padding-block:2px}
 .nb-focus-btns{gap:10px}
 .nb-focus-btns .nb-btn-big{font-size:18px;padding-inline:8px}
 .nb-summary-grid{flex-basis:100%}
@@ -860,7 +859,6 @@ html[data-offline] .nb-app{padding-bottom:110px}
 .nb-cards-intro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;background:var(--fill);border-color:var(--line)}
 .nb-cards-menu-tags,.nb-cards-intro-tags{justify-content:center}
 
-.nb-cards-intro .nb-dua{align-self:stretch}
 .nb-cards-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
 .nb-cards-tile{display:flex;align-items:center;gap:14px;min-height:96px;padding:14px 18px;box-sizing:border-box;border-radius:26px;background:var(--fill);border:3px solid var(--line);box-shadow:0 6px 0 var(--line);color:var(--nb-color-ink);font:inherit;text-align:start;text-decoration:none;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
 .nb-cards-tile:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--line)}
@@ -969,14 +967,12 @@ html[data-offline] .nb-app{padding-bottom:110px}
 .nb-cards-menu{align-items:stretch}
 .nb-cards-intro{gap:10px;padding:22px 24px}
 .nb-cards-intro .nb-h1{font-size:clamp(30px,3.4vw,44px);line-height:1.3}
-.nb-cards-intro .nb-dua{margin-block-start:auto}
 
 .nb-cards-tiles{align-content:stretch}
 .nb-cards-tiles:not(:has(.nb-cards-tile-rules)) .nb-cards-tile-games,.nb-cards-tiles:not(:has(.nb-cards-tile-games)) .nb-cards-tile-rules{grid-column:1/-1}
 @container nb (max-width: 640px){
 .nb-cards-intro{padding:14px 16px;gap:8px}
 .nb-cards-intro .nb-h1{font-size:28px}
-.nb-cards-intro .nb-dua{font-size:13px;padding-block:2px}
 
 }
 
@@ -1089,6 +1085,7 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 .nb-credit-contacts a{color:var(--nb-color-purple-deep);font-weight:700}
 .nb-credit-method{display:grid;gap:10px;line-height:1.8}
 /* The dua's author and the link to the team page, under the dua. */
+.nb-cards-home>.nb-dua{margin-block-start:28px}
 .nb-dua-by{display:block;font-size:.92em;margin-top:2px}
 .nb-dua-by a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .nb-game-switches{margin-top:8px}
@@ -1250,7 +1247,7 @@ html[dir="rtl"] .nb-anim-turn[data-back]{--nb-turn:1}
 .nb-placement-dots li{inline-size:18px;block-size:18px;border-radius:50%;background:var(--nb-color-pill-salmon-fill);border:2px solid var(--nb-color-pill-salmon-line)}
 .nb-placement-dots li[data-right]{background:var(--nb-color-pill-lime-fill);border-color:var(--nb-color-pill-lime-line)}
 /* Board mode (a teacher's projector): the site's bars step aside, the page or the card fills the screen. */
-:root[data-board] .nb-header,:root[data-board] .nb-cards-tools,:root[data-board] .nb-cards-me,:root[data-board] .nb-cards-page .nb-dua,:root[data-board] .nb-cards-page .nb-spread,:root[data-board] .nb-pen-bar,:root[data-board] .nb-cards-page>.nb-card>.nb-row-btns,:root[data-board] .nb-page-note,:root[data-board] .nb-farida,:root[data-board] .nb-cards-guidance,:root[data-board] .nb-late-note{display:none !important}
+:root[data-board] .nb-header,:root[data-board] .nb-cards-tools,:root[data-board] .nb-cards-me,:root[data-board] .nb-cards-page .nb-spread,:root[data-board] .nb-pen-bar,:root[data-board] .nb-cards-page>.nb-card>.nb-row-btns,:root[data-board] .nb-page-note,:root[data-board] .nb-farida,:root[data-board] .nb-cards-guidance,:root[data-board] .nb-late-note{display:none !important}
 :root[data-present] .nb-teach-toggle{position:relative}
 :root[data-present] .nb-teach-toggle::after{content:"";position:absolute;inset-block-start:-4px;inset-inline-end:-4px;width:14px;height:14px;border-radius:50%;background:var(--nb-color-success);border:2px solid var(--nb-color-surface)}
 .nb-present-btn[aria-pressed="true"]{background:var(--nb-color-pill-lime-fill);border-color:var(--nb-color-pill-lime-line)}

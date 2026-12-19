@@ -11,7 +11,6 @@ import { useShortcuts, ReadGrade } from "@/components/app/keys";
 import { useTeachView } from "@/components/app/teach-view";
 import { Celebrate } from "@/components/book/celebrate";
 import { Dropdown, Seg } from "@/components/book/controls";
-import { Dua } from "@/components/book/dua";
 import { Icon } from "@/components/book/icon";
 import { Ribbon, Tag } from "@/components/book/parts";
 import { RuleSlideView } from "@/components/book/rule-slide";
@@ -533,7 +532,6 @@ export function CardsLesson({
                 <Tag palette="sky">{t("cards.count", { n: cards.length })}</Tag>
                 {rules.length > 0 && <Tag palette="peach">{t("cards.ruleCount", { n: rules.length })}</Tag>}
               </div>
-              <Dua />
             </div>
             {guidance}
           </div>

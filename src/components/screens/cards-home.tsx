@@ -1,5 +1,6 @@
 "use client";
 
+import { Dua } from "@/components/book/dua";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useState, useSyncExternalStore } from "react";
@@ -357,6 +358,8 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
           </section>
         );
       })}
+      {/* The dedication, once at the foot of the book's index rather than on every page. */}
+      <Dua />
     </main>
   );
 }
