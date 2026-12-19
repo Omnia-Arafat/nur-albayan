@@ -709,7 +709,8 @@ export function CardsLesson({
             </PenArea>
           </div>
           {!lesson.nurPage && guidance}
-          <PageNote bookPage={lesson.bookPage} />
+          {/* A homework link is the child's alone: no class or student list, even on a teacher's signed-in device. */}
+          {!homework && <PageNote bookPage={lesson.bookPage} />}
         </section>
       )}
 
