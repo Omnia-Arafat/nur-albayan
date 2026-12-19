@@ -638,7 +638,6 @@
     "companion.f.close": "{name} is cheering you on. Tap to close",
     "companion.m.close": "{name} is cheering you on. Tap to close",
     "notes.title": "Teacher's note",
-    "notes.intro": "Write your note and rating of the student's work on page {page}. It is kept in the student's record and only teachers see it.",
     "notes.record": "Teacher's notes",
     "notes.rating": "Rating",
     "notes.stars": "{n} of 5",
@@ -1695,7 +1694,6 @@
     "reader.needTitle": "Pick a student first",
     "reader.needIntro": "This page shows a student's record: their words, stars, badges and profile. Pick the student you read with to see it.",
     "nav.studentOf": "{name}'s sections",
-    "notes.titleFor": "Teacher's note on {name}",
     "setting.teach.reportButton": "The “Report a problem” button in the lesson bar",
     "nav.profileOf": "{name}'s profile"
   }

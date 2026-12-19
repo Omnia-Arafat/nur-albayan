@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import { useApp, useT } from "@/components/app/app-data";
 import { Select } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
-import { useClassReader } from "@/components/screens/class-reading";
 
 export type Note = {
   bookPage: number;
@@ -194,31 +193,5 @@ export function NotesRecord({ classroomId, studentId }: { classroomId: string; s
         />
       )}
     </div>
-  );
-}
-
-/**
- * At the end of a book page, for a teacher reading with a student (picked in the reader chip): the note on this page
- * for that student. Renders nothing with no student picked, and for learners and guests.
- */
-export function PageNote({ bookPage }: { bookPage: number }) {
-  const t = useT();
-  const reader = useClassReader();
-  if (!reader) return null;
-  const { classroomId, studentId } = reader.room;
-  return (
-    <section
-      className="nb-card nb-anim-rise nb-overflow-visible nb-no-print nb-page-note"
-      aria-label={t("notes.title")}
-    >
-      <h2 className="nb-h2">{t("notes.titleFor", { name: reader.name })}</h2>
-      <p className="nb-muted nb-small nb-m0">{t("notes.intro", { page: bookPage })}</p>
-      <NoteBox
-        key={`${classroomId}:${studentId}:${bookPage}`}
-        classroomId={classroomId}
-        studentId={studentId}
-        bookPage={bookPage}
-      />
-    </section>
   );
 }

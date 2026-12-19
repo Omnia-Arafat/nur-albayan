@@ -19,7 +19,6 @@ import { PenArea } from "@/components/book/pen";
 import { NurPageView } from "@/components/book/nur";
 import { PageNumber, ShareButton } from "@/components/book/page-number";
 import { PageScanTile } from "@/components/book/page-scan";
-import { PageNote } from "@/components/staff/note-box";
 import { useTurnBack } from "@/components/book/turn";
 import { BigWord, pillVars, spoken, wordName } from "@/components/book/word";
 import type { RuleSlide } from "@/modules/content/rules";
@@ -709,8 +708,6 @@ export function CardsLesson({
             </PenArea>
           </div>
           {!lesson.nurPage && guidance}
-          {/* A homework link is the child's alone: no class or student list, even on a teacher's signed-in device. */}
-          {!homework && <PageNote bookPage={lesson.bookPage} />}
         </section>
       )}
 

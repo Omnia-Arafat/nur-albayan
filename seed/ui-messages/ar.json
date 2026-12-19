@@ -643,7 +643,6 @@
     "companion.f.close": "{name} تشجّعك. اضغط للإغلاق",
     "companion.m.close": "{name} يشجّعك. اضغط للإغلاق",
     "notes.title": "ملاحظة المعلم",
-    "notes.intro": "اكتب ملاحظتك وتقييمك لأداء الطالب في صفحة {page}. تُحفظ في سجل الطالب ولا يراها غير المعلم.",
     "notes.record": "سجل ملاحظات المعلم",
     "notes.rating": "التقييم",
     "notes.stars": "{n} من ٥",
@@ -1743,7 +1742,6 @@
     "reader.needTitle": "اختر طالبًا أولًا",
     "reader.needIntro": "هذه الصفحة تعرض سجل الطالب: كلماته ونجومه وأوسمته وملفه. اختر الطالب الذي تقرأ معه لتراها.",
     "nav.studentOf": "أقسام {name}",
-    "notes.titleFor": "ملاحظة المعلم على {name}",
     "setting.teach.reportButton": "زر «أبلغ عن مشكلة» في شريط الدرس",
     "nav.profileOf": "ملف {name}"
   }

@@ -27,20 +27,25 @@ export function MyProfile({ part }: { part: ProfilePart }) {
   const top = (
     // On a teacher's device this is the picked student's profile, named so.
     <PageHead title={staff && me ? t("nav.profileOf", { name: me.name }) : t("nav.profile")}>
-      <Seg
-        label={t("words.show")}
-        value={part}
-        options={[
-          { value: "reader", label: t("profile.partReader") },
-          { value: "settings", label: t("nav.settings") },
-        ]}
-        onChange={(v) =>
-          router.replace(v === "settings" ? `${path}?part=settings` : path, {
-            scroll: false,
-          })
-        }
-      />
+      {/* A teacher sets a student's settings on the student's page in the dashboard, not here. */}
+      {!staff && (
+        <Seg
+          label={t("words.show")}
+          value={part}
+          options={[
+            { value: "reader", label: t("profile.partReader") },
+            { value: "settings", label: t("nav.settings") },
+          ]}
+          onChange={(v) =>
+            router.replace(v === "settings" ? `${path}?part=settings` : path, {
+              scroll: false,
+            })
+          }
+        />
+      )}
     </PageHead>
   );
-  return <NeedsReader>{part === "settings" ? <LearnerSettings top={top} /> : <Profile top={top} />}</NeedsReader>;
+  return (
+    <NeedsReader>{part === "settings" && !staff ? <LearnerSettings top={top} /> : <Profile top={top} />}</NeedsReader>
+  );
 }
