@@ -1113,7 +1113,7 @@
     "settings.resetConfirm": "أترجع إعدادات {name} إلى الأصل؟",
     "settings.resetDone": "عادت الإعدادات الأصلية.",
     "staff.settings": "الإعدادات",
-    "teacher.settingsIntro": "شاشة واحدة لإعداداتك: ما تختاره لكل قرّائك، ثم ما يحتاجه فصل بعينه مختلفًا، ثم أدوات الشرح والمؤقّت. وإعدادات طالب بعينه في تقريره.",
+    "teacher.settingsIntro": "إعداداتك في أقسام قصيرة، قسم في كل مرة. وإعدادات طالب بعينه في صفحته من لوحة المعلم.",
     "teacher.classSettingsOf": "إعدادات الفصل: {name}",
     "teacher.classSettingsIntro": "لا تغيّر هنا إلا ما يحتاجه هذا الفصل مختلفًا عن إعداداتك، ومنه قفل ما لا يغيّره الطلاب. ما تضبطه هنا يغلب إعداداتك لطلاب هذا الفصل.",
     "setting.display.spacing": "المسافات بين الكلمات والأسطر",
@@ -1627,7 +1627,6 @@
     "homework.noneFor": "لا واجبات باسم هذا الطالب. أنشئ واجبًا من صفحة في الكتاب واكتب اسمه كما هو هنا.",
     "teacher.myDefaults": "إعداداتي لكل القرّاء",
     "teacher.myDefaultsIntro": "تسري على كل قارئ على جهازك وعلى طلاب فصولك. ويستطيع القارئ أن يغيّر لنفسه ما لم تقفله في إعدادات الفصل.",
-    "teacher.classSettingsOpen": "افتح إعدادات {name}",
     "studentSettings.title": "إعدادات هذا الطالب",
     "studentSettings.intro": "ما تغيّره هنا يخصّ {name} وحده ويغلب إعدادات الفصل، ويصل إلى جهازه حين يتصل في المرة القادمة.",
     "studentSettings.same": "يقرأ {name} بإعدادات الفصل كما هي.",
@@ -1744,6 +1743,15 @@
     "setting.teach.reportButton": "زر «أبلغ عن مشكلة» في شريط الدرس",
     "nav.profileOf": "ملف {name}",
     "staff.account": "الحساب",
-    "reader.noMatch": "لا طالب بهذا الاسم"
+    "reader.noMatch": "لا طالب بهذا الاسم",
+    "teacher.tab.lesson": "الدرس",
+    "teacher.tab.games": "الألعاب والصوت",
+    "teacher.tab.display": "العرض",
+    "teacher.tab.tools": "الأدوات والمؤقّت",
+    "teacher.tab.classes": "الفصول",
+    "teacher.tab.about": "عن تدريسك",
+    "report.more": "رقم سري جديد، ونقل {name} أو إزالته",
+    "report.morePin": "رقم سري جديد لـ{name}",
+    "teacher.classSettingsOpen": "افتح إعدادات {name}"
   }
 }

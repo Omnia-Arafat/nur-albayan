@@ -461,6 +461,60 @@ const plain = (text: string) =>
     .trim();
 
 /**
+ * Tabs that show one part of a page at a time: a tab list with the arrow keys, Home and End (the reading direction
+ * decides which arrow goes forward). The panel they show has the id nb-settings-panel and is labelled by its tab.
+ */
+export function Tabs<T extends string>({
+  label,
+  tabs,
+  value,
+  onChange,
+  name,
+}: {
+  label: string;
+  tabs: T[];
+  value: T;
+  onChange: (v: T) => void;
+  name: (v: T) => string;
+}) {
+  const list = useRef<HTMLDivElement>(null);
+  const go = (to: number) => {
+    const next = tabs[(to + tabs.length) % tabs.length];
+    onChange(next);
+    list.current?.querySelector<HTMLElement>(`#nb-tab-${next}`)?.focus();
+  };
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    const at = tabs.indexOf(value);
+    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
+    const step = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 }[e.key];
+    if (step) go(at + step);
+    else if (e.key === "Home") go(0);
+    else if (e.key === "End") go(tabs.length - 1);
+    else return;
+    e.preventDefault();
+  };
+  return (
+    <div className="nb-tabs" role="tablist" aria-label={label} ref={list} onKeyDown={onKeyDown}>
+      {tabs.map((v) => (
+        <button
+          key={v}
+          type="button"
+          role="tab"
+          id={`nb-tab-${v}`}
+          aria-selected={v === value}
+          aria-controls="nb-settings-panel"
+          tabIndex={v === value ? 0 : -1}
+          className="nb-tr-state"
+          onClick={() => onChange(v)}
+        >
+          {name(v)}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/**
  * A combobox in the book's look: a field that shows the chosen option and filters the list as one types (by any
  * part of a name, vowel marks and letter forms aside). The list is grouped (each group may have a title) and may end
  * with `actions`, shown when nothing is typed. Arrows move through the list, Enter picks, Escape closes and puts the

@@ -1086,7 +1086,7 @@
     "settings.resetConfirm": "Return {name}’s settings to the original?",
     "settings.resetDone": "The original settings are back.",
     "staff.settings": "Settings",
-    "teacher.settingsIntro": "One screen for your settings: what you choose for all your readers, then what one class needs differently, then the teaching tools and the timer. One student's settings are in their report.",
+    "teacher.settingsIntro": "Your settings in short parts, one at a time. One student's settings are on their page in the dashboard.",
     "teacher.classSettingsOf": "Class settings: {name}",
     "teacher.classSettingsIntro": "Change here only what this class needs differently from your settings, including what its students may not change. What you set here wins over your settings for this class.",
     "setting.display.spacing": "Space between words and lines",
@@ -1586,7 +1586,6 @@
     "homework.noneFor": "No homework under this student's name. Set one from a book page and type the name as shown here.",
     "teacher.myDefaults": "My settings for all readers",
     "teacher.myDefaultsIntro": "They apply to every reader on your device and to the students in your classes. A reader may change them for themselves unless you lock them in a class's settings.",
-    "teacher.classSettingsOpen": "Open the settings of {name}",
     "studentSettings.title": "This student's settings",
     "studentSettings.intro": "What you change here is for {name} alone and wins over the class's settings. It reaches their device the next time it connects.",
     "studentSettings.same": "{name} reads with the class's settings as they are.",
@@ -1696,6 +1695,15 @@
     "setting.teach.reportButton": "The “Report a problem” button in the lesson bar",
     "nav.profileOf": "{name}'s profile",
     "staff.account": "Account",
-    "reader.noMatch": "No student by that name"
+    "reader.noMatch": "No student by that name",
+    "teacher.tab.lesson": "Lesson",
+    "teacher.tab.games": "Games & sound",
+    "teacher.tab.display": "Display",
+    "teacher.tab.tools": "Tools & timer",
+    "teacher.tab.classes": "Classes",
+    "teacher.tab.about": "About your teaching",
+    "report.more": "New PIN, and moving or removing {name}",
+    "report.morePin": "New PIN for {name}",
+    "teacher.classSettingsOpen": "Open the settings of {name}"
   }
 }

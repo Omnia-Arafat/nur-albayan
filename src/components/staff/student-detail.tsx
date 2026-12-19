@@ -147,6 +147,68 @@ export function StudentDetail({
             <Kpis layout="six" items={kpi.map((k) => ({ ...k, label: t(k.label) }))} />
           </section>
 
+          <section className="nb-card nb-anim-rise">
+            <div className="nb-spread">
+              <h2 className="nb-h2">{t("report.bank")}</h2>
+              <Tag palette={report.bank.length > 8 ? "salmon" : "gray"}>{t.num(report.bank.length)}</Tag>
+            </div>
+            {report.bank.length ? (
+              <>
+                <ul className="nb-plain nb-report-bank">
+                  {report.bank.map((w, i) => (
+                    // The first words on screen, all of them in print and once asked for.
+                    <li key={w.itemId} className={!allBank && i >= BANK_SHOWN ? "nb-print-only" : undefined}>
+                      <Pill segments={w.segments} script={w.script} card={w.card} palette="pink" size={24} />
+                      <span className="nb-muted nb-small">
+                        {t("lesson.pageTag", { page: w.bookPage })} · {t("report.missN", { n: w.missCount })}
+                      </span>
+                      <button
+                        type="button"
+                        className="nb-btn nb-btn-quiet nb-no-print"
+                        disabled={busy}
+                        aria-label={t("report.learnedFor", { name: student.name })}
+                        onClick={() => post(`${base}/mistakes`, { itemId: w.itemId })}
+                      >
+                        <Icon name="check" size={20} tone="lime" /> {t("report.learned")}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                {!allBank && report.bank.length > BANK_SHOWN && (
+                  <button type="button" className="nb-btn nb-btn-quiet nb-no-print" onClick={() => setAllBank(true)}>
+                    {t("report.showAll", { n: t.num(report.bank.length) })}
+                  </button>
+                )}
+                <div className="nb-no-print">
+                  {confirm === "bank" ? (
+                    <div className="nb-report-confirm">
+                      <span className="nb-small">{t("report.confirmAll", { n: report.bank.length })}</span>
+                      <span className="nb-row nb-nowrap">
+                        <button
+                          type="button"
+                          className="nb-btn nb-btn-ok nb-w-auto"
+                          disabled={busy}
+                          onClick={() => post(`${base}/mistakes`, {})}
+                        >
+                          {t("report.yes")}
+                        </button>
+                        <button type="button" className="nb-btn nb-btn-quiet" onClick={() => setConfirm(null)}>
+                          {t("teacher.cancel")}
+                        </button>
+                      </span>
+                    </div>
+                  ) : (
+                    <button type="button" className="nb-btn nb-btn-soft" onClick={() => setConfirm("bank")}>
+                      {t("report.allLearned")}
+                    </button>
+                  )}
+                </div>
+              </>
+            ) : (
+              <p className="nb-muted nb-m0">{t("report.noBank")}</p>
+            )}
+          </section>
+
           <section className="nb-card nb-anim-rise nb-stack-lg" aria-labelledby="nb-hw-of">
             <div className="nb-stack">
               <h2 className="nb-h2 nb-m0" id="nb-hw-of">
@@ -164,15 +226,10 @@ export function StudentDetail({
             )}
           </section>
 
-          <div className="nb-no-print nb-adult">
-            <StudentSettings
-              classroomId={classroom.id}
-              studentId={student.id}
-              name={student.name}
-              items={settings}
-              ownGroup={ownGroup}
-            />
-          </div>
+          <section className="nb-card nb-anim-rise nb-overflow-visible nb-adult">
+            <h2 className="nb-h2">{t("notes.record")}</h2>
+            <NotesRecord classroomId={classroom.id} studentId={student.id} />
+          </section>
 
           <section className="nb-card nb-anim-rise">
             <h2 className="nb-h2">{t("report.lessons")}</h2>
@@ -289,99 +346,46 @@ export function StudentDetail({
             )}
           </section>
 
-          <section className="nb-card nb-anim-rise nb-overflow-visible nb-adult">
-            <h2 className="nb-h2">{t("notes.record")}</h2>
-            <NotesRecord classroomId={classroom.id} studentId={student.id} />
-          </section>
-        </div>
-
-        <aside className="nb-col-side">
-          <section className="nb-card nb-anim-rise">
-            <div className="nb-spread">
-              <h2 className="nb-h2">{t("report.bank")}</h2>
-              <Tag palette={report.bank.length > 8 ? "salmon" : "gray"}>{t.num(report.bank.length)}</Tag>
-            </div>
-            {report.bank.length ? (
-              <>
-                <ul className="nb-plain nb-report-bank">
-                  {report.bank.map((w, i) => (
-                    // The first words on screen, all of them in print and once asked for.
-                    <li key={w.itemId} className={!allBank && i >= BANK_SHOWN ? "nb-print-only" : undefined}>
-                      <Pill segments={w.segments} script={w.script} card={w.card} palette="pink" size={24} />
-                      <span className="nb-muted nb-small">
-                        {t("lesson.pageTag", { page: w.bookPage })} · {t("report.missN", { n: w.missCount })}
-                      </span>
-                      <button
-                        type="button"
-                        className="nb-btn nb-btn-quiet nb-no-print"
-                        disabled={busy}
-                        aria-label={t("report.learnedFor", { name: student.name })}
-                        onClick={() => post(`${base}/mistakes`, { itemId: w.itemId })}
-                      >
-                        <Icon name="check" size={20} tone="lime" /> {t("report.learned")}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-                {!allBank && report.bank.length > BANK_SHOWN && (
-                  <button type="button" className="nb-btn nb-btn-quiet nb-no-print" onClick={() => setAllBank(true)}>
-                    {t("report.showAll", { n: t.num(report.bank.length) })}
-                  </button>
-                )}
-                <div className="nb-no-print">
-                  {confirm === "bank" ? (
-                    <div className="nb-report-confirm">
-                      <span className="nb-small">{t("report.confirmAll", { n: report.bank.length })}</span>
-                      <span className="nb-row nb-nowrap">
-                        <button
-                          type="button"
-                          className="nb-btn nb-btn-ok nb-w-auto"
-                          disabled={busy}
-                          onClick={() => post(`${base}/mistakes`, {})}
-                        >
-                          {t("report.yes")}
-                        </button>
-                        <button type="button" className="nb-btn nb-btn-quiet" onClick={() => setConfirm(null)}>
-                          {t("teacher.cancel")}
-                        </button>
-                      </span>
-                    </div>
-                  ) : (
-                    <button type="button" className="nb-btn nb-btn-soft" onClick={() => setConfirm("bank")}>
-                      {t("report.allLearned")}
+          <div className="nb-no-print nb-adult">
+            <StudentSettings
+              classroomId={classroom.id}
+              studentId={student.id}
+              name={student.name}
+              items={settings}
+              ownGroup={ownGroup}
+            />
+          </div>
+          {(student.username || !ownGroup) && (
+            <details className="nb-card nb-details nb-no-print nb-adult">
+              <summary>{t(ownGroup ? "report.morePin" : "report.more", { name: student.name })}</summary>
+              <div className="nb-stack-lg nb-fold-inner">
+                {student.username && (
+                  <form className="nb-stack nb-adult" onSubmit={savePin} noValidate>
+                    <h3 className="nb-h3 nb-m0">{t("report.newPin")}</h3>
+                    <p className="nb-muted nb-small nb-m0">{t("report.pinHelp")}</p>
+                    <label className="nb-field">
+                      <span className="nb-label">{t("report.pinLabel")}</span>
+                      <PinInput value={pin} onChange={setPin} />
+                    </label>
+                    {pinNote && (
+                      <p className="nb-muted nb-m0" role="status">
+                        {pinNote}
+                      </p>
+                    )}
+                    <button type="submit" className="nb-btn nb-btn-ok">
+                      {t("report.savePin")}
                     </button>
-                  )}
-                </div>
-              </>
-            ) : (
-              <p className="nb-muted nb-m0">{t("report.noBank")}</p>
-            )}
-          </section>
-
-          {student.username && (
-            <form className="nb-card nb-anim-rise nb-no-print nb-adult" onSubmit={savePin} noValidate>
-              <h2 className="nb-h2">{t("report.newPin")}</h2>
-              <p className="nb-muted nb-small nb-m0">{t("report.pinHelp")}</p>
-              <label className="nb-field">
-                <span className="nb-label">{t("report.pinLabel")}</span>
-                <PinInput value={pin} onChange={setPin} />
-              </label>
-              {pinNote && (
-                <p className="nb-muted nb-m0" role="status">
-                  {pinNote}
-                </p>
-              )}
-              <button type="submit" className="nb-btn nb-btn-ok">
-                {t("report.savePin")}
-              </button>
-            </form>
+                  </form>
+                )}
+                {!ownGroup && (
+                  <div className="nb-adult">
+                    <ManageStudent classroomId={classroom.id} student={student} others={others} />
+                  </div>
+                )}
+              </div>
+            </details>
           )}
-          {!ownGroup && (
-            <div className="nb-adult">
-              <ManageStudent classroomId={classroom.id} student={student} others={others} />
-            </div>
-          )}
-        </aside>
+        </div>
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
 import { pickClass, requireStaff } from "@/components/staff/access";
+import { settingsTab } from "@/components/staff/settings-tabs";
 import { TeacherSettings } from "@/components/staff/teacher-settings";
 import { classesOn, listClassrooms } from "@/modules/classroom/service";
 import { titled } from "@/modules/i18n/title";
@@ -14,7 +15,8 @@ export default async function Page({ params, searchParams }: PageProps<"/[locale
   const on = await classesOn(db, viewer);
   // Without classes there is no class to set: the teacher's own settings are their readers'.
   const classes = on ? await listClassrooms(db, viewer) : [];
-  const asked = (await searchParams).class;
+  const query = await searchParams;
+  const asked = query.class;
   const current = await pickClass(classes, asked);
   const [settings, mine, tools, timer, card] = await Promise.all([
     current ? settingsAt(db, "classroom", current.id) : Promise.resolve([]),
@@ -31,6 +33,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[locale
     .map((s) => (s.isSet || !fromTeacher.has(s.key) ? s : { ...s, value: fromTeacher.get(s.key) }));
   return (
     <TeacherSettings
+      tab={settingsTab(typeof query.tab === "string" ? query.tab : undefined, asked !== undefined)}
       classesOn={on}
       classes={classes.map((c) => ({ id: c.id, name: c.name, students: Number(c.students) }))}
       current={current ? { id: current.id, name: current.name } : null}
