@@ -54,13 +54,11 @@ export function Header() {
   const inStudent = STUDENT.includes(current as (typeof STUDENT)[number]);
 
   useEffect(() => {
-    strip.current
-      ?.querySelector('[aria-current="page"]')
-      ?.scrollIntoView({
-        behavior: "smooth",
-        inline: "center",
-        block: "nearest",
-      });
+    strip.current?.querySelector('[aria-current="page"]')?.scrollIntoView({
+      behavior: "smooth",
+      inline: "center",
+      block: "nearest",
+    });
   }, [current?.path]);
 
   return (
@@ -72,29 +70,17 @@ export function Header() {
           className="nb-hd-tab nb-tr-state nb-tr-press"
           aria-current={current === CARDS ? "page" : undefined}
         >
-          <Icon
-            name={CARDS.icon}
-            size={22}
-            tone={current === CARDS ? undefined : "gray"}
-          />
+          <Icon name={CARDS.icon} size={22} tone={current === CARDS ? undefined : "gray"} />
           <span>{t(CARDS.key)}</span>
         </Link>
         {/* On a teacher's device the "Student" sections are the picked student's, named so; with none picked, none. */}
         {(!staff?.staff || me) && (
           <Dropdown
-            label={
-              staff?.staff && me
-                ? t("nav.studentOf", { name: me.name })
-                : t("nav.studentMenu")
-            }
+            label={staff?.staff && me ? t("nav.studentOf", { name: me.name }) : t("nav.studentMenu")}
             className={`nb-hd-menu${inStudent ? " on" : ""}`}
             trigger={
               <>
-                <Icon
-                  name="profile"
-                  size={22}
-                  tone={inStudent ? undefined : "gray"}
-                />
+                <Icon name="profile" size={22} tone={inStudent ? undefined : "gray"} />
                 <span>{staff?.staff && me ? me.name : t("nav.student")}</span>
                 {!hideScores && (
                   <span className="nb-hd-stars">
@@ -102,26 +88,35 @@ export function Header() {
                     <b aria-hidden="true">
                       <Num n={stars} />
                     </b>
-                    <span className="nb-sr-only">
-                      {t("nav.starsN", { n: t.num(stars) })}
-                    </span>
+                    <span className="nb-sr-only">{t("nav.starsN", { n: t.num(stars) })}</span>
                   </span>
                 )}
               </>
             }
             groups={[
               {
-                items: STUDENT.map((x) => ({
-                  key: x.key,
-                  label: t(x.key),
-                  icon: <Icon name={x.icon} size={22} />,
-                  hint:
-                    x.path === "/badges" && !hideScores
-                      ? t("nav.starsN", { n: t.num(stars) })
-                      : undefined,
-                  current: x === current,
-                  onSelect: () => router.push(t.href(x.path)),
-                })),
+                items: [
+                  ...STUDENT.map((x) => ({
+                    key: x.key,
+                    label: t(x.key),
+                    icon: <Icon name={x.icon} size={22} />,
+                    hint: x.path === "/badges" && !hideScores ? t("nav.starsN", { n: t.num(stars) }) : undefined,
+                    current: x === current,
+                    onSelect: () => router.push(t.href(x.path)),
+                  })),
+                  // A teacher reaches the picked student's profile (name, letter, colour) here.
+                  ...(staff?.staff && me
+                    ? [
+                        {
+                          key: "profile",
+                          label: t("nav.profileOf", { name: me.name }),
+                          icon: <Icon name="profile" size={22} />,
+                          current: rest.startsWith("/profile"),
+                          onSelect: () => router.push(t.href("/profile")),
+                        },
+                      ]
+                    : []),
+                ],
               },
             ]}
           />
@@ -132,31 +127,25 @@ export function Header() {
           <Link
             href={t.href(staff.roleKey === "admin" ? "/admin" : "/teacher")}
             className="nb-hd-lang nb-hd-staff nb-tr-press"
-            aria-label={t(
-              staff.roleKey === "admin" ? "staff.admin" : "staff.teacher",
-            )}
-            title={t(
-              staff.roleKey === "admin" ? "staff.admin" : "staff.teacher",
-            )}
+            aria-label={t(staff.roleKey === "admin" ? "staff.admin" : "staff.teacher")}
+            title={t(staff.roleKey === "admin" ? "staff.admin" : "staff.teacher")}
           >
             <Icon name="tools" size={20} />
-            <span aria-hidden="true">
-              {t(staff.roleKey === "admin" ? "staff.admin" : "staff.teacher")}
-            </span>
+            <span aria-hidden="true">{t(staff.roleKey === "admin" ? "staff.admin" : "staff.teacher")}</span>
           </Link>
         )}
         <HelpMenu />
-        {/* A teacher's settings are one screen in their dashboard; a reader's own are in "My profile". */}
-        <Link
-          href={t.href(
-            staff?.staff ? "/teacher/settings" : "/profile?part=settings",
-          )}
-          className="nb-hd-lang nb-hd-help nb-tr-press"
-          aria-label={t("nav.settings")}
-          title={t("nav.settings")}
-        >
-          <Icon name="settings" size={20} />
-        </Link>
+        {/* A reader's settings are in "My profile"; a teacher's are in their dashboard's menu. */}
+        {!staff?.staff && (
+          <Link
+            href={t.href("/profile?part=settings")}
+            className="nb-hd-lang nb-hd-help nb-tr-press"
+            aria-label={t("nav.settings")}
+            title={t("nav.settings")}
+          >
+            <Icon name="settings" size={20} />
+          </Link>
+        )}
         {/* A teacher's chip picks the student they read with; a reader's avatar opens their profile. */}
         {staff?.staff ? (
           <ReaderChip />
@@ -179,21 +168,10 @@ export function Header() {
 }
 
 /** The book's name and logo, linking home; `tag` names the area under it (the teacher's or admin's dashboard). */
-export function Brand({
-  tag,
-  href = "/cards",
-  className,
-}: {
-  tag?: string;
-  href?: string;
-  className?: string;
-}) {
+export function Brand({ tag, href = "/cards", className }: { tag?: string; href?: string; className?: string }) {
   const t = useT();
   return (
-    <Link
-      href={t.href(href)}
-      className={`nb-hd-brand${className ? ` ${className}` : ""}`}
-    >
+    <Link href={t.href(href)} className={`nb-hd-brand${className ? ` ${className}` : ""}`}>
       <span className="nb-hd-logo">
         <Icon name="book" size={26} />
       </span>
@@ -215,8 +193,7 @@ export function HelpMenu() {
   const others = locales.filter((l) => l.code !== locale.code);
   const [reporting, setReporting] = useState(false);
   // The projector board fills the screen and has no bar; the administrator may switch reports off.
-  const canReport =
-    !/\/board(\/|$)/.test(path) && catalog.settings["issues.enabled"] !== false;
+  const canReport = !/\/board(\/|$)/.test(path) && catalog.settings["issues.enabled"] !== false;
   return (
     <>
       <Dropdown

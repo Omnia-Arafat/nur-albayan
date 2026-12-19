@@ -76,12 +76,7 @@ export function useStepHistory(onBack: React.RefObject<() => void>) {
       const there = depthHere();
       if (own.current.busy) {
         own.current.busy = false;
-        if (own.current.step)
-          window.history.replaceState(
-            { nbDepth: there },
-            "",
-            href(own.current.step),
-          );
+        if (own.current.step) window.history.replaceState({ nbDepth: there }, "", href(own.current.step));
         return;
       }
       if (there > depth.current) {
@@ -110,14 +105,11 @@ export function useStepHistory(onBack: React.RefObject<() => void>) {
       const now = depth.current;
       depth.current = next;
       if (fromBrowser.current) return;
-      if (next > now)
-        for (let k = now + 1; k <= next; k++)
-          window.history.pushState({ nbDepth: k }, "", href(step));
+      if (next > now) for (let k = now + 1; k <= next; k++) window.history.pushState({ nbDepth: k }, "", href(step));
       else if (next < now) {
         own.current = { busy: true, step: next ? step : null };
         window.history.go(next - now);
-      } else if (next)
-        window.history.replaceState({ nbDepth: next }, "", href(step));
+      } else if (next) window.history.replaceState({ nbDepth: next }, "", href(step));
     },
   };
 }
@@ -181,26 +173,13 @@ export function LeaveDialog({
         <>
           {onSave && saveLabel && (
             <button type="button" className="nb-btn nb-btn-ok" onClick={onSave}>
-              <Icon
-                name="check"
-                size={22}
-                colours={{ fill: "color.surface", line: "color.surface" }}
-              />{" "}
-              {saveLabel}
+              <Icon name="check" size={22} colours={{ fill: "color.surface", line: "color.surface" }} /> {saveLabel}
             </button>
           )}
-          <button
-            type="button"
-            className={`nb-btn ${onSave ? "nb-btn-soft" : "nb-btn-ok"}`}
-            onClick={onLeave}
-          >
+          <button type="button" className={`nb-btn ${onSave ? "nb-btn-soft" : "nb-btn-ok"}`} onClick={onLeave}>
             {leaveLabel}
           </button>
-          <button
-            type="button"
-            className="nb-btn nb-btn-quiet"
-            onClick={onStay}
-          >
+          <button type="button" className="nb-btn nb-btn-quiet" onClick={onStay}>
             {stayLabel}
           </button>
         </>
@@ -304,9 +283,7 @@ export function StageBar({
           )}
           {!homework && teach?.praise !== false && <PraiseBar />}
         </div>
-        {!homework && teach?.report !== false && (
-          <ReportIssue className="nb-cards-icon-btn nb-cards-report" />
-        )}
+        {!homework && teach?.report !== false && <ReportIssue className="nb-cards-icon-btn nb-cards-report" />}
         {!homework && staff && <ReaderChip inBar />}
         {!homework && !staff && (
           <Link
@@ -375,16 +352,9 @@ export function RoundEnd({
   actions: React.ReactNode;
 }) {
   return (
-    <section
-      className="nb-card nb-result nb-round-end nb-anim-pop"
-      style={pillVars(tone)}
-    >
+    <section className="nb-card nb-result nb-round-end nb-anim-pop" style={pillVars(tone)}>
       <Icon name={icon} size={44} tone={tone} />
-      <h2
-        ref={headingRef}
-        tabIndex={headingRef ? -1 : undefined}
-        className="nb-h2 nb-ok-title nb-center"
-      >
+      <h2 ref={headingRef} tabIndex={headingRef ? -1 : undefined} className="nb-h2 nb-ok-title nb-center">
         {title}
       </h2>
       {stats.length > 0 && (

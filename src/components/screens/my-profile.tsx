@@ -1,6 +1,8 @@
 "use client";
 
-import { NeedsReader } from "@/components/staff/reader-chip";
+import { NeedsReader, useStaffViewer } from "@/components/staff/reader-chip";
+import { active } from "@/modules/progress/local";
+import { useDevice } from "@/modules/progress/store";
 import { PageHead } from "@/components/book/parts";
 import { usePathname, useRouter } from "next/navigation";
 
@@ -20,8 +22,11 @@ export function MyProfile({ part }: { part: ProfilePart }) {
   const t = useT();
   const router = useRouter();
   const path = usePathname();
+  const staff = useStaffViewer();
+  const me = active(useDevice());
   const top = (
-    <PageHead title={t("nav.profile")}>
+    // On a teacher's device this is the picked student's profile, named so.
+    <PageHead title={staff && me ? t("nav.profileOf", { name: me.name }) : t("nav.profile")}>
       <Seg
         label={t("words.show")}
         value={part}
@@ -37,13 +42,5 @@ export function MyProfile({ part }: { part: ProfilePart }) {
       />
     </PageHead>
   );
-  return (
-    <NeedsReader>
-      {part === "settings" ? (
-        <LearnerSettings top={top} />
-      ) : (
-        <Profile top={top} />
-      )}
-    </NeedsReader>
-  );
+  return <NeedsReader>{part === "settings" ? <LearnerSettings top={top} /> : <Profile top={top} />}</NeedsReader>;
 }

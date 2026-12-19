@@ -1,17 +1,11 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { useMe } from "@/components/app/account";
 import { useT } from "@/components/app/app-data";
-import { readWithStudent } from "@/components/app/sync";
 import { NoteBox } from "@/components/staff/note-box";
-import {
-  active,
-  type CardRead,
-  type LocalProfile,
-} from "@/modules/progress/local";
+import { active, type CardRead, type LocalProfile } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
 
 export type Room = NonNullable<LocalProfile["room"]>;
@@ -47,9 +41,7 @@ export function useClassReader(): {
   useEffect(() => {
     if (!group || !studentId) return;
     let live = true;
-    void keptIn(group).then(
-      (ids) => live && setKept(ids.has(studentId) ? studentId : null),
-    );
+    void keptIn(group).then((ids) => live && setKept(ids.has(studentId) ? studentId : null));
     return () => {
       live = false;
     };
@@ -69,24 +61,12 @@ export function useClassReader(): {
 }
 
 /** Said above the lesson while a teacher reads with a student: whose record it goes to. */
-export function ClassReadingBanner({
-  room,
-  name,
-  own,
-}: {
-  room: Room;
-  name: string;
-  own: boolean;
-}) {
+export function ClassReadingBanner({ room, name, own }: { room: Room; name: string; own: boolean }) {
   const t = useT();
   return (
     <div className="nb-card nb-class-reading" role="note">
       <p className="nb-m0">
-        <b>
-          {own
-            ? t("classReading.withOwn", { name })
-            : t("classReading.with", { name, class: room.className })}
-        </b>{" "}
+        <b>{own ? t("classReading.withOwn", { name }) : t("classReading.with", { name, class: room.className })}</b>{" "}
         {t("classReading.saved")}
       </p>
     </div>
@@ -144,43 +124,16 @@ export function ClassSessionEnd({
         {t("notes.title")}
       </h2>
       <p className="nb-m0" role="status">
-        {state === "saving"
-          ? t("grade.saving")
-          : state === "saved"
-            ? t("grade.saved", { name })
-            : t("grade.failed")}
+        {state === "saving" ? t("grade.saving") : state === "saved" ? t("grade.saved", { name }) : t("grade.failed")}
       </p>
       {state === "failed" && (
-        <button
-          type="button"
-          className="nb-btn nb-btn-ok nb-w-auto nb-self-start"
-          onClick={() => void save()}
-        >
+        <button type="button" className="nb-btn nb-btn-ok nb-w-auto nb-self-start" onClick={() => void save()}>
           {t("admin.save")}
         </button>
       )}
-      <NoteBox
-        classroomId={room.classroomId}
-        studentId={room.studentId}
-        bookPage={bookPage}
-      />
+      <NoteBox classroomId={room.classroomId} studentId={room.studentId} bookPage={bookPage} />
     </section>
   );
-}
-
-/**
- * Opens a page's lesson with a class student as the reader on this device (their record comes from the class), for
- * a grading session. Returns false when the class does not answer.
- */
-export function useReadWith() {
-  const t = useT();
-  const router = useRouter();
-  const own = useMe().me?.viewer?.ownGroup;
-  return async (room: Room, page: number) => {
-    if (!(await readWithStudent(room, room.classroomId === own))) return false;
-    router.push(t.href(`/cards/${page}`));
-    return true;
-  };
 }
 
 export type ClassStudent = Room & { name: string };
@@ -190,9 +143,7 @@ const HOLD_MS = 60_000;
 let held: { at: number; list: Promise<ClassStudent[]> } | null = null;
 
 async function askClassStudents(): Promise<ClassStudent[]> {
-  const r = await fetch("/api/v1/classrooms", { cache: "no-store" }).catch(
-    () => null,
-  );
+  const r = await fetch("/api/v1/classrooms", { cache: "no-store" }).catch(() => null);
   if (!r?.ok) return [];
   const classes = (await r.json()) as { id: string; name: string }[];
   const all = await Promise.all(
@@ -200,9 +151,7 @@ async function askClassStudents(): Promise<ClassStudent[]> {
       const s = await fetch(`/api/v1/classrooms/${c.id}/students`, {
         cache: "no-store",
       }).catch(() => null);
-      const rows = s?.ok
-        ? ((await s.json()) as { id: string; name: string }[])
-        : [];
+      const rows = s?.ok ? ((await s.json()) as { id: string; name: string }[]) : [];
       return rows.map((x) => ({
         classroomId: c.id,
         className: c.name,
@@ -231,8 +180,7 @@ export function useClassStudents(): ClassStudent[] {
   useEffect(() => {
     if (!staff) return;
     let live = true;
-    if (!held || Date.now() - held.at > HOLD_MS)
-      held = { at: Date.now(), list: askClassStudents() };
+    if (!held || Date.now() - held.at > HOLD_MS) held = { at: Date.now(), list: askClassStudents() };
     void held.list.then((l) => live && setList(l));
     return () => {
       live = false;

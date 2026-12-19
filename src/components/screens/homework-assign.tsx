@@ -4,6 +4,7 @@ import { copyText } from "@/components/app/clipboard";
 import { useEffect, useId, useState } from "react";
 
 import { useApp, useT } from "@/components/app/app-data";
+import { useClassReader } from "@/components/screens/class-reading";
 import { opening } from "@/components/app/opening";
 import { Icon } from "@/components/book/icon";
 import { Select } from "@/components/book/controls";
@@ -22,24 +23,19 @@ const inAWeek = () => localDay(new Date(Date.now() + 7 * 86_400_000));
 
 /**
  * "Assign as homework", on a page's menu for teachers: the learner's name and a due day give one link to this one
- * page. The link is said in a status line with a button to copy it. Without `bookPage` (the homework list) the
- * teacher also types the page, one of `pages`, and `onMade` lets the list show the new row.
+ * page (the only place a homework is made; the dashboard lists them). The link is said in a status line with a button
+ * to copy it. The name starts as the student picked in the reader chip, if any.
  */
-export function HomeworkAssign({
-  bookPage,
-  pages,
-  onMade,
-}: {
-  bookPage?: number;
-  pages?: number[];
-  onMade?: () => void;
-}) {
+export function HomeworkAssign({ bookPage }: { bookPage: number }) {
   const t = useT();
   const { locale, catalog } = useApp();
   const id = useId();
   const [staff, setStaff] = useState(false);
   const [open, setOpen] = useState(false);
-  const [name, setName] = useState("");
+  const reader = useClassReader();
+  // Until the teacher types, the name is the student picked in the reader chip (known a moment after the page opens).
+  const [typed, setName] = useState<string | null>(null);
+  const name = typed ?? reader?.name ?? "";
   const [due, setDue] = useState(inAWeek);
   const [game, setGame] = useState<HomeworkGame>("challenge");
   const [audioMode, setAudioMode] = useState<AudioMode>("none");
@@ -47,7 +43,6 @@ export function HomeworkAssign({
   const [canRecord, setCanRecord] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [pageText, setPageText] = useState("");
   const [made, setMade] = useState<{ name: string; url: string; page: number } | null>(null);
   const [copied, setCopied] = useState<boolean | null>(null);
 
@@ -72,8 +67,7 @@ export function HomeworkAssign({
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return setError(t("homework.needName"));
-    const page = bookPage ?? Number(pageText);
-    if (!(pages ?? [page]).includes(page)) return setError(t("homework.needPage"));
+    const page = bookPage;
     setBusy(true);
     setError("");
     setCopied(null);
@@ -94,19 +88,18 @@ export function HomeworkAssign({
     const h = (await res.json()) as HomeworkRow;
     setMade({ name: h.studentName, url: window.location.origin + homeworkPath(locale.code, h.token), page });
     setName("");
-    onMade?.();
   };
 
   return (
     <div className="nb-homework-assign">
       <button
         type="button"
-        className={`nb-btn ${bookPage === undefined ? "nb-btn-ok" : "nb-btn-soft"} nb-w-auto`}
+        className="nb-btn nb-btn-soft nb-w-auto"
         aria-expanded={open}
         aria-controls={`${id}-form`}
         onClick={() => setOpen(!open)}
       >
-        <Icon name="certificate" size={22} /> {t(bookPage === undefined ? "homework.new" : "homework.assign")}
+        <Icon name="certificate" size={22} /> {t("homework.assign")}
       </button>
       <div id={`${id}-form`} hidden={!open}>
         <form className="nb-stack-sm" onSubmit={submit} noValidate>
@@ -122,22 +115,6 @@ export function HomeworkAssign({
               onChange={(e) => setName(e.target.value)}
             />
           </label>
-          {bookPage === undefined && pages && (
-            <label className="nb-field">
-              <span className="nb-label">{t("homework.pageNumber", { last: t.num(Math.max(...pages)) })}</span>
-              <input
-                className="nb-input"
-                type="number"
-                inputMode="numeric"
-                min={Math.min(...pages)}
-                max={Math.max(...pages)}
-                value={pageText}
-                required
-                aria-invalid={error === t("homework.needPage") || undefined}
-                onChange={(e) => setPageText(e.target.value)}
-              />
-            </label>
-          )}
           <label className="nb-field">
             <span className="nb-label">{t("homework.dueOn")}</span>
             <input

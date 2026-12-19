@@ -10,6 +10,7 @@ import { useStickyHeader } from "@/components/app/sticky-header";
 import { Icon } from "@/components/book/icon";
 import { signOut } from "@/components/app/account";
 import { Brand, HelpMenu } from "@/components/app/header";
+import { ReaderChip } from "@/components/staff/reader-chip";
 
 /** Menu entries name message keys, so the server can pass them without translating. */
 export type NavEntry = { group: string } | { path: string; label: string; icon: string };
@@ -38,9 +39,11 @@ export function StaffShell({
     .sort((a, b) => b.path.length - a.path.length)[0];
   const menu = useRef<HTMLElement>(null);
   useEffect(() => {
-    menu.current
-      ?.querySelector('[aria-current="page"]')
-      ?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    menu.current?.querySelector('[aria-current="page"]')?.scrollIntoView({
+      behavior: "smooth",
+      inline: "center",
+      block: "nearest",
+    });
   }, [current?.path]);
 
   const leave = async () => {
@@ -54,6 +57,8 @@ export function StaffShell({
       <header className="nb-header nb-hd nb-staff-header" role="banner" ref={bar}>
         <Brand tag={t(title)} />
         <div className="nb-hd-end">
+          {/* Reading with a student starts here too: picking one opens the book with them as the reader. */}
+          <ReaderChip onPicked={() => router.push(t.href("/cards"))} />
           <HelpMenu />
           <span className="nb-profile nb-staff-who">
             <span className="nb-avatar nb-staff-avatar" aria-hidden="true">

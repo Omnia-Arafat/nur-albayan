@@ -6,15 +6,23 @@ import { useEffect, useState } from "react";
 import { useApp, useT } from "@/components/app/app-data";
 import { Select } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
+import { useClassReader } from "@/components/screens/class-reading";
 
-export type Note = { bookPage: number; rating: number | null; body: string; updatedAt: string };
+export type Note = {
+  bookPage: number;
+  rating: number | null;
+  body: string;
+  updatedAt: string;
+};
 
 const notesUrl = (classroomId: string, studentId: string) =>
   `/api/v1/classrooms/${classroomId}/students/${studentId}/notes`;
 
 /** All of a student's notes, or null when they cannot be read (signed out, not set up yet). */
 async function loadNotes(classroomId: string, studentId: string): Promise<Note[] | null> {
-  const r = await fetch(notesUrl(classroomId, studentId), { cache: "no-store" }).catch(() => null);
+  const r = await fetch(notesUrl(classroomId, studentId), {
+    cache: "no-store",
+  }).catch(() => null);
   return r?.ok ? ((await r.json()) as Note[]) : null;
 }
 
@@ -115,7 +123,9 @@ export function NoteBox({
             : state === "failed"
               ? t("notes.failed")
               : saved && !changed
-                ? t("notes.savedOn", { date: date.format(new Date(saved.updatedAt)) })
+                ? t("notes.savedOn", {
+                    date: date.format(new Date(saved.updatedAt)),
+                  })
                 : ""}
         </span>
         <button type="button" className="nb-btn nb-btn-ok" disabled={!changed || state === "saving"} onClick={save}>
@@ -174,7 +184,10 @@ export function NotesRecord({ classroomId, studentId }: { classroomId: string; s
             { value: "", label: t("notes.pickPage") },
             ...free.map((l) => ({
               value: String(l.bookPage),
-              label: t("games.sourcePage", { page: l.bookPage, title: l.title }),
+              label: t("games.sourcePage", {
+                page: l.bookPage,
+                title: l.title,
+              }),
             })),
           ]}
           onChange={setAdding}
@@ -184,85 +197,28 @@ export function NotesRecord({ classroomId, studentId }: { classroomId: string; s
   );
 }
 
-type Me = { viewer: { staff: boolean } | null };
-type Room = { id: string; name: string };
-type Kid = { id: string; name: string };
-
 /**
- * At the end of a book page, for a signed-in teacher: pick a class and a student and write the note on
- * this page. Renders nothing for learners and guests.
+ * At the end of a book page, for a teacher reading with a student (picked in the reader chip): the note on this page
+ * for that student. Renders nothing with no student picked, and for learners and guests.
  */
 export function PageNote({ bookPage }: { bookPage: number }) {
   const t = useT();
-  const [rooms, setRooms] = useState<Room[] | null>(null);
-  const [room, setRoom] = useState("");
-  const [kids, setKids] = useState<Kid[]>([]);
-  const [kid, setKid] = useState("");
-  useEffect(() => {
-    let live = true;
-    (async () => {
-      const me = (await fetch("/api/v1/me", { cache: "no-store" })
-        .then((r) => (r.ok ? r.json() : null))
-        .catch(() => null)) as Me | null;
-      if (!me?.viewer?.staff) return;
-      const list = (await fetch("/api/v1/classrooms", { cache: "no-store" })
-        .then((r) => (r.ok ? r.json() : null))
-        .catch(() => null)) as Room[] | null;
-      if (live && list?.length) {
-        setRooms(list);
-        setRoom(list[0].id);
-      }
-    })();
-    return () => {
-      live = false;
-    };
-  }, []);
-  useEffect(() => {
-    if (!room) return;
-    let live = true;
-    fetch(`/api/v1/classrooms/${room}/students`, { cache: "no-store" })
-      .then((r) => (r.ok ? (r.json() as Promise<Kid[]>) : []))
-      .catch(() => [] as Kid[])
-      .then((list) => {
-        if (!live) return;
-        setKids(list);
-        setKid(list[0]?.id ?? "");
-      });
-    return () => {
-      live = false;
-    };
-  }, [room]);
-  if (!rooms) return null;
+  const reader = useClassReader();
+  if (!reader) return null;
+  const { classroomId, studentId } = reader.room;
   return (
     <section
       className="nb-card nb-anim-rise nb-overflow-visible nb-no-print nb-page-note"
       aria-label={t("notes.title")}
     >
-      <h2 className="nb-h2">{t("notes.title")}</h2>
+      <h2 className="nb-h2">{t("notes.titleFor", { name: reader.name })}</h2>
       <p className="nb-muted nb-small nb-m0">{t("notes.intro", { page: bookPage })}</p>
-      <div className="nb-grid nb-grid-220">
-        {rooms.length > 1 && (
-          <Select
-            label={t("teacher.class")}
-            value={room}
-            options={rooms.map((r) => ({ value: r.id, label: r.name }))}
-            onChange={setRoom}
-          />
-        )}
-        {kids.length > 0 && (
-          <Select
-            label={t("grade.student")}
-            value={kid}
-            options={kids.map((k) => ({ value: k.id, label: k.name }))}
-            onChange={setKid}
-          />
-        )}
-      </div>
-      {kids.length === 0 ? (
-        <p className="nb-muted nb-m0">{t("teacher.noStudents")}</p>
-      ) : (
-        kid && <NoteBox key={`${room}:${kid}:${bookPage}`} classroomId={room} studentId={kid} bookPage={bookPage} />
-      )}
+      <NoteBox
+        key={`${classroomId}:${studentId}:${bookPage}`}
+        classroomId={classroomId}
+        studentId={studentId}
+        bookPage={bookPage}
+      />
     </section>
   );
 }

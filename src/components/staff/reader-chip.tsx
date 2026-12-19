@@ -24,9 +24,10 @@ export function useStaffViewer(): boolean {
 /**
  * The one place a teacher picks the student they read with, in the header and in the lesson bar: the students of
  * each class (those read with before are on the device; the others come from their class on picking), the
- * teacher's own readers, and ending the reading. Nothing else on the site switches the reader for a teacher.
+ * teacher's own readers, and ending the reading. Nothing else on the site switches the reader for a teacher. In the
+ * dashboard, picking a student also opens the book, where their next page waits.
  */
-export function ReaderChip({ inBar = false }: { inBar?: boolean }) {
+export function ReaderChip({ inBar = false, onPicked }: { inBar?: boolean; onPicked?: () => void }) {
   const t = useT();
   const device = useDevice();
   const me = active(device);
@@ -40,7 +41,10 @@ export function ReaderChip({ inBar = false }: { inBar?: boolean }) {
     g.items.push(item);
     groups.set(key, g);
   };
-  const choose = (id: string) => writeDevice({ ...readDevice(), activeId: id });
+  const choose = (id: string) => {
+    writeDevice({ ...readDevice(), activeId: id });
+    onPicked?.();
+  };
   const here = new Set<string>();
   for (const p of device.profiles) {
     if (p.room) here.add(p.room.studentId);
@@ -51,8 +55,7 @@ export function ReaderChip({ inBar = false }: { inBar?: boolean }) {
       onSelect: () => choose(p.id),
     };
     if (p.room) add(p.room.classroomId, p.room.className, item);
-    else
-      add("own", t(viewer?.ownGroup ? "reader.mine" : "reader.others"), item);
+    else add("own", t(viewer?.ownGroup ? "reader.mine" : "reader.others"), item);
   }
   for (const c of classStudents) {
     if (here.has(c.studentId)) continue;
@@ -62,6 +65,7 @@ export function ReaderChip({ inBar = false }: { inBar?: boolean }) {
       onSelect: () =>
         void readWithStudent(c).then((ok) => {
           if (!ok) announce(t("grade.openFailed"));
+          else onPicked?.();
         }),
     });
   }
@@ -89,9 +93,7 @@ export function ReaderChip({ inBar = false }: { inBar?: boolean }) {
       trigger={
         <>
           <Avatar profile={me} />
-          <span className="nb-reader-name">
-            {me ? t("reader.with", { name: me.name }) : t("reader.pick")}
-          </span>
+          <span className="nb-reader-name">{me ? t("reader.with", { name: me.name }) : t("reader.pick")}</span>
         </>
       }
       groups={[
@@ -131,12 +133,8 @@ export function NeedsReader({ children }: { children: ReactNode }) {
       <PageHead title={t("reader.needTitle")} intro={t("reader.needIntro")}>
         <div className="nb-row nb-center-y">
           <ReaderChip />
-          <Link
-            href={t.href(admin ? "/admin" : "/teacher")}
-            className="nb-btn nb-btn-soft nb-w-auto"
-          >
-            <Icon name="tools" size={22} />{" "}
-            {t(admin ? "staff.admin" : "staff.teacher")}
+          <Link href={t.href(admin ? "/admin" : "/teacher")} className="nb-btn nb-btn-soft nb-w-auto">
+            <Icon name="tools" size={22} /> {t(admin ? "staff.admin" : "staff.teacher")}
           </Link>
         </div>
       </PageHead>

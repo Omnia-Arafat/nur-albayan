@@ -8,7 +8,6 @@ import { useId, useState, useSyncExternalStore } from "react";
 import { useApp, useNumbering, useT } from "@/components/app/app-data";
 import { copyText } from "@/components/app/clipboard";
 import { Icon } from "@/components/book/icon";
-import { HomeworkAssign } from "@/components/screens/homework-assign";
 import { HomeworkReview } from "@/components/staff/homework-review";
 import { homeworkPath, localDay, statusOf, type HomeworkRow, type HomeworkStatus } from "@/modules/homework/shared";
 
@@ -48,7 +47,8 @@ export function HomeworkGroups({
   const [hearing, setHearing] = useState<HomeworkRow | null>(null);
   const kindName = (h: HomeworkRow) =>
     h.audioMode !== "none"
-      ? t(`homework.kind.${h.audioMode}`) + (h.review === "redo" && !h.submittedAt ? ` · ${t("homework.redoAsked")}` : "")
+      ? t(`homework.kind.${h.audioMode}`) +
+        (h.review === "redo" && !h.submittedAt ? ` · ${t("homework.redoAsked")}` : "")
       : h.game === "challenge"
         ? t("homework.gameChallenge")
         : (catalog.games.find((x) => x.key === h.game)?.name ?? h.game);
@@ -169,20 +169,17 @@ export function HomeworkGroups({
           </div>
         );
       })}
-      {hearing && (
-        <HomeworkReview row={hearing} onClose={() => setHearing(null)} onSaved={() => router.refresh()} />
-      )}
+      {hearing && <HomeworkReview row={hearing} onClose={() => setHearing(null)} onSaved={() => router.refresh()} />}
     </>
   );
 }
 
 /**
- * Every homework link the teacher made, grouped by whether it is late, waiting or done (said in words), under the
- * form for a new one (any of the book's `pages`).
+ * Every homework link the teacher made, grouped by whether it is late, waiting or done (said in words). A new one is
+ * made from its page in the book ("Assign as homework").
  */
-export function TeacherHomework({ rows, pages }: { rows: HomeworkRow[]; pages: number[] }) {
+export function TeacherHomework({ rows }: { rows: HomeworkRow[] }) {
   const t = useT();
-  const router = useRouter();
   const [said, setSaid] = useState("");
   return (
     <div className="nb-stack-lg">
@@ -191,9 +188,6 @@ export function TeacherHomework({ rows, pages }: { rows: HomeworkRow[]; pages: n
           {said}
         </p>
       </PageHead>
-      <section className="nb-card nb-anim-rise">
-        <HomeworkAssign pages={pages} onMade={() => router.refresh()} />
-      </section>
       <section className="nb-card nb-anim-rise nb-stack-lg">
         {rows.length === 0 ? (
           <p className="nb-m0">{t("homework.none")}</p>

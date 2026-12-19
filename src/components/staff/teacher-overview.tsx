@@ -2,10 +2,8 @@
 
 import { track } from "@/components/app/usage";
 import Link from "next/link";
-import { useState } from "react";
 
-import { useApp, useT } from "@/components/app/app-data";
-import { useReadWith } from "@/components/screens/class-reading";
+import { useT } from "@/components/app/app-data";
 import { Leaderboard } from "@/components/app/leaderboard";
 import { Avatar } from "@/components/app/header";
 import { Icon } from "@/components/book/icon";
@@ -36,9 +34,6 @@ export function TeacherOverview({
   notices: TeacherNotice[];
 }) {
   const t = useT();
-  const { lessons } = useApp();
-  const readWith = useReadWith();
-  const [opening, setOpening] = useState<"busy" | "failed" | null>(null);
   if (!overview)
     return (
       <PageHead title={t("staff.myStudents")} intro={t("teacher.noClass")}>
@@ -50,15 +45,6 @@ export function TeacherOverview({
   const { kpis, students, hardest, classroom } = overview;
   // A teacher who works without classes sees their own readers: no class to print or to set.
   const own = classes.some((c) => c.own);
-  // A grading session opens on the page the student reached (or the book's first page), with them as the reader.
-  const grade = async (st: { id: string; reachedPage: number | null }) => {
-    setOpening("busy");
-    const ok = await readWith(
-      { classroomId: classroom.id, studentId: st.id, className: classroom.name },
-      st.reachedPage ?? lessons[0]?.bookPage ?? 1,
-    );
-    if (!ok) setOpening("failed");
-  };
   const kpi = [
     {
       icon: "check",
@@ -112,9 +98,6 @@ export function TeacherOverview({
             <h2 className="nb-h2">{t("staff.students")}</h2>
           </div>
           <AddStudent groupId={classroom.id} />
-          <p className="nb-m0 nb-no-print" role="status">
-            {opening === "busy" ? t("grade.opening") : opening === "failed" ? t("grade.openFailed") : ""}
-          </p>
           {students.length ? (
             <div className="nb-scroll-x">
               <table className="nb-table nb-table-wide nb-table-stack">
@@ -124,7 +107,6 @@ export function TeacherOverview({
                     <th>{t("teacher.colReached")}</th>
                     <th>{t("teacher.colAccuracy")}</th>
                     <th>{t("teacher.colBank")}</th>
-                    <th className="nb-no-print">{t("teacher.colSession")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -161,17 +143,6 @@ export function TeacherOverview({
                       </td>
                       <td data-label={t("teacher.colBank")}>
                         <Tag palette={st.bankCount > 8 ? "salmon" : "gray"}>{t.num(st.bankCount)}</Tag>
-                      </td>
-                      <td className="nb-no-print">
-                        <button
-                          type="button"
-                          className="nb-btn nb-btn-soft nb-w-auto nb-nowrap-text"
-                          aria-label={t("teacher.gradeWith", { name: st.name })}
-                          disabled={opening === "busy"}
-                          onClick={() => void grade(st)}
-                        >
-                          <Icon name="check" size={20} /> {t("teacher.gradeShort")}
-                        </button>
                       </td>
                     </tr>
                   ))}
