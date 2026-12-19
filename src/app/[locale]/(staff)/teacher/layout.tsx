@@ -12,7 +12,7 @@ const NAV: NavEntry[] = [
 ];
 
 export default async function TeacherLayout({ children, params }: LayoutProps<"/[locale]/teacher">) {
-  const { db, viewer, roleLabel } = await requireStaff((await params).locale, "classrooms.manage");
+  const { db, viewer } = await requireStaff((await params).locale, "classrooms.manage");
   // A teacher who works without classes has no classes page in the list (it still opens from settings).
   const on = await classesOn(db, viewer);
   const mine = on
@@ -24,7 +24,7 @@ export default async function TeacherLayout({ children, params }: LayoutProps<"/
     ? [...mine, { group: "staff.groupPlatform" }, { path: "/admin/overview", label: "staff.admin", icon: "book" }]
     : mine;
   return (
-    <StaffShell title="staff.teacher" viewer={{ displayName: viewer.displayName, roleLabel }} nav={nav}>
+    <StaffShell viewer={{ displayName: viewer.displayName, roleKey: viewer.roleKey }} nav={nav}>
       <TeacherNoticesHost />
       {children}
     </StaffShell>

@@ -1695,6 +1695,7 @@
     "reader.needIntro": "This page shows a student's record: their words, stars, badges and profile. Pick the student you read with to see it.",
     "nav.studentOf": "{name}'s sections",
     "setting.teach.reportButton": "The “Report a problem” button in the lesson bar",
-    "nav.profileOf": "{name}'s profile"
+    "nav.profileOf": "{name}'s profile",
+    "staff.account": "Account"
   }
 }

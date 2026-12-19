@@ -16,8 +16,19 @@ import { forgetClassStudents } from "@/components/screens/class-reading";
 
 import { autoLink, autoPending, bringToDevice, syncProfile } from "./sync";
 
+/**
+ * The teacher or admin last seen signed in on this visit: the header shows them while the next screen asks again,
+ * so moving between the book and the dashboard never shows a learner's header for a moment. Forgotten on signing out.
+ */
+let knownStaff: { name: string; roleKey: string } | null = null;
+export const lastStaff = () => knownStaff;
+export const rememberStaff = (v: { name: string; roleKey: string } | null) => {
+  knownStaff = v;
+};
+
 /** Ends the signed-in session; the caller decides where to go next. */
 export const signOut = () => {
+  knownStaff = null;
   forgetTeachView();
   forgetClassStudents();
   return fetch("/api/v1/auth/session", { method: "DELETE" });

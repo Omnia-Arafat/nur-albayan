@@ -1743,6 +1743,7 @@
     "reader.needIntro": "هذه الصفحة تعرض سجل الطالب: كلماته ونجومه وأوسمته وملفه. اختر الطالب الذي تقرأ معه لتراها.",
     "nav.studentOf": "أقسام {name}",
     "setting.teach.reportButton": "زر «أبلغ عن مشكلة» في شريط الدرس",
-    "nav.profileOf": "ملف {name}"
+    "nav.profileOf": "ملف {name}",
+    "staff.account": "الحساب"
   }
 }

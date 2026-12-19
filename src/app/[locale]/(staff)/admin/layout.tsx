@@ -21,9 +21,9 @@ const NAV: NavEntry[] = [
 ];
 
 export default async function AdminLayout({ children, params }: LayoutProps<"/[locale]/admin">) {
-  const { viewer, roleLabel } = await requireStaff((await params).locale, "content.edit");
+  const { viewer } = await requireStaff((await params).locale, "content.edit");
   return (
-    <StaffShell title="staff.admin" viewer={{ displayName: viewer.displayName, roleLabel }} nav={NAV}>
+    <StaffShell viewer={{ displayName: viewer.displayName, roleKey: viewer.roleKey }} nav={NAV}>
       {children}
     </StaffShell>
   );

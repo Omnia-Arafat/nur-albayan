@@ -9,7 +9,9 @@ import { tokenVar } from "@/components/book/word";
 import { active, totalStars } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
 
-import { useMe } from "./account";
+import { initialOf } from "@/lib/initial";
+
+import { lastStaff, rememberStaff, signOut, useMe } from "./account";
 import { useApp, useT } from "./app-data";
 import { useStickyHeader } from "./sticky-header";
 import { ReportDialog } from "@/components/app/report-issue";
@@ -30,12 +32,14 @@ const STUDENT = [
 const TABS = [CARDS, ...STUDENT];
 
 /**
- * The site header, one clean row: the book's name; the book's pages and the "Student" menu (games, my words (the
- * mistake bank and the album), badges, with the learner's stars on its button); then the dashboard for staff, a "Help" menu (the
- * guide, reporting a problem, the language), the settings and the learner's avatar (with their level) that opens
- * the profile. On narrow screens the two sections drop to a second row.
+ * The site header, the same on every screen for everyone, the teacher's dashboard included: the book's name; the
+ * book's pages, the dashboard (staff) and the "Student" menu (games, my words (the mistake bank and the album),
+ * badges, with the learner's stars on its button); then a "Help" menu (the guide, reporting a problem, the language)
+ * and, for a reader, the settings and their avatar (with their level) that opens the profile; for a teacher, the
+ * chip that picks the student they read with and their account (signing out). On narrow screens the two sections
+ * drop to a second row. In the dashboard the server says who is signed in (`viewer`), so the header is right at once.
  */
-export function Header() {
+export function Header({ viewer }: { viewer?: { displayName: string; roleKey: string } } = {}) {
   const { locale } = useApp();
   const t = useT();
   const path = usePathname();
@@ -48,8 +52,25 @@ export function Header() {
   const level = useSkillLevel(me).current;
   const stars = me ? totalStars(me) : 0;
   const hideScores = useHideScores();
-  // A teacher or an admin has their dashboard one tap away from every screen.
-  const staff = useMe().me?.viewer;
+  const { me: account } = useMe();
+  const asked = account?.viewer;
+  // While the account is being asked (on every screen change), the teacher last seen is still the one signed in.
+  const staff = viewer
+    ? { name: viewer.displayName, roleKey: viewer.roleKey }
+    : asked?.staff
+      ? { name: asked.name, roleKey: asked.roleKey }
+      : account === null
+        ? lastStaff()
+        : null;
+  const staffName = staff?.name ?? null;
+  const staffRole = staff?.roleKey ?? null;
+  useEffect(() => {
+    if (account !== null || viewer)
+      rememberStaff(staffName && staffRole ? { name: staffName, roleKey: staffRole } : null);
+  }, [account, viewer, staffName, staffRole]);
+  // The dashboard is a tab of its own: the admin's area, or the teacher's.
+  const dashboard = staff ? (staff.roleKey === "admin" ? "/admin" : "/teacher") : null;
+  const inDashboard = /^\/(teacher|admin)(\/|$)/.test(rest);
   const router = useRouter();
   const inStudent = STUDENT.includes(current as (typeof STUDENT)[number]);
 
@@ -73,15 +94,25 @@ export function Header() {
           <Icon name={CARDS.icon} size={22} tone={current === CARDS ? undefined : "gray"} />
           <span>{t(CARDS.key)}</span>
         </Link>
+        {staff && dashboard && (
+          <Link
+            href={t.href(dashboard)}
+            className="nb-hd-tab nb-tr-state nb-tr-press"
+            aria-current={inDashboard ? "page" : undefined}
+          >
+            <Icon name="tools" size={22} tone={inDashboard ? undefined : "gray"} />
+            <span>{t(staff.roleKey === "admin" ? "staff.admin" : "staff.teacher")}</span>
+          </Link>
+        )}
         {/* On a teacher's device the "Student" sections are the picked student's, named so; with none picked, none. */}
-        {(!staff?.staff || me) && (
+        {(!staff || me) && (
           <Dropdown
-            label={staff?.staff && me ? t("nav.studentOf", { name: me.name }) : t("nav.studentMenu")}
+            label={staff && me ? t("nav.studentOf", { name: me.name }) : t("nav.studentMenu")}
             className={`nb-hd-menu${inStudent ? " on" : ""}`}
             trigger={
               <>
                 <Icon name="profile" size={22} tone={inStudent ? undefined : "gray"} />
-                <span>{staff?.staff && me ? me.name : t("nav.student")}</span>
+                <span>{staff && me ? me.name : t("nav.student")}</span>
                 {!hideScores && (
                   <span className="nb-hd-stars">
                     <Icon name="star" size={16} />
@@ -105,7 +136,7 @@ export function Header() {
                     onSelect: () => router.push(t.href(x.path)),
                   })),
                   // A teacher reaches the picked student's profile (name, letter, colour) here.
-                  ...(staff?.staff && me
+                  ...(staff && me
                     ? [
                         {
                           key: "profile",
@@ -123,20 +154,9 @@ export function Header() {
         )}
       </nav>
       <div className="nb-hd-end">
-        {staff?.staff && (
-          <Link
-            href={t.href(staff.roleKey === "admin" ? "/admin" : "/teacher")}
-            className="nb-hd-lang nb-hd-staff nb-tr-press"
-            aria-label={t(staff.roleKey === "admin" ? "staff.admin" : "staff.teacher")}
-            title={t(staff.roleKey === "admin" ? "staff.admin" : "staff.teacher")}
-          >
-            <Icon name="tools" size={20} />
-            <span aria-hidden="true">{t(staff.roleKey === "admin" ? "staff.admin" : "staff.teacher")}</span>
-          </Link>
-        )}
         <HelpMenu />
         {/* A reader's settings are in "My profile"; a teacher's are in their dashboard's menu. */}
-        {!staff?.staff && (
+        {!staff && (
           <Link
             href={t.href("/profile?part=settings")}
             className="nb-hd-lang nb-hd-help nb-tr-press"
@@ -147,8 +167,12 @@ export function Header() {
           </Link>
         )}
         {/* A teacher's chip picks the student they read with; a reader's avatar opens their profile. */}
-        {staff?.staff ? (
-          <ReaderChip />
+        {staff ? (
+          <>
+            {/* Picking a student in the dashboard opens the book, where their next page waits. */}
+            <ReaderChip onPicked={inDashboard ? () => router.push(t.href("/cards")) : undefined} />
+            <AccountMenu name={staff.name} />
+          </>
         ) : (
           <Link
             href={t.href("/profile")}
@@ -167,8 +191,45 @@ export function Header() {
   );
 }
 
-/** The book's name and logo, linking home; `tag` names the area under it (the teacher's or admin's dashboard). */
-export function Brand({ tag, href = "/cards", className }: { tag?: string; href?: string; className?: string }) {
+/** A teacher's or admin's account in the header: their initial and name, and signing out. */
+function AccountMenu({ name }: { name: string }) {
+  const t = useT();
+  // A full load of the book after signing out: every part of the screen then starts as a visitor's.
+  const leave = async () => {
+    await signOut();
+    window.location.assign(t.href("/cards"));
+  };
+  return (
+    <Dropdown
+      label={t("staff.account")}
+      className="nb-hd-menu nb-hd-account"
+      title={name}
+      trigger={
+        <>
+          <span className="nb-avatar nb-staff-avatar" aria-hidden="true">
+            <span className="nb-avatar-letter">{initialOf(name)}</span>
+          </span>
+          <span className="nb-hd-menu-word">{name}</span>
+        </>
+      }
+      groups={[
+        {
+          items: [
+            {
+              key: "out",
+              label: t("staff.signOut"),
+              icon: <Icon name="back" size={22} />,
+              onSelect: () => void leave(),
+            },
+          ],
+        },
+      ]}
+    />
+  );
+}
+
+/** The book's name and logo, linking home. */
+export function Brand({ href = "/cards", className }: { href?: string; className?: string }) {
   const t = useT();
   return (
     <Link href={t.href(href)} className={`nb-hd-brand${className ? ` ${className}` : ""}`}>
@@ -177,7 +238,6 @@ export function Brand({ tag, href = "/cards", className }: { tag?: string; href?
       </span>
       <span className="nb-hd-brand-text">
         <span className="nb-hd-name">{t("brand.name")}</span>
-        {tag && <span className="nb-hd-tag">{tag}</span>}
       </span>
     </Link>
   );

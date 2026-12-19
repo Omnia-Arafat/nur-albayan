@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 
-import { useMe } from "@/components/app/account";
+import { lastStaff, useMe } from "@/components/app/account";
 import { announce } from "@/components/app/announce";
 import { useT } from "@/components/app/app-data";
 import { Avatar } from "@/components/app/header";
@@ -18,7 +18,9 @@ import { readDevice, useDevice, writeDevice } from "@/modules/progress/store";
 
 /** True for a signed-in teacher or admin: the reader on their device is a student they read with, not themselves. */
 export function useStaffViewer(): boolean {
-  return useMe().me?.viewer?.staff === true;
+  const { me } = useMe();
+  // While the account is being asked, the teacher last seen on this visit is still the one signed in.
+  return me ? me.viewer?.staff === true : lastStaff() !== null;
 }
 
 /**
