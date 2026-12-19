@@ -1,5 +1,6 @@
 "use client";
 
+import { ReaderChip, useStaffViewer } from "@/components/staff/reader-chip";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -54,7 +55,10 @@ const depthHere = (): number => {
 export function useStepHistory(onBack: React.RefObject<() => void>) {
   const depth = useRef(0);
   /** A move through the history this hook made itself (not the reader's), and the step to name once there. */
-  const own = useRef<{ busy: boolean; step: string | null }>({ busy: false, step: null });
+  const own = useRef<{ busy: boolean; step: string | null }>({
+    busy: false,
+    step: null,
+  });
   /** True while the reader's back runs `onBack`: its own `go` then only records where it lands. */
   const fromBrowser = useRef(false);
   const href = (step: string | null) => {
@@ -72,7 +76,12 @@ export function useStepHistory(onBack: React.RefObject<() => void>) {
       const there = depthHere();
       if (own.current.busy) {
         own.current.busy = false;
-        if (own.current.step) window.history.replaceState({ nbDepth: there }, "", href(own.current.step));
+        if (own.current.step)
+          window.history.replaceState(
+            { nbDepth: there },
+            "",
+            href(own.current.step),
+          );
         return;
       }
       if (there > depth.current) {
@@ -101,11 +110,14 @@ export function useStepHistory(onBack: React.RefObject<() => void>) {
       const now = depth.current;
       depth.current = next;
       if (fromBrowser.current) return;
-      if (next > now) for (let k = now + 1; k <= next; k++) window.history.pushState({ nbDepth: k }, "", href(step));
+      if (next > now)
+        for (let k = now + 1; k <= next; k++)
+          window.history.pushState({ nbDepth: k }, "", href(step));
       else if (next < now) {
         own.current = { busy: true, step: next ? step : null };
         window.history.go(next - now);
-      } else if (next) window.history.replaceState({ nbDepth: next }, "", href(step));
+      } else if (next)
+        window.history.replaceState({ nbDepth: next }, "", href(step));
     },
   };
 }
@@ -169,13 +181,26 @@ export function LeaveDialog({
         <>
           {onSave && saveLabel && (
             <button type="button" className="nb-btn nb-btn-ok" onClick={onSave}>
-              <Icon name="check" size={22} colours={{ fill: "color.surface", line: "color.surface" }} /> {saveLabel}
+              <Icon
+                name="check"
+                size={22}
+                colours={{ fill: "color.surface", line: "color.surface" }}
+              />{" "}
+              {saveLabel}
             </button>
           )}
-          <button type="button" className={`nb-btn ${onSave ? "nb-btn-soft" : "nb-btn-ok"}`} onClick={onLeave}>
+          <button
+            type="button"
+            className={`nb-btn ${onSave ? "nb-btn-soft" : "nb-btn-ok"}`}
+            onClick={onLeave}
+          >
             {leaveLabel}
           </button>
-          <button type="button" className="nb-btn nb-btn-quiet" onClick={onStay}>
+          <button
+            type="button"
+            className="nb-btn nb-btn-quiet"
+            onClick={onStay}
+          >
             {stayLabel}
           </button>
         </>
@@ -220,6 +245,7 @@ export function StageBar({
   // A teacher can leave the reward stickers and the report button out of their own bar (teacher settings).
   const teach = useTeachView();
   const me = active(useDevice());
+  const staff = useStaffViewer();
   const backFace = (
     <>
       <Icon name="back" size={22} tone="lavender" />
@@ -278,8 +304,11 @@ export function StageBar({
           )}
           {!homework && teach?.praise !== false && <PraiseBar />}
         </div>
-        {!homework && teach?.report !== false && <ReportIssue className="nb-cards-icon-btn nb-cards-report" />}
-        {!homework && (
+        {!homework && teach?.report !== false && (
+          <ReportIssue className="nb-cards-icon-btn nb-cards-report" />
+        )}
+        {!homework && staff && <ReaderChip inBar />}
+        {!homework && !staff && (
           <Link
             href={t.href("/profile")}
             onClick={guardLink?.(t.href("/profile"))}
@@ -335,15 +364,27 @@ export function RoundEnd({
   title: string;
   /** For a screen that takes the reader to its end: the title, which can then take focus. */
   headingRef?: React.Ref<HTMLHeadingElement>;
-  stats: { icon: string; tone: string; value: React.ReactNode; label: string }[];
+  stats: {
+    icon: string;
+    tone: string;
+    value: React.ReactNode;
+    label: string;
+  }[];
   /** More under the figures: a best score, the words to read again. */
   children?: React.ReactNode;
   actions: React.ReactNode;
 }) {
   return (
-    <section className="nb-card nb-result nb-round-end nb-anim-pop" style={pillVars(tone)}>
+    <section
+      className="nb-card nb-result nb-round-end nb-anim-pop"
+      style={pillVars(tone)}
+    >
       <Icon name={icon} size={44} tone={tone} />
-      <h2 ref={headingRef} tabIndex={headingRef ? -1 : undefined} className="nb-h2 nb-ok-title nb-center">
+      <h2
+        ref={headingRef}
+        tabIndex={headingRef ? -1 : undefined}
+        className="nb-h2 nb-ok-title nb-center"
+      >
         {title}
       </h2>
       {stats.length > 0 && (

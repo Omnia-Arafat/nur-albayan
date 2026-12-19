@@ -1,5 +1,6 @@
 "use client";
 
+import { NeedsReader } from "@/components/staff/reader-chip";
 import { PageHead } from "@/components/book/parts";
 import { usePathname, useRouter } from "next/navigation";
 
@@ -28,9 +29,21 @@ export function MyProfile({ part }: { part: ProfilePart }) {
           { value: "reader", label: t("profile.partReader") },
           { value: "settings", label: t("nav.settings") },
         ]}
-        onChange={(v) => router.replace(v === "settings" ? `${path}?part=settings` : path, { scroll: false })}
+        onChange={(v) =>
+          router.replace(v === "settings" ? `${path}?part=settings` : path, {
+            scroll: false,
+          })
+        }
       />
     </PageHead>
   );
-  return part === "settings" ? <LearnerSettings top={top} /> : <Profile top={top} />;
+  return (
+    <NeedsReader>
+      {part === "settings" ? (
+        <LearnerSettings top={top} />
+      ) : (
+        <Profile top={top} />
+      )}
+    </NeedsReader>
+  );
 }

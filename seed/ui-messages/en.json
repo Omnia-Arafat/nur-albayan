@@ -1608,7 +1608,6 @@
     "report.startSession": "Start a grading session",
     "classReading.with": "You are reading with {name} of {class}.",
     "classReading.saved": "What they read goes to their record, graded by you.",
-    "cards.readerOfClass": "{name} ({class})",
     "setting.teacher.classes": "Use classes",
     "setting.group.classes": "Classes",
     "teacher.myReaders": "My readers",
@@ -1694,6 +1693,17 @@
     "signIn.who.toStudent": "Student in a class? Sign in with the class code",
     "signIn.who.toAccount": "Teacher? Sign in with email",
     "account.way.toLink": "Email me a sign-in link instead",
-    "account.way.toPassword": "Use a password instead"
+    "account.way.toPassword": "Use a password instead",
+    "reader.menu": "The student you read with",
+    "reader.with": "With {name}",
+    "reader.pick": "Pick a student",
+    "reader.end": "End the reading",
+    "reader.endHint": "What is read next counts for no student",
+    "reader.others": "Other readers",
+    "reader.mine": "My readers",
+    "reader.noStudents": "No students yet: add them to a class",
+    "reader.needTitle": "Pick a student first",
+    "reader.needIntro": "This page shows a student's record: their words, stars, badges and profile. Pick the student you read with to see it.",
+    "nav.studentOf": "{name}'s sections"
   }
 }

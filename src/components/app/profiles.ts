@@ -1,6 +1,6 @@
 "use client";
 
-import { type DeviceState, type LocalProfile, newProfile } from "@/modules/progress/local";
+import { active, type DeviceState, type LocalProfile, newProfile } from "@/modules/progress/local";
 import { writeDevice } from "@/modules/progress/store";
 
 import type { AppData } from "./app-data";
@@ -28,5 +28,5 @@ export function addProfile(
 
 /** The active profile, or a new one when this device has none yet (no account is ever needed). */
 export function ensureProfile(state: DeviceState, catalog: Catalog, name: string) {
-  return state.profiles.find((p) => p.id === state.activeId) ?? state.profiles[0] ?? addProfile(state, catalog, name);
+  return active(state) ?? addProfile(state, catalog, name);
 }

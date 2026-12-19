@@ -16,9 +16,6 @@ import { pillVars } from "@/components/book/word";
 import { active, openMistakes } from "@/modules/progress/local";
 import { useDevice, writeDevice } from "@/modules/progress/store";
 
-import { readWithStudent } from "@/components/app/sync";
-
-import { useClassStudents } from "./class-reading";
 import { bookMap, isDone } from "./journey";
 
 // The units this browser has folded away, by stage position (a JSON list). On a first visit (nothing stored) every
@@ -48,7 +45,9 @@ const parseFolded = (raw: string): number[] | null => {
   if (!raw) return null;
   try {
     const v: unknown = JSON.parse(raw);
-    return Array.isArray(v) ? v.filter((x): x is number => typeof x === "number") : [];
+    return Array.isArray(v)
+      ? v.filter((x): x is number => typeof x === "number")
+      : [];
   } catch {
     return [];
   }
@@ -62,21 +61,25 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
   const { lessons, catalog } = useApp();
   const t = useT();
   const me = active(useDevice());
-  // A teacher's class students can read here too: picking one brings their record from the class.
-  const classStudents = useClassStudents();
   const stages = bookMap(lessons);
   const withRules = new Set(rulePages);
-  const started = Object.values(me?.records ?? {}).some((r) => r.completedCount > 0);
+  const started = Object.values(me?.records ?? {}).some(
+    (r) => r.completedCount > 0,
+  );
   // A teacher is not offered the placement test: it is the learner's (they can still open it from its page).
   const staff = useMe().me?.viewer?.staff === true;
   // Where to go on: the first page not done after the last one done (else the first page not done at all).
   const all = stages.flatMap((st) => st.units.flatMap((u) => u.pages));
   const lastDone = all.findLastIndex((p) => isDone(me, p.bookPage));
   const next = started
-    ? (all.slice(lastDone + 1).find((p) => !isDone(me, p.bookPage)) ?? all.find((p) => !isDone(me, p.bookPage)))
+    ? (all.slice(lastDone + 1).find((p) => !isDone(me, p.bookPage)) ??
+      all.find((p) => !isDone(me, p.bookPage)))
     : undefined;
   // What to read again: the pages read with fewer stars than the most (weakest first), and the words to practise.
-  const most = Math.max(0, ...(catalog.scoring?.stars ?? []).map((s) => s.stars));
+  const most = Math.max(
+    0,
+    ...(catalog.scoring?.stars ?? []).map((s) => s.stars),
+  );
   const weak = lessons
     .map((l) => ({ l, r: me?.records[String(l.bookPage)] }))
     .filter((x) => x.r && x.r.completedCount > 0 && x.r.stars < most)
@@ -85,9 +88,15 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
   const practice = me ? openMistakes(me).length : 0;
   const foldedRaw = useSyncExternalStore(subscribe, readFolded, () => "");
   // The reader's current unit: the one holding the page to go on from, else the first.
-  const currentStage = (next && stages.find((st) => st.units.some((u) => u.pages.includes(next)))) ?? stages[0];
+  const currentStage =
+    (next &&
+      stages.find((st) => st.units.some((u) => u.pages.includes(next)))) ??
+    stages[0];
   const folded = new Set(
-    parseFolded(foldedRaw) ?? stages.map((st) => st.position).filter((pos) => pos !== currentStage?.position),
+    parseFolded(foldedRaw) ??
+      stages
+        .map((st) => st.position)
+        .filter((pos) => pos !== currentStage?.position),
   );
   const toggle = (position: number) => {
     const nextSet = new Set(folded);
@@ -97,23 +106,8 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
   };
 
   const device = useDevice();
-  // The readers on this device (a class student with their class's name), then the teacher's class students not
-  // here yet; picking one of those brings their record from the class and makes them the reader.
-  const here = new Set(device.profiles.flatMap((p) => (p.room ? [p.room.studentId] : [])));
-  const named = (name: string, room?: { className: string }) =>
-    room ? t("cards.readerOfClass", { name, class: room.className }) : name;
-  const readers = [
-    ...device.profiles.map((p) => ({ value: p.id, label: named(p.name, p.room) })),
-    ...classStudents
-      .filter((c) => !here.has(c.studentId))
-      .map((c) => ({ value: `class:${c.classroomId}:${c.studentId}`, label: named(c.name, c) })),
-  ];
-  const pickReader = async (id: string) => {
-    const [kind, classroomId, studentId] = id.split(":");
-    if (kind !== "class") return writeDevice({ ...device, activeId: id });
-    const c = classStudents.find((x) => x.classroomId === classroomId && x.studentId === studentId);
-    if (!c || !(await readWithStudent(c))) announce(t("grade.openFailed"));
-  };
+  // The readers on this device, to switch between (a teacher picks the student in the header instead).
+  const readers = device.profiles.map((p) => ({ value: p.id, label: p.name }));
   const router = useRouter();
   // Go straight to a page by its number (typed in the book's digits or Latin ones).
   const goId = useId();
@@ -136,19 +130,31 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
       <div className="nb-cards-head">
         <h1 className="nb-h2 nb-m0">{t("cards.title")}</h1>
         <Tag palette="lavender">
-          <Icon name="cards" size={18} /> {t("cards.pages", { n: lessons.length })}
+          <Icon name="cards" size={18} />{" "}
+          {t("cards.pages", { n: lessons.length })}
         </Tag>
         <span className="nb-cards-head-end">
           {next && (
-            <Link href={t.href(`/cards/${next.bookPage}`)} className="nb-btn nb-btn-ok nb-w-auto" title={next.title}>
-              {t("cards.continueOpen", { page: t.num(next.bookPage) })} <Icon name="forward" size={22} />
+            <Link
+              href={t.href(`/cards/${next.bookPage}`)}
+              className="nb-btn nb-btn-ok nb-w-auto"
+              title={next.title}
+            >
+              {t("cards.continueOpen", { page: t.num(next.bookPage) })}{" "}
+              <Icon name="forward" size={22} />
             </Link>
           )}
         </span>
         {/* The second line: who reads now, a page to open by its number, and the units opened or folded. */}
         <div className="nb-cards-head-tools">
-          {readers.length > 1 && me && (
-            <Select label={t("cards.reader")} value={me.id} options={readers} onChange={(id) => void pickReader(id)} />
+          {/* A teacher picks the student in the header; a family device switches its readers here. */}
+          {!staff && readers.length > 1 && me && (
+            <Select
+              label={t("cards.reader")}
+              value={me.id}
+              options={readers}
+              onChange={(id) => writeDevice({ ...device, activeId: id })}
+            />
           )}
           <form className="nb-cards-go" onSubmit={go}>
             <label className="nb-label" htmlFor={goId}>
@@ -181,7 +187,11 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
             )}
           </form>
           <span className="nb-cards-fold-all">
-            <button type="button" className="nb-btn nb-btn-soft nb-w-auto" onClick={() => writeFolded([])}>
+            <button
+              type="button"
+              className="nb-btn nb-btn-soft nb-w-auto"
+              onClick={() => writeFolded([])}
+            >
               {t("cards.expandAll")}
             </button>
             <button
@@ -197,14 +207,22 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
 
       {/* A learner who has not read yet is offered the placement test first, above the units, then its suggested start page. */}
       {!started && !staff && (
-        <section className="nb-placement-band nb-anim-rise" style={pillVars("lavender")}>
+        <section
+          className="nb-placement-band nb-anim-rise"
+          style={pillVars("lavender")}
+        >
           <Icon name="flag" size={36} />
           <p className="nb-m0">
-            {me?.placement ? t("placement.yourStart", { page: me.placement.start }) : t("placement.invite")}
+            {me?.placement
+              ? t("placement.yourStart", { page: me.placement.start })
+              : t("placement.invite")}
           </p>
           <span className="nb-row">
             {me?.placement && (
-              <Link href={t.href(`/cards/${me.placement.start}`)} className="nb-btn nb-btn-ok nb-w-auto">
+              <Link
+                href={t.href(`/cards/${me.placement.start}`)}
+                className="nb-btn nb-btn-ok nb-w-auto"
+              >
                 {t("placement.open", { page: me.placement.start })}
               </Link>
             )}
@@ -219,7 +237,10 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
       )}
 
       {(weak.length > 0 || practice > 0) && (
-        <section className="nb-card nb-review-band nb-anim-rise" aria-labelledby="nb-review-title">
+        <section
+          className="nb-card nb-review-band nb-anim-rise"
+          aria-labelledby="nb-review-title"
+        >
           <h2 className="nb-h3 nb-m0" id="nb-review-title">
             {t("review.title")}
           </h2>
@@ -227,9 +248,16 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
             <ul className="nb-plain nb-review-list">
               {weak.map(({ l, r }) => (
                 <li key={l.slug}>
-                  <Link href={t.href(`/cards/${l.bookPage}`)} className="nb-review-row nb-tr-press">
+                  <Link
+                    href={t.href(`/cards/${l.bookPage}`)}
+                    className="nb-review-row nb-tr-press"
+                  >
                     {/* Seen at a glance; a screen reader hears the page number once, in the line under the title. */}
-                    <span className="nb-review-page" aria-hidden="true" style={pillVars("peach")}>
+                    <span
+                      className="nb-review-page"
+                      aria-hidden="true"
+                      style={pillVars("peach")}
+                    >
                       {t.num(l.bookPage)}
                     </span>
                     <span className="nb-review-text">
@@ -244,10 +272,18 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
                     <span
                       className="nb-review-stars"
                       role="img"
-                      aria-label={t("review.stars", { n: t.num(r!.stars), total: t.num(most) })}
+                      aria-label={t("review.stars", {
+                        n: t.num(r!.stars),
+                        total: t.num(most),
+                      })}
                     >
                       {Array.from({ length: most }, (_, i) => (
-                        <Icon key={i} name="star" size={20} tone={i < r!.stars ? undefined : "yellow"} />
+                        <Icon
+                          key={i}
+                          name="star"
+                          size={20}
+                          tone={i < r!.stars ? undefined : "yellow"}
+                        />
                       ))}
                     </span>
                   </Link>
@@ -257,8 +293,13 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
           )}
           {practice > 0 && (
             <p className="nb-row nb-wrap nb-center-y nb-m0">
-              <span className="nb-muted">{t("review.bankText", { n: t.num(practice) })}</span>
-              <Link href={t.href("/words")} className="nb-btn nb-btn-ok nb-w-auto">
+              <span className="nb-muted">
+                {t("review.bankText", { n: t.num(practice) })}
+              </span>
+              <Link
+                href={t.href("/words")}
+                className="nb-btn nb-btn-ok nb-w-auto"
+              >
                 <Icon name="box" size={22} /> {t("review.toBank")}
               </Link>
             </p>
@@ -272,14 +313,28 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
         const open = !folded.has(st.position);
         const list = `nb-cards-list-${st.position}`;
         return (
-          <section key={st.position} className="nb-cards-stage" aria-labelledby={`nb-cards-stage-${st.position}`}>
+          <section
+            key={st.position}
+            className="nb-cards-stage"
+            aria-labelledby={`nb-cards-stage-${st.position}`}
+          >
             <div className="nb-row">
               {/* The stage's colour as a mark (its title names it): a number here would clash with the unit's own. */}
-              <Ribbon colour={st.tagToken ?? "color.purple.deep"} aria-hidden="true">
-                <Icon name="book" size={20} colours={{ fill: "color.surface", line: "color.surface" }} />
+              <Ribbon
+                colour={st.tagToken ?? "color.purple.deep"}
+                aria-hidden="true"
+              >
+                <Icon
+                  name="book"
+                  size={20}
+                  colours={{ fill: "color.surface", line: "color.surface" }}
+                />
               </Ribbon>
               {/* Each unit folds away behind its heading's button, which says whether it is open. */}
-              <h2 id={`nb-cards-stage-${st.position}`} className="nb-stage-title">
+              <h2
+                id={`nb-cards-stage-${st.position}`}
+                className="nb-stage-title"
+              >
                 <button
                   type="button"
                   className="nb-fold"
@@ -313,7 +368,12 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
                             <>
                               {/* The page as printed, so a teacher knows it at a glance. */}
                               {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img className="nb-scan-thumb" src={pageScan(p.bookPage, true)!} alt="" loading="lazy" />
+                              <img
+                                className="nb-scan-thumb"
+                                src={pageScan(p.bookPage, true)!}
+                                alt=""
+                                loading="lazy"
+                              />
                               {done && (
                                 <span className="nb-scan-done">
                                   <Icon name="check" size={22} tone="lime" />
@@ -329,7 +389,8 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
                         <span className="nb-cards-row-tags">
                           {withRules.has(p.bookPage) && (
                             <Tag palette="peach">
-                              <Icon name="book" size={16} /> {t("cards.rulesTag")}
+                              <Icon name="book" size={16} />{" "}
+                              {t("cards.rulesTag")}
                             </Tag>
                           )}
                           {record && record.stars > 0 && (
@@ -339,19 +400,34 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
                               aria-label={t("cards.stars", { n: record.stars })}
                             >
                               {[0, 1, 2].map((i) => (
-                                <Icon key={i} name="star" size={18} tone={i < record.stars ? undefined : "gray"} />
+                                <Icon
+                                  key={i}
+                                  name="star"
+                                  size={18}
+                                  tone={i < record.stars ? undefined : "gray"}
+                                />
                               ))}
                             </span>
                           )}
                         </span>
                       </span>
-                      <span className="nb-cards-row-title">{t("cards.pageName", { page: t.num(p.bookPage) })}</span>
+                      <span className="nb-cards-row-title">
+                        {t("cards.pageName", { page: t.num(p.bookPage) })}
+                      </span>
                       <span className="nb-cards-row-sub" lang="ar">
                         {p.title}
                       </span>
-                      {done && <span className="nb-sr-only">{t("cards.pageDone")}</span>}
+                      {done && (
+                        <span className="nb-sr-only">
+                          {t("cards.pageDone")}
+                        </span>
+                      )}
                       <span className="nb-cards-row-foot">
-                        <span>{p.drillable > 0 ? t("cards.count", { n: p.drillable }) : t("cards.wholePage")}</span>
+                        <span>
+                          {p.drillable > 0
+                            ? t("cards.count", { n: p.drillable })
+                            : t("cards.wholePage")}
+                        </span>
                         <Icon name="forward" size={24} tone="lavender" />
                       </span>
                     </Link>

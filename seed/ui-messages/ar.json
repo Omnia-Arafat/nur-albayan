@@ -1649,7 +1649,6 @@
     "report.startSession": "ابدأ جلسة تصحيح",
     "classReading.with": "تقرأ الآن مع {name} من {class}.",
     "classReading.saved": "ما يقرؤه يُحفظ في سجله بتصحيحك.",
-    "cards.readerOfClass": "{name} ({class})",
     "setting.teacher.classes": "استخدم الفصول",
     "setting.group.classes": "الفصول",
     "teacher.myReaders": "قرّائي",
@@ -1742,6 +1741,17 @@
     "signIn.who.toStudent": "طالب فى فصل؟ ادخل برمز الفصل",
     "signIn.who.toAccount": "معلم؟ ادخل بالبريد",
     "account.way.toLink": "أرسل لى رابط دخول بالبريد بدلًا من ذلك",
-    "account.way.toPassword": "استخدم كلمة المرور بدلًا من ذلك"
+    "account.way.toPassword": "استخدم كلمة المرور بدلًا من ذلك",
+    "reader.menu": "الطالب الذي تقرأ معه",
+    "reader.with": "مع {name}",
+    "reader.pick": "اختر طالبًا",
+    "reader.end": "إنهاء القراءة",
+    "reader.endHint": "لن يُحسب ما يُقرأ بعدها لأي طالب",
+    "reader.others": "قرّاء آخرون",
+    "reader.mine": "قرّائي",
+    "reader.noStudents": "لا طلاب بعد: أضفهم إلى فصل",
+    "reader.needTitle": "اختر طالبًا أولًا",
+    "reader.needIntro": "هذه الصفحة تعرض سجل الطالب: كلماته ونجومه وأوسمته وملفه. اختر الطالب الذي تقرأ معه لتراها.",
+    "nav.studentOf": "أقسام {name}"
   }
 }

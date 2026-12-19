@@ -1734,6 +1734,15 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 .nb-hd-menu.on .nb-dropdown-btn{background:var(--nb-color-pill-lavender-fill);border-color:var(--nb-color-pill-lavender-line);color:var(--nb-color-purple-deep);font-weight:900}
 .nb-hd-stars{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;background:var(--nb-color-pill-yellow-fill);border:2px solid var(--nb-color-pill-yellow-line);color:var(--nb-color-ink);font-size:14px}
 .nb-hd-menu-help .nb-dropdown-btn{height:40px;min-height:40px;border-color:var(--nb-color-pill-lavender-line);background:var(--nb-color-surface);color:var(--nb-color-purple-deep);font-weight:900;font-size:14px}
+/* A teacher's reader chip: the student they read with (or a call to pick one), in the header and the lesson bar. */
+.nb-reader-chip .nb-dropdown-btn{display:inline-flex;align-items:center;gap:8px;height:42px;min-height:42px;box-sizing:border-box;padding-inline:4px 12px;border-radius:999px;border:2px solid var(--nb-color-pill-lavender-line);background:var(--nb-color-surface);font:inherit;font-weight:900;font-size:14px;white-space:nowrap;color:var(--nb-color-purple-deep);cursor:pointer}
+.nb-reader-chip .nb-dropdown-face{display:inline-flex;flex-direction:row;align-items:center;gap:8px}
+.nb-reader-chip .nb-avatar{width:32px;height:32px}
+.nb-reader-chip-none .nb-dropdown-btn{background:var(--nb-color-pill-yellow-fill);border-color:var(--nb-color-pill-yellow-line)}
+.nb-reader-chip-bar{grid-area:me;align-self:center}
+.nb-reader-chip-bar .nb-dropdown-btn{height:40px;min-height:40px}
+.nb-reader-name{max-width:14ch;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:720px){.nb-reader-chip-bar .nb-reader-name{display:none}.nb-reader-chip-bar .nb-dropdown-btn{padding-inline:4px}}
 @container nb (max-width: 640px){
 .nb-hd-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
 .nb-hd-menu .nb-dropdown-btn{width:100%;justify-content:center;height:auto;min-height:44px}

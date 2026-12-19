@@ -166,7 +166,14 @@ export function newProfile(
   return localProfile.parse({ id, name, avatar, colorTokenKey, createdAt: now.toISOString() });
 }
 
-export const active = (s: DeviceState) => s.profiles.find((p) => p.id === s.activeId) ?? s.profiles[0] ?? null;
+/**
+ * The active id a teacher sets on ending a reading: no reader is active until one is picked (an unset id, by contrast,
+ * falls back to the device's first reader).
+ */
+export const NO_READER = "";
+
+export const active = (s: DeviceState) =>
+  s.activeId === NO_READER ? null : (s.profiles.find((p) => p.id === s.activeId) ?? s.profiles[0] ?? null);
 
 /** Days in a row up to today (or yesterday, so the streak survives until the learner reads today). */
 export function streakOf(p: LocalProfile, today = new Date()): number {

@@ -12,12 +12,14 @@ import { active } from "@/modules/progress/local";
 import { useDevice } from "@/modules/progress/store";
 import { opening } from "@/components/app/opening";
 import { forgetTeachView } from "@/components/app/teach-view";
+import { forgetClassStudents } from "@/components/screens/class-reading";
 
 import { autoLink, autoPending, bringToDevice, syncProfile } from "./sync";
 
 /** Ends the signed-in session; the caller decides where to go next. */
 export const signOut = () => {
   forgetTeachView();
+  forgetClassStudents();
   return fetch("/api/v1/auth/session", { method: "DELETE" });
 };
 export type Methods = { email: boolean; local: boolean; social: string[]; student: boolean };
