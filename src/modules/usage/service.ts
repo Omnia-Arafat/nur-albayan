@@ -18,7 +18,7 @@ export function cleanUses(uses: Record<string, number>): Record<string, number> 
   );
 }
 
-/** Adds a teacher's minute of use to today's row: seconds and each tool's count go up. */
+/** Adds a teacher's report of use to today's row: seconds and each tool's count go up. */
 export async function addTeacherUse(db: Db, profileId: string, seconds: number, uses: Record<string, number>) {
   if (!seconds && !Object.keys(uses).length) return;
   await db

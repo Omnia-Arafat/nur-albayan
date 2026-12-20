@@ -7,7 +7,7 @@ import type { AccountLink } from "./sync";
 
 /**
  * Counts how the site is used, for the admin's tool-usage page: each tool opened or switched on, and for staff the
- * time the site is open in front of them. Counts are kept here and sent in one small request a minute and when
+ * time the site is open in front of them. Counts are kept here and sent in one small request every five minutes and when
  * the page is left, never one per click.
  */
 const uses = new Map<string, number>();
@@ -41,7 +41,8 @@ function send() {
 /** Time counts while the page is visible and someone has used it in the last few minutes. */
 const TICK_MS = 5_000;
 const IDLE_MS = 5 * 60_000;
-const SEND_MS = 60_000;
+/** Every five minutes (and when the page is hidden or left): each report is a server call, so a tab left open costs little. */
+const SEND_MS = 5 * 60_000;
 
 export function UsageTracker() {
   useEffect(() => {
