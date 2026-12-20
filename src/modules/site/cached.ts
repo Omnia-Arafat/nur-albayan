@@ -20,7 +20,7 @@ import { getTheme, tokenValues } from "@/modules/theme/service";
  */
 export const SITE_TAG = "site";
 const REFRESH = 300;
-const build = process.env.VERCEL_DEPLOYMENT_ID ?? process.env.VERCEL_GIT_COMMIT_SHA ?? "local";
+const build = process.env.NB_BUILD_ID ?? "local";
 
 export const kept = <A extends unknown[], R>(name: string, fn: (...args: A) => Promise<R>) =>
   unstable_cache(fn, ["nb", build, name], { tags: [SITE_TAG], revalidate: REFRESH });

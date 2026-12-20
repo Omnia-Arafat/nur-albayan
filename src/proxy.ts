@@ -1,5 +1,4 @@
 import { createServerClient } from "@supabase/ssr";
-import { ipAddress } from "@vercel/functions";
 import { type NextRequest, NextResponse } from "next/server";
 
 import { createLimiter, kindOf } from "@/lib/rate-limit";
@@ -23,10 +22,19 @@ const SESSION = /^\/(?:[^/]+\/(?:teacher|admin)(?:\/|$)|[^/]+\/(?:profile|sign-i
  * - Keeps a Supabase session fresh: when the access token has expired, the refreshed cookies are written here,
  *   because pages (Server Components) can read cookies but not set them. Does nothing until Supabase is configured.
  */
+
+/**
+ * The visitor's address, as the host's front proxy passes it on: Vercel and Hostinger both set x-real-ip, and
+ * x-forwarded-for starts with the visitor. Used only to count requests for the rate limit.
+ */
+function clientIp(headers: Headers) {
+  return headers.get("x-real-ip")?.trim() || headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+}
+
 export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
   if (!request.headers.get("user-agent")) return new NextResponse(null, { status: 403 });
-  const client = ipAddress(request) ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  const client = clientIp(request.headers);
   const verdict = limiter.hit(client, kindOf(path));
   if (!verdict.ok)
     return new NextResponse(tooMany, {
