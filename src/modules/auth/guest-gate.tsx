@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { getDb } from "@/db/client";
-import { platformSetting } from "@/modules/settings/service";
+import { cachedPlatformSettings } from "@/modules/site/cached";
 
 import { PATH_HEADER } from "./guest-gate-path";
 import { safePath } from "./redirect";
@@ -18,9 +18,10 @@ export type GuestSection = "games" | "lessons" | "other";
  * visitors; does nothing while the section is open (the default) or for anyone signed in, staff or student.
  */
 export async function guestGate(locale: string, section: GuestSection) {
-  const db = await getDb();
-  if ((await platformSetting(db, `guests.${section}`)) !== false) return;
-  if (await getViewer(db)) return;
+  // The site's kept settings, not a database read on every page (an administrator's change clears them at once).
+  const open = (await cachedPlatformSettings()).find((r) => r.key === `guests.${section}`)?.value;
+  if (open !== false) return;
+  if (await getViewer(await getDb())) return;
   const back = safePath((await headers()).get(PATH_HEADER));
   redirect(`/${locale}/sign-in${back ? `?next=${encodeURIComponent(back)}` : ""}`);
 }
