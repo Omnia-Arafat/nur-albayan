@@ -1,5 +1,6 @@
 "use client";
 
+import { WelcomeTour } from "@/components/app/tours";
 import { useStaffReaderName } from "@/components/staff/reader-chip";
 import { Dua } from "@/components/book/dua";
 import Link from "next/link";
@@ -366,6 +367,8 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
       })}
       {/* The dedication, once at the foot of the book's index rather than on every page. */}
       <Dua />
+      {/* A teacher's first visit: who to read with, the book, a lesson, the games and the dashboard. */}
+      <WelcomeTour />
     </main>
   );
 }

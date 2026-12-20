@@ -89,6 +89,7 @@ export function Header({ viewer }: { viewer?: { displayName: string; roleKey: st
         <Link
           href={t.href(CARDS.path)}
           className="nb-hd-tab nb-tr-state nb-tr-press"
+          data-tour="cards-tab"
           aria-current={current === CARDS ? "page" : undefined}
         >
           <Icon name={CARDS.icon} size={22} tone={current === CARDS ? undefined : "gray"} />
@@ -98,6 +99,7 @@ export function Header({ viewer }: { viewer?: { displayName: string; roleKey: st
           <Link
             href={t.href(dashboard)}
             className="nb-hd-tab nb-tr-state nb-tr-press"
+            data-tour="dashboard-tab"
             aria-current={inDashboard ? "page" : undefined}
           >
             <Icon name="tools" size={22} tone={inDashboard ? undefined : "gray"} />

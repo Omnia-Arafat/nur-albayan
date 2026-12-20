@@ -127,7 +127,6 @@ export function TeacherSays({ from, embedded }: { from: string; embedded?: boole
         {stage === "start" && (
           <>
             <p className="nb-m0 nb-center nb-says-rule">{t("teacherSays.rule")}</p>
-            <p className="nb-m0 nb-center nb-muted">{t("teacherSays.howTo")}</p>
             <p className="nb-m0 nb-center nb-muted">{t("teacherSays.length", { time: inWords(seconds) })}</p>
             <button ref={startBtn} type="button" className="nb-btn nb-btn-ok nb-btn-big nb-self-center" onClick={start}>
               <Icon name="play" /> {t("teacherSays.start")}

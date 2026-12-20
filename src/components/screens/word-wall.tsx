@@ -196,7 +196,6 @@ export function WordWall({ game, from }: { game: WallGame; from: string }) {
       onNewRound={() => setRound(round + 1)}
     >
       <section className="nb-card nb-anim-rise nb-game-board nb-wall-room">
-        <p className="nb-muted nb-center nb-m0">{t(`games.howTo.${game}`)}</p>
         {r.streak >= 3 && (
           <span className="nb-wall-streak nb-anim-pop" aria-hidden="true">
             <Icon name="star" size={18} tone="yellow" /> {t("games.streak", { n: t.num(r.streak) })}

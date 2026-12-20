@@ -26,7 +26,7 @@ import {
 } from "@/modules/games/boards";
 
 import { Question, useQuestion } from "./break-question";
-import { GameShell } from "./word-game";
+import { GameShell, HowToPlay } from "./word-game";
 
 /**
  * The breaks between lessons: tic-tac-toe, Connect 4 and the memory game. They are rest, not
@@ -75,6 +75,7 @@ export function Frame({
     );
   return (
     <div className="nb-stack-lg">
+      <HowToPlay gameKey={gameKey} />
       {tools && <div className="nb-row nb-center">{tools}</div>}
       {children}
     </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { StudentTour } from "@/components/app/tours";
 import { PinInput } from "@/components/book/controls";
 import { track } from "@/components/app/usage";
 import Link from "next/link";
@@ -147,7 +148,7 @@ export function StudentDetail({
             <Kpis layout="six" items={kpi.map((k) => ({ ...k, label: t(k.label) }))} />
           </section>
 
-          <section className="nb-card nb-anim-rise">
+          <section className="nb-card nb-anim-rise" data-tour="student-review">
             <div className="nb-spread">
               <h2 className="nb-h2">{t("report.bank")}</h2>
               <Tag palette={report.bank.length > 8 ? "salmon" : "gray"}>{t.num(report.bank.length)}</Tag>
@@ -209,7 +210,7 @@ export function StudentDetail({
             )}
           </section>
 
-          <section className="nb-card nb-anim-rise nb-stack-lg" aria-labelledby="nb-hw-of">
+          <section className="nb-card nb-anim-rise nb-stack-lg" aria-labelledby="nb-hw-of" data-tour="student-homework">
             <div className="nb-stack">
               <h2 className="nb-h2 nb-m0" id="nb-hw-of">
                 {t("homework.ofStudent")}
@@ -226,7 +227,7 @@ export function StudentDetail({
             )}
           </section>
 
-          <section className="nb-card nb-anim-rise nb-overflow-visible nb-adult">
+          <section className="nb-card nb-anim-rise nb-overflow-visible nb-adult" data-tour="student-notes">
             <h2 className="nb-h2">{t("notes.record")}</h2>
             <NotesRecord classroomId={classroom.id} studentId={student.id} />
           </section>
@@ -346,7 +347,7 @@ export function StudentDetail({
             )}
           </section>
 
-          <div className="nb-no-print nb-adult">
+          <div className="nb-no-print nb-adult" data-tour="student-settings">
             <StudentSettings
               classroomId={classroom.id}
               studentId={student.id}
@@ -385,6 +386,7 @@ export function StudentDetail({
               </div>
             </details>
           )}
+          <StudentTour />
         </div>
       </div>
     </div>

@@ -12,10 +12,21 @@ import { useT } from "@/components/app/app-data";
  * name or PIN: the teacher reads with the student. The form stays open and empty for the next student, and says who
  * was added.
  */
-export function AddStudent({ groupId, classes = [] }: { groupId: string; classes?: { id: string; name: string }[] }) {
+export function AddStudent({
+  groupId,
+  classes = [],
+  startOpen = false,
+}: {
+  groupId: string;
+  classes?: { id: string; name: string }[];
+  /** Open from the start (a teacher with no student yet): the form is the first thing to do. */
+  startOpen?: boolean;
+}) {
   const t = useT();
   const router = useRouter();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(startOpen);
+  // The heading takes the focus when the button opens the form, not when the page opens with it open.
+  const asked = useRef(false);
   const [name, setName] = useState("");
   const [target, setTarget] = useState(groupId);
   const [error, setError] = useState<string | null>(null);
@@ -23,7 +34,7 @@ export function AddStudent({ groupId, classes = [] }: { groupId: string; classes
   const [busy, setBusy] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    if (open) heading.current?.focus();
+    if (open && asked.current) heading.current?.focus();
   }, [open]);
 
   const add = async (e: React.FormEvent) => {
@@ -49,7 +60,10 @@ export function AddStudent({ groupId, classes = [] }: { groupId: string; classes
         type="button"
         className="nb-btn nb-btn-soft nb-w-auto nb-self-start"
         aria-expanded={open}
-        onClick={() => setOpen(!open)}
+        onClick={() => {
+          asked.current = true;
+          setOpen(!open);
+        }}
       >
         {t("teacher.addOption")}
       </button>

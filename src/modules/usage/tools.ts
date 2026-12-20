@@ -1,3 +1,4 @@
+import { TOURS } from "@/modules/onboarding/tours";
 import { TEACH_TOOLS } from "@/modules/teach/tools";
 
 /**
@@ -26,6 +27,8 @@ export const TOOLS = [
   "certificates",
   "leaderboard",
   "guide",
+  // The guided tours: each finished, or skipped, once per teacher and device.
+  ...TOURS.flatMap((id) => [`tour.${id}.done`, `tour.${id}.skip`]),
 ] as const;
 
 const GAME = /^game\.[a-z0-9-]{1,30}$/;

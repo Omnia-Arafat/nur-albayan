@@ -1,5 +1,6 @@
 "use client";
 
+import { HomeworkTour } from "@/components/app/tours";
 import { PageHead } from "@/components/book/parts";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -188,13 +189,14 @@ export function TeacherHomework({ rows }: { rows: HomeworkRow[] }) {
           {said}
         </p>
       </PageHead>
-      <section className="nb-card nb-anim-rise nb-stack-lg">
+      <section className="nb-card nb-anim-rise nb-stack-lg" data-tour="hw-list">
         {rows.length === 0 ? (
           <p className="nb-m0">{t("homework.none")}</p>
         ) : (
           <HomeworkGroups rows={rows} onSaid={setSaid} />
         )}
       </section>
+      <HomeworkTour />
     </div>
   );
 }

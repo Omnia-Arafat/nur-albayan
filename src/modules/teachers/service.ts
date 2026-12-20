@@ -160,7 +160,8 @@ export async function usageSummary(db: Db, days = 60): Promise<UsageSummary> {
       teacherUses,
       learnerUses,
       lastUsed,
-      rare: share < RARE_SHARE && learnerUses < RARE_LEARNER_USES,
+      // A tour finished or skipped is a measure of the tours, not a tool that could go.
+      rare: !tool.startsWith("tour.") && share < RARE_SHARE && learnerUses < RARE_LEARNER_USES,
     };
   });
   // Least used first: the ones to think about are at the top.

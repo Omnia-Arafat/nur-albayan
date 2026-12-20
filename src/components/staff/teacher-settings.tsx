@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { useT } from "@/components/app/app-data";
+import { ReplayToursButton, SettingsTour } from "@/components/app/tours";
 import { Switch, Tabs } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
 import type { TimerView } from "@/modules/teach/timer";
@@ -70,7 +71,9 @@ export function TeacherSettings({
   const mine = groups ? byGroup(defaults.filter((d) => groups.includes(d.group))) : [];
   return (
     <div className="nb-stack-lg">
-      <PageHead title={t("staff.settings")} intro={t("teacher.settingsIntro")} />
+      <PageHead title={t("staff.settings")} intro={t("teacher.settingsIntro")}>
+        <ReplayToursButton />
+      </PageHead>
       <Tabs label={t("staff.settings")} tabs={TABS} value={tab} onChange={pick} name={(v) => t(`teacher.tab.${v}`)} />
       <div className="nb-stack-lg" role="tabpanel" id="nb-settings-panel" aria-labelledby={`nb-tab-${tab}`}>
         {mine.length > 0 && (
@@ -156,6 +159,7 @@ export function TeacherSettings({
         )}
         {tab === "about" && <TeacherCardForm card={card} />}
       </div>
+      <SettingsTour />
     </div>
   );
 }

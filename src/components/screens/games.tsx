@@ -1,5 +1,6 @@
 "use client";
 
+import { GamesTour } from "@/components/app/tours";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -82,7 +83,7 @@ export function Games({ page }: { page: number | null }) {
         <StageBar back={{ label: t("cards.backToMenu"), href: t.href(`/cards/${lessonPage}`) }} />
       )}
       <PageHead title={t("games.title")} intro={t("games.intro")} icon={{ name: "cards", tone: "lavender" }}>
-        <div className="nb-games-tools">
+        <div className="nb-games-tools" data-tour="games-source">
           <Select
             label={t("games.source")}
             value={source}
@@ -105,9 +106,11 @@ export function Games({ page }: { page: number | null }) {
             />
           </div>
         </div>
-        <div className="nb-grid nb-grid-140 nb-games-grid">{games.filter((g) => g.kind === "wordwall").map(tile)}</div>
+        <div className="nb-grid nb-grid-140 nb-games-grid" data-tour="games-word">
+          {games.filter((g) => g.kind === "wordwall").map(tile)}
+        </div>
       </PageHead>
-      <section className="nb-card nb-anim-rise" style={{ animationDelay: "120ms" }}>
+      <section className="nb-card nb-anim-rise" style={{ animationDelay: "120ms" }} data-tour="games-breaks">
         <div className="nb-spread">
           <div className="nb-grow">
             <h2 className="nb-h2">{t("games.breaks")}</h2>
@@ -121,6 +124,7 @@ export function Games({ page }: { page: number | null }) {
         </div>
         <div className="nb-grid nb-grid-140 nb-games-grid">{games.filter((g) => g.kind === "break").map(tile)}</div>
       </section>
+      <GamesTour />
     </main>
   );
 }

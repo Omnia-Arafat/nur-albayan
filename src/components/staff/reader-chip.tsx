@@ -68,17 +68,17 @@ export function ReaderChip({ inBar = false, onPicked }: { inBar?: boolean; onPic
     ...g,
     options: g.options.sort((a, b) => a.label.localeCompare(b.label, "ar")),
   }));
+  // Without classes, a name not on the list is added as a new student of the teacher's, and read with at once.
+  const own = viewer?.ownGroup ?? null;
   const actions: ComboOption[] = [
     ...(me
       ? [{ value: "end", label: t("reader.end"), hint: t("reader.endHint"), icon: <Icon name="stop" size={22} /> }]
       : []),
-    ...(lists.length
+    // With no student yet and classes on, students are added there. Without classes, the empty list says to type a name.
+    ...(lists.length || own
       ? []
       : [{ value: "classes", label: t("reader.noStudents"), icon: <Icon name="grid-3" size={22} /> }]),
   ];
-
-  // Without classes, a name not on the list is added as a new student of the teacher's, and read with at once.
-  const own = viewer?.ownGroup ?? null;
   const typedAction = own
     ? (name: string): ComboOption => ({
         value: `add:${name.slice(0, 40)}`,
@@ -131,7 +131,7 @@ export function ReaderChip({ inBar = false, onPicked }: { inBar?: boolean; onPic
       groups={lists}
       actions={actions}
       typedAction={typedAction}
-      emptyText={t("reader.noMatch")}
+      emptyText={t(!lists.length && own ? "reader.typeToAdd" : "reader.noMatch")}
       leading={<Avatar profile={me} />}
       className={`nb-reader-chip${inBar ? " nb-reader-chip-bar" : ""}${me ? "" : " nb-reader-chip-none"}`}
       onChange={pick}

@@ -1,5 +1,6 @@
 "use client";
 
+import { LessonTour } from "@/components/app/tours";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
@@ -539,7 +540,7 @@ export function CardsLesson({
           <div className="nb-cards-tiles" role="group" aria-label={t("cards.menu")}>
             {cards.length > 0 && (
               // The challenge is the page's main step; its game breaks are set right under it.
-              <div className="nb-cards-start">
+              <div className="nb-cards-start" data-tour="lesson-start">
                 <button
                   type="button"
                   className="nb-cards-tile nb-cards-tile-main nb-tr-press nb-anim-shine"
@@ -609,6 +610,7 @@ export function CardsLesson({
               <Link
                 href={t.href(`/games?page=${lesson.bookPage}`)}
                 className="nb-cards-tile nb-cards-tile-games nb-tr-press"
+                data-tour="lesson-more"
                 style={pillVars("yellow")}
               >
                 <span className="nb-cards-tile-icon">
@@ -662,6 +664,8 @@ export function CardsLesson({
             )}
             <HomeworkAssign bookPage={lesson.bookPage} />
           </div>
+          {/* The first time a teacher opens a lesson: its menu, games, homework and teaching tools. */}
+          {!homework && <LessonTour />}
         </section>
       )}
 

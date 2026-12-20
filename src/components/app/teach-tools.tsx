@@ -1,5 +1,7 @@
 "use client";
 
+import { markStart } from "@/components/app/tour";
+import { ToolsTour } from "@/components/app/tours";
 import { track } from "@/components/app/usage";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
@@ -756,7 +758,11 @@ export function TeachTools() {
     if (!document.fullscreenElement) root.requestFullscreen?.().catch(() => {});
     const left = () => !document.fullscreenElement && setBoard(false);
     // Esc leaves board mode also where there is no full screen (an iPhone's browser, or a refused request).
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && !document.fullscreenElement && setBoard(false);
+    const esc = (e: KeyboardEvent) =>
+      e.key === "Escape" &&
+      !document.fullscreenElement &&
+      !(e.target as HTMLElement | null)?.closest?.(".nb-tour") &&
+      setBoard(false);
     document.addEventListener("fullscreenchange", left);
     document.addEventListener("keydown", esc);
     return () => {
@@ -1173,7 +1179,8 @@ export function TeachTools() {
   const onKey = useEffectEvent((e: KeyboardEvent) => {
     if (typing) return;
     const el = e.target as HTMLElement | null;
-    if (el?.isContentEditable || el?.closest?.("input, textarea, select")) return;
+    // Nor in a tour's card, whose keys (Esc, Enter) are its own.
+    if (el?.isContentEditable || el?.closest?.("input, textarea, select, .nb-tour, .nb-tour-resume")) return;
     const mod = e.ctrlKey || e.metaKey;
     // A letter by its own name on a Latin keyboard (QWERTY, AZERTY...), and by its place on any other (Arabic).
     const k = /^[a-z]$/i.test(e.key)
@@ -1223,6 +1230,7 @@ export function TeachTools() {
       key={x}
       type="button"
       className="nb-teach-btn"
+      data-tour={x === "curtain" ? "teach-curtain" : undefined}
       aria-pressed={active === x}
       title={keyed(
         t.has(`teach.hint.${x}`) ? t(`teach.hint.${x}`) : t(`teach.tool.${x}`),
@@ -1294,10 +1302,13 @@ export function TeachTools() {
           onClick={() => {
             setOpen(!open);
             if (open) setTool("pointer");
+            else markStart("tools");
           }}
         >
           <Icon name={open ? "forward" : "tools"} size={26} />
         </button>
+        {/* The first time the bar opens, a short tour of its tools (staff only). */}
+        {open && <ToolsTour />}
         {open && (
           <div className="nb-teach-bar" role="toolbar" aria-orientation="vertical" aria-label={t("teach.title")}>
             {/* The tools scroll if the screen is short; undo and clear stay in reach at the foot. */}

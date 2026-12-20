@@ -1827,3 +1827,38 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 /* The words of a newly drawn card pop in (keyframes in nur.tsx's SITE_CSS); with less motion they only fade in. */
 @media (prefers-reduced-motion: reduce){.nur-bayan{--nb-word-pop:nb-word-fade}}
 [data-motion="less"] .nur-bayan{--nb-word-pop:nb-word-fade}
+/* Guided tours (components/app/tour): a card beside the step's element, a sheet at the foot (or the top) of a narrow
+   screen, and a small button that brings a tour put aside back. */
+.nb-tour{position:fixed;z-index:90;width:min(390px,calc(100vw - 24px));box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding:16px 18px;background:var(--nb-color-surface);color:var(--nb-color-ink);border:3px solid var(--nb-color-purple-deep);border-radius:20px;box-shadow:var(--nb-shadow-card);font-family:var(--nb-font-ui);max-height:calc(100svh - 24px);overflow:auto}
+.nb-tour:focus{outline:none}
+.nb-tour-center{top:50%;left:50%;transform:translate(-50%,-50%);max-height:calc(100svh - 24px);overflow:auto}
+.nb-tour-sheet,.nb-tour-sheet-top{left:calc(8px + env(safe-area-inset-left));right:calc(8px + env(safe-area-inset-right));width:auto;max-height:62svh;overflow:auto}
+.nb-tour-sheet{bottom:calc(8px + env(safe-area-inset-bottom))}
+.nb-tour-sheet-top{top:calc(8px + env(safe-area-inset-top))}
+.nb-tour-count{margin:0;font-size:14px;font-weight:800;color:var(--nb-color-purple-deep)}
+.nb-tour-title{margin:0;padding-inline-end:40px;font-size:20px;font-weight:900;line-height:1.4}
+.nb-tour-body{font-size:16px;line-height:1.8}
+.nb-tour-body ul,.nb-howto-body ul{margin:6px 0 0;padding-inline-start:22px}
+.nb-tour-body li{margin-block:3px}
+.nb-tour-dots{display:flex;gap:6px}
+.nb-tour-dots i{width:8px;height:8px;border-radius:4px;background:var(--nb-color-border)}
+.nb-tour-dots i.on{width:22px;background:var(--nb-color-purple-deep)}
+.nb-tour-btns{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nb-tour-x{position:absolute;top:10px;inset-inline-end:10px;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;border:2px solid var(--nb-color-border);background:var(--nb-color-surface);color:var(--nb-color-ink);cursor:pointer}
+.nb-tour-x:focus-visible,.nb-tour-resume button:focus-visible{outline:3px solid var(--nb-color-purple-deep);outline-offset:2px}
+.nb-tour-target{outline:4px solid var(--nb-color-gold)!important;outline-offset:4px;scroll-margin:96px}
+.nb-tour-resume{position:fixed;z-index:90;inset-inline-start:calc(12px + max(env(safe-area-inset-left),env(safe-area-inset-right)));bottom:calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--nb-color-surface);border:3px solid var(--nb-color-purple-deep);box-shadow:var(--nb-shadow-soft);font-family:var(--nb-font-ui)}
+.nb-tour-resume-go{display:flex;align-items:center;gap:6px;min-height:44px;padding-inline:12px;border:0;border-radius:999px;background:none;font:inherit;font-weight:800;color:var(--nb-color-purple-deep);cursor:pointer}
+.nb-tour-resume-x{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--nb-color-ink);cursor:pointer}
+@media print{.nb-tour,.nb-tour-resume{display:none}.nb-tour-target{outline:none!important}}
+/* "Start here" on a new teacher's dashboard. */
+.nb-start-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.nb-start-list li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:2px solid var(--nb-color-border);border-radius:14px}
+.nb-start-list li>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.nb-start-list li.done{background:var(--nb-color-pill-lime-fill);border-color:var(--nb-color-pill-lime-line)}
+/* "How to play": the same folded button at the top of every game. */
+.nb-howto{align-self:flex-start;max-width:100%}
+.nb-howto>summary{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--nb-color-border);background:var(--nb-color-surface);color:var(--nb-color-purple-deep);font-weight:800;cursor:pointer;list-style:none}
+.nb-howto>summary::-webkit-details-marker{display:none}
+.nb-howto>summary:focus-visible{outline:3px solid var(--nb-color-purple-deep);outline-offset:2px}
+.nb-howto-body{box-sizing:border-box;max-width:min(680px,100%);margin-top:8px;padding:12px 16px;border-radius:16px;border:2px solid var(--nb-color-border);background:var(--nb-color-surface);line-height:1.8}

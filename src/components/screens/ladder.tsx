@@ -173,7 +173,6 @@ export function Ladder({ from }: { from: string }) {
             <Avatar profile={me} />
           </span>
         </div>
-        <p className="nb-muted nb-center nb-m0">{t("ladder.howTo")}</p>
         {atPeak ? (
           <RoundEnd
             icon="crown"

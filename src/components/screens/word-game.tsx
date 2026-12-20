@@ -1,9 +1,10 @@
 "use client";
 
+import { markStart } from "@/components/app/tour";
 import { useToolUse } from "@/components/app/usage";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 
 import { useScoring, useSound } from "@/components/app/sound";
 import { useApp, useT } from "@/components/app/app-data";
@@ -172,6 +173,7 @@ export function GameShell({
   children: React.ReactNode;
 }) {
   useToolUse(`game.${gameKey}`);
+  useEffect(() => markStart("game"), []);
   useStageFocus();
   const { catalog, lessons } = useApp();
   const router = useRouter();
@@ -323,6 +325,7 @@ export function GameShell({
         }
       />
       {homework && <HomeworkHead />}
+      <HowToPlay gameKey={gameKey} />
       {tools && <div className="nb-game-tools">{tools}</div>}
       {onlyMissed && missed.size === 0 && /^\d+$/.test(from) && (
         <p className="nb-note nb-m0" role="status">
@@ -338,6 +341,34 @@ export function GameShell({
         children
       )}
     </main>
+  );
+}
+
+/**
+ * "How to play": the same folded button at the top of every game, under its bar. Folded until opened, so the board
+ * stays first; its first line is the goal, the others the steps.
+ */
+export function HowToPlay({ gameKey }: { gameKey: string }) {
+  const t = useT();
+  const key = `games.howTo.${gameKey}`;
+  if (!t.has(key)) return null;
+  const [lead, ...steps] = t(key).split("\n");
+  return (
+    <details className="nb-howto nb-no-print">
+      <summary>
+        <Icon name="question" size={20} /> {t("games.howToPlay")}
+      </summary>
+      <div className="nb-howto-body">
+        <p className="nb-m0">{lead}</p>
+        {steps.length > 0 && (
+          <ul>
+            {steps.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </details>
   );
 }
 

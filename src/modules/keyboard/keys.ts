@@ -104,6 +104,8 @@ export function ownsKey(target: EventTarget | null, key: string): boolean {
   const el = target as HTMLElement | null;
   if (!el || typeof el.closest !== "function") return false;
   if (el.isContentEditable || el.closest("input, textarea, select, [role='listbox'], [role='menu']")) return true;
+  // A guided tour's card and its resume button keep their keys.
+  if (el.closest(".nb-tour, .nb-tour-resume")) return true;
   // Enter and space press the focused button or link; leave them to it.
   if ((key === "Enter" || key === " ") && el.closest("button, a, [role='button'], [role='switch']")) return true;
   return false;

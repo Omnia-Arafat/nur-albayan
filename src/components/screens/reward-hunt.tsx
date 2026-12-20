@@ -119,7 +119,6 @@ export function RewardHunt({ game, from }: { game: RewardGame; from: string }) {
       onNewRound={homework ? undefined : () => setRound(round + 1)}
     >
       <section className="nb-card nb-anim-rise nb-game-board nb-hunt-room" style={pillVars(pal)}>
-        <p className="nb-muted nb-center nb-m0">{t(`games.howTo.${game}`)}</p>
         {batches > 1 && (
           <p className="nb-hunt-batch nb-center nb-m0">
             {t("hunt.batch", { n: t.num(batch + 1), total: t.num(batches) })}

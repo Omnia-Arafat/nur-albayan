@@ -1,244 +1,278 @@
 # Nur Al-Bayan teacher guide
 
-A guide for the teacher, and for any parent who sits with the child as a teacher would: how to open a lesson, grade the reading, explain on the screen, and follow your students.
+A guide for the teacher, and for any parent who sits with the child as a teacher would: how to add your students, open a lesson, mark the reading, explain on the screen, send homework, and follow progress.
 
 ---
 
-## 1. Before you start
+## 1. Start in five minutes
+
+1. **Sign in:** with Google, with your email and a password, or with a sign-in link sent to your email. Every new account is a teacher's account.
+2. **Add your student:** type their name in the **"Pick a student"** box at the top of the page, then choose **"Add … as a new student"**. Or, on your **Teacher dashboard**, press **"Add a student"** and type just their name.
+3. **Pick the student** in the same box before you read, so everything they read is saved to their record.
+4. **Open their page** from **"Cards"**, and start **"Card by card"**.
+5. **Mark their reading:** "Correct" or "Try again", then write your note at the end of the challenge.
+
+On your first visit a short **welcome tour** shows the way, then each main screen gives a tour the first time it opens, and the **"Start here"** list on your dashboard ticks each first step as you do it. Play every tour again from **Settings → "Replay the tours"**.
+
+---
+
+## 2. Before you start
 
 ### The platform and the book
 The platform shows the ninety-five pages of the book "Nur Al-Bayan for learning to read and recite the Quran" as they are in print: in the order of its stages, with its Uthmani script, its vowel marks, and the colours that mark each lesson's focus.
 
 ### You are the judge
-The platform does not listen to the child. The child reads aloud and you judge: **"Correct"** when the reading is sound, and **"Try again"** when the child makes a mistake or hesitates. Stars, points and the practice box are all built on your judgement.
+The platform does not listen to the child. The child reads aloud and you decide: **"Correct"** when the reading is sound, **"Try again"** when they slip or hesitate. Stars, points and the words to review are all built on your marks.
 
 ### Where progress is kept
-- When you are signed in, the progress of every reader on your device is kept in your account, and you find them on any device you sign in from.
-- Reading done without an account stays in that device's browser only, and is lost if the browser data is cleared; so sign in before you start.
+- Every student you add is kept in your account with their progress, on any device you sign in on.
+- **Signing out** saves your students to your account, then removes them from this device, so nothing of theirs stays on a shared device.
 
 ---
 
-## 2. Your account and the teacher dashboard
+## 3. The top bar
 
-- **Creating an account:** anyone who creates an account by email (with a password, a link sent to the email, or a Google account) gets a teacher account straight away, and a **Teacher dashboard** button appears in the top bar.
-- **Your readers:** every reader you add on your device from "My profile" is kept in your account with their progress. What was on the device before you signed in moves to your account at the first sign-in, and nothing is lost.
-- **Classes are optional:** most lessons have one student per session, so classes are off at first. If you teach groups, turn on **"Use classes"** in your settings; each class then gets a code its students join with. Turning it off deletes no class and no student.
-- **A class student signing in:** the student signs in from the "Sign in" page as a student in a class, with the class code, the username and the PIN you give them. Their progress is then saved in their account after each reading, and your grading reaches it. On a new device they tap **"Bring my progress to this device"** in "My profile" once.
-
----
-
-## 3. The top bar and the cards page
-
-### The top bar
-- **Cards:** the book's pages; the site opens on them.
-- **Student:** a menu with the reader's sections: games, my words and my badges; the button shows their total stars.
-- **Teacher dashboard.**
+- **Cards:** the book's index, where the site opens.
+- **Teacher dashboard:** your students, homework and settings.
+- **The student menu:** shown under the student's name once you pick one: **Games**, **Words**, **Badges**, **the student's profile** (name, letter and colour) and the **placement test**.
 - **Help:** this guide, the team and review board, reporting a problem, and switching language.
-- **Settings:** opens your teacher settings.
-- **Reader badge:** opens "My profile" for the active reader: choosing or adding a reader, their letter, colour and companion, and the placement test.
+- **The "Pick a student" box:** type in it to find a student, or to add a new one by name. **"End the reading"** stops saving for any student.
+- **Your name:** where you sign out.
 
-### The cards page
-- **Who is reading now:** choose the reader before you open the lesson; the list also has your class students, so the chosen student's reading is saved in their record.
-- **Open page …:** to go on where the reader stopped, or type a page number and press "Open".
-- **The book's pages by stage:** each page with its thumbnail, card count, what has been read and its stars.
-- **Needs review:** the pages with the fewest stars, and the number of words waiting in the practice box.
+Lesson and game screens hide this bar, so nothing distracts the student; they have a bar of their own.
+
+---
+
+## 4. The Cards page
+
+- **Open page …:** carry on where the picked student stopped, or type a page number and press "Open".
+- **The book's pages by stage:** each page with its number of cards, what has been read, and its stars. Fold or unfold every stage at once.
+- **Read again:** the pages with the fewest stars, and how many words wait in the practice box.
+- **An invitation to the placement test:** for a new student who has not read yet.
 
 ### The book's stages
 1. **Introduction** (page 1) and **the alphabet** (page 2).
-2. **Unit one, short vowels:** pages 3 to 23.
-3. **Unit two, long vowels:** pages 24 to 38.
+2. **Unit one, the short vowels:** pages 3 to 23.
+3. **Unit two, the long vowels:** pages 24 to 38.
 4. **Unit three, sukun:** pages 39 to 49.
 5. **Unit four, tanween:** pages 50 to 61.
 6. **Unit five, shadda:** pages 62 to 76.
-7. **Unit six, recitation rules:** pages 77 to 88.
+7. **Unit six, the rules of recitation:** pages 77 to 88.
 8. **Unit seven, Quranic and standard spelling:** pages 89 to 95.
 
 ---
 
-## 4. The lesson page
+## 5. The lesson page
 
-Opening any page shows its menu:
-- **Card by card:** the reading challenge, with the **game breaks** switch for this challenge under it.
-- **Interactive page:** the page's words laid out as in the book.
-- **Lesson rules** (on pages that have rules): slides explaining the rule, ending with a "Start the challenge" button.
+Each page opens on its menu:
+- **Card by card:** the reading challenge, and the main step. If the student stopped halfway, **"Go on with the challenge"** shows, beside **"Start the challenge over"**.
+- **Interactive page:** the page's words laid out as in the book, in their syllable colours.
+- **Lesson rules** (on pages that have them): slides that explain the rule, ending with a "Start the challenge" button.
 - **Word games:** with this page's words.
-- **Worksheet:** the page's words in random order for printing, as a grading table or as cards to cut.
-- **Printed book scan:** as in print, with zoom.
+- **Worksheet:** the page's words in random order to print, as a marking table or as cards to cut out.
+- **Printed book scan:** the page as printed, with zoom.
 - **Letter shapes** (on page 6): each letter at the start, middle and end of a word, with a quiz after every five letters.
-- **Notes for teachers and parents:** what the book's author wrote on the page.
-- **Share with a parent:** copies the page link with a ready line ("Today's homework is page …").
+- **Assign as homework:** sends this page as homework (see "Homework").
+- **Guidance for teachers and parents:** what the book's author wrote on the page. Your settings can show it folded.
 
-The **"Back"** button at the start of the bar takes you from any section to the page menu, and from the menu to all lessons.
+### The lesson bar
+At the top of the lesson screen:
+- **Back:** from any part to the page's menu, and from the menu to the book's index. The browser's and the keyboard's back do the same.
+- **Page number:** type a number or use the arrows to move.
+- **The card menu** (during the challenge): go to any card, or to the lesson's other parts.
+- **Points**, **praise stickers** you put on the screen and can drag or remove, **Report a problem**, and **the student box**.
+- Your settings can leave the praise stickers or the report button out.
 
-### Interactive page
-The page appears with its grids, tables, Quranic sentences and colours. The **"Write on the page"** button lets you write with a finger, pen or mouse in colours, with an eraser and undo; the writing is kept for each page in your account.
+### The interactive page
+The page shows with its grids, tables, Quranic sentences and colours. **"Write on the page"** lets you write with a finger, pen or mouse in colours, with an eraser and undo. The **share** button copies the page's link with a ready line for the parent.
 
-### Card by card: the challenge and grading
-The page's words are shown card by card, and the child reads each word:
+### Card by card: the challenge and marking
+The page's words come one card at a time, and the child reads each:
 - **"Correct"** or **"Try again"** after each reading, or with keyboard shortcuts.
-- **The arrows on both sides of the card:** for the previous or next example without recording a judgement.
-- **The cards list** in the bar: to jump to any card.
-- **Reward:** quick buttons that give the reader a star, heart, crown or cup.
-- **Review the challenge's mistakes:** repeats the words the reader missed until all are correct.
-- **Game breaks:** when on, the challenge pauses at one third and two thirds for a short game, then goes back with one tap.
+- **The arrows beside the card:** the previous or next example, without a mark.
+- **Review the challenge's mistakes:** go over the missed words until every one is right.
+- **Game breaks:** if they are on in your settings, the challenge pauses at their places for a light game, then carries on with one press.
 
 **Card types** are dealt at random each session:
-1. **Normal:** two points when correct, minus two for a mistake.
-2. **Golden:** ten points when correct.
-3. **Speed challenge:** with a timer (ten seconds by default); five points before time runs out, two after.
-4. **Focus:** two points when correct, minus five for a mistake.
+1. **Normal:** two points when right, two taken off when wrong.
+2. **Golden:** ten points when right.
+3. **Speed challenge:** with a countdown (ten seconds by default); five points before time runs out, two after.
+4. **Focus:** two points when right, five taken off when wrong.
 
-A lesson's score never goes below zero.
+A lesson's score never drops below zero.
 
-### Leaving before the challenge is finished
-The site asks you nothing when you leave; the challenge is saved by itself according to your setting **"Leaving the challenge before the end"**:
-- **Saved after every card; the learner goes on where they stopped** (the default): coming back to the page shows **"Go on with the challenge"** from the card where they stopped, even on another device with the same account, together with **"Start the challenge over"**.
-- **What was read is saved and scored:** the "Back" button ends the challenge and shows its result, and any other way out saves what was read quietly.
+### Leaving before the challenge ends
+The site asks nothing when you leave; the challenge saves itself according to your **"Leaving the challenge before the end"** setting:
+- **Saved after every card; the student carries on where they stopped** (the default): back on the page, **"Go on with the challenge"** starts from that card.
+- **What was read is saved and scored:** "Back" ends the challenge and shows its result; any other way out quietly saves what was read.
 
 ### The result screen
-- **Stars:** three for 90% accuracy or more, two for 70% to 89%, and one below that.
-- The share of correct readings, points, correct words, and a comparison with the previous lesson and the week's and month's average.
+- **Stars:** three for 90% or more, two for 70% to 89%, one below that.
+- The share read right, the points, and the words read right.
 - The words that need review, now in the practice box.
-- **Short sessions:** if you set the session length to 10 or 20 cards, the page counts as read only after the last session completes its cards.
-- Then: the next lesson, reviewing the words, repeating the page, or a game break.
+- **Teacher's note:** write a note on the student's reading, with a rating out of five stars; notes gather in **"Teacher's notes"** on their page.
+- **Short sessions:** if the session length is set to 10 or 20 cards, the page counts as read only after the last session that completes its cards.
+- Then: the next lesson, review the words, read the page again, or a game break.
 
 ---
 
-## 5. Teaching tools on the screen
+## 6. Teaching tools and the class timer
 
-The **"Teaching tools"** button opens a bar for writing and pointing on any page or card while you explain:
-- A normal pointer, pen, highlighter, arrow, rectangle, circle, text, laser pointer and eraser; with colours, thickness, undo, redo and clear.
-- **Highlight a word:** one tap on a word colours it alone, and a second tap removes the colour.
-- **Spotlight:** a tap on a word lights it up and dims the rest, or drag around a line to light it up.
-- **Curtain:** a cover you draw and then pull by its edge to reveal line by line.
-- **Board mode:** the page or card full screen for a projector; leave it with the Esc key.
-- What you draw stays with its page or card, and follows the word if the screen width changes.
+The **"Teaching tools"** button at the foot of the screen opens a bar to write and point on any page or card. The first time you open it, a short tour shows its tools.
+- **Write and point:** select and move (choose a drawing to move or resize it; Delete removes it), pen, highlighter, arrow, rectangle, circle, text, laser pointer and eraser, with colours and thickness. Each tool has a letter key, and Esc goes back to the pointer.
+- **Highlight a word:** one press colours that word alone; a second press removes the colour.
+- **Light up, dim the rest:** press a word to light it and dim everything else, or drag around a line to light it.
+- **Curtain:** draw a cover, then drag its edge to reveal line by line.
+- **Board mode:** the page or the card full screen for a projector; Esc leaves it.
+- **Sharing view:** hides what is meant for you (guidance, homework, notes) while a child or parent watches your screen. It is on your dashboard too.
+- **Traffic light:** green for a reading that was right, red for one that was wrong, with a colour and a sound.
+- **Undo** (Ctrl+Z) **and redo** (Ctrl+Y) and **Clear all**. Each stage and card keeps its own drawing, so one card's notes never sit on the next.
 
-In your settings you choose which tools appear, or hide the bar altogether.
+Your settings choose which tools you see, or hide the bar altogether.
 
-### A lesson with a student on Zoom
-Share the lesson window itself in Zoom: the student sees the card you see, and you grade with the buttons or the keyboard. To enlarge the card, press "Board mode". The same works with a projector in class.
+### The class timer
+The timer button sits beside the tools button: a countdown for the activity, with ready-made times you can adjust, pause and resume, and an extra minute. When time is up, it either alerts you or ends the activity. Drag the timer anywhere on the screen.
 
-### Class timer
-A countdown for an activity: ready-made times you can adjust, with pause, resume and add a minute; when time is up, either an alert or the end of the activity.
-
-### Traffic light
-A light you show on the screen to manage talking in the circle: green to talk, yellow to pay attention, red for silence.
+### Teaching online (Zoom and the like)
+Share the lesson's own window: the student sees the card you see, and you mark with the buttons or the keyboard. Turn on **"Sharing view"** so what is meant for you is hidden, and **"Board mode"** to enlarge the card. It works the same with a classroom projector.
 
 ---
 
-## 6. Games
+## 7. Games
+
+Open the games from **"Word games"** on a lesson's menu, or from **"Games"** in the student menu. Every game has a **"How to play"** button at the top that gives its rules in a few lines, and the game's name in its bar switches to another game of the same kind without going back.
 
 ### Word games
-They take their words from a page you choose, from the practice box, or from a page's mistakes. You judge each word as in the challenge, and the end of the round shows what was read correctly and what needs review:
-1. **Boxes:** the student opens a box and reads what is in it.
-2. **Curtain:** raises a curtain and reads what is behind it.
-3. **Wheel:** spins it and reads the word it stops on.
-4. **Cards:** draws a card from the deck; what needs practice goes back to the bottom.
-5. **Ladder:** climbs a step with every correct word up to the top.
-6. **Beehive:** a hexagon grid whose cells are marked by correct reading.
-7. **Treasure and fishing:** the student collects treasures or fish by reading their words.
+They take their words from a page you pick, from the **practice box**, or from the page's mistakes alone. Before playing, choose **who marks the reading**: the teacher or parent, or the student themself. Every word read right scores, and what needs review goes to the practice box:
+1. **Boxes:** the student opens a box and reads what is inside.
+2. **Curtain:** they lift a curtain and read what is behind it.
+3. **Wheel:** they spin it and read the word where it stops.
+4. **Cards:** they draw a card from the pile; one that needs practice goes back to the bottom.
+5. **Honeycomb:** a hexagonal grid whose cells are marked by reading right.
+6. **Ascension Ladder:** one rung up for each word read right, all the way to the top.
+7. **Cop and Robber:** a right reading brings the cop closer to the robber; a wrong one lets the robber run towards the exit.
+8. **Treasure chests and Fishing:** each word read right opens a chest of points or lands a fish, and the best score is kept.
 
 ### Break games
-Light breaks that do not affect lesson points: tic-tac-toe, four in a row, memory, dots and boxes, word search, mancala, rock paper scissors and "Teacher says". Some are played against the computer or against you on the same screen, and some ask a reading question before each turn. All work with the keyboard and a screen reader.
+Light breaks that do not touch the lesson's points: Tic-Tac-Toe, Connect 4, Memory Match, Dots and Boxes, Word Search, Mancala, Rock Paper Scissors and Teacher Says.
+- Tic-Tac-Toe, Connect 4, Dots and Boxes and Mancala are played against the computer (easy or smart) or against you on the same screen.
+- **A question before a move:** in those four, your settings can have the student read a word of the lesson every few moves; a wrong reading loses that move.
+- All of them work with the keyboard and a screen reader.
 
-In your settings you can hide any game from your students, and turn game breaks on or off.
-
----
-
-## 7. The practice box
-
-- Every word the reader stumbles on in the challenge or the games goes into their practice box, found in **"My words"**.
-- A word leaves the box only when it is read correctly **three times in a row** (you can change the number in your settings); a mistake in between resets the count to zero.
-- **Review modes:** a repeating cycle until all words are correct (the default), a single pass, or repeating a word straight away until it is correct.
-- If you have checked a word orally, delete it from the box, or mark it mastered in the student's report.
-
-"My words" also has the **words album**: every word the student has read correctly, ordered by the book's pages.
+Your settings turn the game breaks during the challenge on or off, choose where they come, and hide any game from your students.
 
 ---
 
-## 8. Levels, badges and certificates
+## 8. The practice box and words
 
-- **A level is a skill, not points:** the student reaches a new level whenever they complete a unit of the book (read all its pages). If they ask why their level has not gone up despite many points, it is because they have not finished their unit yet.
-- **Badges:** such as the first step, ten pages, a full week, and mastering twenty words from the box.
-- **Certificates:** each stage has a completion certificate with the student's name, and yours if they are in your class, to print and give to the family.
-- **Class leaderboard:** if you turn it on for your class, students see their class ranking by points. You can hide points and ranking from those who dislike competition.
+- Every word a student stumbles on in the challenge or a game goes into their box; find it under **"Words"** in the student menu.
+- A word leaves the box only when it is read right **three times in a row** (you can change the number in your settings); a slip in between sets the count back to zero.
+- **Ways to review:** a repeating round until every word is right (the default), a single pass, or repeating a word at once until it is right.
+- If you have checked their mastery aloud, clear their words from the box on their page in your dashboard.
 
----
-
-## 9. Placement test
-
-For a new student who already reads a little: thirty cards from the whole book, from easiest to hardest. You judge each card, and their stars and points do not change; at the end the test suggests the page to start from. It opens from the cards page or from "My profile".
+**"Words"** also holds the **word album**: every word the student has read right, by the pages of the book.
 
 ---
 
-## 10. Your students and their reports
+## 9. Levels, badges and certificates
 
-### The "My students" page
-The first page of the teacher dashboard:
-- Average correct reading, lessons done, words in the practice boxes, and who read today.
-- **Add a student:** by name, with a username and a PIN of four to six digits if you want them to sign in themselves.
-- **Students table:** where each one has reached, their reading rate, and their waiting words. Their name opens their report, and the **"Start"** button opens a grading session with them on the page they reached.
-- **Most missed words:** to review together.
+- **A level is a skill, not points:** a student reaches a new level each time they complete a unit of the book (read all its pages), from "Little explorer" to "Crown of Nur Al-Bayan". If a student asks why their level did not rise with all their points, it is because their unit is not finished yet.
+- **Badges:** First step, Ten pages, Five golden pages, No hard words (twenty words mastered from the box), and Peak reached (on the Ascension Ladder).
+- **Certificates:** each stage has a completion certificate with the student's name, to print and give to the family.
+- Your settings can hide points from a student who finds the competition stressful.
+
+---
+
+## 10. The placement test
+
+For a new student who can already read a little: thirty cards from the whole book, from easiest to hardest. You mark each card, and their stars and points do not change; at the end the test suggests the page to start from. Open it from **the student menu → Placement test**, or from the invitation on the Cards page.
+
+---
+
+## 11. The teacher dashboard
+
+### My students
+The first page of your dashboard:
+- **Start here:** five first steps that tick themselves: add a student, read a page with a student, try a game, open the teaching tools, and send homework. Hide it whenever you like.
+- **Open the book**, **Sharing view**, and **print a report** of your students.
+- **Your figures:** average accuracy, lessons done, words in the practice boxes, and who read today.
+- **+ Add student:** by name only.
+- **The students' table:** where each has reached, how accurately they read, and their waiting words. A name opens their page.
+- **Most missed words:** what most of your students missed, to review.
 - **Messages from the admin:** what the admin sent you.
-- **Print the class report.**
 
-### The grading session
-It opens the lesson page itself with the student as the reader on your device, and the top of the page says who you are reading with. Everything they read is saved in their record with your grading. Start it from the "Start" button in "My students", from the student's report, or by choosing them in "Who is reading now".
+### Reading with a student
+Pick the student in the **"Pick a student"** box; on your dashboard, picking opens the book straight on their next page. The lesson page shows who you are reading with, and everything they read is saved to their record with your marks. At the end of the challenge you write your note.
 
-### The student report
-- Where they have reached, their reading rate, points, reading time and mastered words.
-- **The pages they read** with their stars, with **"Start over"** to reset a page as if unread.
-- **Review words**, with buttons to mark one word or all of them mastered.
-- **Comparison:** the last lesson with the one before, and the last week and month with the ones before.
-- **Their homework:** overdue, then waiting, then done, each with a button to copy its link.
-- **This student's settings:** what they alone need, such as a larger font.
-- **A new PIN** if they forget it, and **print the report** for the parent.
-
-### Your note on the page
-On the lesson page you write your note on the student's performance on that page; it is kept in their record and nobody else sees it.
-
-### Homework
-From the **Homework** page in the teacher dashboard you create homework for a page or a game, send its link to the student or their parent, and see who has done it.
+### The student's page
+Opened from their name in "My students", in this order:
+- Where they have reached, their accuracy, points, reading time and words learned; with **print the report** for the parent and **Sharing view**.
+- **Words to review**, with marking them all learned in one press.
+- **Their homework:** waiting to be heard, then late, then waiting, then done; for each, copy its link, or listen to its recording and review it.
+- **Teacher's notes:** your notes with their dates, and adding a note for any page.
+- **The pages they have read** with their stars, with **"Start over"** to read a page again as if new.
+- **Comparison:** the last session against the one before, and the last week and month against the ones before, then the last 14 days.
+- **This student's settings:** what they alone need, such as larger text or no speed timer.
 
 ---
 
-## 11. Your settings
+## 12. Homework
 
-The settings button in the top bar opens one screen:
-- **Classes:** the "Use classes" switch.
-- **My settings for all readers:** they apply to every reader on your device and to your class students:
-  - **Lesson:** session length, the speed timer and its seconds, shuffling cards, no penalty for mistakes, leaving the challenge before the end, mistakes review mode, and how many correct readings take a word out of the box.
-  - **Display:** theme, font size, spacing, contrast, colouring syllables as in the book, and reduced motion.
-  - **Games:** game breaks, and visible games.
-  - **Points:** the leaderboard, and hiding points.
-  - **Sound:** cheering sounds.
-- **The chosen class's settings:** where this class differs from your settings.
-- **Locked settings:** what you lock, the class students take as you set it, and they see that it was set by their teacher.
-- **Teaching tools and class timer:** your own, following you in all your classes.
+### Setting homework
+On any lesson's menu, press **"Assign as homework"**:
+1. Type the student's name (the picked student fills it in) and the last day to hand it in.
+2. Pick the kind: **the page's challenge**, a **word game**, **record the whole page** (up to 5 minutes), or **record each card** (up to 30 seconds a card, assessed by the parent).
+3. Copy the link and send it to the parent; it opens without an account, with the page and how to do the homework.
 
-A student can change for themselves what you have not locked, such as turning off the speed timer if they need more time or use a screen reader.
+### Following homework
+The **Homework** page of your dashboard gathers every homework you made in four groups: **Waiting to be heard** (recordings waiting for your review), then **Late**, then **Waiting**, then **Done**, with when it was done. When a recording comes in, press **"Listen and review"**, then assess it or ask for it again. Each homework also shows on the student's page.
 
 ---
 
-## 12. Working offline
+## 13. Your settings
 
-- **Installing as an app:** in the browser choose "Add to Home Screen" or "Install app".
-- **When the network drops** a notice appears, reading works on the pages opened before, and progress is saved when the connection returns.
-- **Save the book on this device:** from "My profile", to download all the book's pages before the lesson if the network where you teach is weak.
+From **Teacher dashboard → Settings**, in tabs you move between with a press or the arrow keys; every change is saved at once. They apply to all your students:
+- **Lesson:** session length, the speed timer and its seconds, shuffling cards, no points off for a slip, leaving the challenge before it ends, how mistakes are reviewed, and how many right readings take a word out of the box; and what you see on the lesson screen (praise stickers, the report button, guidance folded or open).
+- **Games and sound:** game breaks and where they come, a question before a move, how long Teacher Says lasts, how treasure and fishing reward, hidden games, sound, and points and hiding them.
+- **Display:** text size, night mode, numerals, syllable colours as in the book, spacing and high contrast.
+- **Tools and timer:** the teaching tools you see, board mode, and the class timer.
+- **About your teaching:** optional answers only the admin sees, to know the teachers and improve the site for them.
+
+To change something for one student, open their page from "My students". At the top of the settings is **"Replay the tours"**.
 
 ---
 
-## 13. Frequently asked questions
+## 14. Working offline
+
+- **Install it as an app:** in the browser choose "Add to Home Screen" or "Install app".
+- **When the network drops** a notice shows, reading works on pages opened before, and progress is saved when the connection returns.
+- **Save the book on this device:** from the student's profile in the student menu, to download the book's pages and games before the lesson if the network where you teach is weak.
+
+---
+
+## 15. The keyboard
+
+- **?** shows every shortcut on the screen you are on.
+- Two keys mark the reading in the challenge and the games; they show on the two buttons.
+- **B** opens the praise stickers, and **F** goes full screen.
+- In the teaching tools: a letter for each tool, Esc for the pointer, Ctrl+Z to undo, Ctrl+Y to redo, and Delete to remove the chosen drawing.
+- Every screen and game works with the keyboard and a screen reader.
+
+---
+
+## 16. Common questions
 
 ### My student does not know where to start?
-Start the **placement test** with them; it suggests the right page in minutes.
+Start the **placement test** from the student menu; it suggests the right page in minutes.
+
+### My student read, but nothing shows on my dashboard?
+Make sure their name shows in the "Pick a student" box before reading; what is read with no student picked is saved for no one.
 
 ### We left the challenge halfway; is what they read lost?
-No. It is saved after every card, and coming back shows "Go on with the challenge" (or what was read is scored, depending on your setting).
+No. It is saved after every card, and back on the page "Go on with the challenge" shows (or what was read is scored, depending on your setting).
 
-### My student forgot their PIN?
-Give them a new one from their report. If the PIN is entered wrongly five times in a row, signing in is locked for five minutes.
+### I want to see the tours again?
+From **Settings → "Replay the tours"**.
 
-### Found a problem on the site?
-From the **"Help"** menu choose **"Report a problem"**, pick its type, and attach a screenshot if you like.
+### I found a mistake on the site?
+In the **"Help"** menu choose **"Report a problem"**, pick its kind, and attach a screenshot if you like.

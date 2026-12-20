@@ -180,7 +180,6 @@ export function ChaseGame({ from }: { from: string }) {
                 />
               </div>
             )}
-            <p className="nb-muted nb-center nb-m0">{t("chase.howTo")}</p>
             <div className="nb-row nb-row-btns nb-center">
               <GradeButtons keys="grade" focusId="nb-chase-grade" disabled={!queue.length} onGrade={grade} />
             </div>

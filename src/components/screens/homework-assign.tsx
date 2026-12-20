@@ -1,5 +1,6 @@
 "use client";
 
+import { markStart } from "@/components/app/tour";
 import { copyText } from "@/components/app/clipboard";
 import { useEffect, useId, useState } from "react";
 
@@ -86,6 +87,7 @@ export function HomeworkAssign({ bookPage }: { bookPage: number }) {
     setBusy(false);
     if (!res?.ok) return setError(t("homework.failed"));
     const h = (await res.json()) as HomeworkRow;
+    markStart("homework");
     setMade({ name: h.studentName, url: window.location.origin + homeworkPath(locale.code, h.token), page });
     setName("");
   };

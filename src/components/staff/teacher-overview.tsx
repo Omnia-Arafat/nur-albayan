@@ -17,6 +17,8 @@ import { ClassPicker } from "./class-picker";
 import type { TeacherNotice } from "@/modules/teachers/shared";
 
 import { TeacherInbox } from "./teacher-notices";
+import { StartHere } from "./start-here";
+import { DashboardTour, WelcomeTour } from "@/components/app/tours";
 import { PresentButton } from "@/components/app/present-button";
 
 /** Students whose accuracy is at or above this read as on track (a display threshold, not scoring). */
@@ -72,7 +74,7 @@ export function TeacherOverview({
             </>
           }
           side={
-            <span className="nb-row nb-center-y nb-no-print">
+            <span className="nb-row nb-center-y nb-no-print" data-tour="dash-actions">
               {/* The lesson starts here: the book opens, and a student is picked from the table or the page. */}
               <span className="nb-row nb-center-y">
                 <Link href={t.href("/cards")} className="nb-btn nb-btn-ok nb-w-auto">
@@ -90,14 +92,25 @@ export function TeacherOverview({
             </span>
           }
         >
-          <Kpis layout="four" items={kpi.map((k) => ({ ...k, label: t(k.label) }))} />
+          <div data-tour="dash-kpis">
+            <Kpis layout="four" items={kpi.map((k) => ({ ...k, label: t(k.label) }))} />
+          </div>
         </PageHead>
+        <StartHere
+          students={students.length > 0}
+          read={kpis.lessonsDone > 0 || students.some((s) => Boolean(s.reachedPage))}
+        />
         {/* Every student's marks: not for a child or parent watching a shared screen. */}
-        <section className="nb-card nb-anim-rise nb-adult">
+        <section className="nb-card nb-anim-rise nb-adult" data-tour="dash-students">
           <div className="nb-spread">
             <h2 className="nb-h2">{t("staff.students")}</h2>
           </div>
-          <AddStudent key={classroom.id} groupId={classroom.id} classes={own ? [] : classes} />
+          <AddStudent
+            key={classroom.id}
+            groupId={classroom.id}
+            classes={own ? [] : classes}
+            startOpen={students.length === 0}
+          />
           {students.length ? (
             <div className="nb-scroll-x">
               <table className="nb-table nb-table-wide nb-table-stack">
@@ -150,12 +163,13 @@ export function TeacherOverview({
               </table>
             </div>
           ) : (
-            <p className="nb-muted nb-m0">{t("teacher.noStudents")}</p>
+            // No student yet: the form above is open, and this says what it is for.
+            <p className="nb-note">{t(own ? "teacher.firstStudent" : "teacher.noStudents")}</p>
           )}
         </section>
       </div>
       <aside className="nb-col-side">
-        <section className="nb-card">
+        <section className="nb-card" data-tour="dash-hardest">
           <h2 className="nb-h2">{t("teacher.hardest")}</h2>
           {hardest.length ? (
             <div className="nb-hard">
@@ -174,6 +188,8 @@ export function TeacherOverview({
           <TeacherInbox notices={notices} embedded />
         </div>
         {leaders && <Leaderboard title={t("leaders.title")} rows={leaders} />}
+        <WelcomeTour />
+        <DashboardTour />
         <Link
           href={`${t.href("/teacher/settings")}?class=${classroom.id}`}
           className="nb-btn nb-btn-soft nb-w-auto nb-self-start nb-no-print"
