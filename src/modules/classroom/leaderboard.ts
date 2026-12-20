@@ -5,7 +5,7 @@ import { and, eq, inArray, isNull, sum } from "drizzle-orm";
 import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
 
-import { classroomStudents, type StudentRow } from "./service";
+import { classesAllowed, classroomStudents, type StudentRow } from "./service";
 
 const KEY = "gamification.leaderboardEnabled";
 
@@ -68,6 +68,7 @@ export async function classLeaderboard(db: Db, classroomId: string): Promise<Lea
 
 /** The classes a student belongs to whose leaderboard is on. */
 export async function studentLeaderboards(db: Db, studentId: string) {
+  if (!(await classesAllowed(db))) return [];
   const rooms = await db
     .select({ id: s.classrooms.id, name: s.classrooms.name })
     .from(s.classroomMembers)

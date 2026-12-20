@@ -35,6 +35,7 @@ export function StudentDetail({
   homework,
   settings,
   ownGroup = false,
+  pinSignIn = true,
   others = [],
 }: {
   report: StudentReport;
@@ -42,6 +43,8 @@ export function StudentDetail({
   settings: StudentSettingView[];
   /** A reader kept in the teacher's account (the teacher works without classes). */
   ownGroup?: boolean;
+  /** Whether students sign in with a PIN (not while the site's classes are off). */
+  pinSignIn?: boolean;
   /** The teacher's other classes, to move the student to (none for a reader kept in the account). */
   others?: { id: string; name: string }[];
 }) {
@@ -356,11 +359,11 @@ export function StudentDetail({
               ownGroup={ownGroup}
             />
           </div>
-          {(student.username || !ownGroup) && (
+          {((student.username && pinSignIn) || !ownGroup) && (
             <details className="nb-card nb-details nb-no-print nb-adult">
               <summary>{t(ownGroup ? "report.morePin" : "report.more", { name: student.name })}</summary>
               <div className="nb-stack-lg nb-fold-inner">
-                {student.username && (
+                {student.username && pinSignIn && (
                   <form className="nb-stack nb-adult" onSubmit={savePin} noValidate>
                     <h3 className="nb-h3 nb-m0">{t("report.newPin")}</h3>
                     <p className="nb-muted nb-small nb-m0">{t("report.pinHelp")}</p>

@@ -8,7 +8,7 @@ import { Select, Stepper, Switch } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
 import { PLAYABLE } from "@/modules/games/screens";
 import { clock, TIMER_MAX, TIMER_PRESETS } from "@/modules/teach/timer";
-import { LOCKABLE, LOCKED_KEY, numberList, stringList, TEXT_MAX } from "@/modules/settings/shared";
+import { LOCKABLE, LOCKED_KEY, numberList, SITE_CLASSES_KEY, stringList, TEXT_MAX } from "@/modules/settings/shared";
 import { TEACH_HIDDEN, TEACH_TOOLS } from "@/modules/teach/tools";
 
 export type SettingView = {
@@ -143,7 +143,8 @@ function useKeyList(setting: SettingView, endpoint: string, onSaved?: () => void
   const [list, setList] = useState(() => stringList(setting.value));
   const sent = useRef(list);
   const put = async (key: string, inList: boolean) => {
-    const apply = (from: string[], add: boolean) => (add ? [...new Set([...from, key])] : from.filter((k) => k !== key));
+    const apply = (from: string[], add: boolean) =>
+      add ? [...new Set([...from, key])] : from.filter((k) => k !== key);
     sent.current = apply(sent.current, inList);
     setList(sent.current);
     const r = await fetch(endpoint, {
@@ -204,6 +205,9 @@ function ValueControl({
   const t = useT();
   const [value, setValue] = useState(setting.value);
   const [error, setError] = useState<string | null>(null);
+  // Turning the site's classes off moves students, so it says what it does and asks once more first.
+  const weighty = setting.key === SITE_CLASSES_KEY;
+  const [asking, setAsking] = useState(false);
   const label = t(`setting.${setting.key}`);
   const save = async (v: unknown) => {
     const before = value;
@@ -226,7 +230,11 @@ function ValueControl({
   };
   const control =
     setting.type === "boolean" ? (
-      <Switch label={label} checked={value === true} onChange={save} />
+      <Switch
+        label={label}
+        checked={value === true}
+        onChange={(v) => (weighty && !v ? setAsking(true) : void save(v))}
+      />
     ) : setting.type === "integer" ? (
       <Stepper
         label={label}
@@ -251,6 +259,27 @@ function ValueControl({
   return (
     <div className="nb-setting">
       {control}
+      {weighty && <p className="nb-muted nb-small nb-m0">{t(`setting.${setting.key}Intro`)}</p>}
+      {asking && (
+        <div className="nb-report-confirm" role="group" aria-label={label}>
+          <span className="nb-small">{t(`setting.${setting.key}Confirm`)}</span>
+          <span className="nb-row nb-nowrap">
+            <button
+              type="button"
+              className="nb-btn nb-btn-ok nb-w-auto"
+              onClick={() => {
+                setAsking(false);
+                void save(false);
+              }}
+            >
+              {t("report.yes")}
+            </button>
+            <button type="button" className="nb-btn nb-btn-quiet" onClick={() => setAsking(false)}>
+              {t("teacher.cancel")}
+            </button>
+          </span>
+        </div>
+      )}
       {error && (
         <p className="nb-error nb-m0" role="alert">
           {error}
@@ -311,7 +340,8 @@ export function GameSwitches({
     return (
       <details className="nb-setting nb-game-switches nb-details">
         <summary>
-          {title} <span className="nb-muted">({t("teach.toolsCount", { n: t.num(on), total: t.num(games.length) })})</span>
+          {title}{" "}
+          <span className="nb-muted">({t("teach.toolsCount", { n: t.num(on), total: t.num(games.length) })})</span>
         </summary>
         {list}
       </details>

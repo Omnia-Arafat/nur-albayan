@@ -6,6 +6,7 @@ import * as s from "@/db/schema";
 import { supabaseConfigured } from "@/lib/supabase/server";
 import { safePath, socialProviders } from "@/modules/auth/redirect";
 import { studentSignInReady } from "@/modules/auth/student-session";
+import { classesAllowed } from "@/modules/classroom/service";
 import { localSignIn } from "@/modules/auth/viewer";
 import { titled } from "@/modules/i18n/title";
 
@@ -28,7 +29,7 @@ export default async function Page({ searchParams }: PageProps<"/[locale]/sign-i
         email: supabaseConfigured(),
         local,
         social: supabaseConfigured() ? socialProviders() : [],
-        student: studentSignInReady(),
+        student: studentSignInReady() && (await classesAllowed(db)),
       }}
       asStudent={as === "student"}
       people={people}

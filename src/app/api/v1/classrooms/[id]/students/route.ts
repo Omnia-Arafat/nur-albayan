@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { body, guard, privateJson, problem } from "@/lib/api";
-import { addStudent, classroomStudents, isOwnGroup, ownsClassroom } from "@/modules/classroom/service";
+import { addStudent, classClosed, classroomStudents, isOwnGroup, ownsClassroom } from "@/modules/classroom/service";
 
 const newStudent = z.object({
   displayName: z.string().trim().min(1).max(40),
@@ -31,6 +31,7 @@ export async function POST(req: Request, ctx: RouteContext<"/api/v1/classrooms/[
   if (g.error) return g.error;
   const { id } = await ctx.params;
   if (!(await ownsClassroom(g.db, g.viewer, id))) return problem(404, "No such classroom");
+  if (await classClosed(g.db, g.viewer, id)) return problem(403, "Classes are turned off");
   const b = await body(req, newStudent);
   if (b.error) return b.error;
   try {

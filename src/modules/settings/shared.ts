@@ -13,6 +13,15 @@ const OWN_SECTIONS = ["teach", "timer", "lock", "classes"];
 export const CLASSES_KEY = "teacher.classes";
 
 /**
+ * Whether the site offers classes at all (the administrator's switch). Off: no teacher works with classes, no class
+ * is opened, no student signs in with a class code, and class leaderboards and class settings are not applied.
+ * Classes, members and codes stay stored for when it is on again.
+ */
+export const SITE_CLASSES_KEY = "site.classes";
+/** Settings that only mean something with classes: hidden while the site's classes are off. */
+export const CLASS_ONLY_KEYS = [CLASSES_KEY, LOCKED_KEY, "gamification.leaderboardEnabled"];
+
+/**
  * Whether a setting is one a teacher sets for all their readers at once (their own device's and their classes'
  * students'): every reader, lesson and game setting, but not the teaching tools, the timer, or a class's lists
  * (its hidden games and its lock).

@@ -17,7 +17,7 @@ import type { TeachToolsView } from "@/modules/teach/tools";
 import { ClassPicker } from "./class-picker";
 import { byGroup, SettingControl, type SettingView } from "./setting-control";
 import { LessonScreenSettings, TeachToolsSettings } from "./teach-tools-settings";
-import { TABS, TAB_GROUPS, type Tab } from "./settings-tabs";
+import { TAB_GROUPS, tabsFor, type Tab } from "./settings-tabs";
 import { TimerSettings } from "./timer-settings";
 
 /**
@@ -27,6 +27,7 @@ import { TimerSettings } from "./timer-settings";
  */
 export function TeacherSettings({
   tab: first,
+  classesAllowed = true,
   classesOn,
   classes,
   current,
@@ -37,6 +38,8 @@ export function TeacherSettings({
   card,
 }: {
   tab: Tab;
+  /** Whether the site offers classes at all (off: no classes tab). */
+  classesAllowed?: boolean;
   classesOn: boolean;
   classes: { id: string; name: string; students: number }[];
   current: { id: string; name: string } | null;
@@ -74,7 +77,13 @@ export function TeacherSettings({
       <PageHead title={t("staff.settings")} intro={t("teacher.settingsIntro")}>
         <ReplayToursButton />
       </PageHead>
-      <Tabs label={t("staff.settings")} tabs={TABS} value={tab} onChange={pick} name={(v) => t(`teacher.tab.${v}`)} />
+      <Tabs
+        label={t("staff.settings")}
+        tabs={tabsFor(classesAllowed)}
+        value={tab}
+        onChange={pick}
+        name={(v) => t(`teacher.tab.${v}`)}
+      />
       <div className="nb-stack-lg" role="tabpanel" id="nb-settings-panel" aria-labelledby={`nb-tab-${tab}`}>
         {mine.length > 0 && (
           <section className="nb-card nb-anim-rise nb-overflow-visible" aria-labelledby="nb-my-defaults">
@@ -101,7 +110,7 @@ export function TeacherSettings({
             <TimerSettings view={timer} />
           </div>
         )}
-        {tab === "classes" && (
+        {tab === "classes" && classesAllowed && (
           <>
             <section className="nb-card nb-anim-rise" aria-labelledby="nb-classes-mode">
               <h2 className="nb-h2 nb-m0" id="nb-classes-mode">

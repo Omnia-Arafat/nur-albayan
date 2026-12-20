@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { body, guard, privateJson, problem } from "@/lib/api";
+import { classesAllowed } from "@/modules/classroom/service";
 import { setSetting } from "@/modules/settings/service";
 import { CLASSES_KEY } from "@/modules/settings/shared";
 
@@ -13,6 +14,7 @@ export async function PUT(req: Request) {
   if (g.error) return g.error;
   const b = await body(req, z.object({ on: z.boolean() }));
   if (b.error) return b.error;
+  if (b.data.on && !(await classesAllowed(g.db))) return problem(403, "Classes are turned off");
   const out = await setSetting(g.db, "teacher", g.viewer.profileId, CLASSES_KEY, b.data.on);
   return out.ok ? privateJson(out) : problem(400, out.error);
 }

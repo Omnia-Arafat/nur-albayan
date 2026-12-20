@@ -10,7 +10,7 @@ vi.mock("server-only", () => ({}));
 
 const svc = await import("@/modules/classroom/service");
 const { setSetting, studentSettings } = await import("@/modules/settings/service");
-const { CLASSES_KEY } = await import("@/modules/settings/shared");
+const { CLASSES_KEY, SITE_CLASSES_KEY } = await import("@/modules/settings/shared");
 const { keepReader, progressSnapshot } = await import("@/modules/progress/claim");
 
 const solo = { profileId: "00000000-0000-4000-8000-0000000000a1", roleKey: "teacher" };
@@ -93,5 +93,25 @@ describe("a teacher who works without classes", () => {
     ).not.toBeNull();
     const twins = (await svc.classroomStudents(db, solo.profileId)).filter((x) => x.name === "Twin");
     expect(twins).toHaveLength(1);
+  });
+
+  it("turns classes off for the whole site, moving class students to their teacher's own list", async () => {
+    expect(await svc.classesAllowed(db)).toBe(true);
+    expect((await setSetting(db, "platform", null, SITE_CLASSES_KEY, false)).ok).toBe(true);
+    await svc.keepClassStudents(db);
+    expect(await svc.classesAllowed(db)).toBe(false);
+    expect(await svc.classesOn(db, withClass)).toBe(false);
+    expect(await svc.teacherGroups(db, withClass)).toMatchObject([{ id: withClass.profileId, own: true, students: 1 }]);
+    expect(await svc.isMember(db, withClass.profileId, pupil)).toBe(true);
+    // The class and its member stay, for when classes are on again.
+    expect(await svc.isMember(db, room, pupil)).toBe(true);
+    expect(await svc.classClosed(db, withClass, room)).toBe(true);
+    expect(await svc.classClosed(db, withClass, withClass.profileId)).toBe(false);
+    await setSetting(db, "platform", null, SITE_CLASSES_KEY, true);
+    await svc.releaseClassStudents(db);
+    expect(await svc.teacherGroups(db, withClass)).toMatchObject([{ id: room, own: false }]);
+    // Back as it was: in the class only, not also in the teacher's own list.
+    expect(await svc.isMember(db, withClass.profileId, pupil)).toBe(false);
+    expect(await svc.isMember(db, solo.profileId, kept)).toBe(true);
   });
 });

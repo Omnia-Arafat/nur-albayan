@@ -7,5 +7,10 @@ export const TAB_GROUPS: Partial<Record<Tab, string[]>> = {
   games: ["games", "sound", "gamification"],
   display: ["display"],
 };
-export const settingsTab = (asked: string | undefined, classAsked: boolean): Tab =>
-  TABS.includes(asked as Tab) ? (asked as Tab) : classAsked ? "classes" : "lesson";
+/** The tabs shown: no classes tab while the site's classes are off. */
+export const tabsFor = (classesAllowed: boolean): Tab[] =>
+  classesAllowed ? TABS : TABS.filter((x) => x !== "classes");
+export const settingsTab = (asked: string | undefined, classAsked: boolean, classesAllowed = true): Tab => {
+  const tabs = tabsFor(classesAllowed);
+  return tabs.includes(asked as Tab) ? (asked as Tab) : classAsked && classesAllowed ? "classes" : "lesson";
+};

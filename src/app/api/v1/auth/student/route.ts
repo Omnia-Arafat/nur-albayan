@@ -10,6 +10,7 @@ import {
   studentSignInReady,
   studentToken,
 } from "@/modules/auth/student-session";
+import { classesAllowed } from "@/modules/classroom/service";
 
 /** A class student signs in with the class code, their username and PIN (no email). */
 export async function POST(req: Request) {
@@ -23,7 +24,10 @@ export async function POST(req: Request) {
     }),
   );
   if (b.error) return b.error;
-  const r = await checkStudentPin(await getDb(), b.data);
+  const db = await getDb();
+  // Students sign in with a class code: none while the site's classes are off.
+  if (!(await classesAllowed(db))) return problem(403, "Classes are turned off");
+  const r = await checkStudentPin(db, b.data);
   if (!r.ok) return problem(r.reason === "locked" ? 429 : 401, "Sign-in failed", { reason: r.reason });
   const token = studentToken(r.studentId);
   (await cookies()).set(STUDENT_COOKIE, token.value, studentCookie(token.maxAge));

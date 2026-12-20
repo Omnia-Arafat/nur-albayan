@@ -1,10 +1,12 @@
 "use client";
 
 import { PageHead } from "@/components/book/parts";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { useT } from "@/components/app/app-data";
 import type { AdminGame } from "@/modules/games/admin";
+import { SITE_CLASSES_KEY } from "@/modules/settings/shared";
 import { TIMER_PRESETS } from "@/modules/teach/timer";
 import { TEACH_HIDDEN } from "@/modules/teach/tools";
 
@@ -16,6 +18,7 @@ import { byGroup, GameSwitches, SettingControl, type SettingView } from "./setti
  */
 export function AdminSettings({ settings, games }: { settings: SettingView[]; games: AdminGame[] }) {
   const t = useT();
+  const router = useRouter();
   const [on, setOn] = useState(() => Object.fromEntries(games.map((g) => [g.key, g.enabled])));
   const saveGame = async (key: string, enabled: boolean) => {
     const r = await fetch("/api/v1/admin/games", {
@@ -44,7 +47,13 @@ export function AdminSettings({ settings, games }: { settings: SettingView[]; ga
               {t(`setting.group.${group}`)}
             </h2>
             {items.map((s) => (
-              <SettingControl key={s.key} setting={s} endpoint="/api/v1/admin/settings" />
+              <SettingControl
+                key={s.key}
+                setting={s}
+                endpoint="/api/v1/admin/settings"
+                // The classes switch shows or hides the settings that belong to classes.
+                onSaved={s.key === SITE_CLASSES_KEY ? () => router.refresh() : undefined}
+              />
             ))}
             {group === "games" && (
               <GameSwitches

@@ -491,6 +491,16 @@
     ]
   },
   {
+    "key": "site.classes",
+    "type": "boolean",
+    "defaultValue": true,
+    "group": "site",
+    "allowedScopes": [
+      "platform"
+    ],
+    "position": 2
+  },
+  {
     "key": "issues.enabled",
     "type": "boolean",
     "defaultValue": true,

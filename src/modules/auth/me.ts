@@ -8,7 +8,7 @@ import { supabaseConfigured } from "@/lib/supabase/server";
 import { socialProviders } from "@/modules/auth/redirect";
 import { studentSignInReady } from "@/modules/auth/student-session";
 import { localSignIn, type Viewer } from "@/modules/auth/viewer";
-import { classesOn } from "@/modules/classroom/service";
+import { classesAllowed, classesOn } from "@/modules/classroom/service";
 
 /** Who is signed in (if anyone) and which sign-in methods this site offers: GET /api/v1/me, and the boot. */
 export async function meFor(db: Db, viewer: Viewer | null) {
@@ -45,7 +45,7 @@ export async function meFor(db: Db, viewer: Viewer | null) {
       email: supabaseConfigured(),
       local: localSignIn(),
       social: supabaseConfigured() ? socialProviders() : [],
-      student: studentSignInReady(),
+      student: studentSignInReady() && (await classesAllowed(db)),
     },
   };
 }

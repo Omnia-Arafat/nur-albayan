@@ -7,7 +7,7 @@ import { and, asc, count, eq, gte, inArray, isNull, sql } from "drizzle-orm";
 
 import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
-import { CLASSES_KEY } from "@/modules/settings/shared";
+import { CLASSES_KEY, SITE_CLASSES_KEY } from "@/modules/settings/shared";
 
 export type StudentRow = {
   id: string;
@@ -63,11 +63,50 @@ export async function listClassrooms(db: Db, viewer: { profileId: string; roleKe
  */
 export const isOwnGroup = (viewer: { profileId: string }, classroomId: string) => classroomId === viewer.profileId;
 
+/** Whether the site offers classes (the administrator's switch; on unless turned off). */
+export async function classesAllowed(db: Db) {
+  const [row] = await db
+    .select({ value: s.settings.value })
+    .from(s.settings)
+    .where(and(eq(s.settings.scope, "platform"), isNull(s.settings.scopeId), eq(s.settings.key, SITE_CLASSES_KEY)));
+  return row?.value !== false;
+}
+
 /**
- * Whether a teacher works with classes: their own choice, else yes when they already have a class (so nothing
- * they used disappears), else no.
+ * When the site's classes are turned off: each student who is only in a class (not kept in any teacher's account)
+ * becomes a reader kept by the teacher of their latest class, so their teacher still sees them and their progress
+ * under "My students". They stay members of the class too, for when classes are on again.
+ */
+export async function keepClassStudents(db: Db) {
+  await db.execute(sql`
+    update students st set kept_by_profile_id = x.owner, updated_at = now()
+    from (
+      select distinct on (m.student_id) m.student_id, c.owner_teacher_id as owner
+      from classroom_members m join classrooms c on c.id = m.classroom_id
+      where c.archived_at is null
+      order by m.student_id, m.joined_at desc, c.created_at desc
+    ) x
+    where st.id = x.student_id and st.kept_by_profile_id is null and st.profile_id is null`);
+}
+
+/**
+ * When the site's classes are on again: the students moved by keepClassStudents go back to being only in their
+ * class. A reader kept by a teacher is never also in a class of theirs otherwise, so these are exactly those moved.
+ */
+export async function releaseClassStudents(db: Db) {
+  await db.execute(sql`
+    update students st set kept_by_profile_id = null, updated_at = now()
+    where st.kept_by_profile_id is not null and exists (
+      select 1 from classroom_members m join classrooms c on c.id = m.classroom_id
+      where m.student_id = st.id and c.owner_teacher_id = st.kept_by_profile_id and c.archived_at is null)`);
+}
+
+/**
+ * Whether a teacher works with classes: never while the site's classes are off; else their own choice, else yes
+ * when they already have a class (so nothing they used disappears), else no.
  */
 export async function classesOn(db: Db, viewer: { profileId: string }) {
+  if (!(await classesAllowed(db))) return false;
   const [row] = await db
     .select({ value: s.settings.value })
     .from(s.settings)
@@ -98,6 +137,11 @@ export async function ownsClassroom(db: Db, viewer: { profileId: string; roleKey
   if (isOwnGroup(viewer, classroomId)) return true;
   const [c] = await db.select().from(s.classrooms).where(eq(s.classrooms.id, classroomId));
   return Boolean(c && (viewer.roleKey === "admin" || c.ownerTeacherId === viewer.profileId));
+}
+
+/** Whether a class (not a teacher's own group) is closed to changes because the site's classes are off. */
+export async function classClosed(db: Db, viewer: { profileId: string }, classroomId: string) {
+  return !isOwnGroup(viewer, classroomId) && !(await classesAllowed(db));
 }
 
 /** Whether the id names a class (else it is a teacher's own group of readers). */

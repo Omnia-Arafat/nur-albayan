@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { groupsFor, requireStaff } from "@/components/staff/access";
 import { StudentDetail } from "@/components/staff/student-detail";
 import { studentReport } from "@/modules/classroom/report";
-import { isMember } from "@/modules/classroom/service";
+import { classesAllowed, isMember } from "@/modules/classroom/service";
 import { homeworkOf, sameLearner } from "@/modules/homework/service";
 import { studentSettings } from "@/modules/settings/service";
 import { titled } from "@/modules/i18n/title";
@@ -31,9 +31,10 @@ export default async function Page({ params, searchParams }: PageProps<"/[locale
   // A teacher's own readers have no class row, so their group's name comes from the page's language.
   const report = room!.own ? { ...found, classroom: { ...found.classroom, name: room!.name } } : found;
   // Homework knows its learner by the name the teacher typed, so this student's are the ones under their name.
-  const [all, settings] = await Promise.all([
+  const [all, settings, pinSignIn] = await Promise.all([
     homeworkOf(db, viewer.profileId),
     studentSettings(db, room!.id, studentId),
+    classesAllowed(db),
   ]);
   const homework = all.filter((h) => sameLearner(h.studentName, report.student.name));
   return (
@@ -42,6 +43,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[locale
       homework={homework}
       settings={settings}
       ownGroup={room!.own}
+      pinSignIn={pinSignIn}
       others={classes.filter((c) => c.id !== room!.id && !c.own).map((c) => ({ id: c.id, name: c.name }))}
     />
   );

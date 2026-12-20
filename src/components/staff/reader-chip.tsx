@@ -56,10 +56,13 @@ export function ReaderChip({ inBar = false, onPicked }: { inBar?: boolean; onPic
   };
   const here = new Set<string>();
   for (const p of device.profiles) {
-    if (p.room) {
-      here.add(p.room.studentId);
-      add(p.room.classroomId, p.room.className, { value: p.id, label: p.name });
-    } else add("own", t(viewer?.ownGroup ? "reader.mine" : "reader.others"), { value: p.id, label: p.name });
+    // One student once, even if this device holds them both from a class and from the teacher's own list.
+    const sid = p.room?.studentId ?? p.link?.studentId;
+    if (sid && here.has(sid)) continue;
+    if (sid) here.add(sid);
+    // Without classes (the teacher's choice, or the site's), a class student is listed with the teacher's own.
+    if (p.room && !viewer?.ownGroup) add(p.room.classroomId, p.room.className, { value: p.id, label: p.name });
+    else add("own", t(viewer?.ownGroup ? "reader.mine" : "reader.others"), { value: p.id, label: p.name });
   }
   for (const c of classStudents)
     if (!here.has(c.studentId))
