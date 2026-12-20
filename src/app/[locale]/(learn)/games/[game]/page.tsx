@@ -9,6 +9,7 @@ import { RockPaperScissors } from "@/components/screens/rps-game";
 import { TeacherSays } from "@/components/screens/teacher-says";
 import { WordSearch } from "@/components/screens/wordsearch-game";
 import { Ladder } from "@/components/screens/ladder";
+import { ChaseGame } from "@/components/screens/chase-game";
 import { WordWall } from "@/components/screens/word-wall";
 import { REWARD_GAMES } from "@/modules/games/rewards";
 import { PLAYABLE, WALL_GAMES } from "@/modules/games/screens";
@@ -24,6 +25,7 @@ export async function generateMetadata(props: PageProps<"/[locale]/games/[game]"
 /** The screen for each playable game, by its key in seed/games.json (see modules/games/screens). */
 const SCREENS: Record<string, (p: { from: string }) => React.ReactNode> = {
   ladder: Ladder,
+  chase: ChaseGame,
   xo: TicTacToe,
   connect4: ConnectFour,
   memory: MemoryMatch,

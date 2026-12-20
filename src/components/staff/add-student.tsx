@@ -1,6 +1,6 @@
 "use client";
 
-import { PinInput } from "@/components/book/controls";
+import { Select } from "@/components/book/controls";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
@@ -8,15 +8,16 @@ import { useT } from "@/components/app/app-data";
 
 /**
  * "Add student" on the teacher's students page: a button that opens the form under its heading (which takes the
- * focus). The form stays open and empty for the next student, and says who was added.
+ * focus). A name is all it asks; a teacher with classes also picks the class (the one on screen first). No sign-in
+ * name or PIN: the teacher reads with the student. The form stays open and empty for the next student, and says who
+ * was added.
  */
-export function AddStudent({ groupId }: { groupId: string }) {
+export function AddStudent({ groupId, classes = [] }: { groupId: string; classes?: { id: string; name: string }[] }) {
   const t = useT();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
-  const [username, setUsername] = useState("");
-  const [pin, setPin] = useState("");
+  const [target, setTarget] = useState(groupId);
   const [error, setError] = useState<string | null>(null);
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
@@ -28,21 +29,17 @@ export function AddStudent({ groupId }: { groupId: string }) {
   const add = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return setError(t("teacher.needName"));
-    if (pin && !/^\d{4,6}$/.test(pin)) return setError(t("teacher.pinRule"));
     setBusy(true);
     setError(null);
-    const r = await fetch(`/api/v1/classrooms/${groupId}/students`, {
+    const r = await fetch(`/api/v1/classrooms/${target}/students`, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ displayName: name, username, pin }),
+      body: JSON.stringify({ displayName: name }),
     }).catch(() => null);
     setBusy(false);
-    if (r?.status === 409) return setError(t("teacher.usernameTaken"));
     if (!r?.ok) return setError(t("admin.saveFailed", { error: r?.status ?? 0 }));
     setNote(t("teacher.added", { name: name.trim() }));
     setName("");
-    setUsername("");
-    setPin("");
     router.refresh();
   };
 
@@ -68,21 +65,14 @@ export function AddStudent({ groupId }: { groupId: string }) {
             <span className="nb-label">{t("teacher.studentName")}</span>
             <input className="nb-input" value={name} maxLength={40} onChange={(e) => setName(e.target.value)} />
           </label>
-          <label className="nb-field">
-            <span className="nb-label">{t("teacher.username")}</span>
-            <input
-              className="nb-input"
-              dir="ltr"
-              autoComplete="off"
-              value={username}
-              maxLength={24}
-              onChange={(e) => setUsername(e.target.value.replace(/[^a-z0-9._-]/gi, ""))}
+          {classes.length > 1 && (
+            <Select
+              label={t("teacher.class")}
+              value={target}
+              options={classes.map((c) => ({ value: c.id, label: c.name }))}
+              onChange={setTarget}
             />
-          </label>
-          <label className="nb-field">
-            <span className="nb-label">{t("teacher.pin")}</span>
-            <PinInput value={pin} onChange={setPin} />
-          </label>
+          )}
           {error && (
             <p className="nb-error nb-m0" role="alert">
               {error}

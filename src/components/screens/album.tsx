@@ -1,5 +1,6 @@
 "use client";
 
+import { useStaffReaderName } from "@/components/staff/reader-chip";
 import { useToolUse } from "@/components/app/usage";
 import type { ReactNode } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -31,6 +32,7 @@ export function Album({ top }: { top?: ReactNode } = {}) {
   const { lessons } = useApp();
   const t = useT();
   const me = active(useDevice());
+  const of = useStaffReaderName();
   const [words, setWords] = useState<Map<string, Word>>(new Map());
   const [recent, setRecent] = useState(false);
   const [shown, setShown] = useState(PAGES_AT_ONCE);
@@ -79,7 +81,7 @@ export function Album({ top }: { top?: ReactNode } = {}) {
       {top}
       <PageHead
         level={top ? 2 : 1}
-        title={t("album.title")}
+        title={of ? t("album.titleOf", { name: of }) : t("album.title")}
         intro={t("album.intro")}
         // Under "My words" its title carries this picture already.
         icon={top ? undefined : { name: "album", tone: "sky" }}
@@ -112,7 +114,11 @@ export function Album({ top }: { top?: ReactNode } = {}) {
         <section className="nb-card nb-friend-note">
           <Companion size={56} />
           <div className="nb-stack-sm">
-            <p className="nb-muted nb-m0">{t(ids.length ? "album.noneRecent" : "album.empty")}</p>
+            <p className="nb-muted nb-m0">
+              {of
+                ? t(ids.length ? "album.noneRecentOf" : "album.emptyOf", { name: of })
+                : t(ids.length ? "album.noneRecent" : "album.empty")}
+            </p>
             <StartReading />
           </div>
         </section>

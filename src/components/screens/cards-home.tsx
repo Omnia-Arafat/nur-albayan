@@ -1,5 +1,6 @@
 "use client";
 
+import { useStaffReaderName } from "@/components/staff/reader-chip";
 import { Dua } from "@/components/book/dua";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -60,10 +61,11 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
   const { lessons, catalog } = useApp();
   const t = useT();
   const me = active(useDevice());
+  const of = useStaffReaderName();
   const stages = bookMap(lessons);
   const withRules = new Set(rulePages);
   const started = Object.values(me?.records ?? {}).some((r) => r.completedCount > 0);
-  // A teacher is not offered the placement test: it is the learner's (they can still open it from its page).
+  // A teacher is offered the placement test for the student they picked, not for themselves.
   const staff = useMe().me?.viewer?.staff === true;
   // Where to go on: the first page not done after the last one done (else the first page not done at all).
   const all = stages.flatMap((st) => st.units.flatMap((u) => u.pages));
@@ -182,12 +184,16 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
         </div>
       </div>
 
-      {/* A learner who has not read yet is offered the placement test first, above the units, then its suggested start page. */}
-      {!started && !staff && (
+      {/* A reader who has not read yet is offered the placement test first, above the units, then its suggested start page. */}
+      {!started && (!staff || me) && (
         <section className="nb-placement-band nb-anim-rise" style={pillVars("lavender")}>
           <Icon name="flag" size={36} />
           <p className="nb-m0">
-            {me?.placement ? t("placement.yourStart", { page: me.placement.start }) : t("placement.invite")}
+            {me?.placement
+              ? t("placement.yourStart", { page: me.placement.start })
+              : of
+                ? t("placement.inviteOf", { name: of })
+                : t("placement.invite")}
           </p>
           <span className="nb-row">
             {me?.placement && (
@@ -249,7 +255,7 @@ export function CardsHome({ rulePages = [] }: { rulePages?: number[] }) {
             <p className="nb-row nb-wrap nb-center-y nb-m0">
               <span className="nb-muted">{t("review.bankText", { n: t.num(practice) })}</span>
               <Link href={t.href("/words")} className="nb-btn nb-btn-ok nb-w-auto">
-                <Icon name="box" size={22} /> {t("review.toBank")}
+                <Icon name="box" size={22} /> {of ? t("review.toBankOf", { name: of }) : t("review.toBank")}
               </Link>
             </p>
           )}

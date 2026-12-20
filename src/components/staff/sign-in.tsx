@@ -102,17 +102,15 @@ export function SignIn({
         ) : (
           who === "account" && !methods.email && <p className="nb-muted nb-m0">{t("signIn.soon")}</p>
         )}
-        {methods.student && (
-          <button
-            type="button"
-            className="nb-btn nb-btn-quiet nb-self-start"
-            onClick={() => setWho(who === "account" ? "student" : "account")}
-          >
-            {t(who === "account" ? "signIn.who.toStudent" : "signIn.who.toAccount")}
+        {/* A student's own sign-in is not offered for now (teachers read with their students); a link with
+            ?as=student still opens it, and from there the way back. */}
+        {methods.student && who === "student" && (
+          <button type="button" className="nb-btn nb-btn-quiet nb-self-start" onClick={() => setWho("account")}>
+            {t("signIn.who.toAccount")}
           </button>
         )}
         <Link href={t.href("/cards")} className="nb-btn nb-btn-quiet nb-self-start">
-          {t("staff.toApp")}
+          {t("signIn.toIndex")}
         </Link>
       </PageHead>
     </main>

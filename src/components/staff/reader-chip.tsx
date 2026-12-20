@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 
 import { lastStaff, useMe } from "@/components/app/account";
 import { announce } from "@/components/app/announce";
@@ -12,7 +12,7 @@ import { readWithStudent } from "@/components/app/sync";
 import { Combobox, type ComboOption } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
 import { PageHead } from "@/components/book/parts";
-import { useClassStudents } from "@/components/screens/class-reading";
+import { forgetClassStudents, useClassStudents } from "@/components/screens/class-reading";
 import { active, NO_READER } from "@/modules/progress/local";
 import { readDevice, useDevice, writeDevice } from "@/modules/progress/store";
 
@@ -24,10 +24,21 @@ export function useStaffViewer(): boolean {
 }
 
 /**
+ * The picked student's name when a teacher is reading with one, else null: a student's own screens then speak of
+ * that student ("Adam's words") rather than to the reader ("My words").
+ */
+export function useStaffReaderName(): string | null {
+  const staff = useStaffViewer();
+  const me = active(useDevice());
+  return staff && me ? me.name : null;
+}
+
+/**
  * The one place a teacher picks the student they read with, in the header and in the lesson bar: the students of
  * each class (those read with before are on the device; the others come from their class on picking), the
- * teacher's own readers, and ending the reading. Nothing else on the site switches the reader for a teacher. In the
- * dashboard, picking a student also opens the book, where their next page waits.
+ * teacher's own readers, and ending the reading. A teacher without classes adds a new student here by typing their
+ * name. Nothing else on the site switches the reader for a teacher. In the dashboard, picking a student also opens
+ * the book, where their next page waits.
  */
 export function ReaderChip({ inBar = false, onPicked }: { inBar?: boolean; onPicked?: () => void }) {
   const t = useT();
@@ -66,7 +77,37 @@ export function ReaderChip({ inBar = false, onPicked }: { inBar?: boolean; onPic
       : [{ value: "classes", label: t("reader.noStudents"), icon: <Icon name="grid-3" size={22} /> }]),
   ];
 
+  // Without classes, a name not on the list is added as a new student of the teacher's, and read with at once.
+  const own = viewer?.ownGroup ?? null;
+  const typedAction = own
+    ? (name: string): ComboOption => ({
+        value: `add:${name.slice(0, 40)}`,
+        label: t("reader.add", { name: name.slice(0, 40) }),
+        icon: <Icon name="profile" size={22} />,
+      })
+    : undefined;
+  const adding = useRef(false);
+  const addStudent = async (name: string) => {
+    if (!own || adding.current) return;
+    adding.current = true;
+    const r = await fetch(`/api/v1/classrooms/${own}/students`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ displayName: name }),
+    }).catch(() => null);
+    const made = r?.ok ? ((await r.json()) as { id: string }) : null;
+    const ok = made && (await readWithStudent({ classroomId: own, studentId: made.id, className: "" }, true));
+    forgetClassStudents();
+    adding.current = false;
+    // Added but not opened here: the student is in the list now, so the teacher picks them rather than adding again.
+    if (!made) return announce(t("reader.addFailed"));
+    if (!ok) return announce(t("reader.addedPick", { name }));
+    announce(t("teacher.added", { name }));
+    onPicked?.();
+  };
+
   const pick = (value: string) => {
+    if (value.startsWith("add:")) return void addStudent(value.slice(4));
     if (value === "end") return writeDevice({ ...readDevice(), activeId: NO_READER });
     if (value === "classes") return router.push(t.href("/teacher/classes"));
     const [kind, classroomId, studentId] = value.split(":");
@@ -89,6 +130,7 @@ export function ReaderChip({ inBar = false, onPicked }: { inBar?: boolean; onPic
       value={me?.id ?? null}
       groups={lists}
       actions={actions}
+      typedAction={typedAction}
       emptyText={t("reader.noMatch")}
       leading={<Avatar profile={me} />}
       className={`nb-reader-chip${inBar ? " nb-reader-chip-bar" : ""}${me ? "" : " nb-reader-chip-none"}`}

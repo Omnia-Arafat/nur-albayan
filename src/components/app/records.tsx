@@ -141,7 +141,16 @@ export function SessionRecap({ log, hideScores }: { log: LogEntry[]; hideScores:
 }
 
 /** «أرقامي القياسية»: the best day and session so far, and this week and month beside the ones before. */
-export function PersonalRecords({ log, hideScores }: { log: LogEntry[]; hideScores: boolean }) {
+export function PersonalRecords({
+  log,
+  hideScores,
+  name = null,
+}: {
+  log: LogEntry[];
+  hideScores: boolean;
+  /** The student a teacher reads with, whom the empty note then speaks of. */
+  name?: string | null;
+}) {
   const t = useT();
   const { locale } = useApp();
   const measure: Measure = hideScores ? "right" : "points";
@@ -183,7 +192,7 @@ export function PersonalRecords({ log, hideScores }: { log: LogEntry[]; hideScor
         {t("records.title")}
       </h2>
       {log.length === 0 ? (
-        <p className="nb-sub nb-m0">{t("records.none")}</p>
+        <p className="nb-sub nb-m0">{name ? t("records.noneOf", { name }) : t("records.none")}</p>
       ) : (
         <>
           <p className="nb-sub">

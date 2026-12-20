@@ -7,6 +7,7 @@ export type WallGame = (typeof WALL_GAMES)[number];
 /** Game keys (seed/games.json) that have a screen; any other game shows as coming soon. */
 export const PLAYABLE: ReadonlySet<string> = new Set([
   "ladder",
+  "chase",
   "xo",
   "connect4",
   "memory",

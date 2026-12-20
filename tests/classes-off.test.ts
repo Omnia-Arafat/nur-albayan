@@ -11,6 +11,7 @@ vi.mock("server-only", () => ({}));
 const svc = await import("@/modules/classroom/service");
 const { setSetting, studentSettings } = await import("@/modules/settings/service");
 const { CLASSES_KEY } = await import("@/modules/settings/shared");
+const { keepReader, progressSnapshot } = await import("@/modules/progress/claim");
 
 const solo = { profileId: "00000000-0000-4000-8000-0000000000a1", roleKey: "teacher" };
 const withClass = { profileId: "00000000-0000-4000-8000-0000000000a2", roleKey: "teacher" };
@@ -71,5 +72,26 @@ describe("a teacher who works without classes", () => {
     expect(await svc.listClassrooms(db, withClass)).toHaveLength(1);
     await setSetting(db, "teacher", withClass.profileId, CLASSES_KEY, true);
     expect(await svc.teacherGroups(db, withClass)).toMatchObject([{ id: room, own: false }]);
+  });
+
+  it("keeps a reader added on the dashboard as the same student once read with, not a second one", async () => {
+    const added = await svc.addStudent(db, {
+      classroomId: solo.profileId,
+      teacherId: solo.profileId,
+      own: true,
+      displayName: "Twin",
+    });
+    // The device gets the reader as the account holds it (its id is the student's own), then saves it back.
+    const device = (await progressSnapshot(db, added.id))!;
+    expect(await keepReader(db, solo.profileId, device)).not.toBeNull();
+    expect(
+      await keepReader(db, solo.profileId, {
+        ...device,
+        id: crypto.randomUUID(),
+        link: { studentId: added.id, pages: [], words: [], at: new Date().toISOString() },
+      }),
+    ).not.toBeNull();
+    const twins = (await svc.classroomStudents(db, solo.profileId)).filter((x) => x.name === "Twin");
+    expect(twins).toHaveLength(1);
   });
 });

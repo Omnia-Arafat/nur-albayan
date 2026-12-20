@@ -372,5 +372,28 @@
         "name": "Fishing"
       }
     }
+  },
+  {
+    "key": "chase",
+    "kind": "wordwall",
+    "position": 19,
+    "iconKey": "hand",
+    "fillTokenKey": "color.pill.mint.fill",
+    "enabled": true,
+    "defaultConfig": {
+      "gapOptions": [
+        5,
+        8
+      ],
+      "defaultGap": 5
+    },
+    "i18n": {
+      "ar": {
+        "name": "الشرطي والحرامي"
+      },
+      "en": {
+        "name": "Cop and Robber"
+      }
+    }
   }
 ]

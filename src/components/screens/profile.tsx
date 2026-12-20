@@ -152,7 +152,7 @@ export function Profile({ top }: { top?: ReactNode } = {}) {
               />
               {!ownName && (
                 <span id="nb-name-from-account" className="nb-muted">
-                  {t("profile.nameFromAccount")}
+                  {t(keepsAll ? "profile.nameFromStaff" : "profile.nameFromAccount")}
                 </span>
               )}
             </label>
@@ -218,7 +218,9 @@ export function Profile({ top }: { top?: ReactNode } = {}) {
             </div>
             <div className="nb-field" role="radiogroup" aria-label={t("profile.companion")}>
               <span className="nb-label">{t("profile.companion")}</span>
-              <span className="nb-muted nb-small">{t("profile.companionIntro")}</span>
+              <span className="nb-muted nb-small">
+                {keepsAll && me ? t("profile.companionIntroOf", { name: me.name }) : t("profile.companionIntro")}
+              </span>
               <div className="nb-friends">
                 {CHARACTERS.map((c) => (
                   <button

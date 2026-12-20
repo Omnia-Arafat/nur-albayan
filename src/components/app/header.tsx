@@ -129,7 +129,8 @@ export function Header({ viewer }: { viewer?: { displayName: string; roleKey: st
                 items: [
                   ...STUDENT.map((x) => ({
                     key: x.key,
-                    label: t(x.key),
+                    // For a teacher the menu bears the student's name: "Words", not "My words".
+                    label: t(staff && x.key !== "nav.games" ? `${x.key}Staff` : x.key),
                     icon: <Icon name={x.icon} size={22} />,
                     hint: x.path === "/badges" && !hideScores ? t("nav.starsN", { n: t.num(stars) }) : undefined,
                     current: x === current,
@@ -144,6 +145,14 @@ export function Header({ viewer }: { viewer?: { displayName: string; roleKey: st
                           icon: <Icon name="profile" size={22} />,
                           current: rest.startsWith("/profile"),
                           onSelect: () => router.push(t.href("/profile")),
+                        },
+                        // The placement test, for the picked student, whenever the teacher wants it.
+                        {
+                          key: "placement",
+                          label: t("placement.forName", { name: me.name }),
+                          icon: <Icon name="flag" size={22} />,
+                          current: rest.startsWith("/placement"),
+                          onSelect: () => router.push(t.href("/placement")),
                         },
                       ]
                     : []),

@@ -393,6 +393,8 @@ export async function progressSnapshot(db: Db, studentId: string, today = new Da
   });
 }
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 /** The readers a teacher's or an admin's account keeps from its devices, each as a device profile to bring in. */
 export async function keptReaders(db: Db, profileId: string, today = new Date()) {
   const rows = await db.select({ id: s.students.id }).from(s.students).where(eq(s.students.keptByProfileId, profileId));
@@ -409,7 +411,20 @@ export async function keptReaders(db: Db, profileId: string, today = new Date())
  * device id, and made the first time. Null when that device id is already another account's or a class student's.
  */
 export async function keepReader(db: Db, profileId: string, device: LocalProfile, today = new Date()) {
-  const [found] = await db.select().from(s.students).where(eq(s.students.deviceProfileId, device.id));
+  const [byDevice] = await db.select().from(s.students).where(eq(s.students.deviceProfileId, device.id));
+  // A reader the teacher added on the dashboard has no device id yet: its device profile carries the student's own id
+  // (and, once saved, its link). Found that way, it is the same reader, not a second one with the same name.
+  // The link names the student surely; the profile's own id only when there is no link.
+  const ids = [device.link?.studentId, device.id].filter((x): x is string => !!x && UUID.test(x));
+  let byId: typeof byDevice | undefined;
+  for (const id of byDevice ? [] : ids) {
+    [byId] = await db
+      .select()
+      .from(s.students)
+      .where(and(eq(s.students.id, id), eq(s.students.keptByProfileId, profileId)));
+    if (byId) break;
+  }
+  const found = byDevice ?? byId;
   if (found && found.keptByProfileId !== profileId) return null;
   // The account's own reader: the name is the one the teacher gives it on their device.
   if (found && found.displayName !== device.name)

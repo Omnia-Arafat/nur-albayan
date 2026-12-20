@@ -1,5 +1,6 @@
 "use client";
 
+import { useStaffReaderName } from "@/components/staff/reader-chip";
 import { useToolUse } from "@/components/app/usage";
 import { Certificates } from "@/components/app/certificates";
 import { EffortLog } from "@/components/app/effort";
@@ -19,6 +20,7 @@ export function Badges() {
   const { catalog } = useApp();
   const t = useT();
   const me = active(useDevice());
+  const of = useStaffReaderName();
   // The level is the furthest unit of the book finished (modules/progress/skill); points stay for the score.
   const { levels, current, next, left } = useSkillLevel(me);
   const earned = new Set(me?.badges ?? []);
@@ -28,7 +30,9 @@ export function Badges() {
   return (
     <main className="nb-page">
       <PageHead
-        title={t("badges.level", { name: t(current.key) })}
+        title={
+          of ? t("badges.levelOf", { student: of, name: t(current.key) }) : t("badges.level", { name: t(current.key) })
+        }
         intro={next ? t("level.toNext", { n: left, name: t(next.key) }) : t("level.top")}
         side={
           <span className="nb-level nb-level-big" aria-hidden="true">
@@ -58,7 +62,7 @@ export function Badges() {
           })}
         </ol>
       </PageHead>
-      {me && <PersonalRecords log={me.log} hideScores={hideScores} />}
+      {me && <PersonalRecords log={me.log} hideScores={hideScores} name={of} />}
       {me && <EffortLog me={me} />}
       {me && <Certificates me={me} />}
       <section className="nb-card nb-anim-rise">

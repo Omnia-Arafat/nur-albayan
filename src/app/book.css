@@ -159,6 +159,11 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-pill,.nb-bigcard-word{text-wrap:balance}
 .nb-dir-ltr:dir(rtl),.nb-dir-rtl:dir(ltr){display:none!important}
 textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
+.nb-chase-road{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin:0;padding:0;list-style:none}
+.nb-chase-cell{position:relative;min-height:52px;border-radius:12px;background:var(--fill);border:2px solid var(--line);display:flex;align-items:center;justify-content:center}
+.nb-chase-out{background:var(--nb-color-surface);border-style:dashed}
+.nb-chase-token{display:flex}
+.nb-chase-word{display:flex;justify-content:center;padding:8px 0}
 .nb-tabs{display:flex;flex-wrap:wrap;gap:8px}
 .nb-tabs button{font:inherit;font-weight:800;font-size:15px;line-height:1.2;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--nb-color-pill-lavender-line);background:var(--nb-color-surface);color:var(--nb-color-purple-deep);cursor:pointer}
 .nb-tabs button[aria-selected="true"]{background:var(--nb-color-pill-lavender-fill);font-weight:900;box-shadow:inset 0 0 0 2px var(--nb-color-pill-lavender-line)}

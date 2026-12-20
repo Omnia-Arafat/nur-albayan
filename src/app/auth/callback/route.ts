@@ -14,7 +14,7 @@ export async function GET(req: Request) {
   const asked = url.searchParams.get("locale");
   const locale =
     locales.find((l) => l.code === asked)?.code ?? locales.find((l) => l.isDefault)?.code ?? locales[0]?.code ?? "en";
-  const safeNext = safePath(url.searchParams.get("next")) ?? `/${locale}/profile`;
+  const safeNext = safePath(url.searchParams.get("next")) ?? `/${locale}/cards`;
   const code = url.searchParams.get("code");
   if (!supabaseConfigured() || !code) return NextResponse.redirect(new URL(`/${locale}/sign-in?failed=1`, url));
   const supabase = await supabaseServer();

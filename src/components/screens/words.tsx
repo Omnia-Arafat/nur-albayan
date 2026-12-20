@@ -1,5 +1,6 @@
 "use client";
 
+import { useStaffReaderName } from "@/components/staff/reader-chip";
 import { PageHead } from "@/components/book/parts";
 import { usePathname, useRouter } from "next/navigation";
 
@@ -22,10 +23,15 @@ export function Words({ part }: { part: WordsPart }) {
   const router = useRouter();
   const path = usePathname();
   const me = active(useDevice());
+  const of = useStaffReaderName();
   const practice = me ? openMistakes(me).length : 0;
   const learned = Object.keys(me?.album ?? {}).length;
   const top = (
-    <PageHead title={t("words.title")} intro={t("words.intro")} icon={{ name: "album", tone: "sky" }}>
+    <PageHead
+      title={of ? t("words.titleOf", { name: of }) : t("words.title")}
+      intro={of ? t("words.introOf", { name: of }) : t("words.intro")}
+      icon={{ name: "album", tone: "sky" }}
+    >
       <Seg
         label={t("words.show")}
         value={part}

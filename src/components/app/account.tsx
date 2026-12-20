@@ -8,8 +8,8 @@ import { useApp, useNumbering, useT } from "@/components/app/app-data";
 import { PinInput } from "@/components/book/controls";
 import { Icon } from "@/components/book/icon";
 import { tokenVar } from "@/components/book/word";
-import { active } from "@/modules/progress/local";
-import { useDevice } from "@/modules/progress/store";
+import { active, NO_READER } from "@/modules/progress/local";
+import { readDevice, useDevice, writeDevice } from "@/modules/progress/store";
 import { opening } from "@/components/app/opening";
 import { forgetTeachView } from "@/components/app/teach-view";
 import { forgetClassStudents } from "@/components/screens/class-reading";
@@ -26,11 +26,37 @@ export const rememberStaff = (v: { name: string; roleKey: string } | null) => {
   knownStaff = v;
 };
 
-/** Ends the signed-in session; the caller decides where to go next. */
-export const signOut = () => {
+/** How long signing out waits for the students' last reads to be saved before it goes on. */
+const SAVE_WAIT_MS = 4000;
+
+/**
+ * Ends the signed-in session; the caller decides where to go next. On a teacher's or an admin's device, the students
+ * saved in the account (class students and the teacher's own readers) are saved once more, and each one the account
+ * took is taken off this device, so whoever uses it next does not see them; they come back when the teacher signs in
+ * again. A student whose save did not go through in time (offline, say) stays, so no reading is lost. A learner's
+ * own reader always stays.
+ */
+export const signOut = async () => {
+  const staff = knownStaff !== null;
   knownStaff = null;
   forgetTeachView();
   forgetClassStudents();
+  const kept = staff ? readDevice().profiles.filter((p) => p.room || p.link) : [];
+  if (kept.length) {
+    const saved = new Set<string>();
+    const all = Promise.all(
+      kept.map((p) =>
+        syncProfile(p).then(
+          (ok) => ok && saved.add(p.id),
+          () => false,
+        ),
+      ),
+    );
+    await Promise.race([all, new Promise((done) => setTimeout(done, SAVE_WAIT_MS))]);
+    const state = readDevice();
+    const profiles = state.profiles.filter((p) => !saved.has(p.id));
+    writeDevice({ ...state, profiles, activeId: saved.has(state.activeId ?? "") ? NO_READER : state.activeId });
+  }
   return fetch("/api/v1/auth/session", { method: "DELETE" });
 };
 export type Methods = { email: boolean; local: boolean; social: string[]; student: boolean };

@@ -97,7 +97,7 @@ export function TeacherOverview({
           <div className="nb-spread">
             <h2 className="nb-h2">{t("staff.students")}</h2>
           </div>
-          <AddStudent groupId={classroom.id} />
+          <AddStudent key={classroom.id} groupId={classroom.id} classes={own ? [] : classes} />
           {students.length ? (
             <div className="nb-scroll-x">
               <table className="nb-table nb-table-wide nb-table-stack">

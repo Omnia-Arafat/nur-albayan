@@ -517,7 +517,7 @@ export function Tabs<T extends string>({
 /**
  * A combobox in the book's look: a field that shows the chosen option and filters the list as one types (by any
  * part of a name, vowel marks and letter forms aside). The list is grouped (each group may have a title) and may end
- * with `actions`, shown when nothing is typed. Arrows move through the list, Enter picks, Escape closes and puts the
+ * with `actions`, shown when nothing is typed; `typedAction` may offer one thing to do with what is typed. Arrows move through the list, Enter picks, Escape closes and puts the
  * chosen option back; the chevron opens the whole list. Like Select, the list sits on the page's top layer.
  */
 export function Combobox({
@@ -526,6 +526,7 @@ export function Combobox({
   value,
   groups,
   actions = [],
+  typedAction,
   emptyText,
   leading,
   className,
@@ -537,6 +538,8 @@ export function Combobox({
   value: string | null;
   groups: { title?: string; options: ComboOption[] }[];
   actions?: ComboOption[];
+  /** One thing to do with the typed text (add it as a new name, say), shown after the matches while something is. */
+  typedAction?: (typed: string) => ComboOption | null;
   /** Said in the list when nothing matches what is typed. */
   emptyText: string;
   /** Drawn at the field's start (an avatar). */
@@ -559,7 +562,10 @@ export function Combobox({
   const shown = groups
     .map((g) => ({ ...g, options: q ? g.options.filter((o) => plain(o.label).includes(q)) : g.options }))
     .filter((g) => g.options.length);
-  const tail = q ? [] : actions;
+  // Not offered when what is typed is already one of the names, word for word.
+  const exact = q !== "" && all.some((o) => plain(o.label) === q);
+  const extra = typed?.trim() && !exact ? typedAction?.(typed.trim()) : null;
+  const tail = q ? (extra ? [extra] : []) : actions;
   const flat = [...shown.flatMap((g) => g.options), ...tail];
   const active = flat[Math.min(at, flat.length - 1)];
   const optionId = (o: ComboOption) => `${id}-o-${flat.indexOf(o)}`;
