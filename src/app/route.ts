@@ -1,3 +1,4 @@
+import { goTo } from "@/modules/auth/redirect";
 import { fromBrowser } from "@/modules/i18n/browser";
 import { cachedLocales, cachedPlatformSettings } from "@/modules/site/cached";
 
@@ -15,5 +16,5 @@ export async function GET(req: Request) {
     if (mode?.value === "device") code = fromBrowser(req.headers.get("accept-language") ?? "", all);
   }
   code ??= all.find((l) => l.isDefault)?.code ?? all[0]?.code;
-  return Response.redirect(new URL(`/${code}`, req.url), 307);
+  return goTo(`/${code}`);
 }

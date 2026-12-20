@@ -24,8 +24,9 @@ const SESSION = /^\/(?:[^/]+\/(?:teacher|admin)(?:\/|$)|[^/]+\/(?:profile|sign-i
  */
 
 /**
- * The visitor's address, as the host's front proxy passes it on: Vercel and Hostinger both set x-real-ip, and
- * x-forwarded-for starts with the visitor. Used only to count requests for the rate limit.
+ * The visitor's address, as the host's front proxy passes it on (Vercel sets x-real-ip; elsewhere the first
+ * x-forwarded-for entry). Only counts requests for the rate limit: a forged header can dodge the limit, not reach
+ * anything, and the limiter keeps a bounded number of keys.
  */
 function clientIp(headers: Headers) {
   return headers.get("x-real-ip")?.trim() || headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";

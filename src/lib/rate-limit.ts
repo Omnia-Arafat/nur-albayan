@@ -30,6 +30,8 @@ export function createLimiter(limits: Record<LimitKind, number> = LIMITS, window
       let s = slots.get(key);
       if (!s || now - s.start >= windowMs) {
         if (slots.size >= MAX_KEYS) prune(now);
+        // Still full (many addresses within one window): the oldest key makes room, so memory stays bounded.
+        if (slots.size >= MAX_KEYS) slots.delete(slots.keys().next().value!);
         s = { start: now, count: 0 };
         slots.set(key, s);
       }

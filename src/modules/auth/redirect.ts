@@ -7,9 +7,26 @@ export const safePath = (next: string | null | undefined) =>
     ? next
     : undefined;
 
+/**
+ * A redirect to a path on this site, with a relative Location: behind a host's proxy (Hostinger runs `next start`),
+ * the request's own URL names the local server (http://localhost:PORT), not the address the visitor used.
+ */
+export const goTo = (path: string, status = 307) => new Response(null, { status, headers: { location: path } });
+
+/**
+ * The site's public address: NEXT_PUBLIC_SITE_URL, else what the host's proxy says the visitor asked for, else the
+ * request's own URL (right on Vercel and in development).
+ */
+export function publicOrigin(req: Request) {
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
+  const host = req.headers.get("x-forwarded-host")?.split(",")[0]?.trim();
+  const proto = req.headers.get("x-forwarded-proto")?.split(",")[0]?.trim();
+  return host ? `${proto || "https"}://${host}` : new URL(req.url).origin;
+}
+
 /** Where Supabase sends people back after an emailed link or a provider such as Google. */
 export function callbackUrl(req: Request, locale: string, next?: string) {
-  const site = process.env.NEXT_PUBLIC_SITE_URL ?? new URL(req.url).origin;
+  const site = publicOrigin(req);
   const back = new URL("/auth/callback", site);
   back.searchParams.set("locale", locale);
   const path = safePath(next);
