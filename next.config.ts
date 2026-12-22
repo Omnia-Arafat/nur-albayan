@@ -1,7 +1,12 @@
 import type { NextConfig } from "next";
 
 // With its extension: where Next has no native compiler (Hostinger), Node itself loads this file and needs it.
-import { CARD_AUDIO_DIR, CARD_AUDIO_PATH, manifestText, scanCardAudio } from "./src/modules/content/card-audio-files.ts";
+import {
+  CARD_AUDIO_DIR,
+  CARD_AUDIO_PATH,
+  manifestText,
+  scanCardAudio,
+} from "./src/modules/content/card-audio-files.ts";
 
 /**
  * Security headers on every response. No Content-Security-Policy yet: the page runs inline boot scripts
@@ -38,6 +43,19 @@ const nextConfig: NextConfig = {
   // The guide page reads its Markdown from seed/guide at request time.
   outputFileTracingIncludes: { "/[locale]/guide": ["./seed/guide/**"] },
   poweredByHeader: false,
+  /**
+   * Browser files get names without brackets. webpack names them after their route, "app/[locale]/(learn)/layout",
+   * and Hostinger's front servers can pass "(" on as "%28", which Next answers with "not found": the page then
+   * cannot load. Only the webpack build (Hostinger) is touched; Turbopack's names have no brackets.
+   */
+  webpack(config, { dev, isServer }) {
+    if (!dev && !isServer)
+      config.output.filename = ({ chunk }: { chunk?: { name?: string } }) =>
+        `static/chunks/${(chunk?.name ?? "chunk").replace(/[()[\]]/g, "_")}-[contenthash].js`;
+    return config;
+  },
+  // Says that a webpack setting beside Turbopack (dev, and the plain build) is meant.
+  turbopack: {},
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
