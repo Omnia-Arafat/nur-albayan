@@ -36,6 +36,10 @@ const buildId = process.env.VERCEL_DEPLOYMENT_ID ?? process.env.VERCEL_GIT_COMMI
  */
 const cardAudio = manifestText(scanCardAudio(`${process.cwd()}/${CARD_AUDIO_DIR}`).recorded);
 
+/** The site's one address (https://example.com), when it is a bare domain that a "www." twin can stand beside. */
+const site = URL.parse(process.env.NEXT_PUBLIC_SITE_URL ?? "");
+const main = site && !site.hostname.startsWith("www.") ? site : null;
+
 const nextConfig: NextConfig = {
   env: { NB_BUILD_ID: buildId, NB_CARD_AUDIO: cardAudio },
   // PGlite (the local database) ships WebAssembly and must load from node_modules, not the bundle.
@@ -58,6 +62,18 @@ const nextConfig: NextConfig = {
   },
   // Says that a webpack setting beside Turbopack (dev, and the plain build) is meant.
   turbopack: {},
+  // "www." goes to the main address: sign-in works on one address only, and Hostinger runs each as its own process.
+  async redirects() {
+    if (!main) return [];
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: `www.${main.hostname.replaceAll(".", "\\.")}` }],
+        destination: `${main.origin}/:path*`,
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
