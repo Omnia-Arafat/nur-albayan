@@ -1520,6 +1520,16 @@ ol.nb-ladder{list-style:none;margin-block:0}
 .nb-bigcard-corner.nb-bigcard-kind{inset-inline-end:14px}
 .nb-bigcard-corner .nb-cards-timer{min-height:34px;padding-inline:10px}
 .nb-bigcard-corner .nb-cards-timer b{font-size:16px}
+/* The Listen button of a card that has a recorded sound (card-sound.tsx): a pill in the card's lower corner, below the word and clear of the corners and the arrows; a speed card keeps room under it for the late strip. Its short status line (a sound that could not load) sits beside it. */
+.nb-bigcard-listen{position:absolute;bottom:3px;inset-inline-start:10px;z-index:2;display:flex;align-items:center;gap:8px;max-width:calc(100% - 20px);font-family:var(--nb-font-ui);font-size:15px;font-weight:800;line-height:1.2;text-align:start}
+.nb-listen{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;min-width:44px;min-height:44px;padding-inline:12px;border-radius:999px;background:var(--nb-color-surface);color:var(--nb-color-purple-deep);border:2px solid var(--nb-color-pill-lavender-line);font:inherit;font-weight:900;cursor:pointer}
+.nb-listen:hover{background:var(--nb-color-pill-lavender-fill)}
+.nb-listen:focus-visible{outline:3px solid var(--nb-color-purple-deep);outline-offset:2px}
+.nb-listen:disabled{opacity:.4;cursor:default}
+.nb-listen-note{min-width:0;color:var(--nb-color-danger);overflow-wrap:anywhere}
+.nb-hw-cards .nb-bigcard:has(.nb-bigcard-listen){padding-bottom:52px}
+.nb-cards-play .nb-bigcard[data-kind="speed"] .nb-bigcard-listen{bottom:36px}
+.nb-cards-play .nb-cards-focus .nb-bigcard[data-kind="speed"]:has(.nb-bigcard-listen){padding-bottom:80px}
 .nb-cards-play .nb-bigcard-praise{position:absolute;top:0;left:50%;z-index:3;transform:translate(-50%,-40%);pointer-events:none}
 .nb-cards-play .nb-late-note{position:absolute;inset-inline:0;bottom:0;justify-content:center;font-family:var(--nb-font-ui);border-radius:0;border-width:2px 0 0;padding:5px 12px;line-height:1.4}
 /* The buttons stay clear of the class timer and the teaching tools floating in the corner. */
@@ -1540,6 +1550,7 @@ ol.nb-ladder{list-style:none;margin-block:0}
 .nb-bigcard-corner.nb-bigcard-count{inset-inline-start:12px;font-size:13px}
 .nb-bigcard-corner.nb-bigcard-kind{inset-inline-end:10px}
 .nb-cards-play .nb-late-note{font-size:13px}
+.nb-listen{padding-inline:0}.nb-listen-label{display:none}.nb-listen-note{font-size:13px}
 :root:has(.nb-teach,.nb-timer-open) .nb-cards-play{--nb-float-room:0px}
 :root:has(.nb-teach,.nb-timer-open) .nb-cards-play .nb-focus-btns{width:auto;align-self:stretch;margin-inline-end:56px}
 :root:has(.nb-teach):has(.nb-timer-open) .nb-cards-play .nb-focus-btns{margin-inline-end:106px}

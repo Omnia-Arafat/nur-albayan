@@ -90,6 +90,7 @@ The page shows with its grids, tables, Quranic sentences and colours. **"Write o
 The page's words come one card at a time, and the child reads each:
 - **"Correct"** or **"Try again"** after each reading, or with keyboard shortcuts.
 - **The arrows beside the card:** the previous or next example, without a mark.
+- **Listen:** on a card that has a recording, a button plays the model reading (or press **Q**); press again to stop. Cards with no recording have no button. It plays only when pressed and changes no mark or point. You always have it; your students have it only if you turn on **"Card sound for students"** in your settings.
 - **Review the challenge's mistakes:** go over the missed words until every one is right.
 - **Game breaks:** if they are on in your settings, the challenge pauses at their places for a light game, then carries on with one press.
 
@@ -222,7 +223,8 @@ Opened from their name in "My students", in this order:
 On any lesson's menu, press **"Assign as homework"**:
 1. Type the student's name (the picked student fills it in) and the last day to hand it in.
 2. Pick the kind: **the page's challenge**, a **word game**, **record the whole page** (up to 5 minutes), or **record each card** (up to 30 seconds a card, assessed by the parent).
-3. Copy the link and send it to the parent; it opens without an account, with the page and how to do the homework.
+3. If the page has recorded cards, **"The student can hear the cards"** (off by default) adds the Listen button to the homework link, for the challenge and for recording each card (while the student records, it is off). It is separate from your settings, and the link shows what you chose even when you open it yourself.
+4. Copy the link and send it to the parent; it opens without an account, with the page and how to do the homework.
 
 ### Following homework
 The **Homework** page of your dashboard gathers every homework you made in four groups: **Waiting to be heard** (recordings waiting for your review), then **Late**, then **Waiting**, then **Done**, with when it was done. When a recording comes in, press **"Listen and review"**, then assess it or ask for it again. Each homework also shows on the student's page.
@@ -232,7 +234,7 @@ The **Homework** page of your dashboard gathers every homework you made in four 
 ## 13. Your settings
 
 From **Teacher dashboard → Settings**, in tabs you move between with a press or the arrow keys; every change is saved at once. They apply to all your students:
-- **Lesson:** session length, the speed timer and its seconds, shuffling cards, no points off for a slip, leaving the challenge before it ends, how mistakes are reviewed, and how many right readings take a word out of the box; and what you see on the lesson screen (praise stickers, the report button, guidance folded or open).
+- **Lesson:** session length, the speed timer and its seconds, shuffling cards, no points off for a slip, leaving the challenge before it ends, how mistakes are reviewed, and how many right readings take a word out of the box; whether your students hear the cards' recorded sound; and what you see on the lesson screen (praise stickers, the report button, guidance folded or open).
 - **Games and sound:** game breaks and where they come, a question before a move, how long Teacher Says lasts, how treasure and fishing reward, hidden games, sound, and points and hiding them.
 - **Display:** text size, night mode, numerals, syllable colours as in the book, spacing and high contrast.
 - **Tools and timer:** the teaching tools you see, board mode, and the class timer.
@@ -254,7 +256,7 @@ To change something for one student, open their page from "My students". At the 
 
 - **?** shows every shortcut on the screen you are on.
 - Two keys mark the reading in the challenge and the games; they show on the two buttons.
-- **B** opens the praise stickers, and **F** goes full screen.
+- **B** opens the praise stickers, **F** goes full screen, and **Q** plays a card's recording.
 - In the teaching tools: a letter for each tool, Esc for the pointer, Ctrl+Z to undo, Ctrl+Y to redo, and Delete to remove the chosen drawing.
 - Every screen and game works with the keyboard and a screen reader.
 

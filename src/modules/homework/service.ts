@@ -28,12 +28,17 @@ const row = (h: typeof s.homework.$inferSelect): HomeworkRow => ({
   doneAt: h.doneAt?.toISOString() ?? null,
   createdAt: h.createdAt.toISOString(),
   audioMode: (AUDIO_MODES as readonly string[]).includes(h.audioMode) ? (h.audioMode as AudioMode) : "none",
+  cardSound: h.cardSound,
   submittedAt: h.submittedAt?.toISOString() ?? null,
   review: h.review === "accepted" || h.review === "redo" ? h.review : null,
 });
 
 /** Sets a page as homework. A recorded one needs somewhere to keep the recordings (see audio-store). */
-export async function createHomework(db: Db, teacherProfileId: string, input: HomeworkInput) {
+export async function createHomework(
+  db: Db,
+  teacherProfileId: string,
+  input: Omit<HomeworkInput, "cardSound"> & { cardSound?: boolean },
+) {
   const [h] = await db
     .insert(s.homework)
     .values({ ...input, teacherProfileId, token: newToken() })

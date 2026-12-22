@@ -7,6 +7,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { announce } from "@/components/app/announce";
 import { useApp, useT } from "@/components/app/app-data";
+import { CardListen, stopCardSound, toggleCardSound, useCardSoundAllowed } from "@/components/app/card-sound";
 import { Companion } from "@/components/app/farida";
 import { useShortcuts, ReadGrade } from "@/components/app/keys";
 import { useTeachView } from "@/components/app/teach-view";
@@ -53,6 +54,7 @@ export function CardsLesson({
   next,
   startOnPage = false,
   homework,
+  cardAudio = {},
 }: {
   lesson: Lesson;
   /** Open on the full page instead of the menu (a shared page link). */
@@ -63,6 +65,8 @@ export function CardsLesson({
   next: number | null;
   /** Opened from a homework link: only this page and its challenge, for a learner with no account. */
   homework?: { token: string; student: string };
+  /** This page's recorded cards: the item's id to the address of its sound (none: no Listen button anywhere). */
+  cardAudio?: Record<string, string>;
 }) {
   const { catalog, lessons, locale } = useApp();
   const t = useT();
@@ -107,8 +111,13 @@ export function CardsLesson({
     show(home);
   };
   const drillCard = drill?.queue.length ? cards.find((c) => c.it.id === drill.queue[0]) : undefined;
+  // The recorded sound of a card, offered only where this reader may hear it and only for a card that has a file.
+  const soundOn = useCardSoundAllowed(Boolean(homework));
+  const soundOf = (id: string | undefined) => (soundOn && id ? cardAudio[id] : undefined);
   const drillGrade = (res: "correct" | "wrong") => {
     if (!drill || !drillCard) return;
+    // The last word read wrong comes straight back as the same card, so nothing else stops its sound.
+    stopCardSound();
     const [head, ...rest] = drill.queue;
     // A miss goes back to the end of the review, as the old remediation did, until it is read right.
     setDrill(res === "correct" ? { queue: rest, right: drill.right + 1 } : { ...drill, queue: [...rest, head] });
@@ -202,11 +211,13 @@ export function CardsLesson({
   }, [stage, session.onBreak, result]);
 
   // The card keeps the keyboard focus, so Enter and space grade it instead of pressing the last button clicked.
+  // The review of mistakes does the same, as it opens and at each of its words.
   const deck = useRef<HTMLElement>(null);
+  const drillStep = drill && `${drill.queue[0]}:${drill.queue.length}:${drill.right}`;
   useEffect(() => {
     if (stage === "deck" && !document.activeElement?.closest(".nb-numnav"))
       deck.current?.focus({ preventScroll: true });
-  }, [stage, i]);
+  }, [stage, i, drillStep]);
 
   // Each new card says its word, and only its word: the card's number, its kind and the score stay on the page for
   // whoever looks for them. A reader's focus stays on the card's region, which is not read again by itself.
@@ -323,6 +334,7 @@ export function CardsLesson({
             "cards.right": () => drillGrade("correct"),
             "cards.again": () => drillGrade("wrong"),
             "cards.back": stepBack,
+            ...(soundOf(drillCard?.it.id) && { "cards.listen": () => toggleCardSound(soundOf(drillCard?.it.id)!) }),
           }
         : stage === "deck"
           ? {
@@ -333,6 +345,7 @@ export function CardsLesson({
               "book.prev": () => toCard(i - 1),
               "book.first": () => toCard(0),
               "book.last": () => toCard(cards.length - 1),
+              ...(soundOf(cardId) && { "cards.listen": () => toggleCardSound(soundOf(cardId)!) }),
             }
           : stage === "page"
             ? {
@@ -662,7 +675,7 @@ export function CardsLesson({
                 </span>
               </Link>
             )}
-            <HomeworkAssign bookPage={lesson.bookPage} />
+            <HomeworkAssign bookPage={lesson.bookPage} hasCardSound={Object.keys(cardAudio).length > 0} />
           </div>
           {/* The first time a teacher opens a lesson: its menu, games, homework and teaching tools. */}
           {!homework && <LessonTour />}
@@ -824,6 +837,8 @@ export function CardsLesson({
 
       {stage === "deck" && !session.onBreak && drill && (
         <section
+          ref={deck}
+          tabIndex={-1}
           className="nb-cards nb-cards-focus nb-cards-deck nb-cards-drill nb-anim-rise"
           aria-label={t("cards.drill.title")}
         >
@@ -845,6 +860,7 @@ export function CardsLesson({
                   </Tag>
                 </span>
                 <BigWord segments={drillCard.it.segments} card={drillCard.it.card} kind={drillCard.kind} />
+                {soundOf(drillCard.it.id) && <CardListen url={soundOf(drillCard.it.id)!} />}
               </div>
               <ReadGrade onGrade={drillGrade} />
             </>
@@ -915,6 +931,7 @@ export function CardsLesson({
                 )}
               </span>
               <BigWord segments={card.it.segments} card={card.it.card} kind={card.kind} />
+              {soundOf(card.it.id) && <CardListen url={soundOf(card.it.id)!} />}
               {timed && left <= 0 && (
                 <p className="nb-late-note nb-anim-pop" role="status">
                   <Icon name="timer" size={20} tone="salmon" />{" "}

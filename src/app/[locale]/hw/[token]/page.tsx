@@ -5,9 +5,11 @@ import { CardsLesson } from "@/components/screens/cards-lesson";
 import { HomeworkGame } from "@/components/screens/homework-game";
 import { HomeworkRecord } from "@/components/screens/homework-record";
 import { getDb } from "@/db/client";
+import { cardAudioFor } from "@/modules/content/card-audio";
 import { ruleSlides } from "@/modules/content/rules";
 import { audioState, expired, homeworkRow } from "@/modules/homework/audio";
 import { homeworkByToken } from "@/modules/homework/service";
+import { cardSoundFits } from "@/modules/homework/shared";
 import { pageTitle } from "@/modules/i18n/title";
 import { cachedLesson, cachedMessages } from "@/modules/site/cached";
 
@@ -32,6 +34,7 @@ export default async function Page(props: PageProps<"/[locale]/hw/[token]">) {
   const { locale, token } = await props.params;
   const h = await homeworkByToken(await getDb(), token);
   if (!h) notFound();
+  const soundOn = h.cardSound && cardSoundFits(h.game, h.audioMode);
   if (h.audioMode !== "none") {
     const db = await getDb();
     const row = await homeworkRow(db, token);
@@ -53,6 +56,7 @@ export default async function Page(props: PageProps<"/[locale]/hw/[token]">) {
         lesson={lesson}
         homework={{ token: h.token, student: h.studentName }}
         initial={await audioState(db, row)}
+        cardAudio={soundOn ? cardAudioFor(lesson) : {}}
       />
     );
   }
@@ -67,6 +71,7 @@ export default async function Page(props: PageProps<"/[locale]/hw/[token]">) {
       prev={null}
       next={null}
       homework={{ token: h.token, student: h.studentName }}
+      cardAudio={soundOn ? cardAudioFor(lesson) : {}}
     />
   );
 }

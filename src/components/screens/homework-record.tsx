@@ -6,7 +6,8 @@ import { AudioPlayer } from "@/components/app/audio-player";
 import { enqueue, flush, onQueue, pendingOf, queueBusy, queueError, type Pending } from "@/components/app/audio-queue";
 import { copyText } from "@/components/app/clipboard";
 import { useApp, useNumbering, useT } from "@/components/app/app-data";
-import { GradeTag, ReadGrade } from "@/components/app/keys";
+import { CardListen, toggleCardSound } from "@/components/app/card-sound";
+import { GradeTag, ReadGrade, useShortcuts } from "@/components/app/keys";
 import { useRecorder, type RecorderError, type Take } from "@/components/app/recorder";
 import { Icon } from "@/components/book/icon";
 import { NurPageView } from "@/components/book/nur";
@@ -91,16 +92,21 @@ const useOnline = () =>
  * minutes), or each card in turn (up to thirty seconds), with the parent marking each card once it is recorded.
  * Each recording is kept on the device and sent in the background, so a closed browser or a dropped connection
  * loses nothing; the link picks up where it was left. Once sent, the learner can listen while the teacher reviews;
- * the teacher's result shows here, and a request to read again opens only the cards the teacher chose.
+ * the teacher's result shows here, and a request to read again opens only the cards the teacher chose. When the
+ * teacher allowed it, a recorded card has a Listen button with the model's voice (`cardAudio`), which is silent and
+ * disabled while the learner records, so it is never in a recording.
  */
 export function HomeworkRecord({
   lesson,
   homework,
   initial,
+  cardAudio = {},
 }: {
   lesson: Lesson;
   homework: { token: string; student: string };
   initial: AudioState;
+  /** The recorded cards of the page: the item's id to the address of its sound. */
+  cardAudio?: Record<string, string>;
 }) {
   const t = useT();
   const { catalog, locale } = useApp();
@@ -211,6 +217,7 @@ export function HomeworkRecord({
         <CardsMode
           token={token}
           cards={open}
+          cardAudio={cardAudio}
           done={doneCard}
           saved={(id) => (fresh(latestOf(id)) ? latestOf(id)! : null)}
           pending={pendingFor}
@@ -407,6 +414,7 @@ function PageMode({
 function CardsMode({
   token,
   cards,
+  cardAudio,
   done,
   saved,
   pending,
@@ -415,6 +423,7 @@ function CardsMode({
 }: {
   token: string;
   cards: Card[];
+  cardAudio: Record<string, string>;
   done: (id: string) => boolean;
   saved: (id: string) => RecordingView | null;
   pending: (id: string) => Pending | undefined;
@@ -460,6 +469,7 @@ function CardsMode({
       key={card.it.id}
       token={token}
       card={card}
+      soundUrl={cardAudio[card.it.id]}
       n={i}
       total={cards.length}
       left={left}
@@ -477,6 +487,7 @@ function CardsMode({
 function CardStep({
   token,
   card,
+  soundUrl,
   n,
   total,
   left,
@@ -489,6 +500,8 @@ function CardStep({
 }: {
   token: string;
   card: Card;
+  /** The address of this card's recorded sound, when it has one and the teacher allowed it. */
+  soundUrl: string | undefined;
   n: number;
   total: number;
   left: number;
@@ -503,6 +516,9 @@ function CardStep({
   const rec = useRecorder(CARD_MAX_MS);
   const take = rec.take;
   const mark = pending?.mark ?? saved?.parentMark ?? null;
+  // The model's voice is never played while the learner records, so it cannot end up in the recording.
+  const recording = rec.state !== "idle";
+  useShortcuts(soundUrl && !recording ? { "cards.listen": () => toggleCardSound(soundUrl) } : {});
 
   const grade = (g: "correct" | "wrong") => {
     if (take) void enqueue({ token, itemId: card.it.id, blob: take.blob, mime: take.mime, durationMs: take.durationMs, mark: g });
@@ -549,6 +565,7 @@ function CardStep({
             )}
           </span>
           <BigWord segments={card.it.segments} card={card.it.card} kind={card.kind} />
+          {soundUrl && <CardListen url={soundUrl} disabled={recording} />}
         </div>
         <button
           type="button"

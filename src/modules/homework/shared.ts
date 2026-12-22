@@ -31,6 +31,12 @@ export const AUDIO_TYPES = ["audio/webm", "audio/mp4", "audio/ogg"] as const;
 /** The bit rate asked of the browser's recorder: speech stays clear and a page stays small. */
 export const AUDIO_BITS = 32_000;
 
+/**
+ * Whether a homework can let the learner hear the recorded cards: the page's challenge, read on its own or card by
+ * card into a recording, but never a word game and never the whole page read in one recording.
+ */
+export const cardSoundFits = (game: HomeworkGame, audioMode: AudioMode) => game === "challenge" && audioMode !== "page";
+
 /** What the teacher types to set one page as homework for one learner. */
 export const homeworkInput = z
   .object({
@@ -39,10 +45,16 @@ export const homeworkInput = z
     dueOn: day,
     game: z.enum(HOMEWORK_GAMES).default("challenge"),
     audioMode: z.enum(AUDIO_MODES).default("none"),
+    /** The learner hears the recorded cards (only on the cards that have a recording; see cardSoundFits). */
+    cardSound: z.boolean().default(false),
   })
   .refine((h) => h.audioMode === "none" || h.game === "challenge", {
     message: "recording goes with the challenge",
     path: ["audioMode"],
+  })
+  .refine((h) => !h.cardSound || cardSoundFits(h.game, h.audioMode), {
+    message: "card sound goes with the challenge or recording card by card",
+    path: ["cardSound"],
   });
 export type HomeworkInput = z.infer<typeof homeworkInput>;
 
@@ -56,6 +68,7 @@ export type HomeworkRow = {
   doneAt: string | null;
   createdAt: string;
   audioMode: AudioMode;
+  cardSound: boolean;
   submittedAt: string | null;
   review: "accepted" | "redo" | null;
 };

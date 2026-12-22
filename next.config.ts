@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+import { CARD_AUDIO_DIR, CARD_AUDIO_PATH, manifestText, scanCardAudio } from "./src/modules/content/card-audio-files";
+
 /**
  * Security headers on every response. No Content-Security-Policy yet: the page runs inline boot scripts
  * (theme and book font) and Google's sign-in script, so a policy needs its own careful pass.
@@ -21,15 +23,30 @@ const securityHeaders = [
  */
 const buildId = process.env.VERCEL_DEPLOYMENT_ID ?? process.env.VERCEL_GIT_COMMIT_SHA ?? String(Date.now());
 
+/**
+ * The cards that have a recording (public/card-audio, one MP3 named by the card's id), as "id:hash" pairs written into
+ * the server code, so no request reads the folder; a new file shows after the next build. Read by one server module
+ * only (src/modules/content/card-audio.ts), so it stays out of the browser's code.
+ */
+const cardAudio = manifestText(scanCardAudio(`${process.cwd()}/${CARD_AUDIO_DIR}`).recorded);
+
 const nextConfig: NextConfig = {
-  env: { NB_BUILD_ID: buildId },
+  env: { NB_BUILD_ID: buildId, NB_CARD_AUDIO: cardAudio },
   // PGlite (the local database) ships WebAssembly and must load from node_modules, not the bundle.
   serverExternalPackages: ["@electric-sql/pglite"],
   // The guide page reads its Markdown from seed/guide at request time.
   outputFileTracingIncludes: { "/[locale]/guide": ["./seed/guide/**"] },
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // A recording's address carries a hash of the file (?v=), so a re-recorded card is a new address.
+      // Kept a day, not for good: the header also goes on a "not found", which must not outlive a deploy.
+      {
+        source: `${CARD_AUDIO_PATH}/:file`,
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
+      },
+    ];
   },
 };
 

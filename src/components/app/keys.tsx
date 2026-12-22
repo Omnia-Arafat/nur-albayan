@@ -30,6 +30,8 @@ export function useShortcuts(
     const action = actionOf(e, dir, Object.keys(handlers) as Action[]);
     if (!action || ownsKey(e.target, e.key) || (when && !when())) return;
     e.preventDefault();
+    // Holding the Listen key down plays once, not on and off.
+    if (e.repeat && action === "cards.listen") return;
     handlers[action]?.();
   });
   useEffect(() => {
@@ -128,7 +130,11 @@ export function ReadGrade(props: React.ComponentProps<typeof GradeButtons>) {
 /** A read already marked, said with the pair's own words: on a recorded homework's card, for the parent and teacher. */
 export function GradeTag({ mark }: { mark: "correct" | "wrong" }) {
   const t = useT();
-  return <Tag palette={mark === "correct" ? "lime" : "salmon"}>{mark === "correct" ? t("lesson.right") : t("lesson.again")}</Tag>;
+  return (
+    <Tag palette={mark === "correct" ? "lime" : "salmon"}>
+      {mark === "correct" ? t("lesson.right") : t("lesson.again")}
+    </Tag>
+  );
 }
 
 /** A key cap, as printed in the shortcut sheet and hints. */

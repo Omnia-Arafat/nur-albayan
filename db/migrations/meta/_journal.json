@@ -127,6 +127,13 @@
       "when": 1797392637041,
       "tag": "0017_homework_audio",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1797911090786,
+      "tag": "0018_homework_card_sound",
+      "breakpoints": true
     }
   ]
 }

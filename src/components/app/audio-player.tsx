@@ -6,7 +6,6 @@ import { useT } from "@/components/app/app-data";
 import { Icon } from "@/components/book/icon";
 import { clock } from "@/modules/teach/timer";
 
-
 const SPEEDS = [1, 1.5, 2] as const;
 const STEP_S = 10;
 
@@ -64,7 +63,9 @@ export function AudioPlayer({
   const toggle = () => {
     const a = el.current;
     if (!a) return;
-    if (a.paused) void a.play().catch(() => setFailed(true));
+    if (a.paused)
+      // Stopped while it was still loading (its own pause, or another sound starting) is not a failure.
+      void a.play().catch((e: unknown) => (e as DOMException)?.name !== "AbortError" && setFailed(true));
     else a.pause();
   };
 

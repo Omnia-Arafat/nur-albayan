@@ -618,5 +618,15 @@
       "teacher"
     ],
     "position": 5
+  },
+  {
+    "key": "lesson.cardSound",
+    "type": "boolean",
+    "defaultValue": false,
+    "group": "lesson",
+    "allowedScopes": [
+      "teacher"
+    ],
+    "position": 9
   }
 ]

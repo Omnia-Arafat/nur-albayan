@@ -1,0 +1,1 @@
+ALTER TABLE "homework" ADD COLUMN "card_sound" boolean DEFAULT false NOT NULL;

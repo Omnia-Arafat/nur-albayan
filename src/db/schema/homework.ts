@@ -29,6 +29,8 @@ export const homework = pgTable(
      * HOMEWORK_AUDIO_DAYS from its making.
      */
     audioMode: text("audio_mode").notNull().default("none"),
+    /** The learner hears the recorded cards (the model's voice) on this homework's link; the teacher chooses. */
+    cardSound: boolean("card_sound").notNull().default(false),
     /** When the learner sent the recordings to the teacher; cleared when the teacher asks for them again. */
     submittedAt: timestamp("submitted_at", { withTimezone: true }),
     /** The teacher's verdict on what was sent: "accepted" or "redo". */

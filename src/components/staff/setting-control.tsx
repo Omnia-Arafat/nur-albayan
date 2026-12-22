@@ -259,7 +259,9 @@ function ValueControl({
   return (
     <div className="nb-setting">
       {control}
-      {weighty && <p className="nb-muted nb-small nb-m0">{t(`setting.${setting.key}Intro`)}</p>}
+      {(weighty || t.has(`setting.${setting.key}Intro`)) && (
+        <p className="nb-muted nb-small nb-m0">{t(`setting.${setting.key}Intro`)}</p>
+      )}
       {asking && (
         <div className="nb-report-confirm" role="group" aria-label={label}>
           <span className="nb-small">{t(`setting.${setting.key}Confirm`)}</span>

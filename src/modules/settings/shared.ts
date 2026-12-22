@@ -46,6 +46,12 @@ export const LOCKABLE = [
   "sound.enabled",
 ] as const;
 
+/**
+ * Whether a teacher's students hear the recorded sound of the cards (a teacher's own setting only: no scope lets a
+ * device, a student, a class or the platform turn it on, so a guest never has it). Staff always have the sound.
+ */
+export const CARD_SOUND_KEY = "lesson.cardSound";
+
 /** The longest text setting (the site's announcement). */
 export const TEXT_MAX = 280;
 

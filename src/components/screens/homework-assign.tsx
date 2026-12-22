@@ -8,9 +8,10 @@ import { useApp, useT } from "@/components/app/app-data";
 import { useClassReader } from "@/components/screens/class-reading";
 import { opening } from "@/components/app/opening";
 import { Icon } from "@/components/book/icon";
-import { Select } from "@/components/book/controls";
+import { Select, Switch } from "@/components/book/controls";
 import {
   AUDIO_MODES,
+  cardSoundFits,
   HOMEWORK_GAMES,
   homeworkPath,
   localDay,
@@ -25,9 +26,11 @@ const inAWeek = () => localDay(new Date(Date.now() + 7 * 86_400_000));
 /**
  * "Assign as homework", on a page's menu for teachers: the learner's name and a due day give one link to this one
  * page (the only place a homework is made; the dashboard lists them). The link is said in a status line with a button
- * to copy it. The name starts as the student picked in the reader chip, if any.
+ * to copy it. The name starts as the student picked in the reader chip, if any. The student hears the page's recorded
+ * cards only if the teacher turns it on here, and only where it can be: the plain challenge or recording card by card,
+ * on a page with at least one recorded card (`hasCardSound`).
  */
-export function HomeworkAssign({ bookPage }: { bookPage: number }) {
+export function HomeworkAssign({ bookPage, hasCardSound }: { bookPage: number; hasCardSound: boolean }) {
   const t = useT();
   const { locale, catalog } = useApp();
   const id = useId();
@@ -40,6 +43,7 @@ export function HomeworkAssign({ bookPage }: { bookPage: number }) {
   const [due, setDue] = useState(inAWeek);
   const [game, setGame] = useState<HomeworkGame>("challenge");
   const [audioMode, setAudioMode] = useState<AudioMode>("none");
+  const [cardSound, setCardSound] = useState(false);
   // Recording is offered only where the site can keep the recordings.
   const [canRecord, setCanRecord] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -62,6 +66,7 @@ export function HomeworkAssign({ bookPage }: { bookPage: number }) {
     };
   }, []);
   if (!staff) return null;
+  const soundOffered = hasCardSound && cardSoundFits(audioMode === "none" ? game : "challenge", audioMode);
   const gameName = (g: HomeworkGame) =>
     g === "challenge" ? t("homework.gameChallenge") : (catalog.games.find((x) => x.key === g)?.name ?? g);
 
@@ -82,6 +87,7 @@ export function HomeworkAssign({ bookPage }: { bookPage: number }) {
         // A recorded homework reads the page or its cards aloud; a word game waits for a later version.
         game: audioMode === "none" ? game : "challenge",
         audioMode,
+        cardSound: soundOffered && cardSound,
       }),
     }).catch(() => null);
     setBusy(false);
@@ -90,6 +96,7 @@ export function HomeworkAssign({ bookPage }: { bookPage: number }) {
     markStart("homework");
     setMade({ name: h.studentName, url: window.location.origin + homeworkPath(locale.code, h.token), page });
     setName("");
+    setCardSound(false);
   };
 
   return (
@@ -146,6 +153,7 @@ export function HomeworkAssign({ bookPage }: { bookPage: number }) {
           ) : (
             <p className="nb-muted nb-m0">{t(`homework.kindHint.${audioMode}`)}</p>
           )}
+          {soundOffered && <Switch label={t("homework.cardSound")} checked={cardSound} onChange={setCardSound} />}
           {error && (
             <p className="nb-error nb-m0" role="alert">
               {error}

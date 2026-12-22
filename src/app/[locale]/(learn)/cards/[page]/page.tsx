@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 
 import { CardsLesson } from "@/components/screens/cards-lesson";
 import { pageParam } from "@/lib/api";
+import { cardAudioFor } from "@/modules/content/card-audio";
 import { ruleSlides } from "@/modules/content/rules";
 import { pageTitle } from "@/modules/i18n/title";
 import { cachedLesson, cachedLessons } from "@/modules/site/cached";
@@ -29,6 +30,7 @@ export default async function Page(props: PageProps<"/[locale]/cards/[page]">) {
       lesson={lesson}
       slides={ruleSlides(lesson.bookPage, locale)}
       startOnPage={view === "page"}
+      cardAudio={cardAudioFor(lesson)}
       prev={at > 0 ? pages[at - 1] : null}
       next={at >= 0 ? (pages[at + 1] ?? null) : null}
     />

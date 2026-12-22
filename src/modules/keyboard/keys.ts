@@ -15,6 +15,7 @@ export type Action =
   | "cards.right"
   | "cards.again"
   | "cards.back"
+  | "cards.listen"
   | "grade.right"
   | "grade.wrong"
   | "rps.rock"
@@ -37,6 +38,8 @@ const FIXED: Record<Exclude<Action, "book.next" | "book.prev">, string[]> = {
   "cards.right": ["Enter", " ", "1"],
   "cards.again": ["Backspace", "2"],
   "cards.back": ["Escape"],
+  // Q plays or stops a card's recorded sound, where the card has one. Not a teaching tool's letter either.
+  "cards.listen": ["q", "Q"],
   // Everywhere else a teacher marks a read (the games, the question before a move, the placement test): 1 and 2,
   // the same keys as on the cards, so a teacher sharing the screen keeps one habit.
   "grade.right": ["1"],
@@ -46,7 +49,7 @@ const FIXED: Record<Exclude<Action, "book.next" | "book.prev">, string[]> = {
   "rps.paper": ["8"],
   "rps.scissors": ["9"],
   // B opens the teacher's Reward menu, F puts the whole site in full screen and back (Esc leaves it too, as the
-  // browser does). Neither letter is a teaching tool's (v p h a r o t l c s m e).
+  // browser does). Neither letter is a teaching tool's (v p h a r o t l c s m e), nor is Q.
   praise: ["b", "B"],
   fullscreen: ["f", "F"],
   help: ["?"],
@@ -56,7 +59,12 @@ const FIXED: Record<Exclude<Action, "book.next" | "book.prev">, string[]> = {
  * Letter shortcuts also answer to their key's place on the keyboard (KeyboardEvent.code), so they work while
  * the keyboard is switched to Arabic, where the same key types another letter.
  */
-const CODE: Partial<Record<Action, string>> = { "book.goto": "KeyG", praise: "KeyB", fullscreen: "KeyF" };
+const CODE: Partial<Record<Action, string>> = {
+  "book.goto": "KeyG",
+  "cards.listen": "KeyQ",
+  praise: "KeyB",
+  fullscreen: "KeyF",
+};
 
 /** The keys (KeyboardEvent.key values) that trigger an action in a reading direction. */
 export function keysFor(action: Action, dir: Dir): string[] {
@@ -79,6 +87,7 @@ const CAP: Record<string, string> = {
   g: "G",
   b: "B",
   f: "F",
+  q: "Q",
 };
 
 export const capOf = (key: string) => CAP[key] ?? key;
@@ -130,6 +139,7 @@ export const SHORTCUT_GROUPS: { title: string; rows: { label: string; actions: A
       { label: "keys.right", actions: ["cards.right"] },
       { label: "keys.again", actions: ["cards.again"] },
       { label: "keys.back", actions: ["cards.back"] },
+      { label: "keys.listen", actions: ["cards.listen"] },
     ],
   },
   {

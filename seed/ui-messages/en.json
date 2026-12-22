@@ -1841,6 +1841,13 @@
     "games.howTo.wordsearch": "Find the page's words hidden in the letters.\nWords run across or down.\nDrag from a word's first letter to its last, or press the first and then the last.\nThe game ends when every word is found.",
     "games.howTo.mancala": "Gather the most seeds in your store.\nPick a pit on your side; its seeds are sown one pit at a time.\nIf the last seed lands in your store, play again.\nWhen one side is empty, the most seeds wins.",
     "games.howTo.rps": "Win the most rounds.\nPick rock, paper or scissors at the same moment as the other side.\nRock breaks scissors, scissors cut paper, paper wraps rock.\nAgainst the teacher: both call it out loud, then the teacher enters both picks.",
-    "games.howTo.teacherSays": "Move only when you hear \"Teacher says\".\nThe teacher calls actions out loud, such as \"Teacher says: clap\".\nPress 1 when the student got it right, for a point, or 2 when they were caught.\nThe round ends when the time set in the settings runs out."
+    "games.howTo.teacherSays": "Move only when you hear \"Teacher says\".\nThe teacher calls actions out loud, such as \"Teacher says: clap\".\nPress 1 when the student got it right, for a point, or 2 when they were caught.\nThe round ends when the time set in the settings runs out.",
+    "cardSound.listen": "Listen",
+    "cardSound.stop": "Stop",
+    "cardSound.failed": "The sound could not play.",
+    "keys.listen": "Hear the card's recording",
+    "setting.lesson.cardSound": "Card sound for students",
+    "setting.lesson.cardSoundIntro": "Students see a Listen button on cards that have a recording. You always have it. Homework has its own choice and does not follow this setting.",
+    "homework.cardSound": "The student can hear the cards"
   }
 }
