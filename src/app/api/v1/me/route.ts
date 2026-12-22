@@ -8,6 +8,7 @@ import { body, guard, privateJson, problem } from "@/lib/api";
 import { meFor } from "@/modules/auth/me";
 import { renewedStudentToken, STUDENT_COOKIE, studentCookie } from "@/modules/auth/student-session";
 import { getViewer } from "@/modules/auth/viewer";
+import { cachedPlatformSettings } from "@/modules/site/cached";
 
 /** Who is signed in (if anyone) and which sign-in methods this site offers. */
 export async function GET() {
@@ -16,7 +17,8 @@ export async function GET() {
   const jar = await cookies();
   const renewed = renewedStudentToken(jar.get(STUDENT_COOKIE)?.value);
   if (renewed) jar.set(STUDENT_COOKIE, renewed.value, studentCookie(renewed.maxAge));
-  return privateJson(await meFor(db, await getViewer(db)));
+  const [viewer, site] = await Promise.all([getViewer(db), cachedPlatformSettings()]);
+  return privateJson(await meFor(db, viewer, site));
 }
 
 const rename = z.object({ name: z.string().trim().min(1).max(24) });

@@ -31,11 +31,20 @@ export const LOCAL_SIGN_IN_COOKIE = "nb-local-profile";
 export const localSignIn = () =>
   (process.env.DATABASE_URL ?? "").startsWith("pglite:") && process.env.NODE_ENV !== "production";
 
-/** The Supabase auth user id from the request's session cookies, if any. */
+/**
+ * The Supabase auth user id from the request's session cookies, if any. The session's signature is checked here with
+ * the project's public key (kept in memory), so it costs no call to Supabase. A session ended elsewhere is caught by
+ * the proxy, which asks Supabase on staff pages and every API call; where it does not ask, or gets no answer, the
+ * session holds until its token expires. A token that cannot be read is nobody.
+ */
 async function supabaseUserId(): Promise<string | null> {
   if (!supabaseConfigured()) return null;
-  const { data } = await (await supabaseServer()).auth.getUser();
-  return data.user?.id ?? null;
+  try {
+    const { data } = await (await supabaseServer()).auth.getClaims();
+    return data?.claims.sub ?? null;
+  } catch {
+    return null;
+  }
 }
 
 const permissionsOf = async (db: Db, roleKey: string) =>

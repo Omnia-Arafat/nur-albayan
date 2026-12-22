@@ -8,10 +8,15 @@ import { supabaseConfigured } from "@/lib/supabase/server";
 import { socialProviders } from "@/modules/auth/redirect";
 import { studentSignInReady } from "@/modules/auth/student-session";
 import { localSignIn, type Viewer } from "@/modules/auth/viewer";
-import { classesAllowed, classesOn } from "@/modules/classroom/service";
+import { classesOn } from "@/modules/classroom/service";
+import type { settingsAt } from "@/modules/settings/service";
+import { SITE_CLASSES_KEY } from "@/modules/settings/shared";
 
-/** Who is signed in (if anyone) and which sign-in methods this site offers: GET /api/v1/me, and the boot. */
-export async function meFor(db: Db, viewer: Viewer | null) {
+/**
+ * Who is signed in (if anyone) and which sign-in methods this site offers: GET /api/v1/me, and the boot. `site` is the
+ * platform's settings as the server keeps them, so a visitor who is not signed in costs the database nothing.
+ */
+export async function meFor(db: Db, viewer: Viewer | null, site: Awaited<ReturnType<typeof settingsAt>>) {
   const [student] = viewer
     ? await db
         .select({ id: s.students.id, claimedAt: s.students.claimedAt })
@@ -45,7 +50,7 @@ export async function meFor(db: Db, viewer: Viewer | null) {
       email: supabaseConfigured(),
       local: localSignIn(),
       social: supabaseConfigured() ? socialProviders() : [],
-      student: studentSignInReady() && (await classesAllowed(db)),
+      student: studentSignInReady() && site.find((r) => r.key === SITE_CLASSES_KEY)?.value !== false,
     },
   };
 }

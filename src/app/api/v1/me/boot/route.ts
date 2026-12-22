@@ -15,7 +15,7 @@ export async function GET() {
   const db = await getDb();
   const [viewer, site] = await Promise.all([getViewer(db), cachedPlatformSettings()]);
   const [me, classSettings, timer, teachTools] = await Promise.all([
-    meFor(db, viewer),
+    meFor(db, viewer, site),
     viewer ? classSettingsFor(db, viewer) : Promise.resolve({}),
     timerFor(db, viewer, site),
     teachToolsFor(db, viewer, site),

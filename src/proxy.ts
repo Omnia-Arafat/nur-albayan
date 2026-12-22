@@ -32,11 +32,21 @@ function clientIp(headers: Headers) {
   return headers.get("x-real-ip")?.trim() || headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
 }
 
+/** The path as Next's router reads it: "/%61pi/…" reaches the API too, so it is checked and counted as the API. */
+function plainPath(raw: string) {
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
+  }
+}
+
 export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
+  const plain = plainPath(path);
   if (!request.headers.get("user-agent")) return new NextResponse(null, { status: 403 });
   const client = clientIp(request.headers);
-  const verdict = limiter.hit(client, kindOf(path));
+  const verdict = limiter.hit(client, kindOf(plain));
   if (!verdict.ok)
     return new NextResponse(tooMany, {
       status: 429,
@@ -53,7 +63,7 @@ export async function proxy(request: NextRequest) {
   // overwritten, so a client can't send its own.
   request.headers.set(PATH_HEADER, path + request.nextUrl.search);
   let response = NextResponse.next({ request });
-  if (!url || !key || !SESSION.test(path) || !request.cookies.getAll().some((c) => c.name.startsWith("sb-")))
+  if (!url || !key || !SESSION.test(plain) || !request.cookies.getAll().some((c) => c.name.startsWith("sb-")))
     return response;
   const supabase = createServerClient(url, key, {
     cookies: {
