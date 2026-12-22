@@ -3,7 +3,7 @@
 import { PageHead } from "@/components/book/parts";
 import { TeacherCardForm } from "@/components/staff/teacher-card-form";
 import type { TeacherCardInput } from "@/modules/teachers/shared";
-import Link from "next/link";
+import Link from "@/components/app/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 

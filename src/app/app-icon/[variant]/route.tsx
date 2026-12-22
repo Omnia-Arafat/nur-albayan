@@ -1,7 +1,8 @@
 import { ImageResponse } from "next/og";
 
+import { brandTokenValues } from "@/modules/site/cached";
 import { logoSvg } from "@/modules/theme/logo";
-import { brandTokenValues, icons } from "@/modules/theme/service";
+import { icons } from "@/modules/theme/service";
 
 /** Sizes the manifest and the home-screen link ask for. */
 const VARIANTS: Record<string, { size: number; maskable?: boolean }> = {

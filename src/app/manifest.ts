@@ -1,10 +1,13 @@
 import type { MetadataRoute } from "next";
 
-import { cachedLocales, cachedMessages } from "@/modules/site/cached";
-import { brandTokenValues } from "@/modules/theme/service";
+import { connection } from "next/server";
+
+import { brandTokenValues, cachedLocales, cachedMessages } from "@/modules/site/cached";
 
 /** The install manifest, in the default locale, with the theme's paper and ink colours. */
 export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  // Made per request from what is kept: a copy made at build would not see an administrator's change after a restart.
+  await connection();
   const locales = await cachedLocales();
   const def = locales.find((l) => l.isDefault) ?? locales[0];
   const [messages, tokens] = await Promise.all([cachedMessages(def.code), brandTokenValues()]);

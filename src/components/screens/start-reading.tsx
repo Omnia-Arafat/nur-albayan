@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/app/link";
 
 import { useApp, useT } from "@/components/app/app-data";
 import { Icon } from "@/components/book/icon";

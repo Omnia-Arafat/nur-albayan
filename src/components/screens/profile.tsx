@@ -1,7 +1,7 @@
 "use client";
 
 import { Kpis, PageHead } from "@/components/book/parts";
-import Link from "next/link";
+import Link from "@/components/app/link";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 

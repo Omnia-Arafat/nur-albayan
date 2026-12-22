@@ -2,7 +2,7 @@
 
 import { HomeworkTour } from "@/components/app/tours";
 import { PageHead } from "@/components/book/parts";
-import Link from "next/link";
+import Link from "@/components/app/link";
 import { useRouter } from "next/navigation";
 import { useId, useState, useSyncExternalStore } from "react";
 

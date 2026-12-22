@@ -19,8 +19,8 @@ export async function PUT(req: Request) {
   if (b.error) return b.error;
   const out = await setSetting(g.db, "platform", null, b.data.key, b.data.value);
   if (!out.ok) return problem(400, out.error);
+  siteChanged();
   // Classes turned off for the whole site: their students move to their teachers' own lists; on again, they go back.
   if (b.data.key === SITE_CLASSES_KEY) await (out.value === false ? keepClassStudents : releaseClassStudents)(g.db);
-  siteChanged();
   return privateJson(out);
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/app/link";
 import { useSyncExternalStore } from "react";
 
 import { useT } from "@/components/app/app-data";

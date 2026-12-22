@@ -1,7 +1,7 @@
 "use client";
 
 import { ReaderChip, useStaffViewer } from "@/components/staff/reader-chip";
-import Link from "next/link";
+import Link from "@/components/app/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 

@@ -4,7 +4,7 @@ import { PageHead } from "@/components/book/parts";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 
-import Link from "next/link";
+import Link from "@/components/app/link";
 
 import { useMe } from "@/components/app/account";
 import { useApp, useT } from "@/components/app/app-data";

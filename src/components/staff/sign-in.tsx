@@ -3,7 +3,7 @@
 import { initialOf } from "@/lib/initial";
 import { Brand } from "@/components/app/header";
 import { PageHead } from "@/components/book/parts";
-import Link from "next/link";
+import Link from "@/components/app/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 

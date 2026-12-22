@@ -3,7 +3,7 @@ import { and, eq } from "drizzle-orm";
 import motionSeed from "../../../seed/motion.json";
 import iconSeed from "../../../seed/icons.json";
 import themeSeed from "../../../seed/theme.book-light.json";
-import { type Db, getDb } from "@/db/client";
+import type { Db } from "@/db/client";
 import { designTokens, fonts, semanticRoles, themes } from "@/db/schema";
 
 import { compileThemeCss } from "./css";
@@ -58,23 +58,5 @@ export async function tokenValues(db: Db): Promise<Map<string, string>> {
   return new Map(rows.map((r) => [r.key, r.value]));
 }
 
-/** How long the install icons and manifest reuse the theme colours they last read. */
-const BRAND_TOKENS_MS = 10 * 60_000;
-let brandTokens: { at: number; tokens: Map<string, string> } | null = null;
-
-/**
- * The theme colours for the install icons and manifest, which browsers fetch on their own and must never
- * fail: read from the database at most every few minutes, and from the seeded default theme when the
- * database is busy or unreachable.
- */
-export async function brandTokenValues(): Promise<Map<string, string>> {
-  if (brandTokens && Date.now() - brandTokens.at < BRAND_TOKENS_MS) return brandTokens.tokens;
-  try {
-    const tokens = await tokenValues(await getDb());
-    if (tokens.size) brandTokens = { at: Date.now(), tokens };
-    if (tokens.size) return tokens;
-  } catch {
-    // A busy pool or a lost connection: fall through to the seeded colours.
-  }
-  return brandTokens?.tokens ?? new Map(themeSeed.tokens.map((t) => [t.key, t.value]));
-}
+/** The default theme's colours as shipped, for when the database cannot be asked. */
+export const seededTokens = () => new Map(themeSeed.tokens.map((t) => [t.key, t.value]));

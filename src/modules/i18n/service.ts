@@ -1,4 +1,4 @@
-import { asc, eq } from "drizzle-orm";
+import { asc, eq, inArray } from "drizzle-orm";
 
 import type { Db } from "@/db/client";
 import { locales, uiMessages } from "@/db/schema";
@@ -35,7 +35,15 @@ export async function getLocales(db: Db): Promise<Locale[]> {
 export async function getMessages(db: Db, locale: string): Promise<Messages> {
   const all = await getLocales(db);
   const fallback = all.find((l) => l.isDefault)?.code ?? all[0]?.code;
-  const rows = await db.select().from(uiMessages);
+  const rows = await db
+    .select({
+      namespace: uiMessages.namespace,
+      key: uiMessages.key,
+      locale: uiMessages.locale,
+      value: uiMessages.value,
+    })
+    .from(uiMessages)
+    .where(inArray(uiMessages.locale, [...new Set([fallback, locale])].filter(Boolean)));
   const out: Messages = {};
   for (const code of [fallback, locale]) {
     for (const [ns, keys] of Object.entries(SHIPPED[code] ?? {})) Object.assign((out[ns] ??= {}), keys);

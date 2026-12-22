@@ -1,7 +1,7 @@
 "use client";
 
 import { PageHead } from "@/components/book/parts";
-import Link from "next/link";
+import Link from "@/components/app/link";
 
 import { useT } from "@/components/app/app-data";
 import { Icon } from "@/components/book/icon";

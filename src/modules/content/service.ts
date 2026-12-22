@@ -72,15 +72,22 @@ async function defaultLocale(db: Db) {
   return l?.code ?? "en";
 }
 
-/** Every lesson (one per printed page) in book order, for the journey map. Archived pages are left out. */
-export async function listLessons(db: Db, locale: string): Promise<LessonListItem[]> {
+/**
+ * Every lesson (one per printed page) in book order, for the journey map; or only `bookPage`'s. Archived pages are
+ * left out. Reads just what it gives back: the whole row carries the printed page too, a hundred times over.
+ */
+export async function listLessons(db: Db, locale: string, bookPage?: number): Promise<LessonListItem[]> {
   const fb = await defaultLocale(db);
   const rows = await db
-    .select({ lesson: s.lessons, unit: s.units, stage: s.stages })
+    .select({
+      lesson: { id: s.lessons.id, slug: s.lessons.slug, bookPage: s.lessons.bookPage, status: s.lessons.status },
+      unit: { id: s.units.id, position: s.units.position },
+      stage: { id: s.stages.id, position: s.stages.position, tagTokenKey: s.stages.tagTokenKey },
+    })
     .from(s.lessons)
     .innerJoin(s.units, eq(s.units.id, s.lessons.unitId))
     .innerJoin(s.stages, eq(s.stages.id, s.units.stageId))
-    .where(ne(s.lessons.status, "archived"))
+    .where(and(ne(s.lessons.status, "archived"), bookPage === undefined ? undefined : eq(s.lessons.bookPage, bookPage)))
     .orderBy(asc(s.lessons.bookPage));
   const ids = rows.map((r) => r.lesson.id);
   const counts = ids.length
@@ -136,8 +143,7 @@ export async function listLessons(db: Db, locale: string): Promise<LessonListIte
 /** One printed page with its sections, items and coloured segments, in print order. */
 export async function getLesson(db: Db, bookPage: number, locale: string): Promise<Lesson | null> {
   const fb = await defaultLocale(db);
-  const list = await listLessons(db, locale);
-  const head = list.find((l) => l.bookPage === bookPage);
+  const [head] = await listLessons(db, locale, bookPage);
   if (!head) return null;
   const [lesson] = await db.select().from(s.lessons).where(eq(s.lessons.bookPage, bookPage));
   const [t] = [pick(await db.select().from(s.lessonsI18n).where(eq(s.lessonsI18n.entityId, lesson.id)), locale, fb)];

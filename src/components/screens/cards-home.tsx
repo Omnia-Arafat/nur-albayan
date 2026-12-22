@@ -3,7 +3,7 @@
 import { WelcomeTour } from "@/components/app/tours";
 import { useStaffReaderName } from "@/components/staff/reader-chip";
 import { Dua } from "@/components/book/dua";
-import Link from "next/link";
+import Link from "@/components/app/link";
 import { useRouter } from "next/navigation";
 import { useId, useState, useSyncExternalStore } from "react";
 

@@ -3,7 +3,7 @@
 import { StudentTour } from "@/components/app/tours";
 import { PinInput } from "@/components/book/controls";
 import { track } from "@/components/app/usage";
-import Link from "next/link";
+import Link from "@/components/app/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 

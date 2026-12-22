@@ -1,7 +1,7 @@
 "use client";
 
 import { LessonTour } from "@/components/app/tours";
-import Link from "next/link";
+import Link from "@/components/app/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 

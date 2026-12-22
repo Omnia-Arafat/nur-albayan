@@ -2,7 +2,7 @@
 
 import { markStart } from "@/components/app/tour";
 import { useToolUse } from "@/components/app/usage";
-import Link from "next/link";
+import Link from "@/components/app/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo } from "react";
 
