@@ -4,3 +4,11 @@ ignoredBuiltDependencies:
 overrides:
   # @vercel/cli-config pins an old zod (memory exhaustion advisory GHSA-mrhx-c7xc-m3w5); same major, patched.
   "@vercel/cli-config>zod": 4.6.7
+  # Tools used only while building and testing; same major (minimatch aside), patched.
+  "js-yaml@4": ^4.3.3 # GHSA-2xrw-5p2q-h55j
+  "flatted": ^3.6.1 # GHSA-362p-2g6x-jgj9, GHSA-2pmx-fqfh-7m9p, GHSA-rpvg-j7px-h4mj
+  "semver@6": ^6.3.2 # GHSA-rfgr-cjwv-66j6
+  "semver@7": ^7.8.6 # GHSA-rfgr-cjwv-66j6
+  "minimatch@10": ^11.0.8 # GHSA-c859-jr93-m5j4, GHSA-g3hv-75wg-m249
+  # drizzle-kit pins two old copies.
+  "esbuild": ^0.28.2 # GHSA-67mh-4wv8-2f99

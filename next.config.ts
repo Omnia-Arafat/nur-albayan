@@ -43,6 +43,8 @@ const nextConfig: NextConfig = {
   // The guide page reads its Markdown from seed/guide at request time.
   outputFileTracingIncludes: { "/[locale]/guide": ["./seed/guide/**"] },
   poweredByHeader: false,
+  // Versions are updated on purpose: no reminders that stop a build or write instructions into AGENTS.md.
+  experimental: { agentUpgrade: false },
   /**
    * Browser files get names without brackets. webpack names them after their route, "app/[locale]/(learn)/layout",
    * and Hostinger's front servers can pass "(" on as "%28", which Next answers with "not found": the page then
