@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
-import { CARD_AUDIO_DIR, CARD_AUDIO_PATH, manifestText, scanCardAudio } from "./src/modules/content/card-audio-files";
+// With its extension: where Next has no native compiler (Hostinger), Node itself loads this file and needs it.
+import { CARD_AUDIO_DIR, CARD_AUDIO_PATH, manifestText, scanCardAudio } from "./src/modules/content/card-audio-files.ts";
 
 /**
  * Security headers on every response. No Content-Security-Policy yet: the page runs inline boot scripts

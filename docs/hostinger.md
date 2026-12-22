@@ -9,7 +9,7 @@
 3. Hostinger يتعرّف على Next.js وعلى pnpm من ملف `pnpm-lock.yaml`. تأكد أن الإعدادات هكذا:
    - Framework: Next.js
    - Node.js version: 22 أو أحدث (24 أفضل، وهو ما كان على Vercel)
-   - Build command: `pnpm build`
+   - Build command: `pnpm build:webpack` (نظام خوادم Hostinger أقدم مما يحتاجه Turbopack، فالبناء هناك بـ webpack)
    - Start command: `pnpm start` (يقرأ المنفذ من `PORT` الذي يضعه Hostinger)
    - Output directory: `.next`
    - pnpm: الإصدار 10 (المكتوب في `packageManager`). إن ظهر خطأ في التثبيت فتأكد أن Hostinger يستعمل pnpm 10 لا 8.
