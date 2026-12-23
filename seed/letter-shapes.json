@@ -1,6 +1,7 @@
 {
   "_note": "Letter shapes at the start, middle and end of a word, with an example word for each, from the original site's page 6 (pages/6.html). Shown as an extra activity on the pages listed; it is not part of the printed book.",
   "pages": [
+    2,
     6
   ],
   "groupSize": 5,
@@ -601,13 +602,13 @@
           "ر"
         ],
         "word": [
-          "قِـ",
-          "ـرْ",
-          "دٌ"
+          "قَمَـ",
+          "ـرٌ",
+          ""
         ],
         "blank": [
-          "قِـ",
-          "دٌ"
+          "قَمَـ",
+          ""
         ],
         "options": [
           "ر",
@@ -1699,7 +1700,7 @@
         "shapes": [
           "ـي",
           "ي",
-          "ـي",
+          "ـى",
           "ى"
         ],
         "word": [

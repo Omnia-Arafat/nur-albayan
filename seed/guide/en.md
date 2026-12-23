@@ -71,7 +71,7 @@ Each page opens on its menu:
 - **Word games:** with this page's words.
 - **Worksheet:** the page's words in random order to print, as a marking table or as cards to cut out.
 - **Printed book scan:** the page as printed, with zoom.
-- **Letter shapes** (on page 6): each letter at the start, middle and end of a word, with a quiz after every five letters.
+- **Letter shapes** (on pages 2 and 6): each letter at the start, middle and end of a word, with a quiz after every five letters.
 - **Assign as homework:** sends this page as homework (see "Homework").
 - **Guidance for teachers and parents:** what the book's author wrote on the page. Your settings can show it folded.
 

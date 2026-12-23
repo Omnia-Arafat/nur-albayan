@@ -19,7 +19,7 @@ export const useDir = () => useApp().locale.dir as Dir;
  */
 export function useShortcuts(
   handlers: Partial<Record<Action, () => void>>,
-  when?: () => boolean,
+  when?: (e: KeyboardEvent) => boolean,
   /** The handlers belong to a sheet that is open itself (a word shown in a dialog): they run inside it. */
   inModal = false,
 ) {
@@ -28,7 +28,7 @@ export function useShortcuts(
     const modal = document.querySelector("[data-nb-modal]");
     if (e.defaultPrevented || (modal && !(inModal && modal.contains(document.activeElement)))) return;
     const action = actionOf(e, dir, Object.keys(handlers) as Action[]);
-    if (!action || ownsKey(e.target, e.key) || (when && !when())) return;
+    if (!action || ownsKey(e.target, e.key) || (when && !when(e))) return;
     e.preventDefault();
     // Holding the Listen key down plays once, not on and off.
     if (e.repeat && action === "cards.listen") return;

@@ -11,9 +11,11 @@ export async function generateMetadata(props: PageProps<"/[locale]/cards/[page]/
   return pageTitle(locale, "shapes.pageTitle", { page: n.success ? n.data : page });
 }
 
-/** The letter-shapes activity of a page that has one (page 6, as on the original site). */
+/** The letter-shapes activity of a page that has one (page 6, as on the original site, and page 2). */
 export default async function Page(props: PageProps<"/[locale]/cards/[page]/shapes">) {
   const { locale, page } = await props.params;
+  // Read so this is drawn per request: the screen opens on the step the address names (?at=).
+  await props.searchParams;
   const n = pageParam.safeParse(page);
   if (!n.success) notFound();
   // A page with no shapes activity of its own: its cards, not a dead end.

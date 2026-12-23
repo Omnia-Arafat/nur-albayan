@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { seededShuffle } from "@/lib/random";
+
 import seed from "../../../seed/letter-shapes.json";
 
 /**
@@ -62,7 +64,8 @@ export function stepsOf(letters: ShapeLetter[], groupSize: number): Step[] {
           position: p,
           word: l[p].word,
           blank: l[p].blank,
-          options: l[p].options,
+          // The seed lists the right choice in the same place every time (start first, middle second, end third).
+          options: seededShuffle(l[p].options, seedOf(`shape:${l.letter}:${p}`)),
           // The example word carries its vowel marks; the choices are bare shapes, so the answer is the bare shape.
           answer: bareShape(l[p].word[1]),
         })),
@@ -70,6 +73,15 @@ export function stepsOf(letters: ShapeLetter[], groupSize: number): Step[] {
     });
   }
   return steps;
+}
+
+/** A number made from a question's id, so the server and the browser deal its choices in the same order. */
+const seedOf = (id: string) => [...id].reduce((n, c) => Math.imul(n ^ c.codePointAt(0)!, 16777619) >>> 0, 2166136261);
+
+/** The step an address asks for (`?at=`, counted from 1), as an index; anything else is the first step. */
+export function stepAt(at: string | null | undefined, steps: number) {
+  const n = /^\d+$/.test(at ?? "") ? Number(at) : 1;
+  return n >= 1 && n <= steps ? n - 1 : 0;
 }
 
 /** The quizzes after which a break is offered, from the break positions (shares of the way through). */
@@ -80,6 +92,16 @@ export function breakQuizzes(quizzes: number, positions: number[]) {
 const TATWEEL = "\u0640";
 /** A shape without its vowel marks (fathatan to sukun). */
 export const bareShape = (shape: string) => shape.replace(/[\u064B-\u0652]/g, "");
+/** How a shape joins its neighbours, read from the joining strokes drawn on each of its sides. */
+export function joining(shape: string): "isolated" | "next" | "previous" | "both" {
+  const bare = bareShape(shape);
+  const previous = bare.startsWith(TATWEEL);
+  const next = bare.endsWith(TATWEEL);
+  return previous && next ? "both" : previous ? "previous" : next ? "next" : "isolated";
+}
+/** A shape's letter alone, without marks or joining strokes: what a screen reader can say. */
+export const shapeLetter = (shape: string) => bareShape(shape).replaceAll(TATWEEL, "");
+
 /** The example word's three parts as drawn together: one joining stroke where both sides bring one. */
 export function joined([before, shape, after]: [string, string, string]): [string, string, string] {
   const b = before.endsWith(TATWEEL) && shape.startsWith(TATWEEL) ? before.slice(0, -1) : before;

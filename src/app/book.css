@@ -1318,11 +1318,14 @@ ol.nb-ladder{list-style:none;margin-block:0}
 .nb-guide-h4{margin:14px 0 4px;font-weight:800;font-size:17px;scroll-margin-top:90px}
 .nb-guide-h2:focus,.nb-guide-h3:focus,.nb-guide-h4:focus{outline:none}
 .nb-guide-rule{border:0;border-top:2px dashed var(--nb-color-pill-lavender-line);margin:22px 0}
-.nb-shapes-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}
+.nb-shapes-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;width:min(100%,640px);margin-inline:auto;box-sizing:border-box}
+.nb-shapes-bar>span{white-space:nowrap}
+.nb-shapes-go,.nb-shapes-option{scroll-margin-block-end:110px}
 .nb-shapes-letter{display:grid;gap:16px}
 .nb-shapes-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .nb-shapes-col{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;border:3px solid var(--line);background:var(--nb-color-surface)}
 .nb-shapes-big{margin:6px 0 0;font-family:var(--nb-font-quran);font-size:clamp(48px,9vw,88px);line-height:1.5;color:var(--nb-color-ink);white-space:pre}
+.nb-shapes-big:where([data-many]){font-size:clamp(36px,5.4vw,72px)}
 .nb-shapes-line{width:70%;border:0;border-top:2px solid var(--nb-color-divider);margin:0}
 .nb-shapes-word{margin:0;font-family:var(--nb-font-quran);font-size:clamp(40px,7vw,68px);line-height:1.6;color:var(--nb-color-ink)}
 .nb-shapes-mark{background:none;color:var(--nb-color-red);font-weight:700}
@@ -1343,7 +1346,31 @@ ol.nb-ladder{list-style:none;margin-block:0}
 .nb-shapes-done{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;position:relative;overflow:hidden}
 .nb-shapes-sum{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:0}
 .nb-shapes-break{width:100%}
-@media (max-width:700px){.nb-shapes-cols{grid-template-columns:1fr}}
+/* A phone or a short screen: the way through stays at the foot, clear of the timer and teaching tools in the corner
+   (beside them on a wide screen; above them on a phone and above a running timer, where there is no room beside).
+   A phone held sideways is too short for that: there it stays under the letter. */
+@media (max-width:700px) and (min-height:501px),(min-height:501px) and (max-height:760px){
+.nb-shapes-bar{position:sticky;bottom:max(8px,env(safe-area-inset-bottom));z-index:5;padding:8px;border-radius:24px;background:color-mix(in srgb,var(--nb-color-paper) 92%,transparent);box-shadow:var(--nb-shadow-soft)}
+:root:has(.nb-teach,.nb-timer-open) .nb-shapes-bar{width:min(640px,calc(100% - 260px))}
+:root:has(.nb-timer) .nb-shapes-bar{width:min(100%,640px);bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+/* A phone: each position is its name over its shapes and word side by side, so a letter fits one screen. */
+@media (max-width:700px){
+.nb-shapes-cols{grid-template-columns:1fr;gap:8px}
+.nb-shapes-letter,.nb-shapes-cols>*{min-width:0}
+.nb-shapes-col{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);justify-items:center;align-items:center;gap:0 8px;padding:8px}
+.nb-shapes-col>:first-child{grid-column:1/-1}
+.nb-shapes-big{margin:0;font-size:36px;line-height:1.7;white-space:pre-wrap}
+.nb-shapes-line{display:none}
+.nb-shapes-word{font-size:40px;line-height:1.7}
+.nb-shapes-bar{gap:6px;width:auto;align-self:stretch;margin-inline:0}
+.nb-shapes-bar .nb-btn{gap:4px;padding-inline:8px;font-size:15px;white-space:nowrap}
+.nb-shapes-bar>span{font-size:13px}
+:root:has(.nb-teach,.nb-timer-open,.nb-timer) .nb-shapes-bar{width:auto;bottom:calc(72px + env(safe-area-inset-bottom))}
+:root:has(.nb-teach[data-open]):has(.nb-timer-open,.nb-timer) .nb-shapes-bar{bottom:calc(116px + env(safe-area-inset-bottom))}
+.nb-shapes-options{gap:10px}
+.nb-shapes-option{min-width:96px}
+}
 .nb-cards-intro .nb-h1{color:var(--nb-color-red-text)}
 .nb-btn-ok:not(.nb-btn-big){font-size:19px}
 @container nb (max-width: 860px){.nb-cards-menu-side{display:contents}.nb-cards-menu-side>.nb-cards-intro{order:0}.nb-cards-tiles{order:1}.nb-cards-guidance{order:2}.nb-cards-tile-main{order:-1}}
