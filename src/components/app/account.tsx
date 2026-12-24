@@ -10,7 +10,7 @@ import { Icon } from "@/components/book/icon";
 import { tokenVar } from "@/components/book/word";
 import { active, NO_READER } from "@/modules/progress/local";
 import { readDevice, useDevice, writeDevice } from "@/modules/progress/store";
-import { opening } from "@/components/app/opening";
+import { again, opening } from "@/components/app/opening";
 import { forgetTeachView } from "@/components/app/teach-view";
 import { forgetClassStudents } from "@/components/screens/class-reading";
 
@@ -72,16 +72,15 @@ export function useMe() {
   const [tick, setTick] = useState(0);
   // Asked again when the active profile is kept in an account, so the page shows the account's reader.
   const linked = active(useDevice())?.link?.studentId ?? null;
-  // The first ask shares the page's opening request; a reload or a newly kept profile asks on its own.
-  const first = useRef(true);
+  // The first ask shares the page's opening request with every other part that wants it (also when React runs the
+  // effect twice); a reload or a newly kept profile asks afresh, in one request shared by the parts asking with it.
+  const startLinked = useRef(linked);
   useEffect(() => {
     let live = true;
-    const ask = first.current
-      ? opening<Me>("me", "/api/v1/me")
-      : fetch("/api/v1/me", { cache: "no-store" })
-          .then((r) => (r.ok ? (r.json() as Promise<Me>) : null))
-          .catch(() => null);
-    first.current = false;
+    const ask =
+      tick === 0 && linked === startLinked.current
+        ? opening<Me>("me", "/api/v1/me")
+        : again<Me>("/api/v1/me");
     void ask.then((d) => live && setMe(d));
     return () => {
       live = false;
