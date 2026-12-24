@@ -1523,7 +1523,7 @@
     "homework.result": "Result",
     "record.howToPage": "Read the whole page aloud and record it, then send it to your teacher.",
     "record.howToCards": "Record each card, listen, then a parent marks it. Send when all the cards are done.",
-    "record.privacy": "Only your teacher hears the recordings. They are deleted after {n} days.",
+    "record.privacy": "Your teacher and anyone who has this homework's link can hear the recordings. They are deleted after {n} days.",
     "record.start": "Record",
     "record.stop": "Stop",
     "record.again": "Record again",

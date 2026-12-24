@@ -125,8 +125,8 @@ Recordings are children's voices, so they are private:
 
 - They go straight from the browser to a private storage bucket through a signed link, and are heard through a link that
   lasts 10 minutes.
-- The recording screen promises that only the child's teacher hears them. The site itself checks only the homework link, so
-  anyone who has the link can hear them; treat links as private.
+- The homework link is the only key to them: the teacher and anyone who has the link can hear them, and the recording screen
+  says so (`record.privacy`). Treat links as private.
 - They can no longer be opened 15 days after the homework was made (`HOMEWORK_AUDIO_DAYS`). No scheduled job deletes the files:
   expired ones go a few at a time, when a later homework is made or a recorded one is opened.
 
@@ -176,5 +176,5 @@ in this Next.js app, on the current hosting with Supabase.
 - See who has handed in their homework and who has not.
 - Sign-in is required: nobody but the owner may reach students' data through it.
 
-To settle before building: the recording screen promises that only the child's teacher hears a recording
-(`record.privacy`), so the connector must either keep to the owner's own students or that promise must change first.
+To settle before building: the recording screen tells the child who can hear a recording (`record.privacy`): their teacher and
+whoever has the link. The connector must either keep to the owner's own students, or that text must first say more.
