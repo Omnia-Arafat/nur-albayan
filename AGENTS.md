@@ -12,10 +12,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 - Start with `README.md`, then `docs/architecture.md`: section 3 says where things live, section 9 holds the working rules. The
   code is the reference; when you change behaviour, change its document and the teacher guide (`seed/guide`, both languages).
-- Before pushing: `pnpm lint`, `pnpm typecheck`, `pnpm check:hardcoded`, `pnpm test`. CI does not run on every branch.
+- Before pushing: `pnpm lint`, `pnpm typecheck`, `pnpm check:hardcoded`, `pnpm test`. CI runs only on pull requests and on `main`.
 - Interface texts go in `seed/ui-messages/{ar,en}.json`, both together. No colours or Arabic text in `src/`.
 - Import links from `@/components/app/link`, never `next/link`. Do not run Prettier on `src/app/book.css`.
 - Never edit `public/nur-bayan` by hand: it comes from the dataset (`docs/schema.md`).
-- Hosting is Hostinger, built with `pnpm build:webpack` (not `build`). Pushing does not publish; publish only when the owner
-  asks (`docs/hostinger.md`).
+- **Whatever reaches `main` is published:** Hostinger builds and deploys every push to it by itself. Work on another branch, and
+  merge into `main` only when the owner asks to publish. Apply a new migration to the database before merging
+  (`docs/hostinger.md`).
+- `pnpm build` must stay a webpack build: Hostinger's servers cannot run Turbopack.
 - Never commit or print keys, homework links or students' data.
