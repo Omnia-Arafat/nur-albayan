@@ -1,4 +1,18 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "regions": ["cdg1"]
+  "regions": ["cdg1"],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "nur-albayan.vercel.app" }],
+      "destination": "https://nur-albayan.kamalyaser.com/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "nur-albayan-quran20.vercel.app" }],
+      "destination": "https://nur-albayan.kamalyaser.com/:path*",
+      "permanent": false
+    }
+  ]
 }
