@@ -260,6 +260,20 @@ nur-albayan/
 
 Each phase ends with a PR and a demo.
 
+### Deferred (agreed idea, not started; build only when the owner asks)
+
+**A private MCP connector inside the site** (added 2026-12-24), so the owner can run the site from Claude. It would live
+in this Next.js app, on the current hosting (Hostinger) with Supabase.
+
+- Ask about a particular student.
+- Add a homework.
+- Review students' recordings.
+- See who has handed in their homework and who has not.
+- Sign-in is required: nobody but the owner may reach students' data through it.
+
+To settle before building: the recording screen promises that only the child's teacher hears a recording
+(`record.privacy`), so the connector must either keep to the owner's own students or that promise must change first.
+
 ## 12. Decisions needed from you
 
 1. ✅ **Decided: yes.** **Database:** Supabase as described? (recommended)
