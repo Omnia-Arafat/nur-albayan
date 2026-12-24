@@ -1,35 +1,44 @@
 # Nur Al-Bayan
 
-The *Nur Al-Bayan* reading and Quran book as a gamified, multi-language web app.
-Every page of the book becomes a lesson with points, stars, games and a mistake bank,
-on the book's own design system. Anyone can use it without an account; teacher and
-student accounts are optional.
+The *Nur Al-Bayan* reading and Quran book as a gamified web app in Arabic and English. Every page of the book is a
+lesson with points, stars, games and a practice box, in the book's own look. The site is made for teachers: a teacher
+picks a student, the child reads aloud, and the teacher marks each card. The site can be read
+without an account, unless the admin closes lessons or games to guests.
 
-- Plan: [docs/architecture.md](docs/architecture.md)
-- Database: [docs/schema.md](docs/schema.md)
-- Book design system: [docs/design-system.md](docs/design-system.md)
-- Game rules carried over from nur-albayan-pages: [docs/gamification-concept.md](docs/gamification-concept.md)
+Live site: https://nur-albayan.kamalyaser.com
+
+## Documents
+
+| Document | What it holds |
+|---|---|
+| [docs/architecture.md](docs/architecture.md) | How the project is built today, where things live, the rules it follows, and deferred ideas |
+| [docs/schema.md](docs/schema.md) | The database: tables, settings, seed, migrations and book content |
+| [docs/gamification.md](docs/gamification.md) | Points, stars, the practice box, levels, badges and games as they work now |
+| [docs/design-system.md](docs/design-system.md) | The printed book's look, and how the site carries it |
+| [docs/hostinger.md](docs/hostinger.md) | Hosting and publishing (in Arabic) |
+| [seed/guide/ar.md](seed/guide/ar.md), [seed/guide/en.md](seed/guide/en.md) | The teacher guide, shown on the site itself |
+
+The code is the reference. When a document and the code disagree, the document is wrong: fix it in the same change.
 
 ## Stack
 
-Next.js (App Router, TypeScript), Tailwind CSS on design-token variables, Drizzle ORM,
-Supabase (Postgres, Auth, Storage), Zod, Vitest.
+Next.js 16 (App Router, TypeScript), React 19, Tailwind CSS 4 on design-token variables, Drizzle ORM, Supabase
+(Postgres, Auth, Storage), Zod 4, Vitest. Node 22.1 or newer, pnpm 10.
 
-## Nothing hardcoded
+## Working on it locally
 
-Colours, fonts, copy, content, scoring numbers, games, badges and settings live in the
-database, seeded from `seed/`. `pnpm check:hardcoded` fails the build if colours or Arabic
-text appear in `src/`.
-
-## Getting started
+No Supabase project is needed: a local database (PGlite) runs in a folder.
 
 ```bash
 pnpm install
-cp .env.example .env        # fill DATABASE_URL with your Supabase connection string
-pnpm db:migrate             # create the tables
-pnpm db:seed                # load the defaults
-pnpm dev
+echo 'DATABASE_URL=pglite:.data/pglite' > .env.local
+pnpm db:local               # creates and fills the local database, with sample people
+pnpm dev                    # then /ar/sign-in offers the sample admin and teacher
 ```
+
+With a real Supabase project, copy `.env.example` to `.env` and fill it in. Delete the optional lines you leave blank (a
+blank value is not the same as a missing one), and remove the local `.env.local`, which would win over `.env`. Then run
+`pnpm db:migrate` and `pnpm db:seed:content` (the defaults and the book) in place of `pnpm db:local`.
 
 ## Checks
 
@@ -37,5 +46,6 @@ pnpm dev
 pnpm lint && pnpm typecheck && pnpm check:hardcoded && pnpm test && pnpm build
 ```
 
-`pnpm test` applies the migrations and the seed to an in-memory Postgres (PGlite),
-so no database is needed to run it.
+`pnpm test` applies the migrations and the seed to an in-memory Postgres, so it needs no database. `pnpm build` does need
+`DATABASE_URL`; the local database is enough.
+`pnpm check:hardcoded` fails when colours or Arabic text appear in `src/`: they belong in `seed/`.

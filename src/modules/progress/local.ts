@@ -1,5 +1,5 @@
 /**
- * Progress kept on the device, so the app works with no account (plan §8).
+ * Progress kept on the device, so the app works with no account (docs/architecture.md, section 5).
  * Several learners can share a device: each has a local profile with its own records.
  * Pure functions over a plain object; the browser store (store.ts) persists it.
  */

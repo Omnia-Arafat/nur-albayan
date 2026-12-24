@@ -1,6 +1,10 @@
-# Nur Al-Bayan Book: Design System
+# Design system
 
-Extracted from the printed book scan (`nur-albayan-book.pdf`, 98 pages, 5th edition, compiled by Mohamed Hassan Mohamed / Tarek El-Saeed). Sample page renders and contact sheets of every page are in book-samples (project files).
+Two parts: the printed book's look, measured from its scan (sections 1 to 8), and how the site carries it (sections 9 to
+12, checked against the code on 2026-12-24). The book part does not change. The site part follows the code.
+
+The scan is `nur-albayan-book.pdf` (98 pages, 5th edition, compiled by Mohamed Hassan Mohamed / Tarek El-Saeed); it is not
+in the repository. Every printed page is in `public/book-pages`.
 
 **How the values were obtained.** The PDF is a scan with no text layer and no embedded fonts. Font names below are identified by eye and are not confirmed. Hex values were measured from the scan's pixels (median of each color cluster), so treat them as close approximations of the print colors, not exact Pantone matches.
 
@@ -54,7 +58,7 @@ A bright, friendly, child-oriented Egyptian schoolbook. Every page sits on warm 
 
 ## 3. Pedagogical color coding (the "grammar" of color)
 
-This is the most important part of the system, and the app already copies it (`CONTEXT.md` semantic tokens).
+This is the most important part of the system, and the site keeps it as teaching roles (section 9).
 
 | Color | Meaning | Example |
 |---|---|---|
@@ -76,7 +80,7 @@ On the alphabet page (p. 2) each letter has its own color (purple, teal, magenta
 | **Corner tags** | White bold text on colored ribbons | Bold sans Arabic |
 | **Alphabet glyphs** (p. 2) | Very heavy, rounded, simplified letterforms | Display sans (similar to Hacen Promoter or Tajawal Black) |
 | **Drill letters and words** | Large, bold, fully voweled Naskh, about 28 to 36 pt in print | Noto Naskh Arabic Bold, or Amiri Bold |
-| **Quranic text** (pp. 79+) | Uthmani Madinah-mushaf orthography: small madd signs, dagger alif, waslah, Quranic sukun | KFGQPC Uthmanic Hafs (what the app already uses) |
+| **Quranic text** (pp. 79+) | Uthmani Madinah-mushaf orthography: small madd signs, dagger alif, waslah, Quranic sukun | KFGQPC Uthmanic Hafs |
 | **Dictation / stories** | Standard Naskh with full tashkeel and modern spelling | Noto Naskh Arabic |
 | **Teacher notes** (footer) | Small bold sans; the label «للمعلم والآباء:» in red, key words in red or green | Bold sans Arabic (Simplified Arabic Bold style) |
 | **Page number** | Arabic-Indic digits (٢٥) in a red-outlined pill | |
@@ -143,48 +147,54 @@ On the alphabet page (p. 2) each letter has its own color (purple, teal, magenta
 - **Cover**: open mushaf showing «اقرأ باسم ربك» and «ورتل القرآن ترتيلا», a globe on green grass with flowers, a sky gradient, and red calligraphic «نور البيان» with a purple subtitle «لتعليم القراءة وترتيل القرآن». The audience appears on the cover: kindergartens, weak readers at school, Quran memorization centers, literacy classes, Arabs and non-Arabs.
 - Decorative ornaments are minimal inside the book. The intro page has a floral (rose) border.
 
-## 9. Mapping to the current app
+## 9. How the site carries it
 
-The app at nur-albayan-pages already follows the book's color semantics and font split:
+- **Tokens.** Colours, sizes, radii, shadows and timings are tokens in `seed/theme.book-light.json`, stored in `design_tokens`.
+  `modules/theme/css.ts` turns each into a CSS variable: `color.pill.yellow.fill` becomes `--nb-color-pill-yellow-fill`.
+- **Admin edits.** The admin can change the colours on the site's design page, for the light and night looks. The database wins
+  over the seed.
+- **Night look.** `seed/theme.book-night.json` holds only the colours that differ. It was designed for the site: the book has
+  no dark page.
+- **Styles.** `src/app/book.css` holds the components, in classes that begin with `nb-`. It uses the variables only, never a colour
+  value; `pnpm check:hardcoded` enforces this. Do not run Prettier on this file.
+- **Teaching colours** are roles, not colours: `target`, `contrast`, `base`, `secondary`, `rule`, `separator`
+  (`seed/semantic-roles.json`). Content names the role, and the role points to a token.
+- **The book's words on pages 8 to 95** are drawn by `public/nur-bayan`, with its own fonts, inside a shadow root that the site's
+  styles do not reach. Pages 1 to 7 are drawn by the site's own components.
+- **Row colours** come from each section's own `rowColors` in `seed/content`; `seed/pill-palettes.json` is used where there are none.
+- **Icons, motion and sounds** are data too: `seed/icons.json`, `seed/motion.json`, `seed/sounds.json`.
 
-| Book | App today (`shared/css/typography.css`, `cards.css`) | Note |
-|---|---|---|
-| red `#ED425B` | `.c-red` `#DC2626` | App red is darker and more orange. Use the book value for fidelity |
-| blue `#3D68CA` | `.c-blue` `#1D4ED8` | App blue is more saturated |
-| black | `.c-black` `#090D16`, weight 800 | Close |
-| purple `#A3248F` | `.c-purple` `#7E22CE` | Book purple is more magenta |
-| pastel pills | `theme-emerald / pink / amber / blue / purple` | Same idea. The book also has yellow, peach, mint and lime fills |
-| Uthmani for Quran, Naskh for dictation | KFGQPC Uthmanic Hafs, Noto Naskh Arabic, Amiri | Matches |
-| cream paper `#FEFBDA` | Not checked | Worth adopting as the base background |
+## 10. Main tokens
 
-## 10. Suggested tokens (CSS)
+| Purpose | Token | Light | Night |
+|---|---|---|---|
+| Paper | `color.paper` | `#FEFBDA` | `#17122A` |
+| Surface | `color.surface` | `#FFFFFF` | `#231B3B` |
+| Text | `color.ink` | `#1E1B1A` | `#F6F1E4` |
+| Taught letter | `color.red` | `#ED425B` | `#FF6F82` |
+| Neighbouring letter | `color.blue` | `#3D68CA` | `#86A8F5` |
+| Secondary | `color.purple` | `#A3248F` | `#E58AD6` |
+| Rule names | `color.green` | `#2CA775` | `#46C48E` |
+| Right, main button | `color.success` | `#1F8A5F` | `#5ED3A0` |
+| Wrong, danger | `color.danger` | `#A8352B` | `#FF8C7C` |
 
-```css
-:root {
-  /* paper & ink */
-  --nb-paper: #FEFBDA;
-  --nb-surface: #FFFFFF;
-  --nb-ink: #1E1B1A;
-  /* teaching colors */
-  --nb-target: #ED425B;     /* red: what is being taught */
-  --nb-contrast: #3D68CA;   /* blue: neighbour syllable */
-  --nb-secondary: #A3248F;  /* purple: names, subtitles */
-  --nb-rule: #2CA775;       /* green: rule labels */
-  /* tags */
-  --nb-tag-lesson: #E35C4E;
-  --nb-tag-observe: #25A792;
-  --nb-tag-unit: #4C1889;
-  /* pill fills */
-  --nb-pill-yellow: #FDFCCD;  --nb-pill-peach: #FBE5CC;
-  --nb-pill-sky: #D5F4F8;     --nb-pill-mint: #DBF8F5;
-  --nb-pill-lime: #EEFCDC;    --nb-pill-pink: #F5D7F0;
-  --nb-pill-rose: #FACCE5;    --nb-pill-lavender: #E8DCF3;
-  /* type */
-  --nb-font-quran: 'KFGQPC Uthmanic Hafs', 'Amiri Quran', serif;
-  --nb-font-naskh: 'Noto Naskh Arabic', 'Amiri', serif;
-  --nb-font-display: 'Tajawal', 'Cairo', sans-serif; /* heavy weights for titles and tags */
-  --nb-radius-pill: 999px;   /* or ~30% of height for squarer pills */
-}
-```
+These are the shipped values. Small red text uses `color.red.text`, a darker red that is easier to read on cream. Each pill
+colour has a `.fill` and a `.line`.
 
-The display font is a suggestion: the book's heading face could not be identified from the scan. A dark mode needs its own pastel set. The book only exists on cream paper, so dark-mode values have to be designed, not extracted.
+## 11. Fonts
+
+| Role | Font |
+|---|---|
+| Titles and interface | Tajawal |
+| Naskh words | Noto Naskh Arabic |
+| Quranic words drawn by the site | Noto Naskh Arabic by default; KFGQPC Uthmanic Script HAFS and Amiri Quran are also listed (`seed/fonts.json`) |
+| Words drawn by nur-bayan | The package's own files in `public/nur-bayan/fonts` |
+
+## 12. Rules for a new screen
+
+- Reuse the parts in `src/components/book` and the shared stage (`src/components/screens/stage.tsx`) before writing new ones.
+- Lay out by the width of the page's container (`@container nb`), and check a phone, a desktop, Arabic and English.
+- Never let colour be the only sign of right, wrong or chosen; say it in words too.
+- Everything works with the keyboard, has a spoken name, and never loses the focus.
+- Respect less motion: use the named motions, not new ones.
+- Leave room for tall Arabic marks above and below a line.
