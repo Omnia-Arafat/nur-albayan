@@ -84,6 +84,18 @@ tests/                      tests; a few stand beside the module they test
 | `site` | What every visitor sees alike, kept on the server |
 | `usage`, `issues`, `onboarding`, `keyboard`, `admin` | Use counts, problem reports, tours, shortcuts, the admin's overview and texts |
 
+The API in `src/app/api/v1`, by its first folder:
+
+| Folder | Serves |
+|---|---|
+| `lessons`, `words`, `catalog`, `theme`, `messages`, `locales` | What everyone sees alike: the book, words, registries, colours and texts |
+| `auth` | Signing in and out, for accounts and class students |
+| `me` | The signed-in person: `boot`, progress, readers, defaults, tools, notices |
+| `classrooms` | A teacher's classes and students: grading sessions, notes, settings, progress |
+| `homework` | Making homework; and, under a homework's token, recording, sending and review |
+| `admin` | The admin's screens ([admin.md](./admin.md)) |
+| `placement`, `usage`, `issues` | The placement test, use counts, problem reports |
+
 ## 4. People and access
 
 Roles are `admin`, `teacher` and `student`; what each may do is in `role_permissions`. API routes check a permission with
@@ -138,7 +150,8 @@ The local database keeps the files in `.data/homework-audio` instead.
 Supabase's free plan sends out 5 GB a month and its session pooler takes 15 connections. Therefore:
 
 - **What everyone sees alike** (book, texts, registries, theme, site settings) is read once and kept for 6 hours
-  (`modules/site/cached.ts`). An admin's change on the site clears it at once, also across a restart (`stamp.ts`).
+  (`modules/site/cached.ts`). An admin's change on the site clears it at once, also across a restart (`stamp.ts`), except for
+  the book's lessons: no screen edits them, so a change to them shows within 6 hours or at the next publish.
 - **Links load nothing in advance.** Use `@/components/app/link`, never `next/link`; the lint enforces it.
 - **`GET /api/v1/me/boot`** answers a page's first questions about the visitor in one request.
 - **Each server holds at most 3 connections** (`DATABASE_POOL_MAX`; leave it out rather than blank).

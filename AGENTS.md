@@ -7,3 +7,15 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+# Nur Al-Bayan
+
+- Start with `README.md`, then `docs/architecture.md`: section 3 says where things live, section 9 holds the working rules. The
+  code is the reference; when you change behaviour, change its document and the teacher guide (`seed/guide`, both languages).
+- Before pushing: `pnpm lint`, `pnpm typecheck`, `pnpm check:hardcoded`, `pnpm test`. CI does not run on every branch.
+- Interface texts go in `seed/ui-messages/{ar,en}.json`, both together. No colours or Arabic text in `src/`.
+- Import links from `@/components/app/link`, never `next/link`. Do not run Prettier on `src/app/book.css`.
+- Never edit `public/nur-bayan` by hand: it comes from the dataset (`docs/schema.md`).
+- Hosting is Hostinger, built with `pnpm build:webpack` (not `build`). Pushing does not publish; publish only when the owner
+  asks (`docs/hostinger.md`).
+- Never commit or print keys, homework links or students' data.

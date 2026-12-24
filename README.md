@@ -13,6 +13,7 @@ Live site: https://nur-albayan.kamalyaser.com
 |---|---|
 | [docs/architecture.md](docs/architecture.md) | How the project is built today, where things live, the rules it follows, and deferred ideas |
 | [docs/schema.md](docs/schema.md) | The database: tables, settings, seed, migrations and book content |
+| [docs/admin.md](docs/admin.md) | What each admin screen does, and its limits (in Arabic) |
 | [docs/gamification.md](docs/gamification.md) | Points, stars, the practice box, levels, badges and games as they work now |
 | [docs/design-system.md](docs/design-system.md) | The printed book's look, and how the site carries it |
 | [docs/hostinger.md](docs/hostinger.md) | Hosting and publishing (in Arabic) |
@@ -49,3 +50,12 @@ pnpm lint && pnpm typecheck && pnpm check:hardcoded && pnpm test && pnpm build
 `pnpm test` applies the migrations and the seed to an in-memory Postgres, so it needs no database. `pnpm build` does need
 `DATABASE_URL`; the local database is enough.
 `pnpm check:hardcoded` fails when colours or Arabic text appear in `src/`: they belong in `seed/`.
+
+## Screenshots of every page
+
+With `pnpm dev` running on the local database, this takes each page on a desktop and a phone, as a visitor and as the sample
+teacher, into `screenshots/`. It needs Playwright with Chromium, which is not among the project's packages.
+
+```bash
+BASE=http://localhost:3000 LOCALE=ar node scripts/screenshots.mjs
+```

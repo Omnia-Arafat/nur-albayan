@@ -56,7 +56,7 @@ class values are ignored.
 - **New settings and games** in `seed/settings.json` and `seed/games.json` work as soon as they are published, even before the
   database has them.
 - **Rule slides, letter shapes, sounds, motion, icons, characters, memory pictures and the guide** are read only from `seed/`.
-- **Card recordings** are `public/card-audio/<card id>.mp3`, listed when the site is built.
+- **Card recordings** are in `public/card-audio` (see the end of this page).
 
 ## Commands
 
@@ -99,3 +99,14 @@ pnpm book:sync --apply                                      # updates the stored
 
 **Before `--apply`:** items keep their ids by position. An item or section that was removed, or a section whose kind changed, is
 deleted together with learners' history for it (`attempts`, `mistake_bank`, `album_words`).
+
+## Card recordings
+
+A recording is one MP3 in `public/card-audio`, named by the dataset's id of its card: page, row, item. For example
+`p010-r01-i1.mp3` is page 10, row 1, item 1. The card's id is `items.card.id`, also in `seed/content/pages`.
+
+- **Names are strict:** small letters, `.mp3`, and an id the book has. Any other file or folder there fails `pnpm test`
+  (`tests/card-audio.test.ts`), and the site ignores it.
+- **A new file shows only after a build:** `next.config.ts` lists the folder at build time. Commit the file, then publish.
+- **A replaced file** keeps its name; its address carries a hash of the content, so browsers fetch the new one.
+- A card without a recording simply has no Listen button.

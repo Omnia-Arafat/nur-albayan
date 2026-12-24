@@ -226,6 +226,8 @@ On any lesson's menu, press **"Assign as homework"**:
 3. If the page has recorded cards, **"The student can hear the cards"** (off by default) adds the Listen button to the homework link, for the challenge and for recording each card (while the student records, it is off). It is separate from your settings, and the link shows what you chose even when you open it yourself.
 4. Copy the link and send it to the parent; it opens without an account, with the page and how to do the homework.
 
+**Who can hear a recording:** anyone who has the homework's link can hear its recordings, so send it to the parent alone, not to a group. 15 days after you made it, a recorded homework's link ends and its recordings can no longer be heard, so listen before then.
+
 ### Following homework
 The **Homework** page of your dashboard gathers every homework you made in four groups: **Waiting to be heard** (recordings waiting for your review), then **Late**, then **Waiting**, then **Done**, with when it was done. When a recording comes in, press **"Listen and review"**, then assess it or ask for it again. Each homework also shows on the student's page.
 
