@@ -45,7 +45,7 @@ src/lib/supabase ─────► Supabase Auth, Storage (homework recordings,
 | Validation | Zod 4, for API bodies and the seed files |
 | Drawing the book's words | `public/nur-bayan`, the package of nur-albayan-dataset |
 | Tests | Vitest, with PGlite for what touches the database |
-| Hosting | Hostinger, as a Node.js app ([hostinger.md](./hostinger.md)). `vercel.json` and the Vercel branches in the code only keep the option open |
+| Hosting | Hostinger, as a Node.js app ([hostinger.md](./hostinger.md)). `vercel.json` and the Vercel branches in the code only keep the option open. The old addresses on Vercel (`nur-albayan.vercel.app`, `nur-albayan-quran20.vercel.app`) send every visitor to the Hostinger address with a temporary redirect, defined in `vercel.json`. Vercel's edge answers it without starting the app, so it takes no function time |
 
 There is no client state library, animation library or i18n library: these are small modules of the project's own.
 
