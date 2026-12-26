@@ -44,6 +44,31 @@ describe("the page's opening request", () => {
     expect(fetch.mock.calls.map((c) => c[0])).toEqual(["/api/v1/me/boot", "/api/v1/me/timer"]);
   });
 
+  it("asks an address once for every part that wants it after the opening request is old", async () => {
+    const fetch = vi.fn((url: string) => reply(url.endsWith("/boot") ? { me: { viewer: null } } : { viewer: { a: 1 } }));
+    vi.stubGlobal("fetch", fetch);
+    const { opening } = await import("@/components/app/opening");
+    await opening("me", "/api/v1/me");
+    vi.advanceTimersByTime(6000);
+    const answers = await Promise.all([1, 2, 3, 4].map(() => opening("me", "/api/v1/me")));
+    expect(answers).toEqual(Array(4).fill({ viewer: { a: 1 } }));
+    expect(fetch.mock.calls.map((c) => c[0])).toEqual(["/api/v1/me/boot", "/api/v1/me"]);
+  });
+
+  it("shares a fresh ask among the parts asking with it, and with opening calls right after", async () => {
+    const fetch = vi.fn((url: string) => reply(url.endsWith("/boot") ? { me: { viewer: null } } : { viewer: { a: 1 } }));
+    vi.stubGlobal("fetch", fetch);
+    const { again, opening } = await import("@/components/app/opening");
+    await opening("me", "/api/v1/me");
+    vi.advanceTimersByTime(6000);
+    await Promise.all([again("/api/v1/me"), again("/api/v1/me")]);
+    expect(await opening("me", "/api/v1/me")).toEqual({ viewer: { a: 1 } });
+    expect(fetch).toHaveBeenCalledTimes(2);
+    // Once that fresh ask has answered, the next one goes out again.
+    await again("/api/v1/me");
+    expect(fetch.mock.calls.map((c) => c[0])).toEqual(["/api/v1/me/boot", "/api/v1/me", "/api/v1/me"]);
+  });
+
   it("gives null when nothing answers", async () => {
     vi.stubGlobal("fetch", vi.fn(() => Promise.reject(new Error("offline"))));
     const { opening } = await import("@/components/app/opening");
