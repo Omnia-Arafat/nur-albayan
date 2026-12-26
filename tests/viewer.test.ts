@@ -78,12 +78,26 @@ test("a disabled account is nobody, though its session is good", async () => {
   expect(await getViewer(fakeDb("disabled").db)).toBeNull();
 });
 
-test("the proxy asks Supabase about the session on the API, however its path is written", async () => {
+test("the proxy checks the session by its signature on the API and outside the admin's pages", async () => {
   const { proxy } = await import("@/proxy");
   const cookie = session()
     .map((c) => `${c.name}=${c.value}`)
     .join("; ");
-  for (const path of ["/api/v1/me", "/%61pi/v1/me"]) {
+  for (const path of ["/api/v1/me", "/%61pi/v1/me", "/api/v1/me/readers", "/ar/teacher", "/en/profile", "/ar/sign-in"]) {
+    calls.length = 0;
+    await proxy(new NextRequest(`https://site.test${path}`, { headers: { cookie, "user-agent": "x" } }));
+    // No call to Supabase Auth for each API request (the public key is fetched once and kept).
+    expect(calls.some((u) => u.endsWith("/user"))).toBe(false);
+    expect(calls.filter((u) => !u.includes("jwks"))).toEqual([]);
+  }
+});
+
+test("the proxy asks Supabase about the session on the admin's pages and API, however the path is written", async () => {
+  const { proxy } = await import("@/proxy");
+  const cookie = session()
+    .map((c) => `${c.name}=${c.value}`)
+    .join("; ");
+  for (const path of ["/en/admin", "/ar/admin/users", "/api/v1/admin/usage", "/%61pi/v1/admin/usage"]) {
     calls.length = 0;
     await proxy(new NextRequest(`https://site.test${path}`, { headers: { cookie, "user-agent": "x" } }));
     expect(calls.some((u) => u.endsWith("/user"))).toBe(true);

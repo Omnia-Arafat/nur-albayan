@@ -239,7 +239,7 @@ export function withDraft(p: LocalProfile, page: number, draft: Draft | null, no
 }
 
 /** How long a finished challenge's empty deck is kept, so that older copies elsewhere give way to it. */
-const DONE_KEPT_DAYS = 60;
+export const DONE_KEPT_DAYS = 60;
 
 /** Two sides' half-read challenges: the newer of each page wins; finished ones are let go after a while. */
 export function mergeDrafts(

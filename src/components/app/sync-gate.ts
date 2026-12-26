@@ -52,3 +52,37 @@ export function sharedFor<T>(load: () => Promise<T | null>, freshMs: number, now
     return mine.answer;
   };
 }
+
+/** JSON with every object's keys in order, so two copies that differ only in key order compare equal. */
+export function stableJson(x: unknown): string {
+  return JSON.stringify(x, (_k, v: unknown) =>
+    v && typeof v === "object" && !Array.isArray(v)
+      ? Object.fromEntries(
+          Object.entries(v as Record<string, unknown>).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)),
+        )
+      : v,
+  );
+}
+
+/**
+ * What of a profile the account keeps beyond its progress (see progressKey), to tell whether sending it would change
+ * anything.
+ */
+export type AccountCopy = {
+  id: string;
+  name: string;
+  drafts: unknown;
+  gameBest: unknown;
+  album: unknown;
+};
+
+/**
+ * True when the merged device profile holds nothing the account lacks: same device id, same progress (progressKey,
+ * where reading time counts by the minute), same name, half-read challenges, best scores and album. Then it is not
+ * sent; any doubt (keys in another order, a second more of reading) only means it is sent, as before.
+ */
+export function sameAsAccount<P extends AccountCopy>(merged: P, account: P, progressKey: (p: P) => string): boolean {
+  if (merged.id !== account.id || progressKey(merged) !== progressKey(account)) return false;
+  const rest = (p: P) => stableJson([p.name, p.drafts, p.gameBest, p.album]);
+  return rest(merged) === rest(account);
+}

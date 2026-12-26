@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { createSentLog, fingerprint, sharedFor } from "@/components/app/sync-gate";
+import { createSentLog, fingerprint, sameAsAccount, sharedFor } from "@/components/app/sync-gate";
 
 describe("the progress sync's guards", () => {
   it("tells texts apart by a short fingerprint", () => {
@@ -41,5 +41,34 @@ describe("the progress sync's guards", () => {
     fail = false;
     expect(await readers()).toEqual(["reader"]);
     expect(load).toHaveBeenCalledTimes(4);
+  });
+});
+
+describe("a reader the account already holds", () => {
+  const key = (p: { records: unknown; effort: Record<string, number> }) =>
+    JSON.stringify([p.records, Object.entries(p.effort).map(([d, s]) => [d, Math.floor(s / 60)])]);
+  const account = {
+    id: "dev-1",
+    name: "Omar",
+    records: { "41": { stars: 2 } },
+    effort: { "2026-12-26": 125 },
+    drafts: { "41": { at: "x", deck: [] } },
+    gameBest: { "treasure:5": 9 },
+    album: { a: { page: 41, at: "2026-12-20" }, b: { page: 42, at: "2026-12-21" } },
+  };
+
+  it("is not sent when nothing differs, whatever the order of its keys", () => {
+    const merged = { ...account, album: { b: account.album.b, a: account.album.a }, effort: { "2026-12-26": 170 } };
+    expect(sameAsAccount(merged, account, key)).toBe(true);
+  });
+
+  it("is sent for any real difference", () => {
+    expect(sameAsAccount({ ...account, id: "other" }, account, key)).toBe(false);
+    expect(sameAsAccount({ ...account, name: "Omar Ali" }, account, key)).toBe(false);
+    expect(sameAsAccount({ ...account, records: { "41": { stars: 3 } } }, account, key)).toBe(false);
+    expect(sameAsAccount({ ...account, effort: { "2026-12-26": 185 } }, account, key)).toBe(false);
+    expect(sameAsAccount({ ...account, drafts: { "41": { at: "y", deck: [] } } }, account, key)).toBe(false);
+    expect(sameAsAccount({ ...account, gameBest: { "treasure:5": 10 } }, account, key)).toBe(false);
+    expect(sameAsAccount({ ...account, album: { ...account.album, a: { page: 41, at: "2026-12-19" } } }, account, key)).toBe(false);
   });
 });

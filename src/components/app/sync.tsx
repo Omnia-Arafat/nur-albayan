@@ -13,7 +13,7 @@ import {
 } from "@/modules/progress/local";
 import { readDevice, updateProfile, useDevice, writeDevice } from "@/modules/progress/store";
 import { opening } from "@/components/app/opening";
-import { createSentLog, sharedFor } from "@/components/app/sync-gate";
+import { createSentLog, sameAsAccount, sharedFor } from "@/components/app/sync-gate";
 
 /**
  * How long after the first unsaved change the profile is saved. Later changes do not push it back, so a lesson's
@@ -131,6 +131,12 @@ async function syncWith(p: LocalProfile, kept: boolean, remote: Snapshot | null)
       ? { ...merged, settings: q.settings, avatar: q.avatar, colorTokenKey: q.colorTokenKey, prefsAt: q.prefsAt }
       : merged,
   );
+  // The account already holds all of it (a teacher's readers are each synced once a visit, most of them unchanged):
+  // nothing is sent, and the profile is marked saved as if it had been.
+  if (remote.studentId && remote.profile && sameAsAccount(merged, remote.profile, progressKey)) {
+    markSaved(p.id, merged, remote.studentId);
+    return true;
+  }
   const studentId = await upload(merged, kept);
   if (!studentId) return false;
   markSaved(p.id, merged, studentId);

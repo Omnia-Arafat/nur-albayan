@@ -157,10 +157,17 @@ Supabase's free plan sends out 5 GB a month and its session pooler takes 15 conn
 - **Each server holds at most 3 connections** (`DATABASE_POOL_MAX`; leave it out rather than blank).
 - **Saving progress reads almost nothing back.** `claimDeviceProgress` puts records, words, badges and the album in with one
   statement each, joined to the book's tables inside the database (`jsonb_to_recordset`), so only a count comes out.
-  `progressSnapshot` asks only for the columns the device's shape needs.
+  Half-read challenges (`students.drafts`, the heaviest column, tens of kilobytes) are merged inside the database by
+  one UPDATE that does what `mergeDrafts` does, and are never read on a save. `progressSnapshot` asks only for the
+  columns the device's shape needs.
 - **The sync asks little** (`components/app/sync-gate.ts`): the first change starts a 30-second wait that later changes do
   not push back; a profile identical to the last one sent is not sent again; and one answer of `GET /api/v1/me/readers`
   (every kept reader's whole record) serves the whole page for 5 minutes, asked again only for a reader it does not know.
+  A reader whose merged copy holds nothing the account lacks is not sent at all (`sameAsAccount`).
+- **Sessions are checked by their signature** (`getClaims` in `src/proxy.ts`), with no call to Supabase Auth; an expired
+  token is still refreshed. Only the admin's pages and API ask Supabase (`getUser`), so a session ended elsewhere is
+  caught there at once; elsewhere it holds until its token expires (an hour at most). A disabled account is shut out at
+  once everywhere, since `getViewer` reads its status on each request.
 - **Use counts go in one report every 10 minutes**, when the page is left, or when it is hidden at least 2 minutes after
   the last report. Counts not yet sent wait on the device, one entry per tab (`components/app/usage-store.ts`); a tab
   silent for 10 minutes has its counts taken by the next one, and they are never counted twice.

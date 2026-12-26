@@ -9,12 +9,12 @@ import * as s from "@/db/schema";
 
 import {
   dayKey,
+  DONE_KEPT_DAYS,
   type Draft,
   draftEntry,
   learnerSettings,
   type LocalProfile,
   localProfile,
-  mergeDrafts,
   streakOf,
 } from "./local";
 import { sessionLog } from "./server";
@@ -45,6 +45,34 @@ export async function studentForAccount(db: Db, profileId: string, fallbackName:
 
 /** The only columns of a student that an upload needs: each byte read is egress on Supabase's free plan. */
 const claimCols = { id: s.students.id, deviceProfileId: s.students.deviceProfileId };
+
+/**
+ * mergeDrafts inside the database: for each page the newer copy wins (the held one on a tie), a finished one (empty
+ * deck) is let go DONE_KEPT_DAYS after it was finished, and a held copy that is not a draft is dropped, as cleanDrafts
+ * does. The row is written only when the result differs; nothing is read back.
+ */
+async function mergeDraftsIn(db: Pick<Db, "execute">, studentId: string, device: Record<string, Draft>, now: Date) {
+  const edge = new Date(now.getTime() - DONE_KEPT_DAYS * 86_400_000).toISOString();
+  await db.execute(sql`
+    with h as (
+      select d.key, d.value from students st, jsonb_each(st.drafts) d
+      where st.id = ${studentId}::uuid and jsonb_typeof(st.drafts) = 'object'
+        and jsonb_typeof(d.value) = 'object' and jsonb_typeof(d.value->'deck') = 'array'
+        and jsonb_typeof(d.value->'at') = 'string'),
+    e as (
+      select coalesce(n.key, h.key) as k,
+        case when h.value is null then n.value
+             when n.value is null then h.value
+             when (n.value->>'at') collate "C" > (h.value->>'at') collate "C" then n.value
+             else h.value end as v
+      from h full join jsonb_each(${JSON.stringify(device)}::jsonb) n on n.key = h.key),
+    m as (
+      select coalesce(jsonb_object_agg(k, v) filter (
+        where jsonb_array_length(v->'deck') > 0 or (v->>'at') collate "C" > ${edge}), '{}'::jsonb) as j
+      from e)
+    update students set drafts = m.j from m
+    where students.id = ${studentId}::uuid and students.drafts is distinct from m.j`);
+}
 
 /** The rows a statement ending in `returning 1` gave back, on Postgres and on PGlite alike. */
 const countOf = (res: unknown) => (res as { rows?: unknown[] }).rows?.length ?? 0;
@@ -201,7 +229,10 @@ export async function claimDeviceProgress(
     const current = streakOf(device, today);
     const last = [...device.days].sort().at(-1) ?? null;
     if (last) {
-      const [st] = await tx.select().from(s.streaks).where(eq(s.streaks.studentId, student.id));
+      const [st] = await tx
+        .select({ current: s.streaks.current, longest: s.streaks.longest, lastActiveDay: s.streaks.lastActiveDay })
+        .from(s.streaks)
+        .where(eq(s.streaks.studentId, student.id));
       const values = {
         current: st && st.lastActiveDay && st.lastActiveDay >= last ? st.current : current,
         longest: Math.max(st?.longest ?? 0, current),
@@ -218,7 +249,6 @@ export async function claimDeviceProgress(
         prefsAt: s.students.prefsChangedAt,
         placement: s.students.placement,
         gameBest: s.students.gameBest,
-        drafts: s.students.drafts,
       })
       .from(s.students)
       .where(eq(s.students.id, student.id));
@@ -247,11 +277,11 @@ export async function claimDeviceProgress(
     const had = cleanBest(now?.gameBest);
     const best = mergeBest(had, cleanBest(device.gameBest));
     if (Object.entries(best).some(([k, v]) => had[k] !== v)) changed.gameBest = best;
-    // Half-read challenges: the newer copy of each page, so the learner goes on from any device.
-    const heldDrafts = cleanDrafts(now?.drafts);
-    const drafts = mergeDrafts(heldDrafts, device.drafts, today);
-    if (JSON.stringify(drafts) !== JSON.stringify(heldDrafts)) changed.drafts = drafts;
     if (Object.keys(changed).length) await tx.update(s.students).set(changed).where(eq(s.students.id, student.id));
+    // Half-read challenges: the newer copy of each page, so the learner goes on from any device. The column holds
+    // every half-read deck with its reads (tens of kilobytes), so it is merged inside the database, as mergeDrafts
+    // does, and never read here.
+    if (Object.keys(device.drafts).length) await mergeDraftsIn(tx, student.id, device.drafts, today);
     if (device.peaks > 0)
       await tx
         .update(s.students)
@@ -444,7 +474,9 @@ export async function keptReaders(db: Db, profileId: string, today = new Date())
  * device id, and made the first time. Null when that device id is already another account's or a class student's.
  */
 export async function keepReader(db: Db, profileId: string, device: LocalProfile, today = new Date()) {
-  const [byDevice] = await db.select().from(s.students).where(eq(s.students.deviceProfileId, device.id));
+  // Only what finding the reader needs: the row also holds the half-read decks (drafts), the heaviest column.
+  const cols = { id: s.students.id, keptByProfileId: s.students.keptByProfileId, displayName: s.students.displayName };
+  const [byDevice] = await db.select(cols).from(s.students).where(eq(s.students.deviceProfileId, device.id));
   // A reader the teacher added on the dashboard has no device id yet: its device profile carries the student's own id
   // (and, once saved, its link). Found that way, it is the same reader, not a second one with the same name.
   // The link names the student surely; the profile's own id only when there is no link.
@@ -452,7 +484,7 @@ export async function keepReader(db: Db, profileId: string, device: LocalProfile
   let byId: typeof byDevice | undefined;
   for (const id of byDevice ? [] : ids) {
     [byId] = await db
-      .select()
+      .select(cols)
       .from(s.students)
       .where(and(eq(s.students.id, id), eq(s.students.keptByProfileId, profileId)));
     if (byId) break;
@@ -474,7 +506,7 @@ export async function keepReader(db: Db, profileId: string, device: LocalProfile
           deviceProfileId: device.id,
           claimedAt: today,
         })
-        .returning()
+        .returning(cols)
     )[0];
   return claimDeviceProgress(db, { studentId: student.id }, device, today);
 }

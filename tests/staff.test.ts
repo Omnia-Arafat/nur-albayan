@@ -335,6 +335,46 @@ describe("uploading device progress to an account", () => {
     expect(snap).toMatchObject({ name: "Huda", avatar: { kind: "letter" }, colorTokenKey: "color.blue" });
   });
 
+  it("merges half-read challenges inside the database exactly as mergeDrafts does, and touches no other student", async () => {
+    const [mine, theirs] = [crypto.randomUUID(), crypto.randomUUID()];
+    await db.insert(s.profiles).values([
+      { id: mine, displayName: "D", roleKey: "student" },
+      { id: theirs, displayName: "E", roleKey: "student" },
+    ]);
+    const today = new Date("2026-12-26T12:00:00Z");
+    const deck = [{ id: "a", type: "normal" }];
+    const d = (at: string, open = true) => ({ deck: open ? deck : [], i: 0, reads: [], at });
+    const held = {
+      "10": d("2026-12-20T10:00:00.000Z"), // the device has a newer copy: the device's wins
+      "11": d("2026-12-24T10:00:00.000Z"), // the device has an older copy: this one stays
+      "12": d("2026-12-22T10:00:00.000Z"), // a tie: this one stays
+      "13": d("2026-09-01T10:00:00.000Z", false), // finished long ago: let go
+      "14": d("2026-12-01T10:00:00.000Z", false), // finished lately: kept, so older copies give way to it
+      "15": { deck: "broken", at: "2026-12-01" }, // not a draft: dropped, as cleanDrafts does
+      "16": d("2026-12-23T10:00:00.000Z"), // only here: stays
+    };
+    const device = {
+      "10": d("2026-12-25T10:00:00.000Z"),
+      "11": d("2026-12-21T10:00:00.000Z"),
+      "12": { ...d("2026-12-22T10:00:00.000Z"), i: 1 },
+      "17": d("2026-12-26T09:00:00.000Z"), // only on the device: goes in
+    };
+    const base = newProfile("drafts-device", "D", { kind: "letter", value: "D" }, "color.blue", today);
+    const { studentId } = await claimDeviceProgress(db, { profileId: mine }, base, today);
+    const { studentId: other } = await claimDeviceProgress(db, { profileId: theirs }, { ...base, id: "x" }, today);
+    await db.update(s.students).set({ drafts: held }).where(eq(s.students.id, studentId));
+    await db.update(s.students).set({ drafts: held }).where(eq(s.students.id, other));
+
+    await claimDeviceProgress(db, { profileId: mine }, { ...base, drafts: device }, today);
+    const [row] = await db.select({ drafts: s.students.drafts }).from(s.students).where(eq(s.students.id, studentId));
+    const { "15": _broken, ...clean } = held;
+    expect(row.drafts).toEqual(mergeDrafts(clean, device, today));
+    expect(Object.keys(row.drafts).sort()).toEqual(["10", "11", "12", "14", "16", "17"]);
+    expect(row.drafts["12"]).toMatchObject({ i: 0 });
+    const [them] = await db.select({ drafts: s.students.drafts }).from(s.students).where(eq(s.students.id, other));
+    expect(them.drafts).toEqual(held);
+  });
+
   it("teaching tools: the site's choice first, then the teacher's own", async () => {
     const teacher = { profileId: teacherId, displayName: "T", roleKey: "teacher", permissions: ["reports.view"] };
     const student = { ...teacher, roleKey: "student", permissions: [] };
