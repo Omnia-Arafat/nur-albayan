@@ -287,6 +287,54 @@ describe("uploading device progress to an account", () => {
     expect(mergeDrafts(done.drafts, {}, new Date(2027, 2, 1))).toEqual({});
   });
 
+  it("sends the album, words and pages in a few statements, keeping each word's first day", async () => {
+    const accountId = crypto.randomUUID();
+    await db.insert(s.profiles).values({ id: accountId, displayName: "C", roleKey: "student" });
+    const [one, two] = drillable();
+    const t = new Date(2026, 11, 20);
+    const base = newProfile("album-device", "Huda", { kind: "letter", value: "H" }, "color.pill.sky.fill", t);
+    const miss = {
+      itemId: one.id.toUpperCase(),
+      bookPage: 41,
+      segments: [],
+      missCount: 2,
+      correctStreak: 0,
+      mastered: false,
+      updatedAt: "not a date",
+    };
+    const device = {
+      ...base,
+      records: {
+        "41": { bestScore: 70, latestScore: 70, cumulativeScore: 70, stars: 2, completedCount: 1 },
+        "041": { bestScore: 99, latestScore: 99, cumulativeScore: 99, stars: 3, completedCount: 9 },
+        "9999": { bestScore: 10, latestScore: 10, cumulativeScore: 10, stars: 1, completedCount: 1 },
+      },
+      mistakes: { [one.id]: miss },
+      album: {
+        [one.id]: { page: 41, at: "2026-12-18" },
+        [two.id]: { page: 41, at: "2026-12-19" },
+        "00000000-0000-4000-8000-000000000000": { page: 41, at: "2026-12-19" },
+        "not-an-id": { page: 41, at: "2026-12-19" },
+      },
+    };
+    const first = await claimDeviceProgress(db, { profileId: accountId }, device, t);
+    expect(first).toMatchObject({ records: 1, words: 1 });
+    // Another device knows a later day for one word and an earlier one for the other: each keeps its first day.
+    const later = {
+      ...device,
+      album: { [one.id]: { page: 41, at: "2026-12-20" }, [two.id]: { page: 41, at: "2026-12-10" } },
+    };
+    await claimDeviceProgress(db, { profileId: accountId }, later, t);
+
+    const snap = (await progressSnapshot(db, first.studentId, t))!;
+    expect(snap.album).toEqual({ [one.id]: { page: 41, at: "2026-12-18" }, [two.id]: { page: 41, at: "2026-12-10" } });
+    expect(snap.records["41"]).toMatchObject({ bestScore: 70, stars: 2 });
+    expect(Object.keys(snap.records)).toEqual(["41"]);
+    expect(snap.mistakes[one.id]).toMatchObject({ itemId: one.id, bookPage: 41, missCount: 2, mastered: false });
+    expect(snap.mistakes[one.id].segments.length).toBeGreaterThan(0);
+    expect(snap).toMatchObject({ name: "Huda", avatar: { kind: "letter" }, colorTokenKey: "color.blue" });
+  });
+
   it("teaching tools: the site's choice first, then the teacher's own", async () => {
     const teacher = { profileId: teacherId, displayName: "T", roleKey: "teacher", permissions: ["reports.view"] };
     const student = { ...teacher, roleKey: "student", permissions: [] };

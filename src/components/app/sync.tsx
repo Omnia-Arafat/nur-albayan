@@ -13,9 +13,16 @@ import {
 } from "@/modules/progress/local";
 import { readDevice, updateProfile, useDevice, writeDevice } from "@/modules/progress/store";
 import { opening } from "@/components/app/opening";
+import { createSentLog, sharedFor } from "@/components/app/sync-gate";
 
-/** How long after the last change the profile is saved, so a lesson's reads go up together. */
-const SAVE_AFTER_MS = 2500;
+/**
+ * How long after the first unsaved change the profile is saved. Later changes do not push it back, so a lesson's
+ * reads go up together, at most once in this time, and leaving or hiding the page sends what is waiting at once.
+ */
+export const SAVE_AFTER_MS = 30_000;
+
+/** How long one answer about the readers a teacher's account keeps serves every part of the sync. */
+const READERS_FRESH_MS = 5 * 60_000;
 
 type Snapshot = { studentId: string | null; profile: LocalProfile | null };
 
@@ -35,8 +42,13 @@ let keeps: Promise<boolean> | null = null;
 const keepsReaders = () =>
   (keeps ??= opening<AccountLink>("me", "/api/v1/me").then((me) => me?.viewer?.staff === true));
 
-/** The readers a teacher's or an admin's account keeps, each with the student that holds it there. */
-async function keptReaders(): Promise<{ studentId: string; profile: LocalProfile }[] | null> {
+type Kept = { studentId: string; profile: LocalProfile }[];
+
+/**
+ * The readers a teacher's or an admin's account keeps, each with the student that holds it there. The server builds
+ * every reader's whole record for this answer, so the parts of the sync share one answer (see READERS_FRESH_MS).
+ */
+const keptReaders = sharedFor<Kept>(async () => {
   const r = await fetch("/api/v1/me/readers", { cache: "no-store" }).catch(() => null);
   if (!r?.ok) return null;
   const d = (await r.json()) as { readers: { studentId: string; profile: unknown }[] };
@@ -44,7 +56,7 @@ async function keptReaders(): Promise<{ studentId: string; profile: LocalProfile
     const parsed = localProfile.safeParse(x.profile);
     return parsed.success ? [{ studentId: x.studentId, profile: parsed.data }] : [];
   });
-}
+}, READERS_FRESH_MS);
 
 /** Where a class student's record is read and saved, for the teacher reading with them on this device. */
 const roomUrl = (r: NonNullable<LocalProfile["room"]>) =>
@@ -71,12 +83,17 @@ async function remoteOf(p: LocalProfile, kept: boolean): Promise<Snapshot | null
   return mine ? { studentId: mine.studentId, profile: mine.profile } : { studentId: null, profile: null };
 }
 
+/** What this visit last sent for each reader: the same profile is not sent twice. */
+const sentLog = createSentLog();
+
 async function upload(p: LocalProfile, kept?: boolean): Promise<string | null> {
   const url = p.room
     ? roomUrl(p.room)
     : (kept ?? (await keepsReaders()))
       ? "/api/v1/me/readers"
       : "/api/v1/me/progress";
+  const already = sentLog.answered(p.id, url, p);
+  if (already) return already;
   const r = await fetch(url, {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -84,7 +101,9 @@ async function upload(p: LocalProfile, kept?: boolean): Promise<string | null> {
     keepalive: true,
   }).catch(() => null);
   if (!r?.ok) return null;
-  return ((await r.json()) as { studentId: string }).studentId;
+  const { studentId } = (await r.json()) as { studentId: string };
+  sentLog.remember(p.id, url, p, studentId);
+  return studentId;
 }
 
 /** Records on the profile that the account now holds what was sent. */
@@ -201,7 +220,9 @@ export async function readWithStudent(room: NonNullable<LocalProfile["room"]>, k
   }
   // A reader kept in the teacher's account comes as the account holds it (its own id), a reader of their own.
   if (kept) {
-    const mine = (await keptReaders())?.find((x) => x.studentId === room.studentId);
+    const find = (all: Kept | null) => all?.find((x) => x.studentId === room.studentId);
+    // A reader added on the dashboard since the shared answer is asked for afresh.
+    const mine = find(await keptReaders()) ?? find(await keptReaders(true));
     if (!mine) return false;
     const latest = readDevice();
     const p = linkedTo(mine.profile, room.studentId);
@@ -227,7 +248,8 @@ export async function bringToDevice(state: DeviceState): Promise<boolean> {
 
 /**
  * Keeps a linked profile saved in its account while the learner reads: once on each visit (which also
- * brings in what a teacher graded), then a moment after every change. Renders nothing.
+ * brings in what a teacher graded), then at most once every SAVE_AFTER_MS while it changes, and at once when the
+ * page is hidden or left. Renders nothing.
  */
 export function ProgressSync() {
   const me = active(useDevice());
@@ -291,6 +313,8 @@ export function ProgressSync() {
   }, [me]);
 
   useEffect(() => {
+    // Another reader's change still waiting (the teacher switched student) goes up now, before it can be replaced.
+    if (pending.current && pending.current.profile.id !== me?.id) flush();
     if (!key || !me?.link || !owner.current || owner.current.profile !== me.id) return;
     if (!owner.current.ok) {
       // The visit's first sync failed (offline, say): try it again once the connection is back.
@@ -301,9 +325,9 @@ export function ProgressSync() {
       });
       return;
     }
+    // The newest copy waits; the timer started by the first change since the last save is kept, not restarted.
     pending.current = { profile: me, studentId: me.link.studentId };
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(flush, SAVE_AFTER_MS);
+    timer.current ??= setTimeout(flush, SAVE_AFTER_MS);
     // Save when the progress changes, not when only the sync bookkeeping does.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, back]);

@@ -26,6 +26,7 @@ The platform does not listen to the child. The child reads aloud and you decide:
 
 ### Where progress is kept
 - Every student you add is kept in your account with their progress, on any device you sign in on.
+- Progress reaches your account about every half minute while reading, and at once when you close the page or switch to another app. A device that is open at the same time shows it a few minutes later, or when you open the site on it again.
 - **Signing out** saves your students to your account, then removes them from this device, so nothing of theirs stays on a shared device.
 
 ---
