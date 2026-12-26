@@ -34,8 +34,9 @@ export const localSignIn = () =>
 /**
  * The Supabase auth user id from the request's session cookies, if any. The session's signature is checked here with
  * the project's public key (kept in memory), so it costs no call to Supabase. A session ended elsewhere is caught by
- * the proxy, which asks Supabase on staff pages and every API call; where it does not ask, or gets no answer, the
- * session holds until its token expires. A token that cannot be read is nobody.
+ * the proxy only on the admin's pages and API (elsewhere it checks the signature too, to spare Supabase a call on each
+ * request); where it does not ask, or gets no answer, the session holds until its token expires. A disabled account
+ * is nobody at once all the same: its status is read below on each request. A token that cannot be read is nobody.
  */
 async function supabaseUserId(): Promise<string | null> {
   if (!supabaseConfigured()) return null;

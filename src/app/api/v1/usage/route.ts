@@ -6,14 +6,14 @@ import { can, getViewer } from "@/modules/auth/viewer";
 import { addLearnerUse, addTeacherUse, cleanUses } from "@/modules/usage/service";
 
 const schema = z.object({
-  // Five minutes' report, with room for a late one; more is not believed.
+  // Ten minutes of time counted only while staff use the site (the browser sends before 540 s); more is not believed.
   seconds: z.number().int().min(0).max(600),
   uses: z.record(z.string().max(40), z.number().int()).refine((u) => Object.keys(u).length <= 60),
 });
 
 /**
- * How the site was used in the last five minutes or so (components/app/usage). A teacher's report adds to their own day;
- * anyone else's only to the plain counts of each tool, with no name and no time.
+ * How the site was used since the last report, every ten minutes or so (components/app/usage). A teacher's report adds
+ * to their own day; anyone else's only to the plain counts of each tool, with no name and no time.
  */
 export async function POST(req: Request) {
   const b = await body(req, schema);
