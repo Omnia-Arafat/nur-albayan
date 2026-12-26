@@ -444,7 +444,7 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-wall-cell.open{background:var(--nb-color-surface);border-color:var(--nb-color-pill-lavender-line);box-shadow:0 5px 0 var(--nb-color-pill-lavender-line)}
 .nb-wall-cell.done{background:var(--nb-color-pill-lime-fill);border-color:var(--nb-color-pill-lime-line);box-shadow:0 5px 0 var(--nb-color-pill-lime-line)}
 .nb-wall-cell.review{border-style:dashed}
-.nb-wall-cell .nb-pill{max-width:100%;white-space:normal}
+.nb-wall-cell .nb-pill{max-width:100%;white-space:normal;border:0;background:none;box-shadow:none;padding:0;min-height:0}
 .nb-wall-no{font-weight:900;font-size:32px;line-height:1;color:var(--nb-color-purple-deep);position:relative;z-index:1}
 .nb-wall-mark{position:absolute;inset-block-start:6px;inset-inline-end:6px;width:28px;height:28px;border-radius:50%;background:var(--nb-color-surface);display:flex;align-items:center;justify-content:center}
 /* Box: a lid band across the top. Curtain: two drapes with folds. Both lift away on opening. */
@@ -466,7 +466,10 @@ textarea.nb-input{resize:none;padding-block:10px;line-height:1.7}
 .nb-wall-honeycomb .nb-wall-mark{inset-block-start:10px;inset-inline-end:50%;transform:translateX(50%)}
 [dir="rtl"] .nb-wall-honeycomb .nb-wall-mark{transform:translateX(-50%)}
 .nb-wall-reveal{display:flex;flex-direction:column;align-items:center;gap:16px;padding:18px;border-radius:22px;background:var(--nb-color-paper);border:2px dashed var(--nb-color-pill-peach-line)}
-.nb-wall-reveal .nb-pill{max-width:100%;white-space:normal}
+.nb-wall-reveal .nb-pill{max-width:100%;white-space:normal;border:0;background:none;box-shadow:none;padding:0;min-height:0}
+/* Its two buttons share the row equally and keep their words on one line, on any screen. */
+.nb-wall-reveal>.nb-row-btns{width:100%;flex-wrap:nowrap;justify-content:center}
+.nb-wall-reveal>.nb-row-btns>.nb-btn{flex:1 1 0;min-width:0;max-width:240px;white-space:nowrap;padding-inline:10px}
 /* Cards: a fanned pile. */
 .nb-deck{display:flex;flex-direction:column;align-items:center;gap:12px}
 .nb-deck-pile{position:relative;width:150px;height:110px;margin-block-start:22px}
@@ -1487,6 +1490,12 @@ ol.nb-ladder{list-style:none;margin-block:0}
 @container nb (max-width: 640px){
 .nb-ladder-grade,.nb-wall-reveal>.nb-row-btns{flex-direction:row;align-items:stretch}
 .nb-ladder-grade>.nb-btn,.nb-wall-reveal>.nb-row-btns>.nb-btn{flex:1 1 0;min-width:0;font-size:18px;padding-inline:8px}
+/* Flip tiles on a phone: three small tiles to a row, so the board stays short and the opened word shows under it. */
+.nb-wall-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nb-wall-tiles .nb-wall-cell{min-height:68px;padding:6px;border-radius:16px}
+.nb-wall-tiles .nb-wall-no{font-size:26px}
+.nb-wall-tiles .nb-wall-cell.open .nb-pill{--size:18px !important}
+.nb-wall-reveal{padding:14px 12px;gap:14px}
 .nb-ladder-card{gap:12px}.nb-ladder{gap:8px}.nb-rung-blank{min-height:42px}.nb-rung-no{width:38px;height:38px}
 .nb-rung{grid-template-columns:38px minmax(0,1fr)}.nb-rung:not(:last-child)::after{bottom:-8px}
 }
