@@ -9,12 +9,12 @@ import * as s from "@/db/schema";
 
 import {
   dayKey,
+  DONE_KEPT_DAYS,
   type Draft,
   draftEntry,
   learnerSettings,
   type LocalProfile,
   localProfile,
-  mergeDrafts,
   streakOf,
 } from "./local";
 import { sessionLog } from "./server";
@@ -34,14 +34,48 @@ const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** The student row that belongs to an account, created on first use from the device profile's name. */
 export async function studentForAccount(db: Db, profileId: string, fallbackName: string) {
-  const [found] = await db.select().from(s.students).where(eq(s.students.profileId, profileId));
+  const [found] = await db.select(claimCols).from(s.students).where(eq(s.students.profileId, profileId));
   if (found) return found;
   const [made] = await db
     .insert(s.students)
     .values({ profileId, displayName: fallbackName, useFirstLetter: true })
-    .returning();
+    .returning(claimCols);
   return made;
 }
+
+/** The only columns of a student that an upload needs: each byte read is egress on Supabase's free plan. */
+const claimCols = { id: s.students.id, deviceProfileId: s.students.deviceProfileId };
+
+/**
+ * mergeDrafts inside the database: for each page the newer copy wins (the held one on a tie), a finished one (empty
+ * deck) is let go DONE_KEPT_DAYS after it was finished, and a held copy that is not a draft is dropped, as cleanDrafts
+ * does. The row is written only when the result differs; nothing is read back.
+ */
+async function mergeDraftsIn(db: Pick<Db, "execute">, studentId: string, device: Record<string, Draft>, now: Date) {
+  const edge = new Date(now.getTime() - DONE_KEPT_DAYS * 86_400_000).toISOString();
+  await db.execute(sql`
+    with h as (
+      select d.key, d.value from students st, jsonb_each(st.drafts) d
+      where st.id = ${studentId}::uuid and jsonb_typeof(st.drafts) = 'object'
+        and jsonb_typeof(d.value) = 'object' and jsonb_typeof(d.value->'deck') = 'array'
+        and jsonb_typeof(d.value->'at') = 'string'),
+    e as (
+      select coalesce(n.key, h.key) as k,
+        case when h.value is null then n.value
+             when n.value is null then h.value
+             when (n.value->>'at') collate "C" > (h.value->>'at') collate "C" then n.value
+             else h.value end as v
+      from h full join jsonb_each(${JSON.stringify(device)}::jsonb) n on n.key = h.key),
+    m as (
+      select coalesce(jsonb_object_agg(k, v) filter (
+        where jsonb_array_length(v->'deck') > 0 or (v->>'at') collate "C" > ${edge}), '{}'::jsonb) as j
+      from e)
+    update students set drafts = m.j from m
+    where students.id = ${studentId}::uuid and students.drafts is distinct from m.j`);
+}
+
+/** The rows a statement ending in `returning 1` gave back, on Postgres and on PGlite alike. */
+const countOf = (res: unknown) => (res as { rows?: unknown[] }).rows?.length ?? 0;
 
 /**
  * Copy a device profile's progress into the signed-in account. Merging only ever keeps the better value
@@ -55,7 +89,7 @@ export async function claimDeviceProgress(
 ) {
   const student =
     "studentId" in owner
-      ? (await db.select().from(s.students).where(eq(s.students.id, owner.studentId)))[0]
+      ? (await db.select(claimCols).from(s.students).where(eq(s.students.id, owner.studentId)))[0]
       : await studentForAccount(db, owner.profileId, device.name);
   if (!student) throw new Error("No such student");
   return db.transaction(async (tx) => {
@@ -71,82 +105,75 @@ export async function claimDeviceProgress(
           .where(eq(s.students.id, student.id));
     }
 
-    const pages = Object.keys(device.records).map(Number).filter(Number.isInteger);
-    const lessons = pages.length
-      ? await tx
-          .select({ id: s.lessons.id, page: s.lessons.bookPage })
-          .from(s.lessons)
-          .where(inArray(s.lessons.bookPage, pages))
-      : [];
-    let records = 0;
-    for (const l of lessons) {
-      const r = device.records[String(l.page)];
-      if (!r) continue;
-      await tx
-        .insert(s.lessonRecords)
-        .values({ studentId: student.id, lessonId: l.id, ...r, lastStudiedAt: today })
-        .onConflictDoUpdate({
-          target: [s.lessonRecords.studentId, s.lessonRecords.lessonId],
-          set: {
-            bestScore: sql`greatest(${s.lessonRecords.bestScore}, excluded.best_score)`,
-            cumulativeScore: sql`greatest(${s.lessonRecords.cumulativeScore}, excluded.cumulative_score)`,
-            stars: sql`greatest(${s.lessonRecords.stars}, excluded.stars)`,
-            completedCount: sql`greatest(${s.lessonRecords.completedCount}, excluded.completed_count)`,
-          },
-        });
-      records++;
-    }
+    // Records, words, badges and the album each go in with one statement, joined to the book's tables inside the
+    // database: nothing comes back but a count, so an upload sends almost nothing out of the database.
+    const pageRecords = Object.entries(device.records)
+      .filter(([page]) => /^\d+$/.test(page) && String(Number(page)) === page)
+      .map(([page, r]) => ({ page: Number(page), ...r }));
+    const records = pageRecords.length
+      ? countOf(
+          await tx.execute(sql`
+            insert into lesson_records
+              (student_id, lesson_id, best_score, latest_score, cumulative_score, stars, completed_count,
+               last_studied_at)
+            select ${student.id}::uuid, l.id, v."bestScore", v."latestScore", v."cumulativeScore", v.stars,
+              v."completedCount", ${today.toISOString()}::timestamptz
+            from jsonb_to_recordset(${JSON.stringify(pageRecords)}::jsonb) as v(
+              page int, "bestScore" int, "latestScore" int, "cumulativeScore" int, stars int, "completedCount" int)
+            join lessons l on l.book_page = v.page
+            on conflict (student_id, lesson_id) do update set
+              best_score = greatest(lesson_records.best_score, excluded.best_score),
+              cumulative_score = greatest(lesson_records.cumulative_score, excluded.cumulative_score),
+              stars = greatest(lesson_records.stars, excluded.stars),
+              completed_count = greatest(lesson_records.completed_count, excluded.completed_count)
+            returning 1`),
+        )
+      : 0;
 
-    // Ids come from the device, so skip any that are not item ids rather than failing the whole upload.
-    const mistakes = Object.values(device.mistakes).filter((m) => uuid.test(m.itemId));
-    const known = mistakes.length
-      ? await tx
-          .select({ id: s.items.id, lessonId: s.lessonSections.lessonId })
-          .from(s.items)
-          .innerJoin(s.lessonSections, eq(s.lessonSections.id, s.items.sectionId))
-          .where(
-            inArray(
-              s.items.id,
-              mistakes.map((m) => m.itemId),
-            ),
-          )
-      : [];
-    const lessonOf = new Map(known.map((k) => [k.id, k.lessonId]));
-    let words = 0;
-    for (const m of mistakes) {
-      const lessonId = lessonOf.get(m.itemId);
-      if (!lessonId) continue;
-      await tx
-        .insert(s.mistakeBank)
-        .values({
-          studentId: student.id,
-          itemId: m.itemId,
-          lessonId,
-          missCount: m.missCount,
-          correctStreak: m.correctStreak,
-          lastMissedAt: new Date(m.updatedAt),
-          masteredAt: m.mastered ? new Date(m.updatedAt) : null,
-          removedAt: m.removed ? new Date(m.updatedAt) : null,
-        })
-        .onConflictDoUpdate({
-          target: [s.mistakeBank.studentId, s.mistakeBank.itemId],
-          set: {
-            missCount: sql`greatest(${s.mistakeBank.missCount}, excluded.miss_count)`,
-            masteredAt: sql`coalesce(${s.mistakeBank.masteredAt}, excluded.mastered_at)`,
-            removedAt: sql`coalesce(${s.mistakeBank.removedAt}, excluded.removed_at)`,
-          },
-        });
-      words++;
-    }
+    // Ids come from the device, so any that are not item ids are skipped rather than failing the whole upload.
+    const mistakes = [
+      ...new Map(
+        Object.values(device.mistakes)
+          .filter((m) => uuid.test(m.itemId))
+          .map((m) => {
+            const at = new Date(m.updatedAt);
+            const row = {
+              id: m.itemId,
+              miss: m.missCount,
+              streak: m.correctStreak,
+              at: (Number.isNaN(at.getTime()) ? today : at).toISOString(),
+              mastered: m.mastered,
+              removed: Boolean(m.removed),
+            };
+            return [m.itemId.toLowerCase(), row] as const;
+          }),
+      ).values(),
+    ];
+    const words = mistakes.length
+      ? countOf(
+          await tx.execute(sql`
+            insert into mistake_bank
+              (student_id, item_id, lesson_id, miss_count, correct_streak, last_missed_at, mastered_at, removed_at)
+            select ${student.id}::uuid, i.id, ls.lesson_id, v.miss, v.streak, v.at,
+              case when v.mastered then v.at end, case when v.removed then v.at end
+            from jsonb_to_recordset(${JSON.stringify(mistakes)}::jsonb) as v(
+              id uuid, miss int, streak int, at timestamptz, mastered boolean, removed boolean)
+            join items i on i.id = v.id
+            join lesson_sections ls on ls.id = i.section_id
+            on conflict (student_id, item_id) do update set
+              miss_count = greatest(mistake_bank.miss_count, excluded.miss_count),
+              mastered_at = coalesce(mistake_bank.mastered_at, excluded.mastered_at),
+              removed_at = coalesce(mistake_bank.removed_at, excluded.removed_at)
+            returning 1`),
+        )
+      : 0;
 
-    if (device.badges.length) {
-      const exist = await tx.select({ key: s.badges.key }).from(s.badges).where(inArray(s.badges.key, device.badges));
-      if (exist.length)
-        await tx
-          .insert(s.studentBadges)
-          .values(exist.map((b) => ({ studentId: student.id, badgeKey: b.key })))
-          .onConflictDoNothing();
-    }
+    if (device.badges.length)
+      await tx.execute(sql`
+        insert into student_badges (student_id, badge_key)
+        select ${student.id}::uuid, b.key from badges b
+        where b.key in (select jsonb_array_elements_text(${JSON.stringify(device.badges)}::jsonb))
+        on conflict do nothing`);
 
     // Game points live in the ledger under one row per device, replaced on each upload. A device that
     // synced already carries the other devices' points in its total, so its row holds only the rest.
@@ -185,30 +212,27 @@ export async function claimDeviceProgress(
           },
         });
 
-    // The album: words read right, kept with the first day each went in. Ids come from the device, so only
-    // item ids that exist go in.
-    const albumIds = Object.keys(device.album).filter((id) => uuid.test(id));
-    for (let i = 0; i < albumIds.length; i += 500) {
-      const chunk = albumIds.slice(i, i + 500);
-      const exist = await tx.select({ id: s.items.id }).from(s.items).where(inArray(s.items.id, chunk));
-      const rows = exist
-        .map((e) => ({ id: e.id, at: device.album[e.id].at }))
-        .filter((w) => /^\d{4}-\d{2}-\d{2}$/.test(w.at))
-        .map((w) => ({ studentId: student.id, itemId: w.id, addedOn: w.at }));
-      if (rows.length)
-        await tx
-          .insert(s.albumWords)
-          .values(rows)
-          .onConflictDoUpdate({
-            target: [s.albumWords.studentId, s.albumWords.itemId],
-            set: { addedOn: sql`least(${s.albumWords.addedOn}, excluded.added_on)` },
-          });
-    }
+    // The album: words read right, kept with the first day each went in. Ids come from the device, so only item
+    // ids that exist go in; a row is rewritten only when the device knows an earlier day.
+    const album = Object.entries(device.album)
+      .filter(([id, w]) => uuid.test(id) && /^\d{4}-\d{2}-\d{2}$/.test(w.at))
+      .map(([id, w]) => ({ id, at: w.at }));
+    for (let i = 0; i < album.length; i += 1000)
+      await tx.execute(sql`
+        insert into album_words (student_id, item_id, added_on)
+        select ${student.id}::uuid, i.id, v.at
+        from jsonb_to_recordset(${JSON.stringify(album.slice(i, i + 1000))}::jsonb) as v(id uuid, at date)
+        join items i on i.id = v.id
+        on conflict (student_id, item_id) do update set added_on = excluded.added_on
+        where excluded.added_on < album_words.added_on`);
 
     const current = streakOf(device, today);
     const last = [...device.days].sort().at(-1) ?? null;
     if (last) {
-      const [st] = await tx.select().from(s.streaks).where(eq(s.streaks.studentId, student.id));
+      const [st] = await tx
+        .select({ current: s.streaks.current, longest: s.streaks.longest, lastActiveDay: s.streaks.lastActiveDay })
+        .from(s.streaks)
+        .where(eq(s.streaks.studentId, student.id));
       const values = {
         current: st && st.lastActiveDay && st.lastActiveDay >= last ? st.current : current,
         longest: Math.max(st?.longest ?? 0, current),
@@ -225,7 +249,6 @@ export async function claimDeviceProgress(
         prefsAt: s.students.prefsChangedAt,
         placement: s.students.placement,
         gameBest: s.students.gameBest,
-        drafts: s.students.drafts,
       })
       .from(s.students)
       .where(eq(s.students.id, student.id));
@@ -254,11 +277,11 @@ export async function claimDeviceProgress(
     const had = cleanBest(now?.gameBest);
     const best = mergeBest(had, cleanBest(device.gameBest));
     if (Object.entries(best).some(([k, v]) => had[k] !== v)) changed.gameBest = best;
-    // Half-read challenges: the newer copy of each page, so the learner goes on from any device.
-    const heldDrafts = cleanDrafts(now?.drafts);
-    const drafts = mergeDrafts(heldDrafts, device.drafts, today);
-    if (JSON.stringify(drafts) !== JSON.stringify(heldDrafts)) changed.drafts = drafts;
     if (Object.keys(changed).length) await tx.update(s.students).set(changed).where(eq(s.students.id, student.id));
+    // Half-read challenges: the newer copy of each page, so the learner goes on from any device. The column holds
+    // every half-read deck with its reads (tens of kilobytes), so it is merged inside the database, as mergeDrafts
+    // does, and never read here.
+    if (Object.keys(device.drafts).length) await mergeDraftsIn(tx, student.id, device.drafts, today);
     if (device.peaks > 0)
       await tx
         .update(s.students)
@@ -274,20 +297,53 @@ export async function claimDeviceProgress(
  * book page, banked words with their letters, badges, reading days and game points.
  */
 export async function progressSnapshot(db: Db, studentId: string, today = new Date()): Promise<LocalProfile | null> {
-  const [st] = await db.select().from(s.students).where(eq(s.students.id, studentId));
+  // Only the columns the device's shape needs, picture and colour joined in: each byte read is egress.
+  const [st] = await db
+    .select({
+      id: s.students.id,
+      deviceProfileId: s.students.deviceProfileId,
+      displayName: s.students.displayName,
+      useFirstLetter: s.students.useFirstLetter,
+      settings: s.students.settings,
+      prefsChangedAt: s.students.prefsChangedAt,
+      placement: s.students.placement,
+      ladderPeaks: s.students.ladderPeaks,
+      gameBest: s.students.gameBest,
+      drafts: s.students.drafts,
+      createdAt: s.students.createdAt,
+      avatarKind: s.avatars.kind,
+      avatarValue: s.avatars.value,
+      colour: s.avatarColors.tokenKey,
+    })
+    .from(s.students)
+    .leftJoin(s.avatars, eq(s.avatars.id, s.students.avatarId))
+    .leftJoin(s.avatarColors, eq(s.avatarColors.id, s.students.avatarColorId))
+    .where(eq(s.students.id, studentId));
   if (!st) return null;
-  const [[avatar], [colour]] = await Promise.all([
-    st.avatarId ? db.select().from(s.avatars).where(eq(s.avatars.id, st.avatarId)) : [],
-    st.avatarColorId ? db.select().from(s.avatarColors).where(eq(s.avatarColors.id, st.avatarColorId)) : [],
-  ]);
   const [records, words, badges, [games], [streak], readDays, effort, album, log] = await Promise.all([
     db
-      .select({ r: s.lessonRecords, page: s.lessons.bookPage })
+      .select({
+        page: s.lessons.bookPage,
+        bestScore: s.lessonRecords.bestScore,
+        latestScore: s.lessonRecords.latestScore,
+        cumulativeScore: s.lessonRecords.cumulativeScore,
+        stars: s.lessonRecords.stars,
+        completedCount: s.lessonRecords.completedCount,
+      })
       .from(s.lessonRecords)
       .innerJoin(s.lessons, eq(s.lessons.id, s.lessonRecords.lessonId))
       .where(eq(s.lessonRecords.studentId, studentId)),
     db
-      .select({ m: s.mistakeBank, page: s.lessons.bookPage, script: s.items.script })
+      .select({
+        itemId: s.mistakeBank.itemId,
+        missCount: s.mistakeBank.missCount,
+        correctStreak: s.mistakeBank.correctStreak,
+        lastMissedAt: s.mistakeBank.lastMissedAt,
+        masteredAt: s.mistakeBank.masteredAt,
+        removedAt: s.mistakeBank.removedAt,
+        page: s.lessons.bookPage,
+        script: s.items.script,
+      })
       .from(s.mistakeBank)
       .innerJoin(s.lessons, eq(s.lessons.id, s.mistakeBank.lessonId))
       .innerJoin(s.items, eq(s.items.id, s.mistakeBank.itemId))
@@ -297,7 +353,10 @@ export async function progressSnapshot(db: Db, studentId: string, today = new Da
       .select({ n: sum(s.xpLedger.amount) })
       .from(s.xpLedger)
       .where(and(eq(s.xpLedger.studentId, studentId), eq(s.xpLedger.source, "game"))),
-    db.select().from(s.streaks).where(eq(s.streaks.studentId, studentId)),
+    db
+      .select({ current: s.streaks.current, lastActiveDay: s.streaks.lastActiveDay })
+      .from(s.streaks)
+      .where(eq(s.streaks.studentId, studentId)),
     db
       .selectDistinct({ day: sql<string>`to_char(${s.sessions.finishedAt}, 'YYYY-MM-DD')` })
       .from(s.sessions)
@@ -308,7 +367,15 @@ export async function progressSnapshot(db: Db, studentId: string, today = new Da
           gte(s.sessions.finishedAt, new Date(today.getTime() - 400 * 86_400_000)),
         ),
       ),
-    db.select().from(s.effortDays).where(eq(s.effortDays.studentId, studentId)),
+    db
+      .select({
+        day: s.effortDays.day,
+        seconds: s.effortDays.seconds,
+        words: s.effortDays.words,
+        pages: s.effortDays.pages,
+      })
+      .from(s.effortDays)
+      .where(eq(s.effortDays.studentId, studentId)),
     db
       .select({ itemId: s.albumWords.itemId, at: s.albumWords.addedOn, page: s.lessons.bookPage })
       .from(s.albumWords)
@@ -320,12 +387,17 @@ export async function progressSnapshot(db: Db, studentId: string, today = new Da
   ]);
   const segs = words.length
     ? await db
-        .select()
+        .select({
+          itemId: s.itemSegments.itemId,
+          text: s.itemSegments.text,
+          roleKey: s.itemSegments.roleKey,
+          cellBreakAfter: s.itemSegments.cellBreakAfter,
+        })
         .from(s.itemSegments)
         .where(
           inArray(
             s.itemSegments.itemId,
-            words.map((w) => w.m.itemId),
+            words.map((w) => w.itemId),
           ),
         )
         .orderBy(asc(s.itemSegments.position))
@@ -342,10 +414,10 @@ export async function progressSnapshot(db: Db, studentId: string, today = new Da
     id: st.deviceProfileId ?? st.id,
     name: st.displayName,
     avatar:
-      avatar?.value && avatar.kind !== "asset" && !st.useFirstLetter
-        ? { kind: avatar.kind, value: avatar.value }
+      st.avatarKind && st.avatarValue && st.avatarKind !== "asset" && !st.useFirstLetter
+        ? { kind: st.avatarKind, value: st.avatarValue }
         : { kind: "letter", value: initialOf(st.displayName) },
-    colorTokenKey: colour?.tokenKey ?? "color.blue",
+    colorTokenKey: st.colour ?? "color.blue",
     settings: st.settings,
     prefsAt: st.prefsChangedAt?.toISOString(),
     placement: st.placement ?? undefined,
@@ -355,19 +427,10 @@ export async function progressSnapshot(db: Db, studentId: string, today = new Da
     pagesByDay: Object.fromEntries(effort.filter((e) => e.pages > 0).map((e) => [e.day, e.pages])),
     createdAt: st.createdAt.toISOString(),
     records: Object.fromEntries(
-      records.map(({ r, page }) => [
-        String(page),
-        {
-          bestScore: r.bestScore,
-          latestScore: r.latestScore,
-          cumulativeScore: r.cumulativeScore,
-          stars: r.stars,
-          completedCount: r.completedCount,
-        },
-      ]),
+      records.map(({ page, ...r }) => [String(page), r]),
     ),
     mistakes: Object.fromEntries(
-      words.map(({ m, page, script }) => [
+      words.map(({ page, script, ...m }) => [
         m.itemId,
         {
           itemId: m.itemId,
@@ -411,7 +474,9 @@ export async function keptReaders(db: Db, profileId: string, today = new Date())
  * device id, and made the first time. Null when that device id is already another account's or a class student's.
  */
 export async function keepReader(db: Db, profileId: string, device: LocalProfile, today = new Date()) {
-  const [byDevice] = await db.select().from(s.students).where(eq(s.students.deviceProfileId, device.id));
+  // Only what finding the reader needs: the row also holds the half-read decks (drafts), the heaviest column.
+  const cols = { id: s.students.id, keptByProfileId: s.students.keptByProfileId, displayName: s.students.displayName };
+  const [byDevice] = await db.select(cols).from(s.students).where(eq(s.students.deviceProfileId, device.id));
   // A reader the teacher added on the dashboard has no device id yet: its device profile carries the student's own id
   // (and, once saved, its link). Found that way, it is the same reader, not a second one with the same name.
   // The link names the student surely; the profile's own id only when there is no link.
@@ -419,7 +484,7 @@ export async function keepReader(db: Db, profileId: string, device: LocalProfile
   let byId: typeof byDevice | undefined;
   for (const id of byDevice ? [] : ids) {
     [byId] = await db
-      .select()
+      .select(cols)
       .from(s.students)
       .where(and(eq(s.students.id, id), eq(s.students.keptByProfileId, profileId)));
     if (byId) break;
@@ -441,7 +506,7 @@ export async function keepReader(db: Db, profileId: string, device: LocalProfile
           deviceProfileId: device.id,
           claimedAt: today,
         })
-        .returning()
+        .returning(cols)
     )[0];
   return claimDeviceProgress(db, { studentId: student.id }, device, today);
 }

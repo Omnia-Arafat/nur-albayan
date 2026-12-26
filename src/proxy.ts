@@ -13,6 +13,11 @@ const tooMany = `${(arSeed.app as Record<string, string>)[KEY]}\n${(enSeed.app a
 
 /** Where a signed-in person can be, so the Supabase session is kept fresh there (staff areas, profile, sign-in, API). */
 const SESSION = /^\/(?:[^/]+\/(?:teacher|admin)(?:\/|$)|[^/]+\/(?:profile|sign-in)$|api\/v1\/)/;
+/**
+ * The admin's pages and API, read from the decoded path as Next's router reads it: only there is Supabase asked whether
+ * the session still stands. Everywhere else the session is checked by its signature.
+ */
+const ADMIN = /^\/(?:[^/]+\/admin(?:\/|$)|api\/v1\/admin(?:\/|$))/;
 
 /**
  * Two jobs before a page or an API call runs:
@@ -75,7 +80,12 @@ export async function proxy(request: NextRequest) {
       },
     },
   });
-  await supabase.auth.getUser();
+  // The session's signature is checked here with the project's public key, which costs no call to Supabase, and an
+  // expired one is still refreshed. A session ended elsewhere (signed out on another device) then holds until its token
+  // expires, an hour at most; a disabled account is shut out at once anyway (getViewer reads its status each request).
+  // The admin's pages and API alone ask Supabase, so a session ended elsewhere is caught there at once.
+  if (ADMIN.test(plain)) await supabase.auth.getUser();
+  else await supabase.auth.getClaims();
   return response;
 }
 

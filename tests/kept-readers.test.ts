@@ -26,7 +26,7 @@ describe("readers kept in a teacher's account", () => {
       { id: a, displayName: "A", roleKey: "teacher" },
       { id: b, displayName: "B", roleKey: "teacher" },
     ]);
-  });
+  }, 120_000);
 
   it("keeps each reader of the device once, found again by its device id", async () => {
     const first = await keepReader(db, a, reader("dev-1", "Omar"));
